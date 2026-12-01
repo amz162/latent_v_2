@@ -126,11 +126,35 @@ start_server() {
 log "=== supervisor started (pid $$, runtime=$RUNTIME) ==="
 kill_stale
 start_server
+
+# Task 132 fix — the Task 130 EOD scheduler daemon (5 PM PKT weekdays) was
+# launched manually and died silently with the sandbox recycle on Nov 24,
+# stalling the data frontier and the paper-trading lifecycle for a week.
+# The supervisor now owns it: launch after the server is up, then watchdog
+# it in the health loop (relaunch if it ever dies).
+SCHEDULER_LOG="$APP_DIR/data/task129_daemon.log"
+EOD_PIDFILE="$APP_DIR/.task129_eod_daemon.pid"
+
+ensure_eod_daemon() {
+  if [ -f "$EOD_PIDFILE" ] && kill -0 "$(cat "$EOD_PIDFILE" 2>/dev/null)" 2>/dev/null; then
+    return 0
+  fi
+  if [ ! -x "$(command -v python3)" ] || [ ! -f "$APP_DIR/scripts/task129_eod_scheduler.py" ]; then
+    return 1
+  fi
+  log "starting EOD scheduler daemon (5 PM PKT weekdays)"
+  nohup python3 "$APP_DIR/scripts/task129_eod_scheduler.py" daemon >> "$SCHEDULER_LOG" 2>&1 &
+  echo $! > "$EOD_PIDFILE"
+}
+
+ensure_eod_daemon
+
 while true; do
   if ! port_up; then
     log "port $PORT not responding - recovering"
     kill_stale
     start_server
   fi
+  ensure_eod_daemon
   sleep "$CHECK_INTERVAL"
 done

@@ -33,7 +33,23 @@ async function main() {
     create: { profileId: kiosk.id, planKey: "STANDARD" },
     update: { planKey: "STANDARD", status: "ACTIVE" },
   });
-  console.log(JSON.stringify({ status: "ok", kioskProfileId: kiosk.id, plan: "STANDARD" }));
+  // Task 132 — the STANDARD plan does not include tab.paper_monitor, so the
+  // Paper Trade Monitor tab was hidden from the open-access kiosk. The user
+  // wants the whole platform open, so grant a profile-level ALLOW override
+  // (idempotent upsert; remove the row to revoke).
+  const existing = await db.profilePermission.findFirst({
+    where: { profileId: kiosk.id, permissionKey: "tab.paper_monitor" },
+  });
+  if (existing) {
+    if (existing.effect !== "ALLOW") {
+      await db.profilePermission.update({ where: { id: existing.id }, data: { effect: "ALLOW" } });
+    }
+  } else {
+    await db.profilePermission.create({
+      data: { profileId: kiosk.id, permissionKey: "tab.paper_monitor", effect: "ALLOW" },
+    });
+  }
+  console.log(JSON.stringify({ status: "ok", kioskProfileId: kiosk.id, plan: "STANDARD", paperMonitor: "ALLOW" }));
   await db.$disconnect();
 }
 
