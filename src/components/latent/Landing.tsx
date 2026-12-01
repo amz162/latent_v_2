@@ -31,20 +31,14 @@ export function Landing() {
           <Badge variant="outline" className="border-[#00E676]/40 text-[#00E676] font-mono text-xs">
             PRE-SEED · 2026
           </Badge>
+          {/* Open-access mode: sign-in/login options are CLOSED per user
+              directive. The header opens the platform directly instead. */}
           <Button
-            variant="ghost"
             size="sm"
             onClick={() => setView("dashboard")}
-            className="text-[#94A3B8] hover:text-[#F4F7FB] hover:bg-white/[0.05]"
-          >
-            Sign in
-          </Button>
-          <Button
-            size="sm"
-            onClick={() => setView("onboarding")}
             className="bg-[#00E676] text-[#0A0E1A] hover:bg-[#22E881] font-semibold"
           >
-            Get Started
+            Open Platform
             <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
           </Button>
         </div>

@@ -28,21 +28,28 @@ disown 2>/dev/null || true
 
 echo "[3/3] waiting for http://localhost:3000 ..."
 code="000"
+# Task 131: `/` returns 307 -> /dashboard in open-access mode, so follow
+# redirects and accept any 2xx/3xx verdict instead of requiring exactly 200.
 for i in $(seq 1 90); do
-  code=$(curl -s -o /dev/null -w '%{http_code}' -m 3 http://localhost:3000 2>/dev/null)
-  if [ "$code" = "200" ]; then
-    echo "  server ready (HTTP 200) after ~$((i * 2))s"
-    break
-  fi
+  code=$(curl -s -L -o /dev/null -w '%{http_code}' -m 8 http://localhost:3000 2>/dev/null)
+  case "$code" in
+    2*|3*)
+      echo "  server ready (HTTP $code) after ~$((i * 2))s"
+      break
+      ;;
+  esac
   sleep 2
 done
-if [ "$code" != "200" ]; then
-  echo "  FAILED: server did not come up; check:"
-  echo "    - $APP_DIR/server-supervisor.log"
-  echo "    - $APP_DIR/dev-server.log"
-  echo "  rollback: LATENT_RUNTIME=dev bash scripts/start_server.sh"
-  exit 1
-fi
+case "$code" in
+  2*|3*) ;;
+  *)
+    echo "  FAILED: server did not come up; check:"
+    echo "    - $APP_DIR/server-supervisor.log"
+    echo "    - $APP_DIR/dev-server.log"
+    echo "  rollback: LATENT_RUNTIME=dev bash scripts/start_server.sh"
+    exit 1
+    ;;
+esac
 
 echo ""
 echo "running health check..."

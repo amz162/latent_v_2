@@ -36,6 +36,19 @@ PIDFILE="$APP_DIR/.server-supervisor.pid"
 
 cd "$APP_DIR" || exit 1
 
+# Task 131 fix — source the repo .env with OVERRIDE semantics before anything
+# else. The sandbox may pre-export a stale DATABASE_URL (e.g.
+# file:/home/z/my-project/db/custom.db); @next/env does NOT override
+# pre-existing process.env values, so without this the server silently
+# connects to the wrong (empty) database and every open-access/kiosk lookup
+# fails with Prisma "Error code 14: Unable to open the database file".
+if [ -f "$APP_DIR/.env" ]; then
+  set -a
+  # shellcheck disable=SC1091
+  source "$APP_DIR/.env"
+  set +a
+fi
+
 # resolve bun even when started from a minimal environment
 if ! command -v bun >/dev/null 2>&1; then
   export PATH="$HOME/.bun/bin:/usr/local/bin:/usr/bin:$PATH"
@@ -70,6 +83,15 @@ kill_stale() {
 start_server() {
   rotate_log
   if [ "$RUNTIME" = "prod" ]; then
+    # Task 131: guarantee the open-access (kiosk) identity exists on any
+    # freshly restored database. Idempotent; non-fatal when deps are missing.
+    if [ -x "$APP_DIR/node_modules/.bin/next" ] && [ -f "$APP_DIR/scripts/task129_seed_kiosk.ts" ]; then
+      if bun "$APP_DIR/scripts/task129_seed_kiosk.ts" >> "$SERVER_LOG" 2>&1; then
+        log "open-access kiosk seed: ok"
+      else
+        log "open-access kiosk seed: FAILED (non-fatal)"
+      fi
+    fi
     if [ ! -f "$APP_DIR/.next/BUILD_ID" ]; then
       log "prod runtime: .next/BUILD_ID missing — building"
       if ! bun run build >> "$SERVER_LOG" 2>&1; then

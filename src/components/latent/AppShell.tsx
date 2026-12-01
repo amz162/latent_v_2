@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import Link from "next/link";
 import { useLatentStore } from "@/lib/latent/store";
 import { permissionForView } from "@/lib/latent/view-acl";
 import { AppFrame } from "./AppFrame";
@@ -45,29 +44,22 @@ function AccessNotice({ view, authenticated }: { view: string; authenticated: bo
       <div className="max-w-md w-full rounded-xl border border-white/10 bg-[#111726] p-6 text-center">
         <div className="text-3xl mb-3" aria-hidden>🔒</div>
         <h2 className="text-lg font-semibold text-[#F4F7FB] mb-2">
-          {authenticated ? "Feature not available on your plan" : "Sign in required"}
+          {authenticated ? "Feature not available on your plan" : "Section unavailable"}
         </h2>
         <p className="text-sm text-[#94A3B8] mb-5">
           {authenticated
             ? "Your account does not have permission for this section. Ask your administrator to enable it."
-            : "Sign in with your invitation code to use the Latent.pk research platform."}
+            : "Open-access mode is active — return to the dashboard to continue using the platform."}
         </p>
         <div className="flex items-center justify-center gap-3">
-          {authenticated ? (
-            <button
-              onClick={() => setView("dashboard")}
-              className="px-4 py-2 rounded-lg bg-[#00E676] text-[#0A0E1A] text-sm font-medium hover:opacity-90"
-            >
-              {t("nav.dashboard")}
-            </button>
-          ) : (
-            <Link
-              href="/login"
-              className="px-4 py-2 rounded-lg bg-[#00E676] text-[#0A0E1A] text-sm font-medium hover:opacity-90"
-            >
-              Sign in
-            </Link>
-          )}
+          {/* Open-access mode: no sign-in option is offered (user directive).
+              Every fallback routes back into the open platform. */}
+          <button
+            onClick={() => setView("dashboard")}
+            className="px-4 py-2 rounded-lg bg-[#00E676] text-[#0A0E1A] text-sm font-medium hover:opacity-90"
+          >
+            {t("nav.dashboard")}
+          </button>
         </div>
         <p className="mt-4 text-[10px] font-mono text-[#64748B]">view: {view}</p>
       </div>
