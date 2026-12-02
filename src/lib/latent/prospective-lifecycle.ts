@@ -41,6 +41,7 @@ import {
   type StrategySignal,
 } from "./strategy-engine";
 import { STANDARD_PSX, PSX_USER_SCHEDULE_V2, COST_PROFILES, type CostProfile } from "./trading-costs";
+import { expandBarsWithSnapshotPath } from "./intraday-path";
 
 // ─── Portfolio config (matches portfolio-config.ts + the prospective policy) ──
 const INITIAL_CAPITAL = 1_000_000;
@@ -327,9 +328,14 @@ export async function runLifecycle(opts: { dryRun?: boolean } = {}): Promise<Lif
           tp3: trade.tp3!,
           quantity: trade.quantity,
         };
+        // Task 133 — intraday first-touch: session dates with
+        // IntradaySnapshot rows are expanded into the ordered snapshot path
+        // so the FIRST SL/TP crossing in time decides the exit; dates
+        // without snapshots keep the exact EOD logic (engine unchanged).
+        const { bars: simBars } = await expandBarsWithSnapshotPath(db, pred.symbol, scanBars);
         // Task 129: simulate with THIS trade's own cost profile (legacy books
         // keep legacy costs; new books use the V2 schedule).
-        const result = simulateStrategy(strat.id as StrategyId, signal, scanBars, tradeProfile);
+        const result = simulateStrategy(strat.id as StrategyId, signal, simBars, tradeProfile);
 
         // Close only on a real exit OR timeout with the full horizon examined.
         // A timeout on a partial window means the trade stays open (more bars
@@ -339,7 +345,10 @@ export async function runLifecycle(opts: { dryRun?: boolean } = {}): Promise<Lif
         // let partial-window h21 scale_out trades close at the frontier bar
         // (7 trades in the 2026-10-29 cohort; documented in
         // reports/operations/task125_ledger_reconciliation.md, ledger preserved).
-        const fullHorizonExamined = result.nBarsExamined >= h;
+        // Horizon is counted in SESSIONS (daily bars), not engine bars:
+        // snapshot expansion inflates nBarsExamined on snapshot days. Under
+        // EOD-only this is identical (a TIME_UP result examined every bar).
+        const fullHorizonExamined = scanBars.length >= h;
         const shouldClose = !result.exitReason.startsWith("TIME_UP") || fullHorizonExamined;
         if (!shouldClose) continue; // stay open
 

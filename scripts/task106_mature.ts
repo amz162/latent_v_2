@@ -13,6 +13,7 @@
 import * as fs from "fs";
 import { PrismaClient } from "@prisma/client";
 import { simulateStrategy } from "@/lib/latent/strategy-engine";
+import { expandBarsWithSnapshotPath } from "@/lib/latent/intraday-path";
 import { PSX_USER_SCHEDULE_V2 } from "@/lib/latent/trading-costs";
 
 const db = new PrismaClient({ log: ["error"] });
@@ -47,6 +48,15 @@ async function main() {
     const entryBar = bars[idx];
     const scanBars = bars.slice(idx, idx + 21);
     const sessionsAvailable = scanBars.length;
+    // Task 133 — intraday first-touch: for session dates that have
+    // IntradaySnapshot rows, expand the daily bar into the ordered snapshot
+    // path so the FIRST SL/TP crossing in time decides the exit (the daily
+    // same-candle SL-priority rule misjudged e.g. TP touched intraday, then
+    // close below SL). Dates without snapshots keep the exact EOD logic.
+    // Fixture runs stay deterministic — no DB expansion.
+    const { bars: simBars, snapshotSessions } = fixturePath
+      ? { bars: scanBars, snapshotSessions: 0 }
+      : await expandBarsWithSnapshotPath(db, e.symbol, scanBars);
     const entry = entryBar.open;
     const outcomes: any = {};
     let entryUnrealized = 0, entryRealized = 0, allResolved = true;
@@ -57,7 +67,7 @@ async function main() {
       const r = simulateStrategy(strat, {
         symbol: e.symbol, direction: "BUY", entryPrice: entry,
         sl: e.levels.sl, tp1: e.levels.tp1, tp2: e.levels.tp2, tp3: e.levels.tp3,
-        quantity }, scanBars, PSX_USER_SCHEDULE_V2);
+        quantity }, simBars, PSX_USER_SCHEDULE_V2);
       const remainingQty = quantity - r.legs.reduce((s, l) => s + l.quantity, 0);
       const terminal = r.exitReason.startsWith("SL") || r.exitReason === "TP3";
       const fullHorizonKnown = sessionsAvailable >= 21;
@@ -105,7 +115,10 @@ async function main() {
     unrealizedTotal += entryUnrealized; realizedTotal += entryRealized;
     out.push({ decision_id: e.decision_id, symbol: e.symbol, decision_date: e.decision_date,
       entry_date: entryBar.date, entry, status: allResolved ? "matured" : "pending_mtm",
-      data_provenance: "db/custom.db (psxdata source, Task 106 refresh)", outcomes,
+      data_provenance: "db/custom.db (psxdata source, Task 106 refresh)"
+        + (snapshotSessions > 0
+          ? ` + Task 133 intraday snapshot first-touch on ${snapshotSessions} session(s) (DPS board feed, ~120s path resolution)`
+          : ""), outcomes,
       maturity_evaluation_date: new Date().toISOString().slice(0, 10) });
   }
   const summary = { n: ledger.length, matured, pending_mtm: pending, unfilled,

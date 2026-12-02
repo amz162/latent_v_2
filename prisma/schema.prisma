@@ -94,6 +94,27 @@ model OhlcvBar {
   @@index([date])
 }
 
+// Task 133 — Intraday snapshots from the self-hosted DPS board feed
+// (scripts/task133_feed.py). One row per symbol per board poll (~120s
+// cadence during market hours). The paper-trading monitor walks these
+// in timestamp order to decide TP/SL first-touch on the intraday path
+// instead of judging a trade by the EOD close alone.
+model IntradaySnapshot {
+  id        Int      @id @default(autoincrement())
+  symbol    String
+  ts        String   // PKT ISO timestamp of the poll
+  price     Float?   // last/current price (LDCP + change)
+  bid       Float?
+  offer     Float?
+  ldcp      Float?
+  changePct Float?
+  volume    Float?
+  source    String   @default("dps_board")
+
+  @@index([symbol, ts])
+  @@index([ts])
+}
+
 // Cached output of the Price Pattern Finder engine (+ optional LLM layer).
 // One row per symbol; PERMANENT cache — rows are never deleted or expired by
 // the server. Recomputed only via ?refresh=1 (explicit user action) or the

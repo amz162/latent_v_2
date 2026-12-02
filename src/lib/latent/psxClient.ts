@@ -12,6 +12,9 @@
  * Docs: https://psxdata.mintlify.app/
  */
 
+import { db } from "../db";
+import { latestSnapshot } from "./intraday-path";
+
 const BASE_URL = "https://psxdata-api.fastapicloud.dev";
 
 // ─── tiny in-memory cache ────────────────────────────────────────────────────
@@ -98,10 +101,29 @@ export async function getScreener(): Promise<PsxQuote[]> {
   });
 }
 
-/** Live quote for one symbol. Cached 60s (matches the upstream 15-min board). */
+/** Live quote for one symbol. Cached 60s (matches the upstream 15-min board).
+ *  Task 133: prefer the latest IntradaySnapshot from the self-hosted DPS
+ *  board feed (the upstream /quote is dead); provider only as fallback.
+ *  Snapshot rows carry no fundamentals, so those fields stay null. */
 export async function getQuote(symbol: string): Promise<PsxQuote | null> {
   const sym = symbol.toUpperCase().replace(/XD$/, "");
   return cached(`quote:${sym}`, 60_000, async () => {
+    const snap = await latestSnapshot(db, sym);
+    if (snap) {
+      return {
+        symbol: sym,
+        price: snap.price,
+        market_cap: null,
+        pe_ratio: null,
+        dividend_yield: null,
+        free_float: null,
+        volume_avg_30d: null,
+        change_1y_pct: null,
+        ldcp: snap.ldcp,
+        change: snap.ldcp != null ? Math.round((snap.price - snap.ldcp) * 100) / 100 : null,
+        change_pct: snap.changePct,
+      } as PsxQuote;
+    }
     const d = await fetchJson(`/stocks/${encodeURIComponent(sym)}/quote`);
     if (!d || typeof d.price !== "number") return null;
     if (typeof d.symbol === "string" && d.symbol.toUpperCase().endsWith("XD")) d.symbol = d.symbol.slice(0, -2);
@@ -121,6 +143,39 @@ export async function getHistorical(
   const sym = symbol.toUpperCase().replace(/XD$/, "");
   const q = start ? `?start=${start}${end ? `&end=${end}` : ""}` : "";
   return cached(`hist:${sym}:${start || ""}:${end || ""}`, 600_000, async () => {
+    // Task 133 — DB FIRST: OhlcvBar is now kept current by the self-hosted
+    // feed (PSX Lens EOD upserts); the upstream provider's history is frozen
+    // at 26 Nov 2026. Serve DB rows for the requested range and call the
+    // provider ONLY for explicit range edges the DB does not cover; DB rows
+    // win on any overlapping date.
+    let dbBars: PsxOhlcvBar[] = [];
+    try {
+      const where: Record<string, unknown> = { symbol: sym };
+      if (start || end) {
+        const range: Record<string, string> = {};
+        if (start) range.gte = start;
+        if (end) range.lte = end;
+        where.date = range;
+      }
+      const rows = await db.ohlcvBar.findMany({ where, orderBy: { date: "asc" } });
+      dbBars = rows.map((r) => ({
+        date: r.date, open: r.open, high: r.high, low: r.low, close: r.close, volume: r.volume,
+      }));
+    } catch {
+      dbBars = [];
+    }
+    if (dbBars.length) {
+      const first = dbBars[0].date;
+      const last = dbBars[dbBars.length - 1].date;
+      const needProvider = (start != null && start < first) || (end != null && end > last);
+      if (!needProvider) return dbBars;
+      const d = await fetchJson(`/stocks/${encodeURIComponent(sym)}/historical${q}`, 30000);
+      if (!Array.isArray(d)) return dbBars;
+      const have = new Set(dbBars.map((b) => b.date));
+      const extra = (d as PsxOhlcvBar[]).filter(
+        (b) => !have.has(b.date) && (!start || b.date >= start) && (!end || b.date <= end));
+      return [...dbBars, ...extra].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+    }
     const d = await fetchJson(`/stocks/${encodeURIComponent(sym)}/historical${q}`, 30000);
     return Array.isArray(d) ? (d as PsxOhlcvBar[]) : [];
   });

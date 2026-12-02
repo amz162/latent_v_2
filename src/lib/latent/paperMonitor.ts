@@ -19,6 +19,8 @@ import { readFileSync, existsSync } from "fs";
 import path from "path";
 import { getLiveQuoteDetailed } from "./liveQuote";
 import { computeTradeCostsV2, PSX_USER_SCHEDULE_V2 } from "./trading-costs";
+import { db } from "../db";
+import { snapshotPathForDate, firstTouchInPath } from "./intraday-path";
 
 const ROOT = process.cwd();
 const T107 = path.join(ROOT, "data/backtest_reports/task107");
@@ -168,6 +170,11 @@ export async function buildMonitorPayload(): Promise<MonitorPayload> {
     const quotes = new Map<string, Awaited<ReturnType<typeof getLiveQuoteDetailed>>>();
     const syms = Array.from(new Set(matured.observations.map((o) => String(o.symbol))));
     await Promise.all(syms.map(async (s) => quotes.set(s, await getLiveQuoteDetailed(s))));
+    // Task 133 — today's intraday snapshot path per symbol (self-hosted DPS
+    // board feed), for first-touch evaluation in the live view below.
+    const todayPkt = nowPktParts().iso.slice(0, 10);
+    const dayPaths = new Map<string, number[]>();
+    await Promise.all(syms.map(async (s) => dayPaths.set(s, await snapshotPathForDate(db, s, todayPkt))));
 
     for (const o of matured.observations) {
       if (typeof o.decision_date !== "string") continue; // unfilled entries
@@ -190,7 +197,23 @@ export async function buildMonitorPayload(): Promise<MonitorPayload> {
           (q?.retrievedAt
             ? new Date(new Date(q.retrievedAt).getTime() - PROVIDER_DELAY_MINUTES * 60_000).toISOString()
             : null);
-        const ambiguous = ambMap.get(`${o.decision_id}::${strat}`) ?? [];
+        const ambiguousRaw = ambMap.get(`${o.decision_id}::${strat}`) ?? [];
+        // Task 133 — intraday first-touch: walk today's snapshot path in
+        // time order; the FIRST crossing of SL/TP1 decides, even if the
+        // latest price has since moved away from the level.
+        const dayPath = dayPaths.get(String(o.symbol)) ?? [];
+        const entryDateStr = (o.entry_date as string) ?? null;
+        const firstTouch =
+          dayPath.length && entryDateStr && entryDateStr <= todayPkt
+            ? firstTouchInPath(dayPath, levels.sl ?? null, levels.tp1 ?? null)
+            : null;
+        // A snapshot-resolved first touch also resolves today's daily-bar
+        // same-candle ambiguity for this position.
+        const ambiguous =
+          firstTouch && ambiguousRaw.includes(todayPkt)
+            ? ambiguousRaw.filter((d) => d !== todayPkt)
+            : ambiguousRaw;
+        const pathHigh = dayPath.length ? Math.max(...dayPath) : null;
         const realizedLegs = res.resolved_legs_pnl_pkr ?? resolved.reduce((s, l) => s + l.net, 0);
         let unrealizedGross: number | null = null;
         let exitCosts: number | null = null;
@@ -210,6 +233,8 @@ export async function buildMonitorPayload(): Promise<MonitorPayload> {
           estNet = Math.round((unrealizedGross - (exitCosts ?? 0) - (cgt ?? 0)) * 100) / 100;
           totalEst = Math.round((realizedLegs + estNet) * 100) / 100;
           status = statusFor(price, levels.sl ?? null, levels.tp1 ?? null, resolved.length > 0);
+          if (firstTouch === "TP" && (status === "open" || status === "partially_exited")) status = "target_touched";
+          else if (firstTouch === "SL" && (status === "open" || status === "partially_exited")) status = "stop_loss_observed";
         } else if (price != null) {
           status = "partially_exited";
         }
@@ -233,9 +258,9 @@ export async function buildMonitorPayload(): Promise<MonitorPayload> {
           tp3: levels.tp3 ?? null,
           bestTargetReached:
             price != null
-              ? price >= (levels.tp3 ?? Infinity) ? (levels.tp3 ?? null)
-              : price >= (levels.tp2 ?? Infinity) ? (levels.tp2 ?? null)
-              : price >= (levels.tp1 ?? Infinity) ? (levels.tp1 ?? null) : null
+              ? (pathHigh != null ? Math.max(price, pathHigh) : price) >= (levels.tp3 ?? Infinity) ? (levels.tp3 ?? null)
+              : (pathHigh != null ? Math.max(price, pathHigh) : price) >= (levels.tp2 ?? Infinity) ? (levels.tp2 ?? null)
+              : (pathHigh != null ? Math.max(price, pathHigh) : price) >= (levels.tp1 ?? Infinity) ? (levels.tp1 ?? null) : null
               : null,
           latestPrice: price,
           marketTimestamp: estimatedSourceTs,
@@ -258,8 +283,9 @@ export async function buildMonitorPayload(): Promise<MonitorPayload> {
           ambiguousSameBarDates: ambiguous,
           freshness: price == null ? "no_data"
             : windowStatus === "open" ? "fresh" : "session_closed_data",
-          resolutionCaveat:
-            "Snapshot semantics: observed crossing only; intraperiod path between snapshots is unknown (observation_resolution_limited). No actual fill is claimed.",
+          resolutionCaveat: firstTouch
+            ? `Intraday first-touch (Task 133, DPS board snapshots ~120s): today's path touched ${firstTouch === "TP" ? "TP1" : "SL"} FIRST in time order; the between-poll path is still unknown. No actual fill is claimed.`
+            : "Snapshot semantics: observed crossing only; intraperiod path between snapshots is unknown (observation_resolution_limited). No actual fill is claimed.",
         });
       }
     }
@@ -288,9 +314,9 @@ export async function buildMonitorPayload(): Promise<MonitorPayload> {
   const stateFeed = (state?.feed ?? {}) as Record<string, unknown>;
   const stateSnap = (state?.snapshot_store ?? {}) as Record<string, unknown>;
   const feed = {
-    provider: "https://psxdata-api.fastapicloud.dev",
+    provider: "self-hosted DPS board feed (Task 133, scripts/task133_feed.py) + PSX Lens EOD",
     mode: "delayed_observation_shadow",
-    dataType: "delayed_snapshot_only (no candle endpoint — verified via OpenAPI)",
+    dataType: "intraday_snapshot_path (Task 133: ~120s board polls in IntradaySnapshot; TP/SL judged by first touch on the path, EOD fallback when no snapshots)",
     providerDelayMinutes: PROVIDER_DELAY_MINUTES,
     barIntervalMinutes: null,
     pollIntervalSeconds: (stateFeed.poll_interval_seconds as number) ?? 120,

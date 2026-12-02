@@ -10,6 +10,9 @@
  * TP1/TP2/TP3 or SL against the current live price (issue 14).
  */
 
+import { db } from "../db";
+import { latestSnapshot } from "./intraday-path";
+
 const BASE_URL = "https://psxdata-api.fastapicloud.dev";
 const QUOTE_TTL_MS = 60_000; // 60s per-quote cache
 const PER_REQ_TIMEOUT_MS = 5_000;
@@ -47,7 +50,16 @@ export async function getLiveQuoteDetailed(symbol: string): Promise<DetailedQuot
   if (hit && hit.expiresAt > now) return hit.value;
 
   let value: DetailedQuote | null = null;
-  try {
+  // Task 133 — DB FIRST: the self-hosted DPS board feed writes an
+  // IntradaySnapshot every ~120s in market hours; the upstream provider's
+  // /quote is dead (503). A snapshot's ts is the real poll time (PKT ISO),
+  // so it doubles as retrievedAt. Provider fetch below is only a fallback
+  // for symbols with no snapshot at all.
+  const snap = await latestSnapshot(db, sym);
+  if (snap) {
+    value = { symbol: sym, price: snap.price, retrievedAt: snap.ts, cached: null };
+  }
+  if (!value) try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), PER_REQ_TIMEOUT_MS);
     const res = await fetch(`${BASE_URL}/stocks/${encodeURIComponent(sym)}/quote`, {
