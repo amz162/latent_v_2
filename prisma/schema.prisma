@@ -806,3 +806,20 @@ model DividendPayout {
 
   @@index([symbol, announcedDate])
 }
+
+// Task 134 — PSX index levels (KSE100, KSE30, ALLSHR) harvested from DPS
+// via the psxdata library. Kept OUT of OhlcvBar so index "volume" (total
+// market volume) can never leak into stock universes.
+model IndexBar {
+  id     String @id // symbol|date
+  symbol String
+  date   String // YYYY-MM-DD
+  open   Float
+  high   Float
+  low    Float
+  close  Float
+  volume Float  @default(0)
+  source String @default("dps")
+
+  @@index([symbol, date])
+}

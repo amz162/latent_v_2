@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import { getHistorical } from "@/lib/latent/psxdata";
 import { guardUser } from "@/lib/latent/access-control";
 
 export const dynamic = "force-dynamic";
@@ -22,7 +21,7 @@ export const revalidate = 3600; // 1h
  *     latestDate: "2026-10-21",
  *     yearAgoClose: 140120.55,
  *     yearAgoDate: "2025-10-21",
- *     source: "psxdata",
+ *     source: "dps_feed_db",
  *   }
  *
  * On any failure, returns { returnPct: 15, source: "fallback", ... } so the
@@ -36,7 +35,15 @@ export async function GET(req: Request) {
   const FALLBACK = 15;
 
   try {
-    const series = await getHistorical(symbol);
+    // Task 134 — index levels come from our own IndexBar table (DPS via
+    // the feed daemon), not the dead psxdata-api historical endpoint.
+    const { db } = await import("@/lib/db");
+    const rows = await db.indexBar.findMany({
+      where: { symbol },
+      orderBy: { date: "asc" },
+      select: { date: true, close: true },
+    });
+    const series = rows.map((r) => ({ date: r.date, close: r.close }));
     if (!series || !Array.isArray(series) || series.length === 0) {
       return NextResponse.json(
         {
@@ -117,7 +124,7 @@ export async function GET(req: Request) {
       yearAgoClose: candidate.close,
       yearAgoDate: candidate.date,
       barCount: bars.length,
-      source: "psxdata",
+      source: "dps_feed_db",
     });
   } catch (e: any) {
     return NextResponse.json(

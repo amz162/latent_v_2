@@ -1,6 +1,6 @@
 # GLM Export — Data Dictionary
 
-Generated 2026-11-23T01:13:36.449Z by `scripts/export_glm_paper_performance.ts`.
+Generated 2026-12-02T10:53:34.693Z by `scripts/export_glm_paper_performance.ts`.
 
 ## Sources
 | Field group | Source (exact) |

@@ -1,11 +1,7 @@
 import { NextResponse } from "next/server";
-import { calculateFairValue, getDefaultFairValueInputs, type FairValueInput } from "@/lib/latent/fair-value";
-import { MOCK_STOCKS } from "@/lib/latent/mock-stocks";
-import {
-  fetchAskAnalystFinancials,
-  fetchAskAnalystRatios,
-  fetchAskAnalystValuation,
-} from "@/lib/latent/askanalyst";
+import { calculateFairValue, type FairValueInput } from "@/lib/latent/fair-value";
+import { fetchAskAnalystRatios } from "@/lib/latent/askanalyst";
+import { getFundamental, getSectorPE } from "@/lib/latent/market-meta";
 import { guardUser } from "@/lib/latent/access-control";
 
 // GET /api/fair-value/[symbol]
@@ -51,44 +47,54 @@ export async function GET(
   const { symbol } = await params;
   const symbolUpper = symbol.toUpperCase();
 
-  const stock = MOCK_STOCKS.find((s) => s.symbol === symbolUpper);
-  if (!stock) {
+  // Task 134 — this route previously only worked for 8 hardcoded
+  // MOCK_STOCKS and used their SIMULATED prices as "current price". It now
+  // works for any listed symbol: the price is the latest close in our own
+  // DB (Task 133 feed), and shares/sector/sector-P/E come from the nightly
+  // DPS-derived market metadata (data/company_fundamentals.json).
+  const fundamental = await getFundamental(symbolUpper);
+  let livePrice: number | null = null;
+  try {
+    const { db } = await import("@/lib/db");
+    const bar = await db.ohlcvBar.findFirst({
+      where: { symbol: symbolUpper },
+      orderBy: { date: "desc" },
+      select: { close: true },
+    });
+    livePrice = bar?.close ?? null;
+  } catch { /* DB unavailable — fall back to the screener price below */ }
+  const currentPrice = livePrice ?? fundamental?.price ?? null;
+  if (!currentPrice) {
     return NextResponse.json(
-      { error: `Unknown symbol: ${symbolUpper}. Available: ${MOCK_STOCKS.map(s => s.symbol).join(", ")}` },
+      { error: `No price data available for ${symbolUpper}` },
       { status: 404 }
     );
   }
+  const stock = {
+    name: fundamental?.name ?? symbolUpper,
+    price: currentPrice,
+    peRatio: fundamental?.pe ?? 0,
+    pbRatio: 0,
+    dividendYield: fundamental?.dividendYield ?? 0,
+  };
 
-  // Fetch financials, valuation, and ratios in parallel from the shared
-  // AskAnalyst provider library (direct server-side calls — no route-to-route
-  // HTTP, no hardcoded localhost; Task 116 B2).
-  const [financialsRes, valuationRes, ratioRes] = await Promise.allSettled([
-    fetchAskAnalystFinancials(symbolUpper),
-    fetchAskAnalystValuation(symbolUpper),
-    fetchAskAnalystRatios(symbolUpper),
-  ]);
-
-  const financials: FinancialData =
-    financialsRes.status === "fulfilled" && financialsRes.value?.ok
-      ? parseFinancials(financialsRes.value.data)
-      : {};
-  const valuation: ValuationData =
-    valuationRes.status === "fulfilled" && valuationRes.value?.ok
-      ? parseValuation(valuationRes.value.data)
-      : {};
+  // Ratios (EPS / BVPS / DPS / EPS history) from AskAnalyst rationew — the
+  // one upstream of theirs that works. The generatevaluation2 endpoint is
+  // broken on their server (500) and is no longer used anywhere.
+  const ratioRes = await fetchAskAnalystRatios(symbolUpper).catch(() => null);
   const ratiosParsed =
-    ratioRes.status === "fulfilled" && ratioRes.value?.ok
-      ? parseRatiosForFairValue({ ratios: (ratioRes.value.data ?? []).map((r) => r.raw) })
+    ratioRes?.ok
+      ? parseRatiosForFairValue({ ratios: (ratioRes.data ?? []).map((r) => r.raw) })
       : { epsHistory: [] };
-  const providerErrors = [financialsRes, valuationRes, ratioRes]
-    .filter((r) => r.status === "fulfilled" && r.value && !r.value.ok)
-    .map((r) => (r as PromiseFulfilledResult<{ error?: string }>).value.error)
-    .filter(Boolean);
+  const providerErrors = ratioRes && !ratioRes.ok ? [ratioRes.error].filter(Boolean) : [];
+  const financials: FinancialData = {};
+  const sectorPEFromMeta = fundamental ? await getSectorPE(fundamental.sector) : null;
+  const valuation: ValuationData = { sectorPE: sectorPEFromMeta ?? undefined };
 
-  // Build input with defaults from mock-stocks (EPS, dividend yield, etc. available there)
-  const fallbackEps = stock.price / (stock.peRatio || 8); // EPS = price / P/E
-  const fallbackBVPS = stock.price / (stock.pbRatio || 1.2); // BVPS = price / P/B
-  const fallbackDPS = stock.price * (stock.dividendYield / 100);
+  // Fallbacks derived from REAL screener data (never simulated prices):
+  const fallbackEps = fundamental?.pe ? currentPrice / fundamental.pe : 0;
+  const fallbackBVPS = 0; // no honest bulk BVPS source — P/B method stays off unless ratios or an override provide it
+  const fallbackDPS = currentPrice * ((fundamental?.dividendYield ?? 0) / 100);
 
   // Compute 3-year EPS CAGR from history (if available) for default growth rate
   let computedGrowthRate = 8; // conservative default
@@ -109,17 +115,25 @@ export async function GET(
 
   const input: FairValueInput = {
     symbol: symbolUpper,
-    currentPrice: Number(overrides.currentPrice) || stock.price,
+    currentPrice: Number(overrides.currentPrice) || currentPrice,
     eps: Number(overrides.eps) || ratiosParsed.eps || financials.eps || fallbackEps,
     bookValuePerShare: Number(overrides.bookValuePerShare) || ratiosParsed.bvps || financials.bookValuePerShare || fallbackBVPS,
     dividendPerShare: Number(overrides.dividendPerShare) || ratiosParsed.dps || financials.dividendPerShare || fallbackDPS,
-    sectorPE: Number(overrides.sectorPE) || ratiosParsed.per || valuation.sectorPE || stock.peRatio || 8,
-    sectorPB: Number(overrides.sectorPB) || ratiosParsed.pbv || valuation.sectorPB || stock.pbRatio || 1.2,
+    // Task 134 — sector P/E is the REAL sector median (DPS screener). The
+    // old chain fell back to the stock's OWN P/E, which made the P/E method
+    // circular (it just reproduced the current price). No sector median →
+    // 0 → the method honestly drops out of the aggregate.
+    sectorPE: Number(overrides.sectorPE) || valuation.sectorPE || 0,
+    sectorPB: Number(overrides.sectorPB) || 0,
     growthRate: Number(overrides.growthRate) || computedGrowthRate,
     dividendYield: Number(overrides.dividendYield) || ratiosParsed.divYield || stock.dividendYield,
     pakistanBondYield: Number(overrides.pakistanBondYield) || 15,
-    fcf: Number(overrides.fcf) || (financials.fcf ?? (fallbackEps * 0.8) * 1_000_000),
-    sharesOutstanding: Number(overrides.sharesOutstanding) || financials.sharesOutstanding || 1_000_000,
+    // Task 134 — no fabricated FCF/shares. Shares are REAL (market cap /
+    // price from the DPS screener). FCF has no bulk source: 0 keeps the
+    // DCF method out of the auto aggregate; it activates when the user
+    // supplies FCF in the Advanced panel (shares are already correct).
+    fcf: Number(overrides.fcf) || 0,
+    sharesOutstanding: Number(overrides.sharesOutstanding) || fundamental?.shares || 0,
     shortTermGrowth: Number(overrides.shortTermGrowth) || Math.max(5, computedGrowthRate + 2),
     terminalGrowth: Number(overrides.terminalGrowth) || 3,
     wacc: Number(overrides.wacc) || 18,
@@ -135,9 +149,10 @@ export async function GET(
     summary,
     inputs: input,
     dataSources: {
-      financials: financialsRes.status === "fulfilled" && financialsRes.value?.ok ? "fetched" : "fallback",
-      valuation: valuationRes.status === "fulfilled" && valuationRes.value?.ok ? "fetched" : "fallback",
-      ratios: ratioRes.status === "fulfilled" && ratioRes.value?.ok ? "fetched" : "fallback",
+      price: livePrice ? "ohlcv_db" : "dps_screener",
+      ratios: ratioRes?.ok ? "fetched" : "fallback",
+      sectorMultiples: sectorPEFromMeta ? "dps_screener_db" : "unavailable",
+      shares: fundamental?.shares ? "dps_screener_db" : "unavailable",
     },
     providerErrors,
     meta: {

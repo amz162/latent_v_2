@@ -312,7 +312,9 @@ def git_bus_push() -> None:
         log(f"git bus: snapshot refresh failed: {e}")
         return
     paths = ["db/custom.db.gz", "data/cache/task111/news", "data/news",
-             "data/financials", "data/backtest_reports/task112"]
+             "data/financials", "data/backtest_reports/task112",
+             "data/companies.json", "data/company_fundamentals.json",
+             "data/sector_multiples.json"]
     _git("add", *paths)
     _rc, out = _git("status", "--porcelain", "--", *paths)
     if not out:
@@ -483,6 +485,101 @@ def payouts_harvest(con: sqlite3.Connection, pages: int = 10) -> dict:
     return {"seen": seen, "inserted": inserted}
 
 
+def index_harvest(con: sqlite3.Connection) -> dict:
+    """KSE100 / KSE30 / ALLSHR daily levels from DPS (psxdata stocks())
+    into IndexBar — keeps /api/psx/index-return off the dead provider."""
+    from psxdata import stocks as psx_stocks
+
+    total = 0
+    for sym in ("KSE100", "KSE30", "ALLSHR"):
+        try:
+            df = psx_stocks(sym, cache=False)
+        except Exception as e:  # noqa: BLE001
+            log(f"index harvest {sym} failed: {e}")
+            continue
+        n = 0
+        for _, r in df.iterrows():
+            d = str(r["date"])[:10]
+            cur = con.execute(
+                "INSERT OR IGNORE INTO IndexBar (id, symbol, date, open, high, low, close, volume, source)"
+                " VALUES (?,?,?,?,?,?,?,?,?)",
+                (f"{sym}|{d}", sym, d, float(r["open"]), float(r["high"]), float(r["low"]),
+                 float(r["close"]), float(r.get("volume") or 0), "dps"))
+            n += cur.rowcount
+        con.commit()
+        total += n
+        log(f"index harvest {sym}: {n} new bars")
+    return {"inserted": total}
+
+
+def market_meta() -> dict:
+    """Nightly market metadata from the DPS screener + symbols list:
+      data/companies.json           — every listed symbol + name + sector
+      data/company_fundamentals.json — per symbol: sector, price, P/E,
+                                       market cap, shares (= mcap/price),
+                                       dividend yield
+      data/sector_multiples.json    — per sector: median P/E (positive P/Es)
+    These replace the dead psxdata-api upstreams behind /api/psx/companies,
+    /api/psx/symbol-sectors, /api/psx/valuation and the fair-value route."""
+    import statistics
+
+    from psxdata import PSXClient
+
+    c = PSXClient()
+    syms = c.symbols(cache=False)
+    scr = c.screener(cache=False)
+    def _txt(v, fallback=""):
+        try:
+            import pandas as _pd
+            if v is None or _pd.isna(v):
+                return fallback
+        except (TypeError, ValueError):
+            pass
+        return str(v)
+
+    companies = []
+    name_by_sym, sector_by_sym = {}, {}
+    for _, r in syms.iterrows():
+        s = str(r["symbol"])
+        name_by_sym[s] = _txt(r.get("name"), s)
+        sector_by_sym[s] = _txt(r.get("sector_name"))
+        companies.append({"value": s, "label": name_by_sym[s],
+                          "sector": sector_by_sym[s]})
+    def _num(v):
+        try:
+            f = float(v)
+            return None if f != f or f in (float("inf"), float("-inf")) else f
+        except (TypeError, ValueError):
+            return None
+
+    fundamentals = {}
+    sector_pes: dict[str, list[float]] = {}
+    for _, r in scr.iterrows():
+        s = str(r["symbol"])
+        price = _num(r.get("price"))
+        mcap = _num(r.get("market_cap"))
+        pe = _num(r.get("pe_ratio"))
+        sector = _txt(r.get("sector_name")) or sector_by_sym.get(s, "")
+        fundamentals[s] = {
+            "name": name_by_sym.get(s, s), "sector": sector, "price": price,
+            "pe": pe, "marketCap": mcap,
+            "shares": (mcap / price) if (mcap and price) else None,
+            "dividendYield": _num(r.get("dividend_yield")),
+        }
+        if pe and pe > 0 and sector:
+            sector_pes.setdefault(sector, []).append(pe)
+    multiples = {sec: {"peMedian": round(statistics.median(v), 2), "count": len(v)}
+                 for sec, v in sector_pes.items() if len(v) >= 3}
+    data_dir = os.path.join(REPO, "data")
+    for fname, payload in (("companies.json", companies),
+                           ("company_fundamentals.json", fundamentals),
+                           ("sector_multiples.json", multiples)):
+        with open(os.path.join(data_dir, fname), "w") as f:
+            json.dump(payload, f)
+    log(f"market meta: {len(companies)} companies, {len(fundamentals)} fundamentals, {len(multiples)} sector multiples")
+    return {"companies": len(companies), "fundamentals": len(fundamentals), "sectors": len(multiples)}
+
+
 def daemon() -> None:
     con = db()
     log("daemon: started (board 09:15–15:45 Mon–Fri every 120s; intraday paper cycle every ~30 min in market hours; EOD at/after 17:00)")
@@ -516,6 +613,8 @@ def daemon() -> None:
                 eod_harvest(con)   # Lens refresh of the recent window (overwrites with its values where present)
                 announcements_harvest(con)  # DPS company announcements -> CompanyAnnouncement
                 payouts_harvest(con)        # DPS payouts tab -> DividendPayout
+                index_harvest(con)          # KSE100/KSE30/ALLSHR levels -> IndexBar
+                market_meta()               # companies/fundamentals/sector multiples JSON
                 last_eod_date = t.date()
                 daily_paper_cycle()  # Task 133: predictions -> risk levels -> paper lifecycle -> GLM tracker
             time.sleep(60)
@@ -529,7 +628,7 @@ def daemon() -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Task 133 self-hosted PSX feed")
-    ap.add_argument("cmd", choices=["board-once", "eod", "daemon", "today-sweep", "announcements", "payouts"])
+    ap.add_argument("cmd", choices=["board-once", "eod", "daemon", "today-sweep", "announcements", "payouts", "index", "meta"])
     ap.add_argument("--limit", type=int, default=15, help="EOD bars per symbol to fetch")
     args = ap.parse_args()
     con = db()
@@ -546,6 +645,12 @@ def main() -> int:
         return 0
     if args.cmd == "payouts":
         payouts_harvest(con)
+        return 0
+    if args.cmd == "index":
+        index_harvest(con)
+        return 0
+    if args.cmd == "meta":
+        market_meta()
         return 0
     daemon()
     return 0

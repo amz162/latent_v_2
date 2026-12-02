@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { guardUser } from "@/lib/latent/access-control";
+import { proxyCached } from "@/lib/latent/proxy-cache";
 
 export const dynamic = "force-dynamic";
 
@@ -11,13 +12,16 @@ export async function GET(
   if (__g) return __g;
   const { symbol } = await params;
   try {
-    const res = await fetch(`https://api.askanalyst.com.pk/api/rationew/${encodeURIComponent(symbol)}`, {
-      headers: { "Accept": "application/json" },
-      cache: "no-store",
+    const { data, cached } = await proxyCached("ratio", symbol, 21600, async () => {
+      const res = await fetch(`https://api.askanalyst.com.pk/api/rationew/${encodeURIComponent(symbol)}`, {
+        headers: { "Accept": "application/json" },
+        cache: "no-store",
+      });
+      if (!res.ok) return null;
+      return res.json();
     });
-    if (!res.ok) return NextResponse.json({ error: `Upstream error: ${res.status}` }, { status: res.status });
-    const data = await res.json();
-    return NextResponse.json({ ratios: data });
+    if (!data) return NextResponse.json({ error: "Upstream error" }, { status: 502 });
+    return NextResponse.json({ ratios: data, cached });
   } catch (err) {
     console.error(`[/api/psx/ratio/${symbol}] error:`, err);
     return NextResponse.json({ error: "Failed to fetch ratios" }, { status: 502 });

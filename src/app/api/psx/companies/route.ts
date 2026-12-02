@@ -98,6 +98,19 @@ export async function GET(req: Request) {
   if (psxdata) { for (const c of psxdata) { if (!byValue.has(c.value)) byValue.set(c.value, { id: id++, value: c.value, label: c.value }); } }
   let companies = Array.from(byValue.values());
   if (!companies.length) {
+    // Task 134 — both legacy upstreams are dead in this environment; serve
+    // the nightly DPS-derived list the feed daemon writes
+    // (data/companies.json: symbol + name + sector for every listed name).
+    try {
+      const { loadMarketMeta } = await import("@/lib/latent/market-meta");
+      const meta = await loadMarketMeta();
+      companies = meta.companies.map((c, i) => ({
+        id: i + 1, value: c.value, label: c.label, sector: c.sector,
+      }));
+      if (companies.length) source = "dps_feed_db";
+    } catch { /* fall through to the 502 below */ }
+  }
+  if (!companies.length) {
     return NextResponse.json({ error: "Failed to fetch symbol list" }, { status: 502 });
   }
   // Issue: "is the category mentioned or you know show that category in

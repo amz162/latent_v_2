@@ -109,8 +109,13 @@ function valueStock(f: Fundamentals) {
     method: k, value: Math.round(valid[k] * 100) / 100, weight: Math.round(wt / tot * 100) / 100,
   }));
 
-  const low = Math.min(...Object.values(use).map(k => valid[Object.keys(use).find(key => use[key] === k)!]!));
-  const high = Math.max(...Object.values(use).map(k => valid[Object.keys(use).find(key => use[key] === k)!]!));
+  // Task 134 — low/high are simply the min/max of the USED method values.
+  // (The previous expression looked values up by matching weights, so when
+  // two methods shared a weight — e.g. DCF 0.4 and P/E 0.4 — one value was
+  // counted twice and the true extremes were missed.)
+  const usedVals = Object.keys(use).map((k) => valid[k]);
+  const low = Math.min(...usedVals);
+  const high = Math.max(...usedVals);
 
   const out: any = {
     symbol: f.symbol, sector: f.sector, price: f.price,

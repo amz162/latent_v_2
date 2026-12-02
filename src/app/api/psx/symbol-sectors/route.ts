@@ -27,11 +27,20 @@ export async function GET(req: Request) {
   const __g = await guardUser(req, "feature.market_data");
   if (__g) return __g;
   try {
-    const map = await getSymbolSectorMap();
+    // Task 134 — the psxdata sector fan-out is dead with its provider; the
+    // feed daemon's nightly companies.json carries the DPS sector per symbol.
+    const { loadMarketMeta, sectorMapFromCompanies } = await import("@/lib/latent/market-meta");
+    const meta = await loadMarketMeta();
+    let map = sectorMapFromCompanies(meta.companies);
+    let source = "dps_feed_db";
+    if (!Object.keys(map).length) {
+      map = await getSymbolSectorMap();
+      source = "psxdata";
+    }
     return NextResponse.json({
       map,
       count: Object.keys(map).length,
-      source: "psxdata",
+      source,
       cached: true,
       computedAt: new Date().toISOString(),
     });
