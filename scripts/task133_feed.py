@@ -342,6 +342,37 @@ def news_fetch() -> None:
         log(f"news fetch failed: {e}")
 
 
+def glm_watchdog() -> None:
+    """Warn loudly if the newest REAL GLM decision is >48h old — that
+    means the z.ai-side nightly schedule (GLM_SCHEDULER.md) is paused,
+    expired or failing. Silence = the loop is alive."""
+    import glob as _glob
+
+    hist_dir = os.path.join(REPO, "data/backtest_reports/task112/llm_signal_history")
+    newest = None
+    for fp in _glob.glob(os.path.join(hist_dir, "*.json")):
+        try:
+            with open(fp) as f:
+                r = json.load(f)
+        except Exception:  # noqa: BLE001
+            continue
+        if r.get("recordType") == "REAL_LLM_DECISION" and r.get("provider") == "zai":
+            ts = r.get("decisionTimestamp") or ""
+            if ts and (newest is None or ts > newest):
+                newest = ts
+    if newest is None:
+        log("GLM WATCHDOG: no REAL GLM decisions found at all — the z.ai-side run has never delivered")
+        return
+    try:
+        age_h = (datetime.now(PKT) - datetime.fromisoformat(newest.replace("Z", "+00:00"))).total_seconds() / 3600
+    except Exception:  # noqa: BLE001
+        return
+    if age_h > 48:
+        log(f"GLM WATCHDOG: newest REAL GLM decision is {age_h:.0f}h old ({newest}) — check the z.ai-side schedule (GLM_SCHEDULER.md)")
+    else:
+        log(f"GLM watchdog ok: newest REAL decision {age_h:.0f}h old")
+
+
 def daily_paper_cycle() -> None:
     """After the EOD data lands: chunked predictions (481 liquid symbols),
     risk levels, the prospective paper-trading lifecycle, and the GLM
@@ -349,6 +380,7 @@ def daily_paper_cycle() -> None:
     logged and never blocks the feed."""
     import subprocess
     git_bus_pull()   # z.ai bus inbound: GLM decisions pushed from the z.ai run
+    glm_watchdog()
     news_fetch()     # fresh Dawn/BR/The News cache for tonight's GLM evidence
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     env = dict(os.environ, DATABASE_URL=f"file:{os.path.join(root, 'db', 'custom.db')}",
