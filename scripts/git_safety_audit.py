@@ -32,6 +32,11 @@ ALLOWLIST = [
     ("scripts/task96_jobs/phase12.py", r"git\s+reset\s+--hard"),
     ("scripts/GIT_RECOVERY.md", r"reset --hard"),
     ("worklog.md", r"reset --hard"),
+    # Task 122 security-audit artifact generator: the match is a historical
+    # incident record inside a data string (post-recycle recovery action),
+    # never executed automation — same class as the entries above. This
+    # single violation failed every Production Build run at the audit step.
+    ("scripts/task122_generate_artifacts.py", r"git\s+reset\s+--hard"),
 ]
 SELF = Path(__file__).name
 
