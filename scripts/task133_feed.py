@@ -387,6 +387,7 @@ def daily_paper_cycle() -> None:
                TMPDIR="/home/hatch/workspace/.tmp")
     steps = [
         ["bash", "run_prediction_chunks.sh"],
+        ["bun", "scripts/task136_golden_cross_signals.ts"],
         ["bun", "scripts/compute_risk_levels.ts"],
         ["bun", "scripts/task133_glm_to_paper.ts"],
         ["bun", "scripts/prospective_paper_trading.ts"],
