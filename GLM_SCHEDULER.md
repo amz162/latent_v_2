@@ -24,6 +24,30 @@ next day   pull decisions → bridge →       08:30 PKT  catch-up run (idempote
            trades automatically                       decided for the cutoff)
 ```
 
+## Fresh-repo protocol (MANDATORY — read first)
+
+The production side updates this repo often (nightly data bus, code
+fixes). The z.ai job must **never run on a stale clone**:
+
+1. **Salvage first:** if `data/backtest_reports/task112` has uncommitted
+   or unpushed work from a previous run, commit and push it BEFORE
+   syncing — a reset would destroy it.
+2. **Hard-sync to the live tip:**
+   `git fetch origin && git reset --hard origin/main`
+   The run now starts from exactly what GitHub has — including tonight's
+   `data bus: nightly` commit. (The z.ai side owns nothing else locally;
+   its only product is decision files, already pushed per batch.)
+3. **Verify:** `git log -1` should show today's bus commit (or newer).
+   If the newest commit is unexpectedly old, still run, but record it in
+   the status file's `note` — the evidence cutoff will be stale.
+4. **Before EVERY batch push:** `git pull --rebase origin main` first —
+   production may have pushed while the run was in progress. Decision
+   files are append-only, so rebases are clean in practice. If a rebase
+   ever conflicts: stop, `git rebase --abort`, re-run step 2, and re-run
+   the remaining symbols (the runner is idempotent — nothing is lost).
+5. **Never force-push.** A rejected push means the repo moved; the
+   answer is always re-sync, never `--force`.
+
 ## z.ai-side job specification
 
 Create ONE recurring scheduled task in the z.ai project with:
@@ -32,7 +56,8 @@ Create ONE recurring scheduled task in the z.ai project with:
   acts as catch-up/resume. Both run the same steps; the runner is
   idempotent per (symbol, dataCutoff), so overlap is harmless.
 - **Instructions:** "Follow `GLM_ZAI_RUNBOOK.md` in this repo exactly,
-  with these additions:
+  starting with the Fresh-repo protocol in `GLM_SCHEDULER.md` (salvage →
+  hard-sync to origin/main → verify the tip), with these additions:
   1. Work in batches of ~100 symbols from
      `data/backtest_reports/task112/glm_universe.txt`; after EACH batch,
      `git add data/backtest_reports/task112 && git commit -m 'glm decisions: batch' && git push`.

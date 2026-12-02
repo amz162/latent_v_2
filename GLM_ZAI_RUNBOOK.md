@@ -19,11 +19,22 @@ this sandbox and the production machine:
 
 ## Steps for the z.ai-side agent
 
-1. **Sync in**
+1. **Sync in — ALWAYS from the fresh GitHub tip** (see the Fresh-repo
+   protocol in `GLM_SCHEDULER.md`). Never run on a stale clone: the
+   production side updates this repo often, and a run on an old checkout
+   wastes the session and can collide on push.
    ```bash
-   git pull --ff-only origin main
+   # salvage any unpushed decisions from a previous run first:
+   git add data/backtest_reports/task112 && git commit -m "glm decisions: salvage" || true
+   git push origin main || true
+   # hard-sync to exactly what GitHub has now:
+   git fetch origin && git reset --hard origin/main
+   git log -1 --oneline          # should show today's "data bus: nightly" commit (or newer)
    bash db/restore-db.sh        # restores db/custom.db from the snapshot
    ```
+   Before EVERY push during the run: `git pull --rebase origin main`
+   first. **Never force-push** — a rejected push means the repo moved;
+   re-sync instead (the runner is idempotent, nothing is lost).
 2. **Run GLM over the universe** (481 symbols, one per line in
    `data/backtest_reports/task112/glm_universe.txt`). The runner is
    idempotent per (symbol, dataCutoff) — safe to re-run; run it in
