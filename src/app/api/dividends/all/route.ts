@@ -190,6 +190,82 @@ export async function GET(req: Request) {
   const __g = await guardUser(req, "tab.dividends");
   if (__g) return __g;
   try {
+    // 0. Task 133 — DB-first: real announced payouts harvested daily from
+    // the DPS payouts endpoint (the PSX website's Payouts tab data) into
+    // DividendPayout. Amount = announced % of par (par Rs 10 standard);
+    // exDate = book-closure start. Falls through to the legacy screener
+    // path only when the table is (near-)empty.
+    try {
+      const { db } = await import("@/lib/db");
+      const payouts = await db.dividendPayout.findMany({
+        orderBy: { announcedDate: "desc" },
+      });
+      const latestBySymbol = new Map<string, (typeof payouts)[number]>();
+      for (const p of payouts) {
+        if (!p.announcement.includes("(D)")) continue; // cash dividends only
+        if (!latestBySymbol.has(p.symbol)) latestBySymbol.set(p.symbol, p);
+      }
+      if (latestBySymbol.size >= 30) {
+        const symbols = [...latestBySymbol.keys()];
+        const closes = await db.ohlcvBar.groupBy({
+          by: ["symbol"],
+          where: { symbol: { in: symbols } },
+          _max: { date: true },
+        });
+        const closeBySymbol = new Map<string, number>();
+        for (const c of closes) {
+          if (!c._max.date) continue;
+          const bar = await db.ohlcvBar.findFirst({
+            where: { symbol: c.symbol, date: c._max.date },
+            select: { close: true },
+          });
+          if (bar) closeBySymbol.set(c.symbol, bar.close);
+        }
+        const rows: DividendRow[] = [];
+        for (const [symbol, p] of latestBySymbol) {
+          const m = p.announcement.match(/([\d.]+)\s*%/);
+          if (!m) continue;
+          const amount = (parseFloat(m[1]) * 10) / 100;
+          const close = closeBySymbol.get(symbol);
+          // Book-closure strings arrive in mixed formats (ISO in some
+          // rows, MM/DD/YYYY or DD/MM/YYYY in others) — disambiguate.
+          let exDate: string | null = p.announcedDate;
+          const bcIso = (p.bookClosure || "").match(/(\d{4})-(\d{2})-(\d{2})/);
+          const bcSlash = (p.bookClosure || "").match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+          if (bcIso && parseInt(bcIso[2], 10) <= 12 && parseInt(bcIso[3], 10) <= 31) exDate = bcIso[0];
+          else if (bcSlash) {
+            const a = parseInt(bcSlash[1], 10), b = parseInt(bcSlash[2], 10);
+            const [mm, dd] = a > 12 ? [b, a] : [a, b];
+            // A few DPS rows are garbled at the source (e.g. month "25");
+            // keep the announced date rather than emit an invalid ex-date.
+            if (mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31) {
+              exDate = `${bcSlash[3]}-${String(mm).padStart(2, "0")}-${String(dd).padStart(2, "0")}`;
+            }
+          }
+          rows.push({
+            symbol,
+            company: p.company || symbol,
+            amount,
+            yieldPct: close ? (amount / close) * 100 : 0,
+            exDate,
+            sector: p.sector,
+            source: "screener+financials",
+          });
+        }
+        rows.sort((a, b) => (b.exDate || "").localeCompare(a.exDate || ""));
+        const payload = {
+          dividends: rows,
+          count: rows.length,
+          fetchedAt: new Date().toISOString(),
+          source: "dps_payouts_db",
+        };
+        await cacheSetJSON(CACHE_KEY, payload, CACHE_TTL);
+        return NextResponse.json({ ...payload, cached: false });
+      }
+    } catch {
+      // DB path unavailable — fall through to the legacy screener path.
+    }
+
     // 1. In-memory cache (1h)
     const cached = await cacheGetJSON<{
       dividends: DividendRow[];

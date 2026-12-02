@@ -272,12 +272,82 @@ def today_sweep(con: sqlite3.Connection, workers: int = 6) -> dict:
 
 # ─── Daemon ──────────────────────────────────────────────────────────────────
 
+GIT_CRED = "store --file=/home/hatch/workspace/latent-v2/.git/credentials"
+
+
+def _git(*args: str) -> tuple[int, str]:
+    import subprocess
+    r = subprocess.run(["git", "-c", f"credential.helper={GIT_CRED}", *args],
+                       cwd=REPO, capture_output=True, text=True, timeout=900)
+    return r.returncode, (r.stdout + r.stderr).strip()[-300:]
+
+
+def git_bus_pull() -> None:
+    """z.ai bus (inbound): fetch GLM decision files the z.ai-side run pushed."""
+    try:
+        rc, out = _git("pull", "--ff-only", "origin", "main")
+        log(f"git bus pull rc={rc}: {out.splitlines()[-1] if out else ''}")
+    except Exception as e:  # noqa: BLE001
+        log(f"git bus pull failed: {e}")
+
+
+def git_bus_push() -> None:
+    """z.ai bus (outbound): refresh the DB snapshot from the live DB and push
+    the data files the z.ai-side GLM run needs (DB snapshot, financials,
+    news cache, GLM tracker outputs). Data only — code changes stay
+    deliberate manual commits."""
+    import gzip
+    import shutil
+    try:
+        tmp = os.path.join(REPO, "db", "_bus_snapshot.db")
+        src = sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True)
+        dst = sqlite3.connect(str(tmp))
+        with dst:
+            src.backup(dst)
+        dst.close(); src.close()
+        with open(tmp, "rb") as f_in, gzip.open(os.path.join(REPO, "db", "custom.db.gz"), "wb", compresslevel=6) as f_out:
+            shutil.copyfileobj(f_in, f_out, 1024 * 1024)
+        os.unlink(tmp) if os.path.exists(tmp) else None
+    except Exception as e:  # noqa: BLE001
+        log(f"git bus: snapshot refresh failed: {e}")
+        return
+    paths = ["db/custom.db.gz", "data/cache/task111/news", "data/news",
+             "data/financials", "data/backtest_reports/task112"]
+    _git("add", *paths)
+    _rc, out = _git("status", "--porcelain", "--", *paths)
+    if not out:
+        log("git bus push: nothing new")
+        return
+    rc, out = _git("commit", "-m", f"data bus: nightly {datetime.now(PKT).strftime('%Y-%m-%d')}", "--", *paths)
+    if rc != 0:
+        log(f"git bus commit failed: {out}")
+        return
+    rc, out = _git("push", "origin", "main")
+    log(f"git bus push rc={rc}: {out.splitlines()[-1] if out else ''}")
+
+
+def news_fetch() -> None:
+    """Dawn / Business Recorder / The News RSS -> GLM news cache (deduped,
+    source-labelled). See scripts/task133_news.py."""
+    import subprocess
+    try:
+        r = subprocess.run([os.path.join(REPO, ".venv-feed", "bin", "python"),
+                            os.path.join(REPO, "scripts", "task133_news.py")],
+                           capture_output=True, text=True, timeout=600)
+        tail = (r.stdout.strip().splitlines() or [""])[-1]
+        log(f"news fetch rc={r.returncode}: {tail}")
+    except Exception as e:  # noqa: BLE001
+        log(f"news fetch failed: {e}")
+
+
 def daily_paper_cycle() -> None:
     """After the EOD data lands: chunked predictions (481 liquid symbols),
     risk levels, the prospective paper-trading lifecycle, and the GLM
     outcome-tracker refresh. Each step is idempotent; a failed step is
     logged and never blocks the feed."""
     import subprocess
+    git_bus_pull()   # z.ai bus inbound: GLM decisions pushed from the z.ai run
+    news_fetch()     # fresh Dawn/BR/The News cache for tonight's GLM evidence
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     env = dict(os.environ, DATABASE_URL=f"file:{os.path.join(root, 'db', 'custom.db')}",
                TMPDIR="/home/hatch/workspace/.tmp")
@@ -295,6 +365,122 @@ def daily_paper_cycle() -> None:
             log(f"daily-cycle: {' '.join(cmd[1:]) or cmd[0]} rc={r.returncode} {tail[0][:160]}")
         except Exception as e:
             log(f"daily-cycle: {cmd} failed: {type(e).__name__} {str(e)[:160]}")
+    git_bus_push()   # z.ai bus outbound: fresh DB + data for tonight's z.ai-side GLM run
+
+
+class _DpsPost:
+    """POST helper for DPS AJAX endpoints (announcements / payouts) built on
+    the psxdata library's BaseScraper so the X-Req-Id token is handled."""
+
+    def __init__(self):
+        from psxdata.scrapers.base import BaseScraper
+
+        class _P(BaseScraper):
+            def post(self, path, data):
+                return self._request("POST", "https://dps.psx.com.pk" + path, data=data).text
+
+        self._p = _P()
+
+    def post(self, path, data):
+        return self._p.post(path, data)
+
+
+def _classify_announcement(title: str) -> str:
+    t = title.lower()
+    if "other than financial results" in t:
+        return "other"
+    if "dividend" in t or "payout" in t:
+        return "dividend"
+    if "financial result" in t or "results for" in t or "quarterly" in t or "accounts for" in t:
+        return "result"
+    if "annual general meeting" in t or "agm" in t or "extraordinary general" in t or "eogm" in t:
+        return "agm"
+    return "other"
+
+
+def announcements_harvest(con: sqlite3.Connection, pages: int = 20) -> dict:
+    """Company announcements from POST dps.psx.com.pk/announcements into the
+    existing CompanyAnnouncement table (source='dps')."""
+    import hashlib
+    from bs4 import BeautifulSoup
+
+    dps = _DpsPost()
+    inserted = seen = 0
+    for page in range(pages):
+        html = dps.post("/announcements", {
+            "type": "C", "symbol": "", "query": "", "count": "50",
+            "offset": str(page * 50), "date_from": "", "date_to": "", "page": "annc"})
+        soup = BeautifulSoup(html, "html.parser")
+        rows = soup.select("table tbody tr") or soup.select("table tr")
+        batch = 0
+        for tr in rows:
+            tds = tr.find_all("td")
+            if len(tds) < 5:
+                continue
+            date_s, time_s, symbol, name, title = (tds[i].get_text(strip=True) for i in range(5))
+            a = tr.find("a", href=True)
+            pdf = a["href"] if a else None
+            if pdf and pdf.startswith("/"):
+                pdf = "https://dps.psx.com.pk" + pdf
+            try:
+                dt = datetime.strptime(f"{date_s} {time_s}", "%b %d, %Y %I:%M %p").replace(tzinfo=PKT)
+                pub_ms = int(dt.timestamp() * 1000)
+                raw = f"{date_s} {time_s}"
+            except ValueError:
+                pub_ms, raw = None, f"{date_s} {time_s}"
+            h = hashlib.sha1(f"{symbol}|{raw}|{title}".encode()).hexdigest()[:24]
+            url = pdf or f"https://dps.psx.com.pk/announcements/companies#dps_{h}"
+            cur = con.execute(
+                "INSERT OR IGNORE INTO CompanyAnnouncement"
+                " (id, symbol, company, source, kind, title, url, pdfUrl, publishedAt, publishedRaw, fetchedAt, createdAt)"
+                " VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                (f"dps_{h}", symbol, name, "dps", _classify_announcement(title), title,
+                 url, pdf, pub_ms, raw, int(time.time() * 1000), int(time.time() * 1000)))
+            inserted += cur.rowcount
+            batch += 1
+            seen += 1
+        con.commit()
+        if batch < 50:
+            break
+    log(f"announcements: {seen} rows read, {inserted} new (source=dps)")
+    return {"seen": seen, "inserted": inserted}
+
+
+def payouts_harvest(con: sqlite3.Connection, pages: int = 10) -> dict:
+    """Dividend payouts from POST dps.psx.com.pk/payouts (the PSX website's
+    Payouts tab data) into DividendPayout."""
+    import hashlib
+    from psxdata.parsers.html import parse_html_table
+
+    dps = _DpsPost()
+    inserted = seen = 0
+    for page in range(pages):
+        html = dps.post("/payouts", {"symbol": "", "count": "100", "offset": str(page * 100)})
+        rows = parse_html_table(html)
+        for r in rows:
+            sym = (r.get("symbol") or "").strip()
+            ann = (r.get("dividend_announcement") or "").strip()
+            at = (r.get("date_time_of_announcement") or "").strip()
+            if not sym or not ann:
+                continue
+            try:
+                iso = datetime.strptime(at, "%B %d, %Y %I:%M %p").strftime("%Y-%m-%d")
+            except ValueError:
+                iso = None
+            h = hashlib.sha1(f"{sym}|{at}|{ann}".encode()).hexdigest()[:24]
+            cur = con.execute(
+                "INSERT OR IGNORE INTO DividendPayout"
+                " (id, symbol, company, sector, announcement, announcedAt, announcedDate, bookClosure, createdAt)"
+                " VALUES (?,?,?,?,?,?,?,?,?)",
+                (h, sym, r.get("company"), r.get("sector"), ann, at, iso,
+                 r.get("book_closure_date"), datetime.now(timezone.utc).isoformat()))
+            inserted += cur.rowcount
+            seen += 1
+        con.commit()
+        if len(rows) < 100:
+            break
+    log(f"payouts: {seen} rows read, {inserted} new")
+    return {"seen": seen, "inserted": inserted}
 
 
 def daemon() -> None:
@@ -328,6 +514,8 @@ def daemon() -> None:
             if hm >= 17 * 60 and last_eod_date != t.date():
                 today_sweep(con)   # today's bar from DPS (Lens publishes it later)
                 eod_harvest(con)   # Lens refresh of the recent window (overwrites with its values where present)
+                announcements_harvest(con)  # DPS company announcements -> CompanyAnnouncement
+                payouts_harvest(con)        # DPS payouts tab -> DividendPayout
                 last_eod_date = t.date()
                 daily_paper_cycle()  # Task 133: predictions -> risk levels -> paper lifecycle -> GLM tracker
             time.sleep(60)
@@ -341,7 +529,7 @@ def daemon() -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Task 133 self-hosted PSX feed")
-    ap.add_argument("cmd", choices=["board-once", "eod", "daemon", "today-sweep"])
+    ap.add_argument("cmd", choices=["board-once", "eod", "daemon", "today-sweep", "announcements", "payouts"])
     ap.add_argument("--limit", type=int, default=15, help="EOD bars per symbol to fetch")
     args = ap.parse_args()
     con = db()
@@ -352,6 +540,12 @@ def main() -> int:
         return 0
     if args.cmd == "today-sweep":
         today_sweep(con)
+        return 0
+    if args.cmd == "announcements":
+        announcements_harvest(con)
+        return 0
+    if args.cmd == "payouts":
+        payouts_harvest(con)
         return 0
     daemon()
     return 0

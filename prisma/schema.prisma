@@ -789,3 +789,20 @@ model CompanyResult {
   @@unique([symbol, periodEnd, source])
   @@index([symbol, periodEnd])
 }
+
+// Task 133 — PSX dividend payouts harvested from the DPS payouts AJAX
+// endpoint (POST dps.psx.com.pk/payouts) — the same data as the PSX
+// website's Payouts tab. Powers /api/dividends/all (DB-first).
+model DividendPayout {
+  id            String   @id // sha1(symbol|announcedAt|announcement) truncated
+  symbol        String
+  company       String?
+  sector        String?
+  announcement  String // e.g. "50% (i) (D)" — % of par, (i)=interim (F)=final, (D)=dividend
+  announcedAt   String? // as published, e.g. "October 30, 2026 12:30 PM"
+  announcedDate String? // ISO date parsed from announcedAt
+  bookClosure   String? // as published, e.g. "11/11/2026  - 12/11/2026"
+  createdAt     DateTime @default(now())
+
+  @@index([symbol, announcedDate])
+}
