@@ -47,6 +47,33 @@ async function readJson<T>(name: string, fallback: T): Promise<T> {
 
 export async function loadMarketMeta(): Promise<Meta> {
   if (cache && Date.now() - cache.at < TTL_MS) return cache;
+  // Task 135 — DB first (ListedSymbol / CompanyFundamental /
+  // SectorMultiple, upserted nightly by the feed daemon); the JSON files
+  // are the fallback if the tables are empty.
+  try {
+    const { db } = await import("@/lib/db");
+    const [symRows, fundRows, multRows] = await Promise.all([
+      db.listedSymbol.findMany({ select: { symbol: true, name: true, sector: true } }),
+      db.companyFundamental.findMany(),
+      db.sectorMultiple.findMany(),
+    ]);
+    if (symRows.length) {
+      const companies: CompanyEntry[] = symRows.map((r) => ({
+        value: r.symbol, label: r.name, sector: r.sector || undefined,
+      }));
+      const fundamentals: Record<string, CompanyFundamental> = {};
+      for (const r of fundRows) {
+        fundamentals[r.symbol] = {
+          name: r.name, sector: r.sector, price: r.price, pe: r.pe,
+          marketCap: r.marketCap, shares: r.shares, dividendYield: r.dividendYield,
+        };
+      }
+      const multiples: Record<string, { peMedian: number; count: number }> = {};
+      for (const r of multRows) multiples[r.sector] = { peMedian: r.peMedian, count: r.count };
+      cache = { at: Date.now(), companies, fundamentals, multiples };
+      return cache;
+    }
+  } catch { /* fall through to the JSON files */ }
   const [companies, fundamentals, multiples] = await Promise.all([
     readJson<CompanyEntry[]>("companies.json", []),
     readJson<Record<string, CompanyFundamental>>("company_fundamentals.json", {}),

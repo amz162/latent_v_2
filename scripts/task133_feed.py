@@ -576,6 +576,47 @@ def market_meta() -> dict:
                            ("sector_multiples.json", multiples)):
         with open(os.path.join(data_dir, fname), "w") as f:
             json.dump(payload, f)
+    # Task 135 — DB-first: the same metadata is upserted into
+    # ListedSymbol / CompanyFundamental / SectorMultiple so routes serve
+    # from the DB (fast, and available even if DPS is down tomorrow).
+    # The symbols diff doubles as the new-listing (IPO) check.
+    try:
+        con = db()
+        before = {r[0] for r in con.execute("SELECT symbol FROM ListedSymbol")}
+        now_iso = datetime.now(PKT).isoformat()
+        for _, r in syms.iterrows():
+            s = str(r["symbol"])
+            con.execute(
+                "INSERT INTO ListedSymbol (symbol, name, sector, isEtf, isDebt, isGem, updatedAt)"
+                " VALUES (?,?,?,?,?,?,?) ON CONFLICT(symbol) DO UPDATE SET name=excluded.name,"
+                " sector=excluded.sector, isEtf=excluded.isEtf, isDebt=excluded.isDebt,"
+                " isGem=excluded.isGem, updatedAt=excluded.updatedAt",
+                (s, name_by_sym.get(s, s), sector_by_sym.get(s, ""),
+                 1 if r.get("is_etf") is True else 0,
+                 1 if r.get("is_debt") is True else 0,
+                 1 if r.get("is_gem") is True else 0, now_iso))
+        for s, f in fundamentals.items():
+            con.execute(
+                "INSERT INTO CompanyFundamental (symbol, name, sector, price, pe, marketCap, shares, dividendYield, updatedAt)"
+                " VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT(symbol) DO UPDATE SET name=excluded.name,"
+                " sector=excluded.sector, price=excluded.price, pe=excluded.pe,"
+                " marketCap=excluded.marketCap, shares=excluded.shares,"
+                " dividendYield=excluded.dividendYield, updatedAt=excluded.updatedAt",
+                (s, f["name"], f["sector"], f["price"], f["pe"], f["marketCap"],
+                 f["shares"], f["dividendYield"], now_iso))
+        for sec, m in multiples.items():
+            con.execute(
+                "INSERT INTO SectorMultiple (sector, peMedian, count, updatedAt) VALUES (?,?,?,?)"
+                " ON CONFLICT(sector) DO UPDATE SET peMedian=excluded.peMedian,"
+                " count=excluded.count, updatedAt=excluded.updatedAt",
+                (sec, m["peMedian"], m["count"], now_iso))
+        con.commit()
+        new_syms = sorted({c["value"] for c in companies} - before) if before else []
+        if new_syms:
+            log(f"market meta: NEW listed symbols detected: {', '.join(new_syms[:20])}")
+        con.close()
+    except Exception as e:  # noqa: BLE001 — JSON files already written; DB is an accelerator
+        log(f"market meta DB upsert failed: {e}")
     log(f"market meta: {len(companies)} companies, {len(fundamentals)} fundamentals, {len(multiples)} sector multiples")
     return {"companies": len(companies), "fundamentals": len(fundamentals), "sectors": len(multiples)}
 

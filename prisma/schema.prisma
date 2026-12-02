@@ -823,3 +823,46 @@ model IndexBar {
 
   @@index([symbol, date])
 }
+
+// Task 135 — DB-first market metadata. Everything the app used to fetch
+// live from APIs is stored here by the feed daemon (nightly refresh; the
+// symbols list doubles as the new-IPO check). Routes serve from these
+// tables so the app stays fast and keeps working when an upstream is down.
+model ListedSymbol {
+  symbol    String   @id
+  name      String
+  sector    String   @default("")
+  isEtf     Boolean  @default(false)
+  isDebt    Boolean  @default(false)
+  isGem     Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+}
+
+model CompanyFundamental {
+  symbol        String   @id
+  name          String
+  sector        String   @default("")
+  price         Float?
+  pe            Float?
+  marketCap     Float?
+  shares        Float?
+  dividendYield Float?
+  updatedAt     DateTime @updatedAt
+}
+
+model SectorMultiple {
+  sector   String   @id
+  peMedian Float
+  count    Int
+  updatedAt DateTime @updatedAt
+}
+
+// Generic provider payload store: key = "<route>|<symbol>" (or
+// "askanalyst|<kind>|<symbol>"), payload = raw JSON text. API data lands
+// here first; routes read from here so an upstream outage never blanks
+// a page that has ever been served.
+model ProviderCache {
+  key       String   @id
+  payload   String
+  fetchedAt DateTime @updatedAt
+}

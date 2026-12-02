@@ -23,7 +23,7 @@ import {
   ReferenceLine,
 } from "recharts";
 
-// Chart timeframes: 1m/5m/15m/1h (REAL intraday from pypsx via
+// Chart timeframes: 1m/5m/15m/1h (INTRADAY from DPS board snapshots via
 // /api/psx/intraday) + Daily/Weekly/Monthly (psxdata daily via /api/psx/ohlcv,
 // resampled locally for Weekly/Monthly). Intraday coverage from 2025-10-20.
 const TIMEFRAMES = [
@@ -395,7 +395,7 @@ function HistoricalOhlcvChart({ symbol, height = 360 }: { symbol: string; height
   }, [data, range]);
 
   // 2. Timeframe resample (Weekly / Monthly from daily bars). Intraday bars
-  //    are already at the requested interval (fetched from pypsx), so no resample.
+  //    are already at the requested interval (fetched from DPS snapshots), so no resample.
   const sampled = useMemo(() => {
     if (INTRADAY_TFS.includes(timeframe) || timeframe === "1d") return rangeFiltered;
     return resampleCandles(
@@ -533,7 +533,7 @@ function HistoricalOhlcvChart({ symbol, height = 360 }: { symbol: string; height
             Loading {symbol} ({timeframe})…
           </p>
           <p className="text-[10px] text-[#64748B] mt-1">
-            {INTRADAY_TFS.includes(timeframe) ? "Fetching real intraday candles from pypsx" : "Fetching daily candles from the DB backup"}
+            {INTRADAY_TFS.includes(timeframe) ? "Fetching intraday candles from DPS board snapshots" : "Fetching daily candles from the DB backup"}
           </p>
         </div>
       </div>
