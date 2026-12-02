@@ -45,6 +45,28 @@ async function readJson<T>(name: string, fallback: T): Promise<T> {
   }
 }
 
+// Task 135 — staleness self-heal: if the DB metadata is older than 24h
+// (e.g. the daemon missed a night), kick off ONE background refresh
+// (the feed script's `meta` one-shot) at most once per hour. Requests
+// are never blocked on it — they keep serving the DB copy.
+let lastKick = 0;
+async function kickRefreshIfStale(newestUpdate: Date | null): Promise<void> {
+  try {
+    if (!newestUpdate) return;
+    if (Date.now() - newestUpdate.getTime() < 24 * 3600 * 1000) return;
+    if (Date.now() - lastKick < 3600 * 1000) return;
+    lastKick = Date.now();
+    const { spawn } = await import("child_process");
+    const pathMod = await import("path");
+    const child = spawn(
+      pathMod.join(process.cwd(), ".venv-feed", "bin", "python"),
+      ["scripts/task133_feed.py", "meta"],
+      { cwd: process.cwd(), detached: true, stdio: "ignore" }
+    );
+    child.unref();
+  } catch { /* self-heal is best-effort */ }
+}
+
 export async function loadMarketMeta(): Promise<Meta> {
   if (cache && Date.now() - cache.at < TTL_MS) return cache;
   // Task 135 — DB first (ListedSymbol / CompanyFundamental /
@@ -53,10 +75,15 @@ export async function loadMarketMeta(): Promise<Meta> {
   try {
     const { db } = await import("@/lib/db");
     const [symRows, fundRows, multRows] = await Promise.all([
-      db.listedSymbol.findMany({ select: { symbol: true, name: true, sector: true } }),
+      db.listedSymbol.findMany({ select: { symbol: true, name: true, sector: true, updatedAt: true } }),
       db.companyFundamental.findMany(),
       db.sectorMultiple.findMany(),
     ]);
+    const newest = symRows.reduce<Date | null>(
+      (acc, r) => (r.updatedAt && (!acc || r.updatedAt > acc) ? r.updatedAt : acc),
+      null
+    );
+    void kickRefreshIfStale(newest);
     if (symRows.length) {
       const companies: CompanyEntry[] = symRows.map((r) => ({
         value: r.symbol, label: r.name, sector: r.sector || undefined,
