@@ -272,6 +272,30 @@ def today_sweep(con: sqlite3.Connection, workers: int = 6) -> dict:
 
 # ─── Daemon ──────────────────────────────────────────────────────────────────
 
+def daily_paper_cycle() -> None:
+    """After the EOD data lands: chunked predictions (481 liquid symbols),
+    risk levels, the prospective paper-trading lifecycle, and the GLM
+    outcome-tracker refresh. Each step is idempotent; a failed step is
+    logged and never blocks the feed."""
+    import subprocess
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    env = dict(os.environ, DATABASE_URL=f"file:{os.path.join(root, 'db', 'custom.db')}",
+               TMPDIR="/home/hatch/workspace/.tmp")
+    steps = [
+        ["bash", "run_prediction_chunks.sh"],
+        ["bun", "scripts/compute_risk_levels.ts"],
+        ["bun", "scripts/prospective_paper_trading.ts"],
+        [os.path.join(root, ".venv-ml", "bin", "python"), "scripts/task112_build_report.py"],
+    ]
+    for cmd in steps:
+        try:
+            r = subprocess.run(cmd, cwd=root, env=env, capture_output=True, text=True, timeout=3600)
+            tail = (r.stdout or "").strip().splitlines()[-1:] or [""]
+            log(f"daily-cycle: {' '.join(cmd[1:]) or cmd[0]} rc={r.returncode} {tail[0][:160]}")
+        except Exception as e:
+            log(f"daily-cycle: {cmd} failed: {type(e).__name__} {str(e)[:160]}")
+
+
 def daemon() -> None:
     con = db()
     log("daemon: started (board 09:15–15:45 Mon–Fri every 120s; EOD at/after 17:00)")
@@ -288,6 +312,7 @@ def daemon() -> None:
                 today_sweep(con)   # today's bar from DPS (Lens publishes it later)
                 eod_harvest(con)   # Lens refresh of the recent window (overwrites with its values where present)
                 last_eod_date = t.date()
+                daily_paper_cycle()  # Task 133: predictions -> risk levels -> paper lifecycle -> GLM tracker
             time.sleep(60)
         except KeyboardInterrupt:
             log("daemon: stopped by signal")

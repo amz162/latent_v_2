@@ -49,7 +49,9 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.linear_model import Ridge
 
 DB_PATH = Path("db/custom.db")
-MANIFEST_PATH = Path("data/backtest_reports/runs/pilot25_step50_20261028/manifest.json")
+MANIFEST_PATH = Path(os.environ.get(
+    "PREDICTION_MANIFEST",
+    "data/backtest_reports/runs/pilot25_step50_20261028/manifest.json"))
 OUTPUT_PATH = Path("data/backtest_reports/prospective_predictions_latest.json")
 ML_PRED_FILE = Path("data/ml_predictions_multi.json")
 
