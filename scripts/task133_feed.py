@@ -284,6 +284,7 @@ def daily_paper_cycle() -> None:
     steps = [
         ["bash", "run_prediction_chunks.sh"],
         ["bun", "scripts/compute_risk_levels.ts"],
+        ["bun", "scripts/task133_glm_to_paper.ts"],
         ["bun", "scripts/prospective_paper_trading.ts"],
         [os.path.join(root, ".venv-ml", "bin", "python"), "scripts/task112_build_report.py"],
     ]
@@ -298,14 +299,30 @@ def daily_paper_cycle() -> None:
 
 def daemon() -> None:
     con = db()
-    log("daemon: started (board 09:15–15:45 Mon–Fri every 120s; EOD at/after 17:00)")
+    log("daemon: started (board 09:15–15:45 Mon–Fri every 120s; intraday paper cycle every ~30 min in market hours; EOD at/after 17:00)")
     last_eod_date = None
+    last_intraday_cycle = 0.0
+    cycle_proc = None
     while True:
         try:
             t = now_pkt()
             hm = t.hour * 60 + t.minute
             if t.weekday() < 5 and 9 * 60 + 15 <= hm <= 15 * 60 + 45:
                 board_once(con)
+                # Intraday paper-trading advancement: exits are judged on the
+                # live snapshot path the SAME day (first touch), not left to
+                # the evening EOD run. Non-blocking: polling continues while
+                # the lifecycle subprocess runs.
+                if time.time() - last_intraday_cycle >= 1800 and (cycle_proc is None or cycle_proc.poll() is not None):
+                    import subprocess
+                    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+                    env = dict(os.environ, DATABASE_URL=f"file:{os.path.join(root, 'db', 'custom.db')}")
+                    cycle_proc = subprocess.Popen(
+                        ["bun", "scripts/prospective_paper_trading.ts"], cwd=root, env=env,
+                        stdout=open(os.path.join(root, "intraday_cycle.log"), "a"),
+                        stderr=subprocess.STDOUT)
+                    last_intraday_cycle = time.time()
+                    log("daemon: intraday paper cycle started (advances open trades on the live snapshot path)")
                 time.sleep(BOARD_POLL_SECONDS)
                 continue
             if hm >= 17 * 60 and last_eod_date != t.date():
