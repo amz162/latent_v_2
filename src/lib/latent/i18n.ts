@@ -250,6 +250,11 @@ const dict: Dict = {
   "dash.build_plan": { en: "Build plan", roman_urdu: "Plan banayein", urdu: "پلان بنائیں" },
   "dash.no_plan": { en: "No plan yet. Build one to start receiving personalized signals.", roman_urdu: "Abhi koi plan nahi. Plan banayein taake aap ko apne hisab ke signals milna shuru hon.", urdu: "ابھی کوئی پلان نہیں۔ پلان بنائیں تاکہ آپ کو اپنے حساب کے سگنلز ملنا شروع ہوں۔" },
   "dash.target_annualized": { en: "target per year", roman_urdu: "saalana target", urdu: "سالانہ ہدف" },
+  "dash.top_volume": { en: "Most traded today", roman_urdu: "Aaj sab se zyada trade honay walay shares", urdu: "آج سب سے زیادہ ٹریڈ ہونے والے شیئرز" },
+  "dash.policy_rate": { en: "SBP policy rate", roman_urdu: "SBP policy rate (sood ki sharah)", urdu: "اسٹیٹ بینک شرح سود" },
+  "dash.kibor": { en: "KIBOR", roman_urdu: "KIBOR", urdu: "کائبور" },
+  "dash.oil": { en: "Oil — Brent / barrel", roman_urdu: "Tail — Brent / barrel", urdu: "تیل — برینٹ / بیرل" },
+  "dash.rate_since": { en: "since", roman_urdu: "se", urdu: "سے" },
 
   // Landing
   "landing.cta.build_plan": { en: "Build my plan", roman_urdu: "Apna plan banayein", urdu: "اپنا پلان بنائیں" },

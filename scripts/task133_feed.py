@@ -526,7 +526,7 @@ def index_harvest(con: sqlite3.Connection) -> dict:
     from psxdata import stocks as psx_stocks
 
     total = 0
-    for sym in ("KSE100", "KSE30", "ALLSHR"):
+    for sym in ("KSE100", "KSE30", "ALLSHR", "KMI30"):
         try:
             df = psx_stocks(sym, cache=False)
         except Exception as e:  # noqa: BLE001
