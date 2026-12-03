@@ -8,9 +8,9 @@ import { StockSearch } from "./StockSearch";
  * Task 146 — AI Verdicts tab (replaces the Golden Cross tab in the UI;
  * the Golden Cross paper strategy keeps running in the daemon).
  *
- * Pick one stock: every model shows its call — BUY / SELL / HOLD /
- * NO_TRADE — with the trade plan (entry, SL, TP1-3), each target's R:R
- * (plans must reach 1:2, enforced by /api/stock-verdicts) and a
+ * Pick one stock: every model shows its call — BUY / SELL / HOLD —
+ * with the trade plan (entry, SL, TP1-3) from the standard ATR policy
+ * and each target's R:R shown for information (no R:R gate), plus a
  * confidence score. Above the models: the consensus judge, the real
  * GLM-4.6 decision when one exists, the market regime, the trend gate,
  * live order-flow and recent announcements — roadmap points 3/4/5.
@@ -66,6 +66,7 @@ export function StockVerdictsView() {
   const t = useI18n((s) => s.t);
   const [symbol, setSymbol] = useState("OGDC");
   const [horizon, setHorizon] = useState(21);
+  const [verdictFilter, setVerdictFilter] = useState<string>("all");
   const [data, setData] = useState<VerdictData | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -210,9 +211,31 @@ export function StockVerdictsView() {
             </div>
           </div>
 
+          {/* Verdict filter */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            {[
+              ["all", `All (${data.models.length})`],
+              ["BUY", `BUY (${data.counts?.BUY ?? 0})`],
+              ["SELL", `SELL (${data.counts?.SELL ?? 0})`],
+              ["HOLD", `HOLD (${data.counts?.HOLD ?? 0})`],
+              ["NO_TRADE", `NO TRADE (${data.counts?.NO_TRADE ?? 0})`],
+            ].map(([k, label]) => (
+              <button
+                key={k}
+                onClick={() => setVerdictFilter(k)}
+                className={`px-2.5 py-1.5 rounded-md text-xs font-medium border ${verdictFilter === k ? "bg-[#00E676]/15 text-[#00E676] border-[#00E676]/30" : "bg-white/5 text-[#94A3B8] border-white/10"}`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
           {/* Per-model verdicts */}
           <div className="space-y-3">
-            {data.models.map((m) => (
+            {data.models.filter((m) => verdictFilter === "all" || m.verdict === verdictFilter).length === 0 && (
+              <p className="text-sm text-[#94A3B8] py-4 text-center">{t("common.no_data")}</p>
+            )}
+            {data.models.filter((m) => verdictFilter === "all" || m.verdict === verdictFilter).map((m) => (
               <div key={m.modelId} className="rounded-xl border border-white/10 bg-[#111726] p-4">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-semibold text-[#F4F7FB] text-sm">{m.modelId}</span>

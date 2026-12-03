@@ -13,11 +13,14 @@ export const dynamic = "force-dynamic";
  * one place — BUY / SELL / HOLD / NO_TRADE — with the trade plan (entry,
  * SL, TP1-3), the reward:risk of each target, and a confidence score.
  *
- * Rules (all enforced server-side, nothing fabricated):
- *  - A BUY/SELL only becomes a trade plan when its ATR risk levels exist
- *    AND the plan reaches R:R >= 1:2 somewhere (with the frozen policy
- *    atr14-1.5-1-2-3 that is exactly TP3: 3.0 / 1.5 = 2.0). Otherwise the
- *    verdict degrades to NO_TRADE with the reason stated.
+ * Rules (nothing fabricated):
+ *  - The verdict IS the model's own signal (BUY / SELL / HOLD) — the
+ *    previous ATR policy applies as-is: when PredictionRiskLevels exist
+ *    for the prediction, the trade plan (entry, SL, TP1-3) is attached
+ *    with each target's R:R shown for information. There is NO R:R gate
+ *    (the strict 1:2 gate of the first version was removed on the user's
+ *    instruction, 3 Dec 2026); a BUY/SELL without levels keeps its
+ *    verdict and simply shows no plan.
  *  - Confidence: real probability for probability classifiers
  *    (tier1_clf_prob_centered stores p-0.5 as predictedReturn); for all
  *    other models a RELATIVE strength score — the percentile of
@@ -29,8 +32,6 @@ export const dynamic = "force-dynamic";
  *    for the symbol (4), and the market regime from KSE-100 trend +
  *    policy-rate direction (5).
  */
-
-const MIN_RR = 2.0;
 
 function sma(values: number[], n: number): number | null {
   if (values.length < n) return null;
@@ -115,26 +116,20 @@ export async function GET(req: Request) {
         }
       }
 
-      let verdict = p.signal;
+      const verdict = p.signal;
       let verdictReason: string | null = null;
       let plan: any = null;
       if (p.signal === "BUY" || p.signal === "SELL") {
         if (!lvl) {
-          verdict = "NO_TRADE";
-          verdictReason = "Risk levels maujood nahi — baghair SL/TP ke trade plan nahi banta.";
+          verdictReason = "Risk levels maujood nahi — is prediction ke liye SL/TP plan nahi bana.";
         } else {
           const risk = Math.abs(lvl.entryReference - lvl.sl);
           const rr = (tp: number) => (risk > 0 ? Math.abs(tp - lvl.entryReference) / risk : 0);
-          const rr1 = rr(lvl.tp1), rr2 = rr(lvl.tp2), rr3 = rr(lvl.tp3);
           plan = {
             entry: lvl.entryReference, sl: lvl.sl,
             tp1: lvl.tp1, tp2: lvl.tp2, tp3: lvl.tp3,
-            rr1: +rr1.toFixed(2), rr2: +rr2.toFixed(2), rr3: +rr3.toFixed(2),
+            rr1: +rr(lvl.tp1).toFixed(2), rr2: +rr(lvl.tp2).toFixed(2), rr3: +rr(lvl.tp3).toFixed(2),
           };
-          if (rr3 < MIN_RR - 1e-9) {
-            verdict = "NO_TRADE";
-            verdictReason = `Behtareen target par bhi R:R ${rr3.toFixed(2)} hai — 1:2 se kam, is liye trade nahi.`;
-          }
         }
       }
       return {
