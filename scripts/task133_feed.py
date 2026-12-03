@@ -547,6 +547,45 @@ def index_harvest(con: sqlite3.Connection) -> dict:
     return {"inserted": total}
 
 
+def macro_import(con: sqlite3.Connection) -> dict:
+    """Task 139 — import SBP macro rows that arrive via the GitHub bus.
+
+    SBP EasyData is Cloudflare-blocked from this sandbox, so the fetch
+    runs on the z.ai side (scripts/task139_macro_feed.py logic) which
+    pushes data/macro/macro_series_latest.json; this step upserts those
+    rows into MacroSeries. Absent file = no-op. Idempotent.
+    """
+    import hashlib
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        "data", "macro", "macro_series_latest.json")
+    if not os.path.exists(path):
+        return {"imported": 0, "reason": "no bus file"}
+    try:
+        payload = json.loads(open(path).read())
+        rows = payload.get("rows") or []
+    except Exception as e:
+        log(f"macro_import: unreadable bus file: {e}")
+        return {"imported": 0, "reason": "bad file"}
+    n = 0
+    for row in rows:
+        try:
+            sid, date, value = row["seriesId"], str(row["date"])[:10], float(row["value"])
+        except Exception:
+            continue
+        rid = hashlib.sha1(f"{sid}|{date}".encode()).hexdigest()[:24]
+        con.execute(
+            """INSERT INTO MacroSeries (id, seriesId, name, date, value, unit, source, fetchedAt)
+               VALUES (?,?,?,?,?,?, 'sbp_easydata', datetime('now'))
+               ON CONFLICT(seriesId, date) DO UPDATE SET value=excluded.value,
+                 name=excluded.name, unit=excluded.unit, fetchedAt=excluded.fetchedAt""",
+            (rid, sid, row.get("name"), date, value, row.get("unit")))
+        n += 1
+    con.commit()
+    if n:
+        log(f"macro_import: {n} macro rows upserted from the bus file")
+    return {"imported": n}
+
+
 def market_meta() -> dict:
     """Nightly market metadata from the DPS screener + symbols list:
       data/companies.json           — every listed symbol + name + sector
@@ -690,6 +729,7 @@ def daemon() -> None:
                 announcements_harvest(con)  # DPS company announcements -> CompanyAnnouncement
                 payouts_harvest(con)        # DPS payouts tab -> DividendPayout
                 index_harvest(con)          # KSE100/KSE30/ALLSHR levels -> IndexBar
+                macro_import(con)           # SBP macro rows pushed via the bus -> MacroSeries
                 market_meta()               # companies/fundamentals/sector multiples JSON
                 last_eod_date = t.date()
                 daily_paper_cycle()  # Task 133: predictions -> risk levels -> paper lifecycle -> GLM tracker
