@@ -1,0 +1,400 @@
+{
+  "task": "task145_models_activation",
+  "generatedAt": "2026-12-03T14:22:18Z",
+  "conventions": {
+    "store": "PredictionHistory (dedupKey symbol|modelId|horizon|dataCutoff, kind=prospective)",
+    "universe": "data/backtest_reports/runs/liquid_all_20261202/manifest.json (481 symbols)",
+    "horizons": [
+      5,
+      10,
+      21
+    ],
+    "sellPolicy": "rule SELL -> HOLD (long-only store), negative score kept in predictedReturn",
+    "idempotency": "skip-if-complete per (modelId, horizon, dataCutoff), like task138"
+  },
+  "models": {
+    "Technical Engine (GM)": {
+      "status": "live",
+      "script": "scripts/task145_rule_engines.py",
+      "predictionsWritten": 1443,
+      "buyRule": "gm_technical rule: BUY when score(RSI<30 +2 /RSI<50 +1/RSI>70 -2, MACD>0 +1, %B<0.2 +1 /%B>0.8 -1) > 0; SELL->HOLD (long-only); score = rule score x 0.01 (train_all_models_db.py production definition)",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:04:51Z"
+    },
+    "Announcements Engine (GM)": {
+      "status": "live",
+      "script": "scripts/task145_rule_engines.py",
+      "predictionsWritten": 1443,
+      "buyRule": "gm_announcements rule: BUY when ret7d*100 + ret30d*50 + DPS event-intensity (CompanyAnnouncement live feed, task98 trackB scorer, 1-bar lag, 180-bar centered) > +1; SELL->HOLD (long-only); score = raw score / 100",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:04:53Z"
+    },
+    "Fundamental Engine (GM)": {
+      "status": "live",
+      "script": "scripts/task145_rule_engines.py",
+      "predictionsWritten": 1443,
+      "buyRule": "gm_fundamental rule: BUY when (P/SMA20-1)*10 + (P/SMA50-1)*5 - 14d-volatility*100 > +0.5; SELL->HOLD (long-only); score = rule score / 100 (train_all_models_db.py production definition)",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:04:54Z"
+    },
+    "Trend Multi-TF (X)": {
+      "status": "live",
+      "script": "scripts/task145_rule_engines.py",
+      "predictionsWritten": 1443,
+      "buyRule": "x_strategy rule: BUY when price > SMA20 AND price > SMA50 (both ratios > 1); SELL->HOLD (long-only); score = sum of SMA20/50 deviations (train_all_models_db.py x_strategy)",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:04:56Z"
+    },
+    "Breakout RelVol (X)": {
+      "status": "live",
+      "script": "scripts/task145_rule_engines.py",
+      "predictionsWritten": 1443,
+      "buyRule": "x_strategy rule: BUY when close > 20-day high AND volume > 1.5x 50d-relative average; SELL->HOLD (long-only); score = breakout distance (train_all_models_db.py x_strategy)",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:04:57Z"
+    },
+    "Trend Pullback (X)": {
+      "status": "live",
+      "script": "scripts/task145_rule_engines.py",
+      "predictionsWritten": 1443,
+      "buyRule": "x_strategy rule: BUY when price > SMA50 AND the 3-bar low touched SMA20 (pullback in uptrend); never SELL; score = SMA50 deviation (train_all_models_db.py x_strategy)",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:04:59Z"
+    },
+    "RSI Divergence (X)": {
+      "status": "live",
+      "script": "scripts/task145_rule_engines.py",
+      "predictionsWritten": 1443,
+      "buyRule": "x_strategy rule: BUY when RSI(14) < 30 (oversold); SELL->HOLD (long-only) when RSI > 70; score = distance past the RSI band (train_all_models_db.py x_strategy)",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:05:00Z"
+    },
+    "BB Mean Reversion (X)": {
+      "status": "live",
+      "script": "scripts/task145_rule_engines.py",
+      "predictionsWritten": 1443,
+      "buyRule": "x_strategy rule: BUY when Bollinger %B < 0.1 (below lower band); SELL->HOLD (long-only) when %B > 0.9; score = distance past the band (train_all_models_db.py x_strategy)",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:05:02Z"
+    },
+    "Vol Contraction (X)": {
+      "status": "live",
+      "script": "scripts/task145_rule_engines.py",
+      "predictionsWritten": 1443,
+      "buyRule": "x_strategy rule: BUY when mean BB width (10d) < 0.8 x mean BB width (50d) (volatility contraction); never SELL; score = contraction depth (train_all_models_db.py x_strategy)",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:05:04Z"
+    },
+    "Relative Strength (X)": {
+      "status": "live",
+      "script": "scripts/task145_rule_engines.py",
+      "predictionsWritten": 1443,
+      "buyRule": "x_strategy rule: BUY when 30d return > +2%; SELL->HOLD (long-only) when < -2%; score = return minus the band (train_all_models_db.py x_strategy; production uses 30d absolute return)",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:05:05Z"
+    },
+    "Market Regime (X)": {
+      "status": "live",
+      "script": "scripts/task145_rule_engines.py",
+      "predictionsWritten": 1443,
+      "buyRule": "x_strategy rule: BUY when price > 1.02 x SMA50 (uptrend regime); SELL->HOLD (long-only) when < 0.98 x SMA50; score = distance past the regime band (train_all_models_db.py x_strategy)",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:05:07Z"
+    },
+    "Triple Barrier Dyn (X)": {
+      "status": "live",
+      "script": "scripts/task145_rule_engines.py",
+      "predictionsWritten": 1443,
+      "buyRule": "x_strategy rule: BUY when ATR/price < 5% (low volatility) AND price > SMA50; never SELL; score = SMA50 deviation (train_all_models_db.py x_strategy)",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:05:08Z"
+    },
+    "Gian-Ensemble (GIAN)": {
+      "status": "live",
+      "script": "scripts/task145_rule_engines.py",
+      "predictionsWritten": 1443,
+      "buyRule": "Gian rule (train_gian_model.py): BUY when price is within 2% of an odd square-root support S1/S2/S3 (X=odd(floor(sqrt(P))), S=odd((X-k)^2)) and not nearer a resistance; SELL->HOLD (long-only); score = negative proximity to the level (2% zone)",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:05:10Z"
+    },
+    "Gian-Extender (GIAN-EXT)": {
+      "status": "live",
+      "script": "scripts/task145_rule_engines.py",
+      "predictionsWritten": 1443,
+      "buyRule": "Gian-Extender rule (train_gian_extender.py): BUY when price is within 2% of a fixed GANN grid level below price (Linear GANN 2.0 odd-square grid); SELL->HOLD (long-only); score = negative proximity to the level (2% zone)",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:05:11Z"
+    },
+    "M-Ensemble (M)": {
+      "status": "live",
+      "script": "scripts/task145_rule_engines.py",
+      "predictionsWritten": 1443,
+      "buyRule": "M-Ensemble rule (train_m_ensemble.py): BUY when price is within 2% of a touch-count support (0.5xATR touch, 1xATR cluster, 250-bar lookback, top-3 clusters); SELL->HOLD (long-only); score = negative proximity to the level (2% zone)",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:05:13Z"
+    },
+    "Meta-Label CG (X)": {
+      "status": "live",
+      "script": "scripts/task145_rule_engines.py",
+      "predictionsWritten": 1443,
+      "buyRule": "meta-label CG (task98_meta_label_cg.py OOF pipeline): BUY when meta P(TP1=1R-before-SL within h bars) >= 0.55; score = centred probability p-0.5; components LightGBM/XGBoost(100,4,0.05) TimeSeriesSplit(5) OOF + meta LightGBM(50,3,0.05); labels build_labels(horizon=h, tp_mult=1.0); training rows capped at 60000 seeded (bounded CPU profile); SELL n/a",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:05:50Z"
+    },
+    "Macro Engine (GM)": {
+      "status": "blocked",
+      "script": "scripts/task145_macro_engine.py",
+      "predictionsWritten": 0,
+      "buyRule": "BUY when ret30d*100 + ret14d*50 (+ macro gate from real MacroSeries rows) > +2 (production gm_macro; gate = policy-rate direction +-0.5, CPI YoY direction +-0.25)",
+      "blockedReason": "SBP EasyData feed absent from MacroSeries (Cloudflare 403 blocks this sandbox's egress; easydata.sbp.org.pk unreachable here). MacroSeries rows: policy rate=3, CPI YoY=0 (need >= 4/3). The fetcher (scripts/task139_macro_feed.py) is verified correct (key valid from a Pakistani network) \u2014 the generator flips live automatically once the daemon macro_import step populates MacroSeries. No macro data invented.",
+      "updatedAt": "2026-12-03T14:08:53Z"
+    },
+    "ARIMA": {
+      "status": "live",
+      "script": "scripts/task145_statistical.py",
+      "predictionsWritten": 1443,
+      "buyRule": "statistical ARIMA(1,1,1) on last 100 closes (train_all_models_db.py train_arima): BUY when forecast return over the horizon > +1%; score = forecast return; SELL->HOLD (long-only)",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:09:22Z"
+    },
+    "Holt-Winters": {
+      "status": "live",
+      "script": "scripts/task145_statistical.py",
+      "predictionsWritten": 1443,
+      "buyRule": "statistical Holt-Winters ExponentialSmoothing(trend=add, seasonal=None) on last 100 closes (train_all_models_db.py train_hw): BUY when forecast return over the horizon > +1%; score = forecast return; SELL->HOLD (long-only)",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:09:29Z"
+    },
+    "GARCH": {
+      "status": "live",
+      "script": "scripts/task145_statistical.py",
+      "predictionsWritten": 1443,
+      "buyRule": "statistical GARCH(1,1) mean forecast sigma over 21 sessions (train_all_models_db.py train_garch, arch package): BUY when forecast sigma > +1% (production return-proxy r5=r10=r21=sigma); fallback on fit failure = mean 14d volatility (production fallback, data-derived); SELL->HOLD (long-only)",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:09:37Z"
+    },
+    "Kalman Filter": {
+      "status": "live",
+      "script": "scripts/task145_statistical.py",
+      "predictionsWritten": 1443,
+      "buyRule": "statistical Kalman-like filter (alpha=0.3 smoothing + trend on last 50 closes, train_all_models_db.py train_kalman): BUY when forecast return over the horizon (state + h*trend) > +1%; score = forecast return; SELL->HOLD (long-only)",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:09:39Z"
+    },
+    "Prophet": {
+      "status": "live",
+      "script": "scripts/task145_statistical.py",
+      "predictionsWritten": 1443,
+      "buyRule": "statistical Prophet (no seasonality) on last 100 closes, calendar-day yhat at day 5/10/21 (train_all_models_db.py train_prophet): BUY when forecast return over the horizon > +1%; fallback on fit failure = SMA20 forecast (production fallback, data-derived); SELL->HOLD (long-only)",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:10:03Z"
+    },
+    "Chronos (Amazon)": {
+      "status": "blocked",
+      "script": "scripts/task145_deep_learning.py",
+      "predictionsWritten": 0,
+      "buyRule": "BUY when forecast return over the horizon > +1% (not reachable \u2014 zero-shot foundation inference requires weights that cannot be downloaded here)",
+      "blockedReason": "BLOCKED: chronos-forecasting installs cleanly, but the zero-shot weights (amazon/chronos-t5-tiny) cannot be downloaded \u2014 every request to huggingface.co returns HTTP 429 from this sandbox's egress (verified 2026-12-03, direct URL and via the library); no offline checkpoint exists in the image. No fake zero-shot forecasts.",
+      "updatedAt": "2026-12-03T14:11:06Z"
+    },
+    "Lag-Llama": {
+      "status": "blocked",
+      "script": "scripts/task145_deep_learning.py",
+      "predictionsWritten": 0,
+      "buyRule": "BUY when forecast return over the horizon > +1% (not reachable \u2014 zero-shot foundation inference requires weights that cannot be downloaded here)",
+      "blockedReason": "BLOCKED: requires the time-series-foundation-models/lag-llama repo + its HF checkpoint; huggingface.co returns HTTP 429 on every request from this sandbox (verified 2026-12-03) and the repo is not pip-installable. No offline weights.",
+      "updatedAt": "2026-12-03T14:11:06Z"
+    },
+    "Moirai (Salesforce)": {
+      "status": "blocked",
+      "script": "scripts/task145_deep_learning.py",
+      "predictionsWritten": 0,
+      "buyRule": "BUY when forecast return over the horizon > +1% (not reachable \u2014 zero-shot foundation inference requires weights that cannot be downloaded here)",
+      "blockedReason": "BLOCKED: requires uni2ts + the Salesforce/moirai-1.1-R-small HF checkpoint (the task95 smoke run used a dedicated .moirai-venv that no longer exists in this image); huggingface.co returns HTTP 429 on every request from this sandbox (verified 2026-12-03). No offline weights.",
+      "updatedAt": "2026-12-03T14:11:06Z"
+    },
+    "Time-LLM": {
+      "status": "blocked",
+      "script": "scripts/task145_deep_learning.py",
+      "predictionsWritten": 0,
+      "buyRule": "BUY when forecast return over the horizon > +1% (not reachable \u2014 zero-shot foundation inference requires weights that cannot be downloaded here)",
+      "blockedReason": "BLOCKED: requires an LLM backbone (GPT-2/LLAMA family) downloaded from huggingface.co \u2014 HTTP 429 on every request from this sandbox (verified 2026-12-03). The research side only ever produced an experimental_gpt2_baseline (n=4); no genuine Time-LLM checkpoint exists offline. No invented LLM forecasts.",
+      "updatedAt": "2026-12-03T14:11:06Z"
+    },
+    "FinGPT": {
+      "status": "blocked",
+      "script": "scripts/task145_deep_learning.py",
+      "predictionsWritten": 0,
+      "buyRule": "BUY when forecast return over the horizon > +1% (not reachable \u2014 zero-shot foundation inference requires weights that cannot be downloaded here)",
+      "blockedReason": "BLOCKED: requires a FinGPT/financial-LLM checkpoint (multi-GB, HF-hosted; registry untrainedReason 'Requires BloombergGPT'); huggingface.co is unreachable from this sandbox (HTTP 429, verified 2026-12-03) and no offline checkpoint exists. Fine-tuning an LLM on 2 CPUs is also outside the compute envelope.",
+      "updatedAt": "2026-12-03T14:11:06Z"
+    },
+    "LSTM": {
+      "status": "live",
+      "script": "scripts/task145_deep_learning.py",
+      "predictionsWritten": 1443,
+      "buyRule": "LSTM(19->16)->Linear (task83 batch3 architecture; bounded CPU profile: rows<= 40000 seeded, epochs=10, batch=128 (task138 row-cap precedent); original architecture recovered verbatim from the research implementation); BUY when forecast return over the horizon > +1%; score = forecast forward return; SELL->HOLD (long-only)",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:11:35Z"
+    },
+    "GRU": {
+      "status": "live",
+      "script": "scripts/task145_deep_learning.py",
+      "predictionsWritten": 1443,
+      "buyRule": "GRU(19->16)->Linear (task83 batch3 architecture; bounded CPU profile: rows<= 40000 seeded, epochs=10, batch=128 (task138 row-cap precedent); original architecture recovered verbatim from the research implementation); BUY when forecast return over the horizon > +1%; score = forecast forward return; SELL->HOLD (long-only)",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:11:47Z"
+    },
+    "CNN-LSTM": {
+      "status": "live",
+      "script": "scripts/task145_deep_learning.py",
+      "predictionsWritten": 1443,
+      "buyRule": "Conv1d(1->8,k3)->LSTM(8)->Linear (task83 batch7 architecture; bounded CPU profile: rows<= 40000 seeded, epochs=10, batch=128 (task138 row-cap precedent); original architecture recovered verbatim from the research implementation); BUY when forecast return over the horizon > +1%; score = forecast forward return; SELL->HOLD (long-only)",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:12:19Z"
+    },
+    "N-BEATS": {
+      "status": "live",
+      "script": "scripts/task145_deep_learning.py",
+      "predictionsWritten": 1443,
+      "buyRule": "N-BEATS 2 residual blocks hidden 16, backcast+forecast (task83 batch7; bounded CPU profile: rows<= 40000 seeded, epochs=10, batch=128 (task138 row-cap precedent); original architecture recovered verbatim from the research implementation); BUY when forecast return over the horizon > +1%; score = forecast forward return; SELL->HOLD (long-only)",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:12:35Z"
+    },
+    "TimesNet": {
+      "status": "live",
+      "script": "scripts/task145_deep_learning.py",
+      "predictionsWritten": 1443,
+      "buyRule": "Conv1d(1->8,k3) over the feature axis -> flatten -> Linear (architecture recovered from the trained task84 TimesNet checkpoint; bounded CPU profile: rows<= 40000 seeded, epochs=10, batch=128 (task138 row-cap precedent); original architecture recovered verbatim from the research implementation); BUY when forecast return over the horizon > +1%; score = forecast forward return; SELL->HOLD (long-only)",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:12:47Z"
+    },
+    "Informer": {
+      "status": "live",
+      "script": "scripts/task145_deep_learning.py",
+      "predictionsWritten": 1443,
+      "buyRule": "features-as-tokens TransformerEncoder d16 nhead2 -> mean-pool (task83 batch7; bounded CPU profile: rows<= 40000 seeded, epochs=10, batch=128 (task138 row-cap precedent); original architecture recovered verbatim from the research implementation); BUY when forecast return over the horizon > +1%; score = forecast forward return; SELL->HOLD (long-only)",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:14:00Z"
+    },
+    "PatchTST": {
+      "status": "live",
+      "script": "scripts/task145_deep_learning.py",
+      "predictionsWritten": 1443,
+      "buyRule": "patch-4 -> d16 nhead2 TransformerEncoder -> GAP (task83 batch4; bounded CPU profile: rows<= 40000 seeded, epochs=10, batch=128 (task138 row-cap precedent); original architecture recovered verbatim from the research implementation); BUY when forecast return over the horizon > +1%; score = forecast forward return; SELL->HOLD (long-only)",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:14:39Z"
+    },
+    "Transformer-LSTM": {
+      "status": "live",
+      "script": "scripts/task145_deep_learning.py",
+      "predictionsWritten": 1443,
+      "buyRule": "features-as-19-step-time-axis TransformerEncoder(d8,nhead2,ff16) -> LSTM(8) -> Linear (architecture recovered from the trained task84 checkpoint via the task94/95 loader; bounded CPU profile: rows<= 40000 seeded, epochs=10, batch=128 (task138 row-cap precedent); original architecture recovered verbatim from the research implementation); BUY when forecast return over the horizon > +1%; score = forecast forward return; SELL->HOLD (long-only)",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:15:59Z"
+    },
+    "TabNet": {
+      "status": "live",
+      "script": "scripts/task145_deep_learning.py",
+      "predictionsWritten": 1443,
+      "buyRule": "TabNetRegressor(n_d=8, n_a=8, n_steps=3) pytorch-tabnet (task83 batch7; bounded: rows<= 40000 seeded, max_epochs=10, batch 128/virtual 64); BUY when forecast return over the horizon > +1%; score = forecast forward return; SELL->HOLD (long-only)",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:18:01Z"
+    },
+    "Reference LSTM \u2014 PSX Adaptation": {
+      "status": "live",
+      "script": "scripts/task145_deep_learning.py",
+      "predictionsWritten": 1443,
+      "buyRule": "reference stacked LSTM(96)->LSTM(32), RMSprop lr=0.01 MAE loss, SEQ=30, 3-horizon head (task99 jw_reference_lstm reference_cpu_compact; documented deviations: epochs 500-> 14, batch 4->32, rows<= 12000 seeded sequences); BUY when forecast return over the horizon > +1%; score = forecast forward return; SELL->HOLD (long-only)",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:18:52Z"
+    },
+    "Reference CNN-LSTM \u2014 PSX Adaptation": {
+      "status": "live",
+      "script": "scripts/task145_deep_learning.py",
+      "predictionsWritten": 1443,
+      "buyRule": "reference Conv(96,k8)->Conv(96,k6)->Pool(3)->LSTM(64), Adagrad lr=0.01 MAE loss, SEQ=30, 3-horizon head (task99 jw_reference_cnn_lstm reference_cpu_compact; documented deviations: epochs 500-> 14, batch 8->32, rows<= 12000 seeded sequences); BUY when forecast return over the horizon > +1%; score = forecast forward return; SELL->HOLD (long-only)",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:19:47Z"
+    },
+    "PSX Cost-Aware Trade Classifier": {
+      "status": "live",
+      "script": "scripts/task145_task101_models.py",
+      "predictionsWritten": 1443,
+      "buyRule": "PSX Cost-Aware Trade Classifier (task101 phase_cost_aware frozen rule): BUY when isotonic-calibrated P(realized net trade > 0 after full psx_user_schedule_v2 costs) >= 0.4282 (q70, frozen pre-final-test, strategy max_tp_step_trailing); NO TRADE below threshold -> HOLD; score = calibrated prob - 0.5; RandomForest(seed 42) on the frozen 11521-trade cohort, 22-feature schema, chronological 50/15/35 + 21-session purge; task101 caveat: final-test expectancy was net-negative (-0.53%/trade) \u2014 shadow-grade signal",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:21:38Z"
+    },
+    "PSX Net-Expectancy Meta Model": {
+      "status": "live",
+      "script": "scripts/task145_task101_models.py",
+      "predictionsWritten": 1443,
+      "buyRule": "PSX Net-Expectancy Meta Model (task101 phase_cost_aware Target C/D): BUY when LightGBM forecast of realized net return % after full psx_user_schedule_v2 costs (fixed_first_hit) > +1%; score = forecast net return (decimal); Target D excursion regressors (HistGradientBoosting MFE/MAE) trained on the same frozen 11521-trade cohort, 22-feature schema, chronological 50/15/35 + 21-session purge",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:21:40Z"
+    },
+    "Majority Vote": {
+      "status": "live",
+      "script": "scripts/task145_ensembles.py",
+      "predictionsWritten": 1443,
+      "buyRule": "ensemble (src/lib/latent/ensemble.ts majorityVoteEnsemble): BUY when member BUY votes strictly outnumber both SELL and HOLD votes; score = vote margin (BUY - max(SELL, HOLD)) / members; SELL plurality -> HOLD (long-only), negative score; members = all prospective modelIds at the cutoff (excluding ensembles + GLM-4.6), tier weights mapped from ALL_MODELS (suffix CL-2/PI/CG/GM/X/GIAN-EXT/GIAN/M -> their tiers, core 5 -> TIER_3, Ridge -> TIER_CL, PatchTST/N-BEATS/TimesNet/Informer -> TIER_1, fallback 0.25); horizons 5/10/21",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:21:54Z"
+    },
+    "Probability-Weighted": {
+      "status": "live",
+      "script": "scripts/task145_ensembles.py",
+      "predictionsWritten": 1443,
+      "buyRule": "ensemble (src/lib/latent/ensemble.ts probabilityWeightedEnsemble): BUY when the mean member predictedReturn > +1%; SELL->HOLD (long-only) when < -1%; score = mean member predictedReturn; members = all prospective modelIds at the cutoff (excluding ensembles + GLM-4.6), tier weights mapped from ALL_MODELS (suffix CL-2/PI/CG/GM/X/GIAN-EXT/GIAN/M -> their tiers, core 5 -> TIER_3, Ridge -> TIER_CL, PatchTST/N-BEATS/TimesNet/Informer -> TIER_1, fallback 0.25); horizons 5/10/21",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:21:54Z"
+    },
+    "Tier-Weighted": {
+      "status": "live",
+      "script": "scripts/task145_ensembles.py",
+      "predictionsWritten": 1443,
+      "buyRule": "ensemble (src/lib/latent/ensemble.ts tierWeightedEnsemble): BUY when the TIER_WEIGHTS -weighted mean member predictedReturn (fallback weight 0.25) > +1%; SELL->HOLD (long-only) when < -1%; score = weighted mean; members = all prospective modelIds at the cutoff (excluding ensembles + GLM-4.6), tier weights mapped from ALL_MODELS (suffix CL-2/PI/CG/GM/X/GIAN-EXT/GIAN/M -> their tiers, core 5 -> TIER_3, Ridge -> TIER_CL, PatchTST/N-BEATS/TimesNet/Informer -> TIER_1, fallback 0.25); horizons 5/10/21",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:21:54Z"
+    },
+    "Final Consensus": {
+      "status": "live",
+      "script": "scripts/task145_ensembles.py",
+      "predictionsWritten": 1443,
+      "buyRule": "ensemble (src/lib/latent/ensemble.ts computeFinalConsensus): BUY when >= 2 of {Majority Vote, Probability-Weighted, Tier-Weighted} are BUY; score = mean of the three ensembles' scores; SELL-majority -> HOLD (long-only), negative score; members = all prospective modelIds at the cutoff (excluding ensembles + GLM-4.6), tier weights mapped from ALL_MODELS (suffix CL-2/PI/CG/GM/X/GIAN-EXT/GIAN/M -> their tiers, core 5 -> TIER_3, Ridge -> TIER_CL, PatchTST/N-BEATS/TimesNet/Informer -> TIER_1, fallback 0.25); horizons 5/10/21",
+      "blockedReason": null,
+      "updatedAt": "2026-12-03T14:21:54Z"
+    }
+  },
+  "summary": {
+    "live": 38,
+    "blocked": 6,
+    "total": 44
+  },
+  "cutoff": "2026-12-03",
+  "universe": {
+    "manifest": "data/backtest_reports/runs/liquid_all_20261202/manifest.json",
+    "symbols": 481,
+    "rowsPerModelFull": 1443
+  },
+  "memberBasisNote": "At cutoff 2026-12-03 the four ensemble models were materialized over the member models present in the store at that cutoff (~34-35 members per symbol: the core 5 + all 38 task145 live models; the Task138 Tier-1 18 rows at 2026-12-03 had not been produced by the production chunks yet, and the strategy store rows (MLxGC-Filter, GoldenCross-7/30) date from 2026-12-02). At later cutoffs the nightly re-run materializes the ensembles over every member that has rows for that cutoff, so the basis grows automatically. To recompute a cutoff's ensembles after late-arriving members: DELETE FROM PredictionHistory WHERE modelId IN ('Majority Vote','Probability-Weighted','Tier-Weighted','Final Consensus') AND dataCutoff='<cutoff>'; then re-run scripts/task145_ensembles.py (all other generators are skip-if-complete safe).",
+  "nightlyCycle": {
+    "ordering": "AFTER the EOD ingest + core-5 chunks + task138 tier-1 chunks, BEFORE the paper-trading lifecycle (ensembles must see every member's rows for the fresh cutoff)",
+    "commands": [
+      "python3 scripts/task145_rule_engines.py",
+      "python3 scripts/task145_macro_engine.py   # self-reports blocked until MacroSeries is populated; exit 4 is normal",
+      "python3 scripts/task145_statistical.py",
+      "python3 scripts/task145_deep_learning.py",
+      "python3 scripts/task145_task101_models.py",
+      "python3 scripts/task145_ensembles.py   # must run LAST \u2014 materializes from member predictions at the same cutoff"
+    ],
+    "ramGuard": "every generator exits rc=3 below 1200MB available (same guard as run_prediction_chunks.sh) and is idempotent \u2014 safe to re-run",
+    "chunking": "all generators honour PREDICTION_MANIFEST (chunk manifests liquid_all_20261202_chunk1..5), same as generate_live_predictions.py / task138"
+  },
+  "environment": {
+    "torch": "2.15.0+cpu (2 threads) \u2014 DL group attempted with documented bounded profile",
+    "packages": "statsmodels 0.14.x, prophet 1.5.0, arch 9.0.0, pytorch-tabnet 4.1.0 all install cleanly",
+    "huggingface": "HTTP 429 on every request from this sandbox egress (verified 2026-12-03) \u2014 foundation weights cannot download",
+    "sbp": "easydata.sbp.org.pk Cloudflare 403 from this sandbox (task139 verified the key works from a Pakistani network)"
+  }
+}
