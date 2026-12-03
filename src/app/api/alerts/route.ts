@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { getActorId } from "@/lib/latent/actor";
+import { resolveEffectivePermissions } from "@/lib/latent/access-control";
 
 export const dynamic = "force-dynamic";
 
@@ -67,6 +68,20 @@ export async function POST(req: NextRequest) {
   const body = (await req.json().catch(() => null)) as Record<string, unknown> | null;
   if (!body || typeof body.kind !== "string") {
     return NextResponse.json({ error: "invalid_body" }, { status: 400 });
+  }
+
+  // Task 153 — creating alerts is a Pro feature (tab.alerts on the plan).
+  // Reading notifications/alerts stays open for every plan.
+  if ((body.kind === "price" || body.kind === "announcement") && actorId.startsWith("profile:")) {
+    const pid = actorId.slice("profile:".length);
+    const acc = await db.profileAccess.findUnique({ where: { profileId: pid } });
+    const perms = await resolveEffectivePermissions(pid, acc?.planKey ?? "BASIC");
+    if (!perms.has("tab.alerts")) {
+      return NextResponse.json(
+        { error: "plan_locked", message: "Alerts Pro plan ka feature hai. Apna plan upgrade karein." },
+        { status: 403 }
+      );
+    }
   }
 
   switch (body.kind) {

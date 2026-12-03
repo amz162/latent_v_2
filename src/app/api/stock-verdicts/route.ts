@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { promises as fs } from "fs";
 import path from "path";
 import { db } from "@/lib/db";
-import { guardUser } from "@/lib/latent/access-control";
+import { guardUser, getAuthContext } from "@/lib/latent/access-control";
 
 export const dynamic = "force-dynamic";
 
@@ -42,6 +42,31 @@ function sma(values: number[], n: number): number | null {
 export async function GET(req: Request) {
   const __g = await guardUser(req, "tab.dashboard");
   if (__g) return __g;
+
+  // Task 153 — Free plan: 3 verdict lookups per day (atomic counter, the
+  // same INSERT-OR-IGNORE + conditional-UPDATE pattern as
+  // consumeDailyAllowance). Pro / Pro+ are unlimited.
+  const __ctx = await getAuthContext(req as never).catch(() => null);
+  if (__ctx && __ctx.kind === "user") {
+    const __acc = await db.profileAccess.findUnique({ where: { profileId: __ctx.profileId } });
+    if ((__acc?.planKey ?? "BASIC") === "BASIC") {
+      const __day = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Karachi" });
+      await db.$executeRawUnsafe(
+        `INSERT OR IGNORE INTO "UserUsage" ("id","profileId","day","kind","count") VALUES (?,?,?,'verdict_view',0)`,
+        crypto.randomUUID(), __ctx.profileId, __day
+      );
+      const __updated = await db.$executeRawUnsafe(
+        `UPDATE "UserUsage" SET "count"="count"+1 WHERE "profileId"=? AND "day"=? AND "kind"='verdict_view' AND "count" < 3`,
+        __ctx.profileId, __day
+      );
+      if (__updated === 0) {
+        return NextResponse.json(
+          { error: "plan_limit", upgrade: true, message: "Free plan mein roz sirf 3 stocks ke verdicts milte hain. Pro plan mein baghair limit." },
+          { status: 403 }
+        );
+      }
+    }
+  }
   const url = new URL(req.url);
   const symbol = (url.searchParams.get("symbol") || "").toUpperCase().trim();
   const horizon = [5, 10, 21].includes(Number(url.searchParams.get("horizon")))

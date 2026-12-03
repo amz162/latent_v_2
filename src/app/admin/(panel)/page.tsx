@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useAdminGet, StatCard, Badge } from "@/components/latent/admin/AdminShell";
 
 interface Overview {
@@ -32,6 +33,8 @@ export default function AdminOverviewPage() {
     <div>
       <h1 className="text-xl font-semibold mb-1">Overview</h1>
       <p className="text-xs text-[#64748B] mb-6">{data.sources.note}</p>
+
+      <PlanSwitchCard />
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
         <StatCard label="Registered users" value={data.users.total} />
@@ -99,6 +102,60 @@ export default function AdminOverviewPage() {
           </tbody>
         </table>
       </div>
+    </div>
+  );
+}
+
+/**
+ * Task 153 — subscription tier switch for the open-access (kiosk)
+ * identity. Flips the plan the whole public platform runs on, so the
+ * operator can check each tier's feature locks. POST /api/plan-switch
+ * targets the kiosk profile for admin callers and audits the change.
+ */
+function PlanSwitchCard() {
+  const [busy, setBusy] = useState<string | null>(null);
+  const [msg, setMsg] = useState<string | null>(null);
+  const options = [
+    { key: "BASIC", label: "Free" },
+    { key: "STANDARD", label: "Pro" },
+    { key: "PREMIUM", label: "Pro+" },
+  ];
+  const flip = async (planKey: string) => {
+    setBusy(planKey);
+    setMsg(null);
+    try {
+      const r = await fetch("/api/plan-switch", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ planKey }),
+      });
+      if (!r.ok) throw new Error(String(r.status));
+      setMsg(`Kiosk plan set to ${planKey}. The public platform now runs on this tier — reload the app to see its locks.`);
+    } catch {
+      setMsg("Switch failed — see server logs.");
+    } finally {
+      setBusy(null);
+    }
+  };
+  return (
+    <div className="rounded-xl border border-white/10 bg-[#111726] p-4 mb-6">
+      <div className="text-sm font-semibold">Subscription switch (open-access identity)</div>
+      <p className="text-xs text-[#64748B] mt-0.5">
+        Sets the plan of the shared kiosk profile. Per-user plans are managed on the Users page.
+      </p>
+      <div className="mt-3 flex gap-2">
+        {options.map((o) => (
+          <button
+            key={o.key}
+            onClick={() => flip(o.key)}
+            disabled={busy !== null}
+            className="px-4 py-2 rounded-lg text-sm font-medium border border-white/15 hover:bg-white/5 disabled:opacity-50"
+          >
+            {busy === o.key ? "Setting…" : o.label}
+          </button>
+        ))}
+      </div>
+      {msg && <p className="mt-2 text-xs text-[#94A3B8]">{msg}</p>}
     </div>
   );
 }

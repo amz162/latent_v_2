@@ -106,6 +106,8 @@ export function PricingView() {
         )}
       </div>
 
+      <PlanSwitchCard currentKey={currentKey} />
+
       <div className="grid gap-4 md:grid-cols-3">
         {PLANS.map((p) => {
           const isCurrent = currentKey === p.key;
@@ -161,6 +163,63 @@ export function PricingView() {
         Note: Latent.pk research aur taleem ka platform hai — ye koi tip service nahi. Koi plan bhi munafay ki guarantee
         nahi deta; har model ka verified record platform par khula dikhaya jata hai taake aap saboot dekh kar faisla karein.
       </p>
+    </div>
+  );
+}
+
+/**
+ * Task 153 — operator switch: flip the (kiosk/open) identity between the
+ * three plans and reload, so the tier's feature locks can be checked
+ * immediately. Server-gated to open-access mode / admins.
+ */
+function PlanSwitchCard({ currentKey }: { currentKey: string | null }) {
+  const [busy, setBusy] = useState<string | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const options = [
+    { key: "BASIC", label: "Free" },
+    { key: "STANDARD", label: "Pro" },
+    { key: "PREMIUM", label: "Pro+" },
+  ];
+  const flip = async (planKey: string) => {
+    setBusy(planKey);
+    setErr(null);
+    try {
+      const r = await fetch("/api/plan-switch", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ planKey }),
+      });
+      if (!r.ok) throw new Error(String(r.status));
+      window.location.reload();
+    } catch {
+      setErr("Switch nahi ho saka — dobara koshish karein.");
+      setBusy(null);
+    }
+  };
+  return (
+    <div className="rounded-xl border border-white/10 bg-[#111726] p-4">
+      <div className="text-sm font-semibold text-[#F4F7FB]">Plan Switch — test karein</div>
+      <p className="text-xs text-[#94A3B8] mt-0.5">
+        Jo plan chunein ge, platform ke features usi hisaab se khulenge/band honge. Ye switch sirf
+        testing ke liye hai (open-access mode).
+      </p>
+      <div className="mt-3 flex gap-2 flex-wrap">
+        {options.map((o) => (
+          <button
+            key={o.key}
+            onClick={() => flip(o.key)}
+            disabled={busy !== null}
+            className={`px-4 py-2 rounded-lg text-sm font-medium ${
+              currentKey === o.key
+                ? "bg-[#00E676] text-[#0A0E1A]"
+                : "border border-white/15 text-[#C6D2E3] hover:bg-white/5"
+            } disabled:opacity-50`}
+          >
+            {busy === o.key ? "Ho raha hai…" : o.label}
+          </button>
+        ))}
+      </div>
+      {err && <p className="mt-2 text-xs text-red-300">{err}</p>}
     </div>
   );
 }
