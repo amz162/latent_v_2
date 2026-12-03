@@ -4,29 +4,52 @@ import { useEffect } from "react";
 import { useLatentStore } from "@/lib/latent/store";
 import { permissionForView } from "@/lib/latent/view-acl";
 import { AppFrame } from "./AppFrame";
-import { HomeV2 } from "./HomeV2";
-import { Onboarding } from "./Onboarding";
 import { Dashboard } from "./Dashboard";
-import { FundamentalNews } from "./FundamentalNews";
-import { TechnicalAnalysis } from "./TechnicalAnalysis";
-import { SignalSection } from "./SignalSection";
-import { PortfolioTab } from "./PortfolioTab";
-import { InvestmentStrategy } from "./InvestmentStrategy";
-import { Dividends } from "./Dividends";
-import { Tracker } from "./Tracker";
-import { SignalDetail } from "./SignalDetail";
-import { ExecuteFlow } from "./ExecuteFlow";
-import { AiModelSignals } from "./AiModelSignals";
-import { Calculators } from "./Calculators";
-import { PatternFinder } from "./PatternFinder";
-import { PricePatternFinder } from "./PricePatternFinder";
-import { PaperTradeMonitor } from "./PaperTradeMonitor";
-import { GoldenCrossView } from "./GoldenCrossView";
-import { AiStockAnalysisView } from "./AiStockAnalysisView";
-import { LlmSignalsView } from "./LlmSignalsView";
-import { ModelPerformanceReportView } from "./ModelPerformanceReportView";
-import { ModelMView } from "./ModelMView"; // Task 129
-import { VolatilityAnalyticsView } from "./VolatilityAnalyticsView";
+import dynamic from "next/dynamic";
+
+// Task 145 — every non-default view is lazy-loaded. Before this, AppShell
+// statically imported all 22 views, so the landing/dashboard bundle
+// carried the ENTIRE app (Calculators, AiModelSignals, chart stacks, …)
+// and first load on a phone paid for tabs the user may never open. Now
+// each view's JS downloads only when that view is first opened.
+function ViewLoading() {
+  return (
+    <div className="min-h-[50vh] flex items-center justify-center text-sm text-[#94A3B8]">
+      Loading…
+    </div>
+  );
+}
+const lazyView = <T extends Record<string, React.ComponentType<any>>>(
+  loader: () => Promise<T>,
+  name: keyof T
+) =>
+  dynamic(() => loader().then((m) => m[name] as React.ComponentType<any>), {
+    ssr: false,
+    loading: ViewLoading,
+  });
+
+const HomeV2 = lazyView(() => import("./HomeV2"), "HomeV2");
+const Onboarding = lazyView(() => import("./Onboarding"), "Onboarding");
+const FundamentalNews = lazyView(() => import("./FundamentalNews"), "FundamentalNews");
+const TechnicalAnalysis = lazyView(() => import("./TechnicalAnalysis"), "TechnicalAnalysis");
+const SignalSection = lazyView(() => import("./SignalSection"), "SignalSection");
+const PortfolioTab = lazyView(() => import("./PortfolioTab"), "PortfolioTab");
+const InvestmentStrategy = lazyView(() => import("./InvestmentStrategy"), "InvestmentStrategy");
+const Dividends = lazyView(() => import("./Dividends"), "Dividends");
+const Tracker = lazyView(() => import("./Tracker"), "Tracker");
+const SignalDetail = lazyView(() => import("./SignalDetail"), "SignalDetail");
+const ExecuteFlow = lazyView(() => import("./ExecuteFlow"), "ExecuteFlow");
+const AiModelSignals = lazyView(() => import("./AiModelSignals"), "AiModelSignals");
+const Calculators = lazyView(() => import("./Calculators"), "Calculators");
+const PatternFinder = lazyView(() => import("./PatternFinder"), "PatternFinder");
+const PricePatternFinder = lazyView(() => import("./PricePatternFinder"), "PricePatternFinder");
+const PaperTradeMonitor = lazyView(() => import("./PaperTradeMonitor"), "PaperTradeMonitor");
+const GoldenCrossView = lazyView(() => import("./GoldenCrossView"), "GoldenCrossView");
+const AiStockAnalysisView = lazyView(() => import("./AiStockAnalysisView"), "AiStockAnalysisView");
+const LlmSignalsView = lazyView(() => import("./LlmSignalsView"), "LlmSignalsView");
+const ModelPerformanceReportView = lazyView(() => import("./ModelPerformanceReportView"), "ModelPerformanceReportView");
+const ModelMView = lazyView(() => import("./ModelMView"), "ModelMView"); // Task 129
+const VolatilityAnalyticsView = lazyView(() => import("./VolatilityAnalyticsView"), "VolatilityAnalyticsView");
 import { useI18n } from "@/lib/latent/i18n";
 
 // Task 121: the view switch is presentation-only. On mount (and every 5
