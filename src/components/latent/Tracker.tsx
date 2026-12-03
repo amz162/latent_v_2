@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
 import { useLatentStore } from "@/lib/latent/store";
+import { useI18n } from "@/lib/latent/i18n";
 import { normalizeSector } from "@/lib/latent/sector";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import {
@@ -225,6 +226,7 @@ function useTrackerPortfolioQuotes(symbols: string[]): {
 }
 
 export function Tracker() {
+  const t = useI18n((s) => s.t);
   const [aiSignals, setAiSignals] = useState<AiSignalResponse[]>([]);
   const [loading, setLoading] = useState(true);
   // Issue 13: removed `timeframe` state — the per-symbol signals fetch now
@@ -831,9 +833,9 @@ export function Tracker() {
       <main className="px-4 md:px-6 py-6 max-w-6xl mx-auto">
         <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
           <div>
-            <h1 className="text-2xl font-bold text-[#F4F7FB]">Tracker</h1>
+            <h1 className="text-2xl font-bold text-[#F4F7FB]">{t("tab.tracker.title")}</h1>
             <p className="text-sm text-[#94A3B8] mt-1">
-              Real backtest stats across all PSX stocks in our database — signal tracker (model performance) + portfolio tracker (your P&amp;L).
+              {t("tab.tracker.sub")}
             </p>
           </div>
           <Button
@@ -1311,7 +1313,7 @@ export function Tracker() {
                           className="border-white/[0.12] text-[#94A3B8] hover:text-[#F4F7FB] h-8"
                         >
                           <RefreshCw className={`h-3 w-3 mr-1.5 ${historyLoading ? "animate-spin" : ""}`} />
-                          Refresh
+                          {t("common.refresh")}
                         </Button>
                       </div>
 
@@ -1377,7 +1379,7 @@ export function Tracker() {
                             <tr className="text-[10px] uppercase tracking-wider text-[#64748B] border-b border-white/[0.06]">
                               <th className="text-left py-2 px-3 font-semibold">Symbol</th>
                               <th className="text-left py-2 px-3 font-semibold">Side</th>
-                              <th className="text-right py-2 px-3 font-semibold">Entry</th>
+                              <th className="text-right py-2 px-3 font-semibold">{t("common.entry")}</th>
                               <th className="text-right py-2 px-3 font-semibold">Live</th>
                               <th className="text-right py-2 px-3 font-semibold">SL</th>
                               <th className="text-right py-2 px-3 font-semibold">TP1</th>
@@ -1487,7 +1489,7 @@ export function Tracker() {
                     <RefreshCw
                       className={`h-3 w-3 mr-1.5 ${portfolioPricesLoading ? "animate-spin" : ""}`}
                     />
-                    Refresh
+                    {t("common.refresh")}
                   </Button>
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">

@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useLatentStore } from "@/lib/latent/store";
+import { useI18n } from "@/lib/latent/i18n";
 import { Signal, Broker } from "@/lib/latent/types";
 import {
   ArrowLeft,
@@ -21,6 +22,7 @@ import {
 import { toast } from "sonner";
 
 export function ExecuteFlow() {
+  const t = useI18n((s) => s.t);
   const setView = useLatentStore((s) => s.setView);
   const selectedSignalId = useLatentStore((s) => s.selectedSignalId);
   const userId = useLatentStore((s) => s.userId);
@@ -134,7 +136,7 @@ export function ExecuteFlow() {
           Back to signals
         </Button>
 
-        <h1 className="text-2xl font-bold text-[#F4F7FB] mb-1">Execute trade</h1>
+        <h1 className="text-2xl font-bold text-[#F4F7FB] mb-1">{t("tab.execute.title")}</h1>
         <p className="text-sm text-[#94A3B8] mb-6">
           {signal.status === "TRIGGERED"
             ? "Entry window closed — view only."
@@ -162,13 +164,13 @@ export function ExecuteFlow() {
                 <div className="text-lg font-mono font-bold text-[#F4F7FB]">{signal.entryPrice}</div>
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-3 text-center">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-center">
               <div className="rounded-lg bg-[#0A0E1A] border border-white/[0.06] p-2">
-                <div className="text-[9px] uppercase text-[#64748B]">Target</div>
+                <div className="text-[9px] uppercase text-[#64748B]">{t("common.target")}</div>
                 <div className="text-sm font-mono font-bold text-[#00E676]">{signal.targetPrice}</div>
               </div>
               <div className="rounded-lg bg-[#0A0E1A] border border-white/[0.06] p-2">
-                <div className="text-[9px] uppercase text-[#64748B]">Stop-loss</div>
+                <div className="text-[9px] uppercase text-[#64748B]">{t("common.stop_loss")}</div>
                 <div className="text-sm font-mono font-bold text-[#FF5C5C]">{signal.stopLoss}</div>
               </div>
               <div className="rounded-lg bg-[#0A0E1A] border border-white/[0.06] p-2">
@@ -344,7 +346,7 @@ export function ExecuteFlow() {
                     <span className="text-[#F4F7FB]">{shares.toLocaleString()}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#94A3B8]">Price</span>
+                    <span className="text-[#94A3B8]">{t("common.price")}</span>
                     <span className="text-[#F4F7FB]">{signal.entryPrice}</span>
                   </div>
                   <div className="flex justify-between">

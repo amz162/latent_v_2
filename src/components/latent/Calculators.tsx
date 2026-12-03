@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useI18n } from "@/lib/latent/i18n";
 import {
   Tabs,
   TabsContent,
@@ -403,7 +404,7 @@ function DividendCalculator() {
 
           <div className="space-y-1.5">
             <Label className="text-xs text-[#94A3B8]">Tax category</Label>
-            <div className="grid grid-cols-3 gap-1.5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
               {(Object.keys(DIV_TAX_RATES) as DivTaxCat[]).map((k) => {
                 const isActive = cat === k;
                 return (
@@ -465,7 +466,7 @@ function DividendCalculator() {
                 <Stat label="Net dividend" value={fmtMoney(r.net)} tone="pos" />
               </div>
 
-              <div className="grid grid-cols-3 gap-2 pt-1">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1">
                 <MiniStat label="Per share (gross)" value={`Rs ${fmtNum(parseFloat(dps) || 0)}`} />
                 <MiniStat label="Per share (net)" value={`Rs ${fmtNum((parseFloat(dps) || 0) * (1 - r.rate / 100))}`} />
                 <MiniStat label="Eff. tax" value={`${r.rate}%`} />
@@ -766,7 +767,7 @@ function SipCalculator() {
                   <div className="text-[10px] text-[#64748B] mt-1">End of year {years}</div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   <MiniStat label="Monthly" value={`Rs ${fmtNum(parseFloat(monthly) || 0, 0)}`} />
                   <MiniStat label="Return rate" value={`${annual || 0}%`} />
                   <MiniStat label="Step-up" value={`${stepUp || 0}%`} />
@@ -1623,7 +1624,7 @@ function FairValueCalculator() {
 
           {/* Target multiples */}
           <div className="text-[10px] uppercase tracking-wider text-[#64748B] pt-1">Target multiples (sector defaults pre-filled)</div>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             <div className="space-y-1.5">
               <Label className="text-xs text-[#94A3B8] flex items-center gap-1">
                 <Percent className="h-3 w-3" /> Target P/E
@@ -2056,7 +2057,7 @@ function PositionSizeCalculator() {
           </div>
 
           {/* % moves */}
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             <MiniStat label="At target" value={`+${r.pctAtTarget.toFixed(2)}%`} tone="pos" />
             <MiniStat label="At SL" value={`−${r.pctAtSl.toFixed(2)}%`} tone="neg" />
             <MiniStat label="Capital deployed" value={`${r.capitalDeployedPct.toFixed(1)}%`} />
@@ -2115,16 +2116,17 @@ function MiniStat({
  * ============================================================ */
 
 export function Calculators() {
+  const t = useI18n((s) => s.t);
   return (
     <div className="min-h-screen bg-[#0A0E1A] text-[#F4F7FB]">
       <main className="px-4 md:px-6 py-6 max-w-5xl mx-auto">
         <div className="mb-5">
           <h1 className="text-2xl font-bold text-[#F4F7FB] flex items-center gap-2">
             <Calculator className="h-5 w-5 text-[#00E676]" />
-            Tax & Trading Calculators
+            {t("tab.calculators.title")}
           </h1>
           <p className="text-sm text-[#94A3B8] mt-1">
-            Pakistan-specific calculators for PSX investors — CGT, dividend tax, SIP compounding, and position sizing.
+            {t("tab.calculators.sub")}
           </p>
         </div>
 

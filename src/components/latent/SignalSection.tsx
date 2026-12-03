@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { StockSearch } from "./StockSearch";
 import { useLatentStore } from "@/lib/latent/store";
+import { useI18n } from "@/lib/latent/i18n";
 import { Slider } from "@/components/ui/slider";
 import {
   Zap,
@@ -90,6 +91,7 @@ function buildReason(
 }
 
 export function SignalSection() {
+  const t = useI18n((s) => s.t);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<"ALL" | Direction>("ALL");
   // Issue 3: confidence-score filter — lets users filter out low-confidence signals.
@@ -260,10 +262,9 @@ export function SignalSection() {
       <main className="px-4 md:px-6 py-6 max-w-7xl mx-auto">
         <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
           <div>
-            <h1 className="text-2xl font-bold text-[#F4F7FB]">Signal Section</h1>
+            <h1 className="text-2xl font-bold text-[#F4F7FB]">{t("tab.signals.title")}</h1>
             <p className="text-sm text-[#94A3B8] mt-1">
-              Actionable BUY/SELL signals only — filtered to setups with R:R ≥ 1:2 (reward ≥ 2× risk, TP3 target).
-              Sourced from the <span className="text-[#F4F7FB]">Final Consensus</span> (10 ensembles across 51 trained models, including the CL-2, PI, GM 4-Pillar, CG swing-trader, and X 10-strategy meta-labeling tiers) for all 361 PSX-listed stocks.
+              {t("tab.signals.sub")}
             </p>
           </div>
           <Button
@@ -443,7 +444,7 @@ export function SignalSection() {
                   </div>
 
                   {/* Trade params — Entry, SL, TP1, TP2, TP3 */}
-                  <div className="grid grid-cols-5 gap-1.5 mb-2 text-center">
+                  <div className="grid grid-cols-3 sm:grid-cols-5 gap-1.5 mb-2 text-center">
                     <div>
                       <div className="text-[8px] uppercase text-[#64748B]">Live</div>
                       <div className="text-xs font-mono font-semibold text-[#F4F7FB]">
@@ -495,7 +496,7 @@ export function SignalSection() {
                   </p>
 
                   {/* Three calls */}
-                  <div className="grid grid-cols-3 gap-1.5 mb-3 pt-3 border-t border-white/[0.06]">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 mb-3 pt-3 border-t border-white/[0.06]">
                     <div className="text-center">
                       <div className="text-[9px] uppercase text-[#64748B]">Fundamental</div>
                       <div className={`text-xs font-bold ${callColor(s.fundamentalCall)}`}>{s.fundamentalCall}</div>

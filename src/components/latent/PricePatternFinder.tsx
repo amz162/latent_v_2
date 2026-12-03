@@ -19,6 +19,7 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { StockSearch } from "./StockSearch";
 import { StockDeepDive } from "./PatternFinder";
+import { useI18n } from "@/lib/latent/i18n";
 import type {
   PricePatternAnalysis,
   PricePattern,
@@ -119,6 +120,7 @@ interface ResultApiResult {
 }
 
 export function PricePatternFinder() {
+  const t = useI18n((s) => s.t);
   const [symbol, setSymbol] = useState<string>("");
   const [tab, setTab] = useState<PatternTab>("price");
   const [priceData, setPriceData] = useState<ApiResult | null>(null);
@@ -246,12 +248,10 @@ export function PricePatternFinder() {
         {/* Header */}
         <div className="mb-5">
           <h1 className="text-2xl font-bold text-[#F4F7FB] flex items-center gap-2">
-            <Search className="h-6 w-6 text-[#00E676]" /> Pattern Finder
+            <Search className="h-6 w-6 text-[#00E676]" /> {t("tab.pattern_finder.title")}
           </h1>
           <p className="text-sm text-[#94A3B8] mt-1">
-            Search any PSX stock, then switch between its <span className="text-[#F4F7FB]">Price patterns</span> (daily
-            price history) and <span className="text-[#F4F7FB]">Result patterns</span> (quarterly results) — all
-            explained in plain English and permanently cached in the app database.
+            {t("tab.pattern_finder.sub")}
           </p>
         </div>
 
@@ -712,7 +712,7 @@ function PatternCard({ pattern: p, llmText }: { pattern: PricePattern; llmText?:
           <h3 className="text-sm font-semibold text-[#F4F7FB] leading-snug">{p.title}</h3>
           <p className="text-xs text-[#94A3B8] mt-1.5 leading-relaxed">{desc}</p>
         </div>
-        <div className="grid grid-cols-3 gap-2 text-center">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-center">
           <div className="rounded-md bg-[#0D1220] border border-white/[0.05] px-2 py-1.5">
             <p className="text-[9px] uppercase tracking-wider text-[#64748B]">Sample size</p>
             <p className="text-sm font-semibold text-[#F4F7FB]">{p.occurrences} <span className="text-[10px] font-normal text-[#64748B]">events</span></p>

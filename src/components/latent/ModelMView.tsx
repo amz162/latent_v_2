@@ -18,6 +18,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { StockSearch } from "./StockSearch";
+import { useI18n } from "@/lib/latent/i18n";
 
 type Quality = "VERIFIED" | "PARTIAL" | "STALE" | "UNAVAILABLE" | "FAILED";
 
@@ -138,6 +139,9 @@ function fmtDate(iso: string | null | undefined): string {
 }
 
 export function ModelMView() {
+  // NOTE: translate is bound as `tr` here — this component already uses
+  // `t` for the technical-analysis payload below.
+  const tr = useI18n((s) => s.t);
   const [symbol, setSymbol] = useState<string>("");
   const [quality, setQuality] = useState<QualityReport | null>(null);
   const [analysis, setAnalysis] = useState<AnalysisPayload | null>(null);
@@ -205,10 +209,9 @@ export function ModelMView() {
     <div className="flex-1 flex flex-col gap-4 p-4 md:p-6 max-w-5xl w-full mx-auto">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 className="text-xl font-bold text-foreground">Model M</h1>
+          <h1 className="text-xl font-bold text-foreground">{tr("tab.model_m.title")}</h1>
           <p className="text-xs text-muted-foreground mt-1">
-            GLM-4.6 evidence-based research decisions · long-only · RESEARCH ONLY — never an order ·
-            stale data blocks fresh analysis
+            {tr("tab.model_m.sub")}
           </p>
         </div>
         <Badge variant="outline" className="text-[10px]">task129</Badge>
@@ -256,7 +259,7 @@ export function ModelMView() {
           </div>
           {blockNotice && <p className="mt-2 text-xs text-amber-500">{blockNotice}</p>}
           {err && <p className="mt-2 text-xs text-rose-500">{err}</p>}
-          {loading && <p className="mt-2 text-xs text-muted-foreground">Loading…</p>}
+          {loading && <p className="mt-2 text-xs text-muted-foreground">{tr("common.loading")}</p>}
         </CardContent>
       </Card>
 
@@ -277,7 +280,7 @@ export function ModelMView() {
           <CardContent className="space-y-3">
             <div className="grid gap-2 grid-cols-2 md:grid-cols-4 text-xs">
               <div className="rounded border p-2"><div className="text-muted-foreground text-[10px]">Entry ref</div><div className="font-semibold">{fmt(d.entryPrice)}</div><div className="text-[10px] text-muted-foreground">{d.entryCondition ?? "unavailable"}</div></div>
-              <div className="rounded border p-2"><div className="text-muted-foreground text-[10px]">Stop loss</div><div className="font-semibold">{fmt(d.stopLoss)}</div><div className="text-[10px] text-muted-foreground">ATR(14) {fmt(d.atr14)} policy</div></div>
+              <div className="rounded border p-2"><div className="text-muted-foreground text-[10px]">{tr("common.stop_loss")}</div><div className="font-semibold">{fmt(d.stopLoss)}</div><div className="text-[10px] text-muted-foreground">ATR(14) {fmt(d.atr14)} policy</div></div>
               <div className="rounded border p-2"><div className="text-muted-foreground text-[10px]">TP1 / TP2 / TP3</div><div className="font-semibold">{fmt(d.tp1)} / {fmt(d.tp2)} / {fmt(d.tp3)}</div><div className="text-[10px] text-muted-foreground">entry + 1/2/3×ATR</div></div>
               <div className="rounded border p-2"><div className="text-muted-foreground text-[10px]">Risk/reward → TP1</div><div className="font-semibold">{d.riskRewardTp1 == null ? "unavailable" : `1 : ${fmt(d.riskRewardTp1)}`}</div><div className="text-[10px] text-muted-foreground">deterministic engine</div></div>
             </div>
@@ -497,7 +500,7 @@ export function ModelMView() {
           <CardContent>
             <div className="overflow-x-auto">
               <table className="w-full text-xs">
-                <thead><tr className="text-left text-muted-foreground"><th className="py-1 pr-2">Analysis</th><th className="py-1 pr-2">Decision</th><th className="py-1 pr-2">Data</th><th className="py-1 pr-2">Cutoff</th><th className="py-1 pr-2">Entry</th><th className="py-1 pr-2">SL</th><th className="py-1 pr-2">TP1</th><th className="py-1">Evidence</th></tr></thead>
+                <thead><tr className="text-left text-muted-foreground"><th className="py-1 pr-2">Analysis</th><th className="py-1 pr-2">Decision</th><th className="py-1 pr-2">Data</th><th className="py-1 pr-2">Cutoff</th><th className="py-1 pr-2">{tr("common.entry")}</th><th className="py-1 pr-2">SL</th><th className="py-1 pr-2">TP1</th><th className="py-1">Evidence</th></tr></thead>
                 <tbody>
                   {history.map((h) => (
                     <tr key={h.id} className="border-t">

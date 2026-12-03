@@ -11,6 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Task110Chart, type Marker } from "./Task110Chart";
 import { Task111SignalPanel } from "./Task111SignalPanel";
+import { useI18n } from "@/lib/latent/i18n";
 
 const UNIVERSE = ["ANL", "BOP", "CNERGY", "FCCL", "HASCOL", "HUBC", "HUMNL", "KEL", "LOTCHEM", "LUCK", "MEBL", "MLCF", "OGDC", "PAEL", "PIBTL", "PPL", "PRL", "PSO", "SYS", "TELE", "TRG", "UNITY", "WTL"];
 
@@ -39,6 +40,7 @@ interface GcResponse {
 }
 
 export function GoldenCrossView() {
+  const t = useI18n((s) => s.t);
   const [symbol, setSymbol] = useState("HUBC");
   const [capital, setCapital] = useState(100000);
   const [sizing, setSizing] = useState(20);
@@ -85,9 +87,9 @@ export function GoldenCrossView() {
       <Task111SignalPanel symbol={symbol} />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold">Golden Cross — 7/30 SMA</h1>
+          <h1 className="text-xl font-semibold">{t("tab.golden_cross.title")}</h1>
           <p className="text-xs text-muted-foreground">
-            7/30 SMA crossover research system over real PSX daily history · raw unadjusted prices · V2 hypothetical costs · signal fills at next-session open
+            {t("tab.golden_cross.sub")}
           </p>
         </div>
         <Badge variant="outline" className="border-amber-500/60 bg-amber-500/10 text-amber-700 dark:text-amber-400">
@@ -120,7 +122,7 @@ export function GoldenCrossView() {
             </select>
           </label>
           <button className="h-9 rounded-md border px-3 text-sm hover:bg-accent" onClick={() => void load()} disabled={loading}>
-            {loading ? "Loading…" : "Run"}
+            {loading ? t("common.loading") : "Run"}
           </button>
           {data && (
             <span className="text-xs text-muted-foreground">
@@ -211,7 +213,7 @@ export function GoldenCrossView() {
             </CardHeader>
             <CardContent className="max-h-96 overflow-auto">
               <Table
-                cols={["Date", "Signal", "Action", "Pos", "Cash", "Invested", "Realized", "Unreal", "Costs", "Equity", "DD"]}
+                cols={[t("common.date"), "Signal", "Action", "Pos", "Cash", "Invested", "Realized", "Unreal", "Costs", "Equity", "DD"]}
                 rows={data.dailyLedger.map((r) => [
                   String(r.date),
                   String(r.signal || "—"),
@@ -235,7 +237,7 @@ export function GoldenCrossView() {
             </CardHeader>
             <CardContent className="max-h-96 overflow-auto">
               <Table
-                cols={["Signal date", "Exec date", "Symbol", "Entry", "Exit", "Shares", "Gross", "Costs", "Net", "Ret %", "Sessions", "W/L"]}
+                cols={["Signal date", "Exec date", "Symbol", t("common.entry"), "Exit", "Shares", "Gross", "Costs", "Net", "Ret %", "Sessions", "W/L"]}
                 rows={data.tradeLedger.map((r) => [
                   String(r.signalDate),
                   String(r.executionDate),
@@ -261,7 +263,7 @@ export function GoldenCrossView() {
               </CardHeader>
               <CardContent>
                 <Table
-                  cols={["Symbol", "Shares", "Entry date", "Entry", "Last close", "Market value", "Unrealized"]}
+                  cols={["Symbol", "Shares", "Entry date", t("common.entry"), "Last close", "Market value", "Unrealized"]}
                   rows={data.portfolio.openPositions.map((o) => [
                     o.symbol,
                     String(o.shares),

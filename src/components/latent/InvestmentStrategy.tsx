@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { useLatentStore } from "@/lib/latent/store";
+import { useI18n } from "@/lib/latent/i18n";
 import { Target, ArrowRight, Coins, TrendingUp, Zap, Activity, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { CapitalProtectionNotice } from "./CapitalProtectionNotice";
@@ -59,6 +60,7 @@ const GOALS = [
 ];
 
 export function InvestmentStrategy() {
+  const t = useI18n((s) => s.t);
   const [selectedGoal, setSelectedGoal] = useState<string>("");
   const setView = useLatentStore((s) => s.setView);
   const setPlan = useLatentStore((s) => s.setPlan);
@@ -87,9 +89,9 @@ export function InvestmentStrategy() {
     <div className="min-h-screen bg-[#0A0E1A]">
       <main className="px-4 md:px-6 py-6 max-w-4xl mx-auto">
         <div className="mb-6">
-          <h1 className="text-2xl font-bold text-[#F4F7FB]">Investment Strategy</h1>
+          <h1 className="text-2xl font-bold text-[#F4F7FB]">{t("tab.strategy.title")}</h1>
           <p className="text-sm text-[#94A3B8] mt-1">
-            Pick your goal. We&apos;ll recommend the best PSX strategy — and either build you a portfolio or route you to live signals.
+            {t("tab.strategy.sub")}
           </p>
         </div>
 

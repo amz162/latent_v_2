@@ -10,6 +10,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { useI18n } from "@/lib/latent/i18n";
 
 interface SignalRow {
   signalId: string;
@@ -148,6 +149,7 @@ function decisionBadge(r: SignalRow) {
 const EMPTY_FILTERS = { q: "", symbol: "", decision: "", from: "", to: "", provider: "", promptVersion: "", cohort: "", freshness: "", validationStatus: "", evidenceCompleteness: "", includeMock: false };
 
 export function LlmSignalsView() {
+  const t = useI18n((s) => s.t);
   const [filters, setFilters] = useState({ ...EMPTY_FILTERS });
   const [page, setPage] = useState(1);
   const [data, setData] = useState<Paged | null>(null);
@@ -220,10 +222,9 @@ export function LlmSignalsView() {
         SHADOW / RESEARCH ONLY — NOT AN ORDER
       </div>
       <div>
-        <h1 className="text-xl font-semibold">LLM Signals — complete decision history</h1>
+        <h1 className="text-xl font-semibold">{t("tab.llm_signals.title")}</h1>
         <p className="text-xs text-muted-foreground">
-          Every persisted GLM-4.6 research decision: BUY, HOLD, NO_TRADE, llm_unavailable, rejected and stale-evidence
-          records. Times shown in Pakistan time (PKT). Records are append-only and immutable.
+          {t("tab.llm_signals.sub")}
           {data?.facets.lastUpdatedAt ? ` Last decision: ${pkt(data.facets.lastUpdatedAt)}.` : ""}
         </p>
       </div>
@@ -310,7 +311,7 @@ export function LlmSignalsView() {
       </Card>
 
       {/* states */}
-      {loading && <p className="text-sm text-muted-foreground">Loading signal history…</p>}
+      {loading && <p className="text-sm text-muted-foreground">{t("common.loading")}</p>}
       {err && <p className="text-sm text-rose-600">API failure: {err} — no decisions are hidden or fabricated while the API is unavailable.</p>}
       {!loading && !err && data && data.total === 0 && (
         <p className="text-sm text-muted-foreground">No signals match the current filters. Adjust the filters or reset them.</p>
@@ -334,7 +335,7 @@ export function LlmSignalsView() {
                 <thead>
                   <tr className="border-b text-muted-foreground">
                     <th className="py-1.5 pr-2">Symbol</th>
-                    <th className="pr-2">Company</th>
+                    <th className="pr-2">{t("common.company")}</th>
                     <th className="pr-2">Decision</th>
                     <th className="pr-2">Decided (PKT)</th>
                     <th className="pr-2">Evidence as-of</th>
@@ -384,7 +385,7 @@ export function LlmSignalsView() {
               <h2 className="text-lg font-semibold">Signal detail</h2>
               <button className="rounded border px-2 py-1 text-xs" onClick={() => setDetailId(null)}>Close</button>
             </div>
-            {detailLoading && <p className="text-sm text-muted-foreground">Loading…</p>}
+            {detailLoading && <p className="text-sm text-muted-foreground">{t("common.loading")}</p>}
             {detailErr && <p className="text-sm text-rose-600">{detailErr}</p>}
             {detail && (
               <div className="space-y-3 text-sm">
@@ -502,7 +503,7 @@ export function LlmSignalsView() {
                   <Card>
                     <CardHeader className="pb-1"><CardTitle className="text-sm">Deterministic trade-risk panel (hypothetical research levels)</CardTitle></CardHeader>
                     <CardContent className="text-xs">
-                      <div className="grid grid-cols-3 gap-2">
+                      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                         <div>Entry ref: <b>{rr.entryReference?.toFixed(2) ?? "—"}</b><div className="text-[10px] text-muted-foreground">{rr.executionAssumption}</div></div>
                         <div>Stop: <b>{rr.stopLoss?.toFixed(2) ?? "—"}</b></div>
                         <div>TP1/2/3: <b>{rr.targets?.tp1?.toFixed(2) ?? "—"} / {rr.targets?.tp2?.toFixed(2) ?? "—"} / {rr.targets?.tp3?.toFixed(2) ?? "—"}</b></div>

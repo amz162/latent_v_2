@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useLatentStore } from "@/lib/latent/store";
+import { useI18n } from "@/lib/latent/i18n";
 import { confidenceTooltip } from "@/lib/latent/confidence-semantics";
 import { Signal } from "@/lib/latent/types";
 import {
@@ -50,6 +51,7 @@ interface LlmExplanation {
 }
 
 export function SignalDetail() {
+  const t = useI18n((s) => s.t);
   const selectedSignalId = useLatentStore((s) => s.selectedSignalId);
   const selectedSymbol = useLatentStore((s) => s.selectedSymbol);
   const setView = useLatentStore((s) => s.setView);
@@ -166,7 +168,7 @@ export function SignalDetail() {
         <div className="max-w-4xl mx-auto p-6 text-center">
           <p className="text-sm text-[#94A3B8]">Signal not found.</p>
           <Button onClick={() => setView("signals_v2")} className="mt-4">
-            Back to signals
+            {t("common.back")}
           </Button>
         </div>
       </div>
@@ -200,7 +202,7 @@ export function SignalDetail() {
           className="text-[#94A3B8] hover:text-[#F4F7FB] mb-4 -ml-2"
         >
           <ArrowLeft className="h-4 w-4 mr-1" />
-          Back to signals
+          {t("common.back")}
         </Button>
 
         {/* Header */}
@@ -240,11 +242,11 @@ export function SignalDetail() {
                 <div className="text-lg font-mono font-bold text-[#F4F7FB]">{signal.entryPrice}</div>
               </div>
               <div className="rounded-lg bg-[#0A0E1A] border border-white/[0.06] p-3">
-                <div className="text-[10px] uppercase text-[#64748B] mb-0.5">Target</div>
+                <div className="text-[10px] uppercase text-[#64748B] mb-0.5">{t("common.target")}</div>
                 <div className="text-lg font-mono font-bold text-[#00E676]">{signal.targetPrice}</div>
               </div>
               <div className="rounded-lg bg-[#0A0E1A] border border-white/[0.06] p-3">
-                <div className="text-[10px] uppercase text-[#64748B] mb-0.5">Stop-loss</div>
+                <div className="text-[10px] uppercase text-[#64748B] mb-0.5">{t("common.stop_loss")}</div>
                 <div className="text-lg font-mono font-bold text-[#FF5C5C]">{signal.stopLoss}</div>
               </div>
               <div className="rounded-lg bg-[#0A0E1A] border border-white/[0.06] p-3">

@@ -8,6 +8,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { useLatentStore } from "@/lib/latent/store";
+import { useI18n } from "@/lib/latent/i18n";
 import {
   Newspaper,
   Building2,
@@ -61,6 +62,7 @@ interface InterpretResult {
 }
 
 export function FundamentalNews() {
+  const t = useI18n((s) => s.t);
   const [tab, setTab] = useState("general");
   const [news, setNews] = useState<NewsItem[]>([]);
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
@@ -158,9 +160,9 @@ export function FundamentalNews() {
         {/* Header */}
         <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
           <div>
-            <h1 className="text-2xl font-bold text-[#F4F7FB]">Fundamental News</h1>
+            <h1 className="text-2xl font-bold text-[#F4F7FB]">{t("tab.fundamental_news.title")}</h1>
             <p className="text-sm text-[#94A3B8] mt-1">
-              International + national news, company announcements & results — each interpreted in layman terms with stock-impact analysis.
+              {t("tab.fundamental_news.sub")}
             </p>
           </div>
           <Button
@@ -171,7 +173,7 @@ export function FundamentalNews() {
             className="border-white/[0.12] text-[#94A3B8]"
           >
             <RefreshCw className={`h-3 w-3 mr-1.5 ${loading ? "animate-spin" : ""}`} />
-            Refresh
+            {t("common.refresh")}
           </Button>
         </div>
 

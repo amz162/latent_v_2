@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/dialog";
 import { StockSearch } from "./StockSearch";
 import { useLatentStore, getBuyLots, mergeBuyLots, type PortfolioPosition, type BuyLot } from "@/lib/latent/store";
+import { useI18n } from "@/lib/latent/i18n";
 import { MOCK_STOCKS } from "@/lib/latent/mock-stocks";
 import {
   Plus,
@@ -199,6 +200,7 @@ function usePortfolioLiveQuotes(symbols: string[]): {
 }
 
 export function PortfolioTab() {
+  const t = useI18n((s) => s.t);
   const portfolio = useLatentStore((s) => s.portfolio);
   const addPosition = useLatentStore((s) => s.addPortfolioPosition);
   const removePosition = useLatentStore((s) => s.removePortfolioPosition);
@@ -539,9 +541,9 @@ export function PortfolioTab() {
       <main className="px-4 md:px-6 py-6 max-w-5xl mx-auto">
         <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
           <div>
-            <h1 className="text-2xl font-bold text-[#F4F7FB]">Portfolio & Watchlist</h1>
+            <h1 className="text-2xl font-bold text-[#F4F7FB]">{t("tab.portfolio.title")}</h1>
             <p className="text-sm text-[#94A3B8] mt-1">
-              Add stocks, drag-to-reorder, optional buy price triggers P&L tracking + suggestions.
+              {t("tab.portfolio.sub")}
             </p>
           </div>
           <Dialog open={addOpen} onOpenChange={setAddOpen}>
@@ -665,7 +667,7 @@ export function PortfolioTab() {
               {/* Holdings count (real positions only) */}
               <Card className="bg-[#131829] border-white/[0.08]">
                 <CardContent className="p-4">
-                  <div className="text-[10px] uppercase tracking-wider text-[#64748B]">Holdings</div>
+                  <div className="text-[10px] uppercase tracking-wider text-[#64748B]">{t("tab.portfolio.holdings")}</div>
                   {pricesLoading && !hasLivePrices ? (
                     <Skeleton className="h-7 w-12 bg-white/[0.04] mt-1" />
                   ) : (
@@ -746,7 +748,7 @@ export function PortfolioTab() {
             <section className="mb-6">
               <div className="flex items-center gap-2 mb-3">
                 <Wallet className="h-4 w-4 text-[#00E676]" />
-                <h2 className="text-sm font-semibold uppercase tracking-wider text-[#F4F7FB]">Holdings</h2>
+                <h2 className="text-sm font-semibold uppercase tracking-wider text-[#F4F7FB]">{t("tab.portfolio.holdings")}</h2>
                 <Badge variant="outline" className="text-[9px] py-0 h-4 border-white/[0.12] text-[#94A3B8]">
                   {holdings.length} open
                 </Badge>
@@ -851,7 +853,7 @@ export function PortfolioTab() {
                                 setView("signals_v2");
                                 toast.info(`Opening analysis for ${p.symbol}...`);
                               }}
-                              className="flex-1 text-left hover:opacity-80"
+                              className="flex-1 min-w-0 text-left hover:opacity-80"
                             >
                               <div className="flex items-center gap-2">
                                 <span className="font-bold text-[#F4F7FB]">{p.symbol}</span>
@@ -950,7 +952,7 @@ export function PortfolioTab() {
               <section className="mb-6">
                 <div className="flex items-center gap-2 mb-3">
                   <Eye className="h-4 w-4 text-[#FBBF24]" />
-                  <h2 className="text-sm font-semibold uppercase tracking-wider text-[#F4F7FB]">Watchlist</h2>
+                  <h2 className="text-sm font-semibold uppercase tracking-wider text-[#F4F7FB]">{t("tab.portfolio.watchlist")}</h2>
                   <Badge variant="outline" className="text-[9px] py-0 h-4 border-[#FBBF24]/40 text-[#FBBF24]">
                     {watchlist.length} watching
                   </Badge>
@@ -1004,7 +1006,7 @@ export function PortfolioTab() {
                                 setView("signals_v2");
                                 toast.info(`Opening analysis for ${p.symbol}...`);
                               }}
-                              className="flex-1 text-left hover:opacity-80"
+                              className="flex-1 min-w-0 text-left hover:opacity-80"
                             >
                               <div className="flex items-center gap-2">
                                 <span className="font-bold text-[#F4F7FB]">{p.symbol}</span>

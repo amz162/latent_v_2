@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { StockSearch } from "./StockSearch";
 import { useLatentStore } from "@/lib/latent/store";
+import { useI18n } from "@/lib/latent/i18n";
 import {
   Coins, Bell, BellRing, Loader2, CalendarClock,
   TrendingUp, History, ArrowDownWideNarrow, ArrowUpWideNarrow,
@@ -50,6 +51,7 @@ interface DividendHistoryItem {
 }
 
 export function Dividends() {
+  const t = useI18n((s) => s.t);
   const [filterSymbol, setFilterSymbol] = useState("");
   const [alerts, setAlerts] = useState<Set<string>>(new Set());
   const [dividends, setDividends] = useState<DividendRow[]>([]);
@@ -245,13 +247,10 @@ export function Dividends() {
         <div className="mb-6">
           <h1 className="text-2xl font-bold text-[#F4F7FB] flex items-center gap-2">
             <Coins className="h-6 w-6 text-[#00E676]" />
-            Dividends
+            {t("tab.dividends.title")}
           </h1>
           <p className="text-sm text-[#94A3B8] mt-1">
-            All dividend-paying PSX-listed companies ({dividends.length || "—"} stocks) —
-            sourced live from the psxdata screener (price × yield = amount per share),
-            enriched with the latest DPS announcement date via askanalyst.com.pk
-            for the top yielders. Cached 1 hour server-side.
+            {t("tab.dividends.sub")}
           </p>
         </div>
 
@@ -489,7 +488,7 @@ export function Dividends() {
             <p className="text-sm text-[#94A3B8]">
               {filterSymbol
                 ? `No dividend announcements found for ${filterSymbol}.`
-                : "No dividend announcements available."}
+                : t("common.no_data")}
             </p>
           </div>
         ) : (
@@ -633,7 +632,7 @@ export function Dividends() {
           <div className="rounded-md bg-[#0A0E1A] border border-[#00E676]/20 p-3 mt-4 flex items-center gap-2">
             <Loader2 className="h-3.5 w-3.5 text-[#00E676] animate-spin" />
             <span className="text-[11px] text-[#94A3B8]">
-              Fetching all dividend-paying stocks from psxdata screener + askanalyst...
+              {t("common.loading")}
             </span>
           </div>
         )}

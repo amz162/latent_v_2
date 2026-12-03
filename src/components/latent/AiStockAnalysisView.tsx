@@ -10,6 +10,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useI18n } from "@/lib/latent/i18n";
 
 interface SignalRow {
   symbol: string;
@@ -108,6 +109,7 @@ function ViewChip({ label, value }: { label: string; value: string }) {
 }
 
 export function AiStockAnalysisView() {
+  const t = useI18n((s) => s.t);
   const [symbol, setSymbol] = useState("HUBC");
   const [rows, setRows] = useState<SignalRow[]>([]);
   const [detail, setDetail] = useState<SignalDetail | null>(null);
@@ -152,11 +154,14 @@ export function AiStockAnalysisView() {
 
   return (
     <div className="space-y-4 p-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <h1 className="text-xl font-semibold">AI Fundamental + Technical Analysis</h1>
-        <Badge variant="outline" className="border-amber-500/60 bg-amber-500/10 text-amber-700 dark:text-amber-400">
-          RESEARCH ONLY — NOT AN APPROVED LIVE TRADING SIGNAL
-        </Badge>
+      <div>
+        <div className="flex flex-wrap items-center gap-2">
+          <h1 className="text-xl font-semibold">{t("tab.ai_analysis.title")}</h1>
+          <Badge variant="outline" className="border-amber-500/60 bg-amber-500/10 text-amber-700 dark:text-amber-400">
+            RESEARCH ONLY — NOT AN APPROVED LIVE TRADING SIGNAL
+          </Badge>
+        </div>
+        <p className="text-xs text-[#94A3B8] mt-1">{t("tab.ai_analysis.sub")}</p>
       </div>
 
       <div className="flex flex-wrap gap-1">
@@ -171,7 +176,7 @@ export function AiStockAnalysisView() {
         ))}
       </div>
 
-      {loading && <p className="text-sm text-muted-foreground">Loading LLM research signal…</p>}
+      {loading && <p className="text-sm text-muted-foreground">{t("common.loading")}</p>}
       {err && <p className="text-sm text-rose-600">{err}</p>}
 
       {detail && (
@@ -190,7 +195,7 @@ export function AiStockAnalysisView() {
                 <div className="text-xs text-muted-foreground">
                   provider {detail.provider}/{detail.model} · prompt {detail.promptVersion} · horizon {out?.analysis_horizon ?? "10d"} · status research_only
                 </div>
-                <div className="grid grid-cols-3 gap-2 pt-1">
+                <div className="grid grid-cols-2 gap-2 pt-1 sm:grid-cols-3">
                   <div className="rounded-md border p-2">
                     <div className="text-xs text-muted-foreground">LLM conviction (uncalibrated)</div>
                     <div className="text-lg font-semibold">{detail.llmConvictionScore ?? "—"}</div>
@@ -208,7 +213,7 @@ export function AiStockAnalysisView() {
                   </div>
                 </div>
                 {rr && (
-                  <div className="grid grid-cols-3 gap-2 pt-1 text-xs">
+                  <div className="grid grid-cols-2 gap-2 pt-1 text-xs sm:grid-cols-3">
                     <div className="rounded-md border p-2">
                       <div className="text-muted-foreground">Entry ref ({rr.executionAssumption === "delayed_observation_shadow" ? "delayed shadow" : "next open ref"})</div>
                       <div className="font-semibold">{rr.entryReference?.toFixed(2) ?? "—"}</div>

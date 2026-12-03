@@ -12,6 +12,7 @@ import { Task111SignalPanel } from "./Task111SignalPanel";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Task110Chart } from "./Task110Chart";
+import { useI18n } from "@/lib/latent/i18n";
 
 const UNIVERSE = ["ANL", "BOP", "CNERGY", "FCCL", "HASCOL", "HUBC", "HUMNL", "KEL", "LOTCHEM", "LUCK", "MEBL", "MLCF", "OGDC", "PAEL", "PIBTL", "PPL", "PRL", "PSO", "SYS", "TELE", "TRG", "UNITY", "WTL"];
 
@@ -65,6 +66,7 @@ const REGIME_LABEL: Record<string, string> = {
 };
 
 export function VolatilityAnalyticsView() {
+  const t = useI18n((s) => s.t);
   const [symbol, setSymbol] = useState("HUBC");
   const [varWindow, setVarWindow] = useState(10);
   const [bbwWindow, setBbwWindow] = useState(20);
@@ -100,9 +102,9 @@ export function VolatilityAnalyticsView() {
       <Task111SignalPanel symbol={symbol} />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold">Volatility &amp; Convexity Analytics</h1>
+          <h1 className="text-xl font-semibold">{t("tab.volatility.title")}</h1>
           <p className="text-xs text-muted-foreground">
-            Realized volatility (close-to-close · Parkinson · Garman-Klass), Bollinger Band Width with discrete derivatives, and volatility-regime research watches — real PSX daily OHLC only
+            {t("tab.volatility.sub")}
           </p>
         </div>
         <Badge variant="outline" className="border-sky-500/60 bg-sky-500/10 text-sky-700 dark:text-sky-400">
@@ -141,7 +143,7 @@ export function VolatilityAnalyticsView() {
             </select>
           </label>
           <button className="h-9 rounded-md border px-3 text-sm hover:bg-accent" onClick={() => void load()} disabled={loading}>
-            {loading ? "Loading…" : "Run"}
+            {loading ? t("common.loading") : "Run"}
           </button>
           {data && (
             <span className="text-xs text-muted-foreground">

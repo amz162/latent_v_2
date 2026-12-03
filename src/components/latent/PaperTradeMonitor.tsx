@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CapitalProtectionNotice } from "./CapitalProtectionNotice";
+import { useI18n } from "@/lib/latent/i18n";
 
 interface Position {
   tradeId: string;
@@ -161,6 +162,7 @@ function LevelLadder({ p }: { p: Position }) {
 }
 
 export function PaperTradeMonitor() {
+  const t = useI18n((s) => s.t);
   const [data, setData] = useState<Payload | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState<string>("all");
@@ -203,9 +205,9 @@ export function PaperTradeMonitor() {
     <div className="mx-auto w-full max-w-7xl space-y-4 p-4">
       <CapitalProtectionNotice />
       <div>
-        <h1 className="text-xl font-bold">Paper Trade Monitor</h1>
+        <h1 className="text-xl font-bold">{t("tab.paper_monitor.title")}</h1>
         <p className="text-sm text-muted-foreground">
-          Forward shadow campaign positions (frozen protocol) tracked against delayed market observations. Research only — no real orders.
+          {t("tab.paper_monitor.sub")}
         </p>
       </div>
 
@@ -277,7 +279,7 @@ export function PaperTradeMonitor() {
         <table className="w-full min-w-[1100px] text-xs">
           <thead className="bg-muted/60 text-left">
             <tr>
-              {["Stock", "Status", "Strategy", "Signal time", "Entry", "Qty (left)", "Latest", "Market time (est.)", "Received", "SL", "TP1", "TP2", "TP3", "Best TP", "Realized P&L", "Unrealized gross", "Est. net P&L", "Sessions left", ""].map((h) => (
+              {["Stock", "Status", "Strategy", "Signal time", t("common.entry"), "Qty (left)", "Latest", "Market time (est.)", "Received", "SL", "TP1", "TP2", "TP3", "Best TP", "Realized P&L", "Unrealized gross", "Est. net P&L", "Sessions left", ""].map((h) => (
                 <th key={h} className="px-2 py-2 font-medium">{h}</th>
               ))}
             </tr>

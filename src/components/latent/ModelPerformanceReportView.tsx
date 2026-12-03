@@ -11,6 +11,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { useI18n } from "@/lib/latent/i18n";
 
 interface SummaryRow {
   model: string;
@@ -197,6 +198,7 @@ function fmtVal(v: unknown): string {
 }
 
 export function ModelPerformanceReportView() {
+  const t = useI18n((s) => s.t);
   const [report, setReport] = useState<Report | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -226,7 +228,7 @@ export function ModelPerformanceReportView() {
     return rs;
   }, [report, filter, statusFilter]);
 
-  if (loading) return <div className="p-6 text-sm text-muted-foreground">Loading model performance report…</div>;
+  if (loading) return <div className="p-6 text-sm text-muted-foreground">{t("common.loading")}</div>;
   if (err)
     return (
       <div className="space-y-3 p-6">
@@ -247,10 +249,9 @@ export function ModelPerformanceReportView() {
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 className="text-xl font-semibold">Model &amp; Strategy Performance Report</h1>
+          <h1 className="text-xl font-semibold">{t("tab.model_report.title")}</h1>
           <p className="text-xs text-muted-foreground">
-            Every model and strategy in repository evidence (Tasks 79-111) · generated {report.generated_at} · head {report.git_head} ·
-            historical / validation / final-test / forward categories never merged.
+            {t("tab.model_report.sub")} · generated {report.generated_at} · head {report.git_head}
           </p>
         </div>
         <div className="flex gap-1">

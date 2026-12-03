@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { StockSearch } from "./StockSearch";
+import { useI18n } from "@/lib/latent/i18n";
 import {
   MOCK_COMPANY_RESULTS,
   detectPatterns,
@@ -54,6 +55,7 @@ function fyOf(period: string): string {
 }
 
 export function PatternFinder() {
+  const t = useI18n((s) => s.t);
   const [selectedSymbol, setSelectedSymbol] = useState<string | null>(null);
   const [results, setResults] = useState<QuarterlyResult[]>([]);
   const [company, setCompany] = useState<string>("");
@@ -101,9 +103,9 @@ export function PatternFinder() {
         {/* Header */}
         <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
           <div>
-            <h1 className="text-2xl font-bold text-[#F4F7FB]">Pattern Finder</h1>
+            <h1 className="text-2xl font-bold text-[#F4F7FB]">{t("tab.pattern_finder.title")}</h1>
             <p className="text-sm text-[#94A3B8] mt-1">
-              Discover earnings, dividend, and margin patterns in quarterly results — explained in plain English.
+              {t("tab.pattern_finder.sub")}
             </p>
           </div>
           {selectedSymbol && (
@@ -115,7 +117,7 @@ export function PatternFinder() {
               className="border-white/[0.12] text-[#94A3B8] hover:text-[#F4F7FB]"
             >
               <RefreshCw className={`h-3.5 w-3.5 mr-1.5 ${loading ? "animate-spin" : ""}`} />
-              Refresh
+              {t("common.refresh")}
             </Button>
           )}
         </div>

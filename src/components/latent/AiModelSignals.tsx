@@ -8,6 +8,7 @@ import{Skeleton}from"@/components/ui/skeleton";
 import{Dialog,DialogContent,DialogHeader,DialogTitle}from"@/components/ui/dialog";
 import{StockSearch}from"./StockSearch";
 import{useLatentStore}from"@/lib/latent/store";
+import{useI18n}from"@/lib/latent/i18n";
 import{Brain,Sparkles,Layers,Cpu,BarChart3,DollarSign,Play,Loader2,Eye,ChevronLeft,TrendingUp,TrendingDown}from"lucide-react";
 import{toast}from"sonner";
 import{LineChart,Line,XAxis,YAxis,CartesianGrid,Tooltip,ResponsiveContainer,Legend}from"recharts";
@@ -22,6 +23,7 @@ interface FC{signal:"BUY"|"SELL"|"HOLD";direction:"LONG"|"SHORT";confidence:numb
 interface API{symbol:string;stockName:string;currentPrice:number;tiers:{tier:string;label:string;models:MP[]}[];ensembles:ER[];finalConsensus:FC;trainedModelCount:number;totalModelCount:number;trainedAt:string;cached:boolean;latencyMs:number;backtesting:Record<string,any>;ensembleBacktesting:Record<string,any>;extendedCount?:number;extendedAt?:string|null;backtestSource?:string;}
 
 export function AiModelSignals(){
+ const t=useI18n(s=>s.t);
  const selectedSymbol=useLatentStore(s=>s.selectedSymbol);
  const[symbol,setSymbol]=useState(selectedSymbol||"ENGRO");
  const[data,setData]=useState<API|null>(null);
@@ -233,8 +235,9 @@ export function AiModelSignals(){
   </div>
  <main className="px-3 md:px-6 py-4 md:py-6 max-w-5xl mx-auto">
   <div className="mb-4 md:mb-6">
-   <h1 className="text-xl md:text-2xl font-bold text-[#F4F7FB] flex items-center gap-2"><Brain className="h-5 w-5 md:h-6 md:w-6 text-[#00E676]"/>AI Model Signals</h1>
-   <p className="text-xs md:text-sm text-[#94A3B8] mt-1">{data?`${data.trainedModelCount}/${data.totalModelCount} models trained·SL=support·TP1/2/3=5d/10d/21d predictions`:"Loading..."}</p>
+   <h1 className="text-xl md:text-2xl font-bold text-[#F4F7FB] flex items-center gap-2"><Brain className="h-5 w-5 md:h-6 md:w-6 text-[#00E676]"/>{t("tab.ai_model_signals.title")}</h1>
+   <p className="text-xs text-[#94A3B8] mt-1">{t("tab.ai_model_signals.sub")}</p>
+   <p className="text-xs md:text-sm text-[#94A3B8] mt-1">{data?`${data.trainedModelCount}/${data.totalModelCount} models trained·SL=support·TP1/2/3=5d/10d/21d predictions`:t("common.loading")}</p>
   </div>
 
   <CapitalProtectionNotice />
@@ -251,7 +254,7 @@ export function AiModelSignals(){
      <div className="text-xl md:text-2xl font-bold text-[#F4F7FB] font-mono">PKR {(livePrice!=null?livePrice:data.currentPrice).toFixed(2)}</div>
      {liveFailed&&livePrice==null&&<div className="text-[9px] text-[#64748B]">snapshot fallback</div>}
     </div>}
-    <Button size="sm" variant="outline" onClick={load} disabled={loading} className="border-white/[0.12] text-[#94A3B8]">{loading?"...":"Refresh"}</Button>
+    <Button size="sm" variant="outline" onClick={load} disabled={loading} className="border-white/[0.12] text-[#94A3B8]">{loading?"...":t("common.refresh")}</Button>
    </div>
   </CardContent></Card>
 
@@ -268,7 +271,7 @@ export function AiModelSignals(){
       <div><div className="text-[10px] uppercase text-[#64748B] mb-1">Predicted Range</div><div className="text-base md:text-lg font-mono text-[#F4F7FB]">PKR {data.finalConsensus.predictedPriceRange.min.toFixed(2)} — {data.finalConsensus.predictedPriceRange.max.toFixed(2)}</div></div>
      </div>
      <div className="grid grid-cols-3 md:grid-cols-5 gap-2 mt-3">
-      <TS label="Entry" v={data.finalConsensus.entry.toFixed(2)}/><TS label="SL(support)" v={data.finalConsensus.sl.toFixed(2)} tone="negative"/><TS label="TP1(5d)" v={data.finalConsensus.tp1.toFixed(2)} tone="positive"/><TS label="TP2(10d)" v={data.finalConsensus.tp2.toFixed(2)} tone="positive"/><TS label="TP3(21d)" v={data.finalConsensus.tp3.toFixed(2)} tone="positive"/>
+      <TS label={t("common.entry")} v={data.finalConsensus.entry.toFixed(2)}/><TS label="SL(support)" v={data.finalConsensus.sl.toFixed(2)} tone="negative"/><TS label="TP1(5d)" v={data.finalConsensus.tp1.toFixed(2)} tone="positive"/><TS label="TP2(10d)" v={data.finalConsensus.tp2.toFixed(2)} tone="positive"/><TS label="TP3(21d)" v={data.finalConsensus.tp3.toFixed(2)} tone="positive"/>
      </div>
     </CardContent>
    </Card>
@@ -516,7 +519,7 @@ export function AiModelSignals(){
                 <th className="text-right py-1.5 px-1.5">Closing date</th>
                 <th className="text-left py-1.5 px-1.5">Signal</th>
                 <th className="text-right py-1.5 px-1.5">CS</th>
-                <th className="text-right py-1.5 px-1.5">Entry</th>
+                <th className="text-right py-1.5 px-1.5">{t("common.entry")}</th>
                 <th className="text-right py-1.5 px-1.5">Close</th>
                 <th className="text-right py-1.5 px-1.5">SL</th>
                 <th className="text-left py-1.5 px-1.5">Hit</th>
@@ -665,7 +668,7 @@ export function AiModelSignals(){
          {wfLoading&&<Loader2 className="h-3 w-3 animate-spin text-[#22D3EE]"/>}
          <Button size="sm" variant="outline" onClick={refreshWf} disabled={wfLoading}
           className="h-6 text-[10px] border-[#22D3EE]/30 text-[#22D3EE] hover:bg-[#22D3EE]/10">
-          {wfLoading?"Refreshing…":"Refresh"}
+          {wfLoading?"Refreshing…":t("common.refresh")}
          </Button>
         </div>
        </div>
@@ -1273,7 +1276,7 @@ export function AiModelSignals(){
             }catch(e:any){toast.error(e?.message||"Failed");setMlGraphData(null);}
             finally{setMlGraphLoading(false);}
           }} disabled={mlGraphLoading} className="border-[#22D3EE]/30 text-[#22D3EE] hover:bg-[#22D3EE]/10 h-7 text-[11px]">
-            {mlGraphLoading?"Loading…":"Generate ML Graph"}
+            {mlGraphLoading?t("common.loading"):"Generate ML Graph"}
           </Button>
          </div>
          {mlGraphData&&mlGraphData.available&&(
@@ -1495,7 +1498,7 @@ export function AiModelSignals(){
           <div className="overflow-x-auto max-h-48 overflow-y-auto">
            <table className="w-full text-[9px] border-collapse">
             <thead className="sticky top-0 bg-[#0A0E1A]"><tr className="text-[#64748B] border-b border-white/[0.06]">
-             <th className="text-left py-1 px-2">Leg</th><th className="text-left px-1">Exit Date</th><th className="text-right px-1">Price</th><th className="text-right px-1">Qty</th><th className="text-right px-1">Gross</th><th className="text-right px-1">Costs</th><th className="text-right px-1">Net</th><th className="text-left px-1">Reason</th>
+             <th className="text-left py-1 px-2">Leg</th><th className="text-left px-1">Exit Date</th><th className="text-right px-1">{t("common.price")}</th><th className="text-right px-1">Qty</th><th className="text-right px-1">Gross</th><th className="text-right px-1">Costs</th><th className="text-right px-1">Net</th><th className="text-left px-1">Reason</th>
             </tr></thead>
             <tbody>
              {stratData.strategies.find((s:any)=>s.id===stratSel).trade.legs.map((l:any,i:number)=>(
@@ -1602,12 +1605,13 @@ export function AiModelSignals(){
 }
 
 function MC({m}:{m:MP}){
+ const t=useI18n(s=>s.t);
  const sc=m.signal==="BUY"?"text-[#00E676]":m.signal==="SELL"?"text-[#FF5C5C]":"text-[#94A3B8]";
  const sb=m.signal==="BUY"?"bg-[#00E676]/10 border-[#00E676]/40 text-[#00E676]":m.signal==="SELL"?"bg-[#FF5C5C]/10 border-[#FF5C5C]/40 text-[#FF5C5C]":"bg-white/[0.04] border-white/[0.12] text-[#94A3B8]";
  if(!m.trained)return(<div className="rounded-md bg-[#0A0E1A]/50 border border-white/[0.04] p-2.5 opacity-70">
   <div className="flex items-center gap-1.5 mb-0.5"><span className="text-xs md:text-sm font-semibold text-[#94A3B8]">{m.name}</span><Badge variant="outline" className="text-[9px] py-0 h-3.5 border-white/[0.08] text-[#64748B]">Not trained</Badge></div>
   <div className="text-[10px] text-[#64748B] mt-0.5">{m.category}</div><div className="text-[10px] text-[#64748B] mb-1.5 mt-1">{m.untrainedReason}</div>
-  <div className="grid grid-cols-3 sm:grid-cols-5 gap-1 text-[10px]">{["Predicted","Entry","SL","TP1","TP2"].map(l=><div key={l}><div className="text-[#64748B]">{l}</div><div className="font-mono text-[#64748B]">—</div></div>)}</div></div>);
+  <div className="grid grid-cols-3 sm:grid-cols-5 gap-1 text-[10px]">{["Predicted","Entry","SL","TP1","TP2"].map(l=><div key={l}><div className="text-[#64748B]">{l==="Entry"?t("common.entry"):l}</div><div className="font-mono text-[#64748B]">—</div></div>)}</div></div>);
  return(<div className="rounded-md bg-[#0A0E1A] border border-white/[0.06] p-2.5 md:p-3">
   <div className="flex items-start justify-between gap-2 mb-1.5"><div><div className="flex items-center gap-1.5 flex-wrap">
    <span className="text-xs md:text-sm font-semibold text-[#F4F7FB]">{m.name}</span>
@@ -1617,8 +1621,8 @@ function MC({m}:{m:MP}){
    {m.backtest&&<span className="text-[9px] text-[#FBBF24]">{"★".repeat(m.backtest.stars)}<span className="text-[#64748B]">{"★".repeat(5-m.backtest.stars)}</span></span>}
   </div><div className="text-[10px] text-[#64748B] mt-0.5">{m.category}</div></div>
   <div className="text-right"><div className="text-[9px] text-[#64748B]">TP3</div><div className={`text-xs md:text-sm font-mono font-bold ${sc}`}>PKR {m.tp3?.toFixed(2)}</div></div></div>
-  <div className="grid grid-cols-5 gap-1.5 md:gap-2 text-[10px] mt-1.5 pt-1.5 border-t border-white/[0.06]">
-   <div><div className="text-[#64748B] uppercase">Entry</div><div className="font-mono text-[#F4F7FB]">{m.entry?.toFixed(2)}</div></div>
+  <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5 md:gap-2 text-[10px] mt-1.5 pt-1.5 border-t border-white/[0.06]">
+   <div><div className="text-[#64748B] uppercase">{t("common.entry")}</div><div className="font-mono text-[#F4F7FB]">{m.entry?.toFixed(2)}</div></div>
    <div><div className="text-[#64748B] uppercase">SL</div><div className="font-mono text-[#FF5C5C]">{m.sl?.toFixed(2)}</div></div>
    <div><div className="text-[#64748B] uppercase">TP1</div><div className="font-mono text-[#00E676]">{m.tp1?.toFixed(2)}</div></div>
    <div><div className="text-[#64748B] uppercase">TP2</div><div className="font-mono text-[#00E676]">{m.tp2?.toFixed(2)}</div></div>

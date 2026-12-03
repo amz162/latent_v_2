@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { StockSearch } from "./StockSearch";
+import { useI18n } from "@/lib/latent/i18n";
 import { useLatentStore } from "@/lib/latent/store";
 import { RefreshCw, TrendingUp, TrendingDown, Brain, Loader2, Activity, ZoomIn, ZoomOut, ChevronLeft, ChevronRight } from "lucide-react";
 import { toast } from "sonner";
@@ -60,6 +61,7 @@ const INDICATORS = [
 const INDEX_SYMBOLS = new Set(INDEXES.map((i) => i.symbol));
 
 export function TechnicalAnalysis() {
+  const t = useI18n((s) => s.t);
   const [selected, setSelected] = useState("ENGRO");
   const [viewMode, setViewMode] = useState<"stock" | "index">("stock");
   const setView = useLatentStore((s) => s.setView);
@@ -83,9 +85,9 @@ export function TechnicalAnalysis() {
       <main className="px-4 md:px-6 py-6 max-w-6xl mx-auto">
         <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
           <div>
-            <h1 className="text-2xl font-bold text-[#F4F7FB]">Technical Analysis</h1>
+            <h1 className="text-2xl font-bold text-[#F4F7FB]">{t("tab.technical_analysis.title")}</h1>
             <p className="text-sm text-[#94A3B8] mt-1">
-              Real price history (up to 10 years) from psxdata-api + askanalyst.com.pk — Daily / Weekly / Monthly chart, indicators matrix, and AI prediction in layman terms.
+              {t("tab.technical_analysis.sub")}
             </p>
           </div>
           <Button
@@ -95,7 +97,7 @@ export function TechnicalAnalysis() {
             className="border-white/[0.12] text-[#94A3B8]"
           >
             <RefreshCw className="h-3 w-3 mr-1.5" />
-            Refresh
+            {t("common.refresh")}
           </Button>
         </div>
 
@@ -178,7 +180,7 @@ export function TechnicalAnalysis() {
 
               {/* Legend */}
               <div className="flex items-center gap-4 mt-3 text-[10px] text-[#64748B] flex-wrap">
-                <span className="flex items-center gap-1"><span className="h-1.5 w-3 bg-[#00E676] inline-block" />Price</span>
+                <span className="flex items-center gap-1"><span className="h-1.5 w-3 bg-[#00E676] inline-block" />{t("common.price")}</span>
                 <span className="flex items-center gap-1"><span className="h-0.5 w-3 bg-[#22E881] inline-block" style={{ borderTop: "1px dashed" }} />50-DMA</span>
                 <span className="flex items-center gap-1"><span className="h-0.5 w-3 bg-[#94A3B8] inline-block" style={{ borderTop: "1px dashed" }} />200-DMA</span>
                 <span className="flex items-center gap-1"><span className="h-0.5 w-3 bg-[#FBBF24] inline-block" style={{ borderTop: "1px dashed" }} />Resistance</span>
