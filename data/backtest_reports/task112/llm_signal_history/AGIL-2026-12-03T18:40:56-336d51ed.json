@@ -1,0 +1,172 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "AGIL",
+ "decisionTimestamp": "2026-12-03T18:40:56.894Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "336d51ed",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/AGIL_336d51ed.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "AGIL",
+  "decision_timestamp": "2026-12-03T18:40:56.894Z",
+  "analysis_horizon": "10d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "mixed",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Revenue growth of 32% YoY in Q1 FY27",
+   "Revenue trend improving with accelerating growth",
+   "Price pattern shows gap-up openings with 70.6% success rate"
+  ],
+  "bearish_evidence": [
+   "Price below SMA30 (134.89) with recent death cross",
+   "Net margin trend deteriorating",
+   "Gross margin contraction",
+   "5-day price decline of 5.16%",
+   "High volatility (20d ann. vol 29.2%)"
+  ],
+  "conflicting_evidence": [
+   "Revenue growth improving but margins deteriorating",
+   "Price patterns show both positive and negative signals",
+   "Mixed earnings stability despite improving revenue trends"
+  ],
+  "missing_evidence": [
+   "Recent company news",
+   "Long-term financial outlook",
+   "Industry-specific factors affecting AGIL",
+   "Analyst recommendations",
+   "Dividend policy information"
+  ],
+  "main_risks": [
+   "Margin pressure despite revenue growth",
+   "High volatility in the stock",
+   "Lack of recent company news to assess current developments",
+   "No information on future growth prospects"
+  ],
+  "invalidation_conditions": [
+   "Price breaks above SMA30 with confirmation",
+   "Improvement in net margins",
+   "Positive company-specific news material enough to impact stock price"
+  ],
+  "llm_conviction_score": 25,
+  "evidence_quality_score_note": "Evidence is partially complete with missing company news and limited long-term outlook",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "The evidence shows mixed signals with improving revenue growth but deteriorating margins. The technical picture is bearish with price below SMA30 and a recent death cross. High volatility and lack of recent company news further reduce confidence. While there are positive revenue trends, the margin deterioration and technical weakness suggest caution at current levels.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No company news available to assess recent developments",
+   "Financial publication timestamps not point-in-time verified",
+   "Historical backtesting not allowed due to data quality flags"
+  ]
+ },
+ "llmConvictionScore": 25,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "The evidence shows mixed signals with improving revenue growth but deteriorating margins. The technical picture is bearish with price below SMA30 and a recent death cross. High volatility and lack of recent company news further reduce confidence. While there are positive revenue trends, the margin deterioration and technical weakness suggest caution at current levels.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "AGIL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 130.76,
+  "atr14": 4.224285714285713,
+  "stopLoss": 124.42357142857142,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 134.9842857142857,
+   "tp2": 139.20857142857142,
+   "tp3": 143.43285714285713
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 152,
+  "positionNotional": 19875.519999999997,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1023.1653013188569,
+  "rr_to_tp1": 0.47232378137132836,
+  "rr_to_tp2": 1.0047734382240696,
+  "rr_to_tp3": 1.5372230950768109,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19875.519999999997,
+    "brokerage": 29.813279999999995,
+    "psxFee": 0.06956431999999999,
+    "nccplFee": 0.16099171199999998,
+    "cdcFee": 0.7155187199999999,
+    "slippage": 0,
+    "sideTotal": 30.759354751999997
+   },
+   "totalBrokerage": 61.55283428571428,
+   "totalPSX": 0.14362327999999996,
+   "totalNCCPL": 0.33238530514285713,
+   "totalCDC": 1.4772680228571429,
+   "cgt": 192.6274285714285,
+   "slippage": 0,
+   "totalCost": 256.1335394651428,
+   "grossPnl": 1284.1828571428568,
+   "netPnl": 1028.049317677714,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": false,
+  "noTradeReasons": [],
+  "netGainAtTP1": 483.26530408685704,
+  "netGainAtTP2": 1028.049317677714,
+  "netGainAtTP3": 1572.833331268571
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "AGIL-2026-12-03T18:40:56-336d51ed",
+ "provenance": "runner_append"
+}

@@ -1,0 +1,170 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "ADAMS",
+ "decisionTimestamp": "2026-12-03T18:38:42.280Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "91628728",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/ADAMS_91628728.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "ADAMS",
+  "decision_timestamp": "2026-12-03T18:38:42.280Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "mixed",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (71.03) with golden cross 20 sessions ago",
+   "Positive 5-day (12.24%) and 20-day (12.14%) price changes",
+   "Revenue trend improving and revenue growth accelerating according to financial patterns",
+   "Heavy volume days with flat-to-rising price show buying pressure pattern"
+  ],
+  "bearish_evidence": [
+   "Company reporting negative PAT (-166) and EPS (-9.62) for Q4 FY26",
+   "Negative net margin (-6.9%) and low gross margin (1%)",
+   "Sequential revenue decline of -29.16%",
+   "No recent company news available",
+   "High volatility (20d ann. vol 57.6%)"
+  ],
+  "conflicting_evidence": [
+   "Financial patterns show improving revenue trends but negative earnings stability",
+   "Price patterns show mixed signals with gap-fill success rates around 70% but heavy volume days showing only 47-48% success rate for buying pressure"
+  ],
+  "missing_evidence": [
+   "Recent company-specific news",
+   "Forward guidance or analyst estimates",
+   "Dividend history beyond latest quarter",
+   "Industry-specific factors affecting sugar sector",
+   "Current debt levels and balance sheet strength"
+  ],
+  "main_risks": [
+   "High volatility (57.6% annualized 20-day vol)",
+   "Negative earnings and margins",
+   "Sequential revenue decline",
+   "Lack of company news creates information gap"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30 (71.03)",
+   "Negative PAT continues for next quarter",
+   "Revenue growth acceleration reverses direction"
+  ],
+  "llm_conviction_score": 45,
+  "evidence_quality_score_note": "Evidence is partially complete with verified technicals but missing company news and fundamental context",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 80.26,
+  "stop_loss": 71.03,
+  "target_1": 85,
+  "target_2": 90,
+  "target_3": 95,
+  "risk_reward_ratio": null,
+  "decision_reason": "The technical indicators show a bullish golden cross pattern with price above SMA30 and positive short-term price momentum. However, the fundamental picture is weak with negative earnings and declining sequential revenue. The mixed evidence suggests a cautious buy with the technical strength potentially indicating a reversal, but the fundamental weakness remains a significant concern.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot"
+  ],
+  "limitations": [
+   "Financial publication timestamps not point-in-time verified",
+   "No historical as-of use allowed",
+   "Missing company news creates information gap",
+   "No implied volatility data available for PSX"
+  ]
+ },
+ "llmConvictionScore": 45,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "BUY",
+ "finalSignalReason": "The technical indicators show a bullish golden cross pattern with price above SMA30 and positive short-term price momentum. However, the fundamental picture is weak with negative earnings and declining sequential revenue. The mixed evidence suggests a cautious buy with the technical strength potentially indicating a reversal, but the fundamental weakness remains a significant concern.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "ADAMS",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 80.26,
+  "atr14": 5.034999999999999,
+  "stopLoss": 72.70750000000001,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 85.295,
+   "tp2": 90.33,
+   "tp3": 95.36500000000001
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 249,
+  "positionNotional": 19984.74,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1939.5188932469987,
+  "rr_to_tp1": 0.5165511596232808,
+  "rr_to_tp2": 1.0649951600244332,
+  "rr_to_tp3": 1.6134391604255867,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19984.74,
+    "brokerage": 29.977110000000003,
+    "psxFee": 0.06994659,
+    "nccplFee": 0.161876394,
+    "cdcFee": 0.71945064,
+    "slippage": 0,
+    "sideTotal": 30.928383624000006
+   },
+   "totalBrokerage": 63.715365,
+   "totalPSX": 0.14866918499999998,
+   "totalNCCPL": 0.344062971,
+   "totalCDC": 1.5291687600000001,
+   "cgt": 376.11449999999974,
+   "slippage": 0,
+   "totalCost": 441.85176591599975,
+   "grossPnl": 2507.4299999999985,
+   "netPnl": 2065.5782340839987,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": false,
+  "noTradeReasons": [],
+  "netGainAtTP1": 1001.8607334179994,
+  "netGainAtTP2": 2065.5782340839987,
+  "netGainAtTP3": 3129.2957347500005
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "ADAMS-2026-12-03T18:38:42-91628728",
+ "provenance": "runner_append"
+}

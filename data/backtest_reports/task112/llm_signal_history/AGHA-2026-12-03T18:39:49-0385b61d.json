@@ -1,0 +1,172 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "AGHA",
+ "decisionTimestamp": "2026-12-03T18:39:49.659Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "0385b61d",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/AGHA_0385b61d.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "AGHA",
+  "decision_timestamp": "2026-12-03T18:39:49.659Z",
+  "analysis_horizon": "10d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "bearish",
+  "financial_pattern_view": "bearish",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "neutral",
+  "technical_view": "neutral",
+  "price_pattern_view": "neutral",
+  "bullish_evidence": [
+   "Price above SMA30 (6.36 > 6.25)",
+   "Golden cross occurred 3 sessions ago",
+   "5-day positive price change (2.75%)",
+   "Heavy-volume days with flat-to-rising price pattern confirmed historically (success rate 42.5%)"
+  ],
+  "bearish_evidence": [
+   "Negative PAT (-970) and EPS (-1.34) in latest quarter",
+   "Deteriorating revenue trend and revenue growth deceleration",
+   "Negative net margin (-67.1%) and gross margin (-22.3%)",
+   "YOY revenue decline of 33.2%",
+   "60-day negative price change (-5.92%)",
+   "High volatility (20d ann. vol 28.6%, 60d 35.6%)"
+  ],
+  "conflicting_evidence": [
+   "Sequential revenue growth of 35.55% in latest quarter vs. deteriorating revenue trend",
+   "Fauji Foundation withdrawal of acquisition intention (uncertain impact)"
+  ],
+  "missing_evidence": [
+   "No information on future earnings guidance or analyst estimates",
+   "No information on debt levels or cash flow position",
+   "No information on sector-specific developments affecting steel industry"
+  ],
+  "main_risks": [
+   "Continued financial losses with negative margins",
+   "Potential further deterioration in revenue growth",
+   "High volatility in stock price",
+   "Lack of positive catalysts in recent news"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30 level",
+   "Negative PAT continues for next quarter",
+   "Revenue growth deceleration accelerates further"
+  ],
+  "llm_conviction_score": 20,
+  "evidence_quality_score_note": "Evidence is partially complete with verified technicals but incomplete fundamental data and no forward-looking guidance",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Despite the technical golden cross and short-term price strength, the fundamental deterioration is severe with negative margins, declining revenue, and significant losses. The conflicting evidence of sequential revenue growth doesn't outweigh the deteriorating long-term trends. High volatility and lack of positive catalysts further support a no-trade decision.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_company"
+  ],
+  "limitations": [
+   "Financial publication timestamps not point-in-time verified",
+   "No historical as-of data allowed",
+   "No implied volatility data available for PSX",
+   "No information on debt levels or cash flow position"
+  ]
+ },
+ "llmConvictionScore": 20,
+ "evidenceQualityScore": 85,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 12,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Despite the technical golden cross and short-term price strength, the fundamental deterioration is severe with negative margins, declining revenue, and significant losses. The conflicting evidence of sequential revenue growth doesn't outweigh the deteriorating long-term trends. High volatility and lack of positive catalysts further support a no-trade decision.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "AGHA",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 6.36,
+  "atr14": 0.207142857142857,
+  "stopLoss": 6.049285714285714,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 6.567142857142858,
+   "tp2": 6.774285714285714,
+   "tp3": 6.981428571428571
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 3144,
+  "positionNotional": 19995.84,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1167.382818493715,
+  "rr_to_tp1": 0.3109468135645052,
+  "rr_to_tp2": 0.7851165227802056,
+  "rr_to_tp3": 1.259286231995908,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19995.84,
+    "brokerage": 94.32,
+    "psxFee": 0.06998544,
+    "nccplFee": 0.161966304,
+    "cdcFee": 0.71985024,
+    "slippage": 0,
+    "sideTotal": 95.27180198399999
+   },
+   "totalBrokerage": 188.64,
+   "totalPSX": 0.14452968,
+   "totalNCCPL": 0.3344829737142857,
+   "totalCDC": 1.4865909942857143,
+   "cgt": 195.3771428571426,
+   "slippage": 0,
+   "totalCost": 385.9827465051426,
+   "grossPnl": 1302.514285714284,
+   "netPnl": 916.5315392091413,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.26_below_min_1.5"
+  ],
+  "netGainAtTP1": 362.9939676205718,
+  "netGainAtTP2": 916.5315392091413,
+  "netGainAtTP3": 1470.0691107977132
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "AGHA-2026-12-03T18:39:49-0385b61d",
+ "provenance": "runner_append"
+}

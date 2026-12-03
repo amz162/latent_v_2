@@ -1,0 +1,182 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "AGL",
+ "decisionTimestamp": "2026-12-03T18:41:58.040Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "8523e573",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/AGL_8523e573.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "AGL",
+  "decision_timestamp": "2026-12-03T18:41:58.040Z",
+  "analysis_horizon": "10d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "bearish",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "neutral",
+  "price_pattern_view": "neutral",
+  "bullish_evidence": [
+   "Price above SMA30 (43.64)",
+   "Revenue trend improving",
+   "Net margin trend improving",
+   "Gross margin expansion improving",
+   "Universe breadth at 48% above MA30"
+  ],
+  "bearish_evidence": [
+   "Negative PAT (-2,030)",
+   "Negative EPS (-3.39)",
+   "Negative net margin (-34.6%)",
+   "Negative gross margin (-9.9%)",
+   "Revenue down 43.6% YoY",
+   "Sequential revenue decline of -30.5%",
+   "5-day price decline of -1.63%",
+   "High volatility (20d ann. vol 25.2%, 60d 38.2%)"
+  ],
+  "conflicting_evidence": [
+   "Financial patterns show improving trends (revenue, margins) despite current negative financials",
+   "Price patterns show confirmed historical patterns with mixed success rates",
+   "Technical indicators show golden cross 4 sessions ago but price has declined since then"
+  ],
+  "missing_evidence": [
+   "Company news",
+   "Sector information",
+   "Forward guidance",
+   "Analyst recommendations",
+   "Dividend history",
+   "Debt levels",
+   "Cash flow information"
+  ],
+  "main_risks": [
+   "Continued negative profitability",
+   "High volatility",
+   "Lack of company-specific news",
+   "Negative YoY revenue decline"
+  ],
+  "invalidation_conditions": [
+   "Sustained break below SMA30",
+   "Further deterioration in financial metrics",
+   "Negative confirmation of price patterns"
+  ],
+  "llm_conviction_score": 20,
+  "evidence_quality_score_note": "Evidence is partially complete with missing company news and sector context, financial publication timestamps not verified for historical use",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Despite some improving financial patterns and technical indicators, the company is currently experiencing significant financial distress with negative margins, declining revenue, and no profitability. The lack of company news and high volatility further cloud the outlook. The improving trends in financial patterns are overshadowed by the current poor financial performance and lack of positive catalysts.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps not verified for historical use",
+   "No company news available",
+   "No sector information provided",
+   "No forward guidance available"
+  ]
+ },
+ "llmConvictionScore": 20,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Despite some improving financial patterns and technical indicators, the company is currently experiencing significant financial distress with negative margins, declining revenue, and no profitability. The lack of company news and high volatility further cloud the outlook. The improving trends in financial patterns are overshadowed by the current poor financial performance and lack of positive catalysts.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "AGL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 42.84,
+  "atr14": 1.0685714285714292,
+  "stopLoss": 41.23714285714286,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 43.908571428571435,
+   "tp2": 44.97714285714286,
+   "tp3": 46.04571428571429
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 466,
+  "positionNotional": 19963.440000000002,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -807.5663169805732,
+  "rr_to_tp1": 0.446650215260587,
+  "rr_to_tp2": 0.9698153100904808,
+  "rr_to_tp3": 1.492980404920378,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19963.440000000002,
+    "brokerage": 29.945160000000005,
+    "psxFee": 0.06987204000000001,
+    "nccplFee": 0.16170386400000003,
+    "cdcFee": 0.7186838400000001,
+    "slippage": 0,
+    "sideTotal": 30.895419744000005
+   },
+   "totalBrokerage": 61.38418285714286,
+   "totalPSX": 0.14322976,
+   "totalNCCPL": 0.3314745874285715,
+   "totalCDC": 1.4732203885714288,
+   "cgt": 149.38628571428558,
+   "slippage": 0,
+   "totalCost": 212.71839330742844,
+   "grossPnl": 995.9085714285706,
+   "netPnl": 783.1901781211421,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.49_below_min_1.5"
+  ],
+  "netGainAtTP1": 360.69966931657245,
+  "netGainAtTP2": 783.1901781211421,
+  "netGainAtTP3": 1205.6806869257146
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "AGL-2026-12-03T18:41:58-8523e573",
+ "provenance": "runner_append"
+}
