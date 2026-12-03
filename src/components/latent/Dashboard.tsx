@@ -29,20 +29,12 @@ interface DashboardSignal {
   avgReturn: number;
 }
 
-interface MarketStrip {
-  topVolume: { symbol: string; price: number | null; changePct: number | null; volume: number }[];
-  snapshotAt: string | null;
-  indices: { symbol: string; label: string; close: number; date: string; changePct: number | null }[];
-  policyRate: { value: number; date: string } | null;
-  kibor: { value: number; date: string; name: string | null } | null;
-  oil: { value: number; date: string } | null;
-  marketOpen: boolean;
-}
-
-function fmtVol(v: number): string {
-  if (v >= 1e6) return (v / 1e6).toFixed(1) + "M";
-  if (v >= 1e3) return (v / 1e3).toFixed(0) + "K";
-  return String(Math.round(v));
+interface MarketPulse {
+  available: boolean;
+  close?: number;
+  date?: string;
+  changePct?: number;
+  marketOpen?: boolean;
 }
 
 export function Dashboard() {
@@ -54,7 +46,7 @@ export function Dashboard() {
   const riskProfile = useLatentStore((s) => s.riskProfile);
   const [signals, setSignals] = useState<DashboardSignal[]>([]);
   const [stats, setStats] = useState<TrackRecordStats | null>(null);
-  const [strip, setStrip] = useState<MarketStrip | null>(null);
+  const [pulse, setPulse] = useState<MarketPulse | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -62,12 +54,12 @@ export function Dashboard() {
       // Same data source as SignalSection → counts always match (Issue 1)
       fetch("/api/signals/all").then((r) => r.json()),
       fetch("/api/track-record").then((r) => r.json()),
-      fetch("/api/market-strip").then((r) => r.json()).catch(() => null),
+      fetch("/api/market-pulse").then((r) => r.json()).catch(() => null),
     ])
       .then(([sigs, track, p]) => {
         setSignals(sigs.signals || []);
         setStats(track.stats);
-        setStrip(p);
+        setPulse(p);
       })
       .finally(() => setLoading(false));
   }, []);
@@ -86,37 +78,6 @@ export function Dashboard() {
   return (
     <div className="min-h-screen bg-[#0A0E1A]">
       <main className="px-4 md:px-6 py-6 max-w-7xl mx-auto">
-        {/* Top ticker strip (Task 142/143 — user's design): the 20 most
-            traded shares by volume, drifting continuously left-to-right.
-            No heading and no rank numbers (user's instruction). The list
-            is rendered twice so the marquee loops seamlessly; hover
-            pauses it so a chip can be clicked. This is also what a
-            brand-new user sees first, so the home screen is never empty. */}
-        {strip && strip.topVolume.length > 0 && (
-          <div className="mb-5 overflow-hidden -mx-4 md:mx-0" dir="ltr">
-            <div className="latent-marquee flex gap-2 w-max px-4 md:px-0">
-              {[...strip.topVolume, ...strip.topVolume].map((s, i) => (
-                <button
-                  key={`${s.symbol}-${i}`}
-                  onClick={() => { selectSymbol(s.symbol); setView("ai_model_signals"); }}
-                  className="shrink-0 flex items-center gap-2 rounded-full bg-[#131829] border border-white/[0.08] px-3 py-1.5 hover:border-[#00E676]/40 transition-colors"
-                >
-                  <span className="text-xs font-bold text-[#F4F7FB] font-mono">{s.symbol}</span>
-                  {s.price != null && (
-                    <span className="text-xs text-[#94A3B8] font-mono">{s.price.toFixed(2)}</span>
-                  )}
-                  {s.changePct != null && (
-                    <span className={`text-[11px] font-mono ${s.changePct >= 0 ? "text-[#00E676]" : "text-[#FF5C5C]"}`}>
-                      {s.changePct >= 0 ? "+" : ""}{s.changePct.toFixed(1)}%
-                    </span>
-                  )}
-                  <span className="text-[10px] text-[#64748B] font-mono">{fmtVol(s.volume)}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
         {/* Greeting */}
         <div className="mb-6">
           <h1 className="text-2xl md:text-3xl font-bold text-[#F4F7FB]">
@@ -129,62 +90,30 @@ export function Dashboard() {
           </p>
         </div>
 
-        {/* Market cards (Task 142 — user's design): KSE-100, KMI-30,
-            KSE-30, SBP policy rate, KIBOR — the numbers to check before
-            trading. A card renders only when real data exists for it;
-            nothing is ever fabricated. */}
-        {strip && strip.indices.length > 0 && (
-          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3 mb-6">
-            {strip.indices.map((ix) => (
-              <Card key={ix.symbol} className="bg-[#131829] border-white/[0.08]">
-                <CardContent className="p-4">
-                  <div className="text-[10px] uppercase tracking-wider text-[#64748B]">{ix.label}</div>
-                  <div className="text-xl font-bold text-[#F4F7FB] font-mono mt-1">
-                    {ix.close.toLocaleString("en-PK", { maximumFractionDigits: 0 })}
-                  </div>
-                  <div className="text-[11px] mt-1 flex flex-wrap gap-x-2">
-                    {ix.changePct != null && (
-                      <span className={ix.changePct >= 0 ? "text-[#00E676]" : "text-[#FF5C5C]"}>
-                        {ix.changePct >= 0 ? "+" : ""}{ix.changePct.toFixed(2)}%
-                      </span>
-                    )}
-                    {ix.symbol === "KSE100" && (
-                      <span className={strip.marketOpen ? "text-[#00E676]" : "text-[#FFC107]"}>
-                        ● {strip.marketOpen ? t("dash.market_open") : t("dash.market_closed")}
-                      </span>
-                    )}
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-            {strip.policyRate && (
-              <Card className="bg-[#131829] border-white/[0.08]">
-                <CardContent className="p-4">
-                  <div className="text-[10px] uppercase tracking-wider text-[#64748B]">{t("dash.policy_rate")}</div>
-                  <div className="text-xl font-bold text-[#F4F7FB] font-mono mt-1">{strip.policyRate.value.toFixed(1)}%</div>
-                  <div className="text-[11px] text-[#64748B] mt-1">{t("dash.rate_since")} {strip.policyRate.date}</div>
-                </CardContent>
-              </Card>
-            )}
-            {strip.kibor && (
-              <Card className="bg-[#131829] border-white/[0.08]">
-                <CardContent className="p-4">
-                  <div className="text-[10px] uppercase tracking-wider text-[#64748B]">{t("dash.kibor")}</div>
-                  <div className="text-xl font-bold text-[#F4F7FB] font-mono mt-1">{strip.kibor.value.toFixed(2)}%</div>
-                  <div className="text-[11px] text-[#64748B] mt-1">{strip.kibor.date}</div>
-                </CardContent>
-              </Card>
-            )}
-            {strip.oil && (
-              <Card className="bg-[#131829] border-white/[0.08]">
-                <CardContent className="p-4">
-                  <div className="text-[10px] uppercase tracking-wider text-[#64748B]">{t("dash.oil")}</div>
-                  <div className="text-xl font-bold text-[#F4F7FB] font-mono mt-1">${strip.oil.value.toFixed(2)}</div>
-                  <div className="text-[11px] text-[#64748B] mt-1">{strip.oil.date}</div>
-                </CardContent>
-              </Card>
-            )}
-          </div>
+        {/* Market today strip (Task 140 — the first thing a layman asks:
+            "aaj market kaisa hai?") */}
+        {pulse?.available && (
+          <Card className="bg-[#131829] border-white/[0.08] mb-6">
+            <CardContent className="p-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <div>
+                <div className="text-[10px] uppercase tracking-wider text-[#64748B]">
+                  {t("dash.market_today")} · KSE-100
+                </div>
+                <div className="text-xl font-bold text-[#F4F7FB] font-mono">
+                  {pulse.close?.toLocaleString("en-PK", { maximumFractionDigits: 0 })}{" "}
+                  <span className={(pulse.changePct ?? 0) >= 0 ? "text-[#00E676] text-sm" : "text-[#FF5C5C] text-sm"}>
+                    {(pulse.changePct ?? 0) >= 0 ? "+" : ""}{pulse.changePct?.toFixed(2)}%
+                  </span>
+                </div>
+              </div>
+              <div className="text-xs text-[#94A3B8]">
+                <span className={pulse.marketOpen ? "text-[#00E676]" : "text-[#FFC107]"}>
+                  ● {pulse.marketOpen ? t("dash.market_open") : t("dash.market_closed")}
+                </span>
+                <span className="text-[#64748B]"> · {pulse.date}</span>
+              </div>
+            </CardContent>
+          </Card>
         )}
 
         {/* KPI strip */}

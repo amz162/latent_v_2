@@ -267,19 +267,36 @@ interface I18nState {
   t: (key: string) => string;
 }
 
+// Task 144 — the translate function is built per language so its identity
+// CHANGES when the language changes. Before this, `t` was one stable
+// function for the app's whole life, so every component subscribed via
+// useI18n((s) => s.t) never re-rendered on a language switch — the
+// switcher appeared to do nothing (the user's "Roman Urdu kaam nahi kar
+// raha" report). Now setLang installs a fresh t closure, all t-selectors
+// re-render, and texts actually change.
+function makeT(lang: Language) {
+  return (key: string) => {
+    const entry = dict[key];
+    if (!entry) return key;
+    return entry[lang] || entry.en;
+  };
+}
+
 export const useI18n = create<I18nState>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       lang: "en",
-      setLang: (l) => set({ lang: l }),
-      t: (key: string) => {
-        const entry = dict[key];
-        if (!entry) return key;
-        const lang = get().lang;
-        return entry[lang] || entry.en;
-      },
+      setLang: (l) => set({ lang: l, t: makeT(l) }),
+      t: makeT("en"),
     }),
-    { name: "latent-i18n" }
+    {
+      name: "latent-i18n",
+      // After rehydrate the persisted JSON has no functions; rebuild t
+      // for the restored language so it matches `lang` from the start.
+      onRehydrateStorage: () => (state) => {
+        if (state) state.t = makeT(state.lang);
+      },
+    }
   )
 );
 
