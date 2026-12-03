@@ -247,7 +247,7 @@ export function PaperTradeMonitor() {
           <p className="px-6 pb-3 text-xs text-muted-foreground">Never counted as realized P&L. Realized (separate ledger): {fmtPkr(Number(s?.realizedNetPnlSeparatePkr ?? 0), 2)}</p>
         </Card>
         <Card>
-          <CardHeader className="pb-1"><CardTitle className="text-sm">Legacy prospective trades (not the active campaign)</CardTitle></CardHeader>
+          <CardHeader className="pb-1"><CardTitle className="text-sm">Pending entry — fill at next session open</CardTitle></CardHeader>
           <CardContent className="text-xl font-bold">{data?.legacyPaperTrades.n ?? 0}</CardContent>
           <p className="px-6 pb-3 text-xs text-muted-foreground">{data?.legacyPaperTrades.note ?? ""}</p>
         </Card>

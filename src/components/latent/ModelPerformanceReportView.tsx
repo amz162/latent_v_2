@@ -197,13 +197,24 @@ function fmtVal(v: unknown): string {
   return JSON.stringify(v);
 }
 
+type LiveBookRow = { modelId: string; open: number; pending: number; closed: number; wins: number; winRate: number | null; netPnlClosed: number };
+type LiveBook = { generatedAt: string; models: LiveBookRow[]; totals: { open: number; pending: number; closed: number; netPnlClosed: number } };
+
 export function ModelPerformanceReportView() {
   const t = useI18n((s) => s.t);
   const [report, setReport] = useState<Report | null>(null);
+  const [liveBook, setLiveBook] = useState<LiveBook | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
+
+  useEffect(() => {
+    fetch("/api/model-report/live-book", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => { if (j?.models) setLiveBook(j); })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     fetch("/api/model-report", { cache: "no-store" })
@@ -262,6 +273,53 @@ export function ModelPerformanceReportView() {
           ))}
         </div>
       </div>
+
+      {/* Task 147 — LIVE paper book: har model ki mojooda halat, seedha DB se.
+          Neeche wali report frozen Task-112 cohort ki hai; naye models
+          (Tier-1, Golden Cross, MLxGC) sirf yahan nazar ate hain. */}
+      {liveBook && (
+        <Card>
+          <CardContent className="pt-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+              <p className="text-sm font-semibold">Live paper book — tamam models ki latest halat</p>
+              <p className="text-xs text-muted-foreground">
+                Open {liveBook.totals.open} · Pending {liveBook.totals.pending} · Closed {liveBook.totals.closed} · Closed net P&L{" "}
+                <span className={liveBook.totals.netPnlClosed >= 0 ? "text-emerald-500" : "text-rose-500"}>
+                  Rs {liveBook.totals.netPnlClosed.toLocaleString("en-US")}
+                </span>
+              </p>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-xs">
+                <thead>
+                  <tr className="text-left text-muted-foreground border-b border-white/10">
+                    <th className="py-1.5 pr-2 font-medium">Model / Strategy</th>
+                    <th className="py-1.5 px-2 font-medium text-right">Open</th>
+                    <th className="py-1.5 px-2 font-medium text-right">Pending</th>
+                    <th className="py-1.5 px-2 font-medium text-right">Closed</th>
+                    <th className="py-1.5 px-2 font-medium text-right">Win %</th>
+                    <th className="py-1.5 pl-2 font-medium text-right">Net P&L (closed)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {liveBook.models.map((m) => (
+                    <tr key={m.modelId} className="border-b border-white/5">
+                      <td className="py-1.5 pr-2 font-medium">{m.modelId}</td>
+                      <td className="py-1.5 px-2 text-right">{m.open}</td>
+                      <td className="py-1.5 px-2 text-right">{m.pending}</td>
+                      <td className="py-1.5 px-2 text-right">{m.closed}</td>
+                      <td className="py-1.5 px-2 text-right">{m.winRate == null ? "—" : `${m.winRate}%`}</td>
+                      <td className={`py-1.5 pl-2 text-right ${m.netPnlClosed >= 0 ? "text-emerald-500" : "text-rose-500"}`}>
+                        Rs {m.netPnlClosed.toLocaleString("en-US")}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       {/* cohort separation banner */}
       <Card>

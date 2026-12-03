@@ -11,6 +11,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useI18n } from "@/lib/latent/i18n";
+import { StockSearch } from "./StockSearch";
 
 interface SignalRow {
   symbol: string;
@@ -81,7 +82,6 @@ interface SignalDetail {
   capitalProtection: { policyId: string; triggered: string[] };
 }
 
-const UNIVERSE = ["ANL", "BOP", "CNERGY", "FCCL", "HASCOL", "HUBC", "HUMNL", "KEL", "LOTCHEM", "LUCK", "MEBL", "MLCF", "OGDC", "PAEL", "PIBTL", "PPL", "PRL", "PSO", "SYS", "TELE", "TRG", "UNITY", "WTL"];
 
 function signalBadge(signal: string) {
   const map: Record<string, string> = {
@@ -164,17 +164,7 @@ export function AiStockAnalysisView() {
         <p className="text-xs text-[#94A3B8] mt-1">{t("tab.ai_analysis.sub")}</p>
       </div>
 
-      <div className="flex flex-wrap gap-1">
-        {UNIVERSE.map((s) => (
-          <button
-            key={s}
-            onClick={() => setSymbol(s)}
-            className={`rounded-md border px-2 py-1 text-xs font-medium ${s === symbol ? "border-primary bg-primary/10" : "text-muted-foreground hover:bg-muted"}`}
-          >
-            {s}
-          </button>
-        ))}
-      </div>
+      <StockSearch value={symbol} onChange={(s) => { if (s) setSymbol(s); }} className="max-w-md" />
 
       {loading && <p className="text-sm text-muted-foreground">{t("common.loading")}</p>}
       {err && <p className="text-sm text-rose-600">{err}</p>}

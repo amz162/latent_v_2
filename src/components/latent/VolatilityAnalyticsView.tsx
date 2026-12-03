@@ -9,12 +9,12 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Task111SignalPanel } from "./Task111SignalPanel";
+import { StockSearch } from "./StockSearch";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Task110Chart } from "./Task110Chart";
 import { useI18n } from "@/lib/latent/i18n";
 
-const UNIVERSE = ["ANL", "BOP", "CNERGY", "FCCL", "HASCOL", "HUBC", "HUMNL", "KEL", "LOTCHEM", "LUCK", "MEBL", "MLCF", "OGDC", "PAEL", "PIBTL", "PPL", "PRL", "PSO", "SYS", "TELE", "TRG", "UNITY", "WTL"];
 
 interface VolPoint {
   date: string;
@@ -116,11 +116,7 @@ export function VolatilityAnalyticsView() {
         <CardContent className="flex flex-wrap items-end gap-3 py-4">
           <label className="text-xs">
             <div className="mb-1 text-muted-foreground">Symbol</div>
-            <select className="h-9 rounded-md border bg-background px-2 text-sm" value={symbol} onChange={(e) => setSymbol(e.target.value)}>
-              {UNIVERSE.map((x) => (
-                <option key={x}>{x}</option>
-              ))}
-            </select>
+            <StockSearch value={symbol} onChange={(s) => { if (s) setSymbol(s); }} className="w-72 max-w-full" />
           </label>
           <label className="text-xs">
             <div className="mb-1 text-muted-foreground">Variance window (sessions)</div>
