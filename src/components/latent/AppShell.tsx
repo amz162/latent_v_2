@@ -44,7 +44,7 @@ const Calculators = lazyView(() => import("./Calculators"), "Calculators");
 const PatternFinder = lazyView(() => import("./PatternFinder"), "PatternFinder");
 const PricePatternFinder = lazyView(() => import("./PricePatternFinder"), "PricePatternFinder");
 const PaperTradeMonitor = lazyView(() => import("./PaperTradeMonitor"), "PaperTradeMonitor");
-const GoldenCrossView = lazyView(() => import("./GoldenCrossView"), "GoldenCrossView");
+const StockVerdictsView = lazyView(() => import("./StockVerdictsView"), "StockVerdictsView");
 const AiStockAnalysisView = lazyView(() => import("./AiStockAnalysisView"), "AiStockAnalysisView");
 const LlmSignalsView = lazyView(() => import("./LlmSignalsView"), "LlmSignalsView");
 const ModelPerformanceReportView = lazyView(() => import("./ModelPerformanceReportView"), "ModelPerformanceReportView");
@@ -170,8 +170,8 @@ export function AppShell({ initialView }: { initialView?: string }) {
         return <AiModelSignals />;
       case "paper_monitor":
         return <PaperTradeMonitor />;
-      case "golden_cross":
-        return <GoldenCrossView />;
+      case "stock_verdicts":
+        return <StockVerdictsView />;
       case "volatility_analytics":
         return <VolatilityAnalyticsView />;
       case "ai_analysis":

@@ -19,7 +19,7 @@ export type LatentView =
   | "execute"
   | "ai_model_signals"
   | "paper_monitor"
-  | "golden_cross"
+  | "stock_verdicts"
   | "volatility_analytics"
   | "ai_analysis"
   | "llm_signals"
