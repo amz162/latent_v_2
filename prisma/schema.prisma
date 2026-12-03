@@ -866,3 +866,19 @@ model ProviderCache {
   payload   String
   fetchedAt DateTime @updatedAt
 }
+
+// Task 139 — Macro series (SBP EasyData): policy rate, CPI, GDP etc.
+// One row per (seriesId, date); upserted by scripts/task139_macro_feed.py.
+model MacroSeries {
+  id        String   @id // sha1(seriesId|date) truncated
+  seriesId  String
+  name      String?
+  date      String // YYYY-MM-DD as published by SBP
+  value     Float
+  unit      String?
+  source    String   @default("sbp_easydata")
+  fetchedAt DateTime @default(now())
+
+  @@unique([seriesId, date])
+  @@index([seriesId, date])
+}
