@@ -261,7 +261,12 @@ export async function GET(req: Request) {
       for (const f of files) {
         try {
           const j = JSON.parse(await fs.readFile(path.join(dir, f), "utf-8"));
-          if (j.recordType === "REAL_LLM_DECISION" && j.provider === "zai" && j.model === "glm-4.6") {
+          // Task 150: both dialects — Task-112 (recordType + decision)
+          // and the runner's Task-111 shape (no recordType → derived
+          // REAL unless mockRecord; decision in finalSignal).
+          const recType = j.recordType ?? (j.mockRecord ? "MOCK_PIPELINE_CHECK" : "REAL_LLM_DECISION");
+          if (recType === "REAL_LLM_DECISION" && j.provider === "zai" && j.model === "glm-4.6") {
+            if (!j.decision && j.finalSignal) j.decision = j.finalSignal;
             if (!best || j.decisionTimestamp > best.decisionTimestamp) best = j;
           }
         } catch { /* skip unreadable */ }

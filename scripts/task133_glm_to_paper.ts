@@ -37,8 +37,16 @@ async function main() {
   for (const f of files) {
     let d: any;
     try { d = JSON.parse(fs.readFileSync(path.join(STORE, f), "utf8")); } catch { continue; }
-    if (d.recordType !== "REAL_LLM_DECISION" || d.provider !== "zai" || d.model !== "glm-4.6") continue;
-    if (d.decision !== "BUY") continue;
+    // Task 150: accept BOTH record dialects. Task-112 shape carries
+    // recordType + decision; the runner's current Task-111 shape omits
+    // recordType (derived REAL unless mockRecord, mirroring
+    // signal-history.ts recordTypeOf) and carries the decision in
+    // finalSignal. Without this, real BUY decisions (e.g. AABS,
+    // 2026-12-03) were silently skipped by the bridge.
+    const recType = d.recordType ?? (d.mockRecord ? "MOCK_PIPELINE_CHECK" : "REAL_LLM_DECISION");
+    if (recType !== "REAL_LLM_DECISION" || d.provider !== "zai" || d.model !== "glm-4.6") continue;
+    const decision = d.decision ?? d.finalSignal;
+    if (decision !== "BUY") continue;
     const rr = d.riskReward;
     if (!rr || rr.risk_reward_status !== "available" || !rr.targets) continue;
 

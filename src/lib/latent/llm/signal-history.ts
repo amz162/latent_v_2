@@ -94,6 +94,14 @@ export async function loadAllRecords(): Promise<SignalHistoryRecord[]> {
         const r = JSON.parse(await fs.readFile(path.join(HIST_DIR, f), "utf8")) as SignalHistoryRecord;
         // normalize pre-Task-113 records: guarantee a non-null recordType
         if (!r.recordType) (r as SignalHistoryRecord).recordType = recordTypeOf(r);
+        // Task 150: the z.ai runner's current output shape (Task-111
+        // dialect) carries the decision in `finalSignal`, not `decision`.
+        // Derive it so tonight's real decisions show in the tab/metrics
+        // instead of rendering blank.
+        if (!r.decision) {
+          const fs = (r as unknown as Record<string, unknown>)["finalSignal"];
+          if (typeof fs === "string" && fs) (r as SignalHistoryRecord).decision = fs;
+        }
         rows.push(r);
       } catch {
         /* skip unreadable */
