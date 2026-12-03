@@ -86,23 +86,21 @@ export function Dashboard() {
   return (
     <div className="min-h-screen bg-[#0A0E1A]">
       <main className="px-4 md:px-6 py-6 max-w-7xl mx-auto">
-        {/* Top ticker strip (Task 142 — user's design): the 20 most
-            traded shares by volume. This is also what a brand-new user
-            sees first, so the home screen is never empty for them. */}
+        {/* Top ticker strip (Task 142/143 — user's design): the 20 most
+            traded shares by volume, drifting continuously left-to-right.
+            No heading and no rank numbers (user's instruction). The list
+            is rendered twice so the marquee loops seamlessly; hover
+            pauses it so a chip can be clicked. This is also what a
+            brand-new user sees first, so the home screen is never empty. */}
         {strip && strip.topVolume.length > 0 && (
-          <div className="mb-5">
-            <div className="text-[10px] uppercase tracking-wider text-[#64748B] mb-2">
-              {t("dash.top_volume")}
-              {strip.snapshotAt ? <span className="normal-case tracking-normal"> · {strip.snapshotAt}</span> : null}
-            </div>
-            <div className="flex gap-2 overflow-x-auto latent-no-scrollbar pb-1 -mx-4 px-4 md:mx-0 md:px-0">
-              {strip.topVolume.map((s, i) => (
+          <div className="mb-5 overflow-hidden -mx-4 md:mx-0" dir="ltr">
+            <div className="latent-marquee flex gap-2 w-max px-4 md:px-0">
+              {[...strip.topVolume, ...strip.topVolume].map((s, i) => (
                 <button
-                  key={s.symbol}
+                  key={`${s.symbol}-${i}`}
                   onClick={() => { selectSymbol(s.symbol); setView("ai_model_signals"); }}
                   className="shrink-0 flex items-center gap-2 rounded-full bg-[#131829] border border-white/[0.08] px-3 py-1.5 hover:border-[#00E676]/40 transition-colors"
                 >
-                  <span className="text-[10px] text-[#64748B] font-mono">#{i + 1}</span>
                   <span className="text-xs font-bold text-[#F4F7FB] font-mono">{s.symbol}</span>
                   {s.price != null && (
                     <span className="text-xs text-[#94A3B8] font-mono">{s.price.toFixed(2)}</span>

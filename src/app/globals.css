@@ -212,3 +212,22 @@ body.font-urdu h2,
 body.font-urdu h3 {
   line-height: 2.2;
 }
+
+/* Task 143 — dashboard ticker marquee: the volume strip drifts
+   continuously left-to-right (user's direction) and pauses on hover
+   so a chip can be read/clicked. Content is duplicated 2x in the DOM
+   and the track loops over -50% -> 0 for a seamless left-to-right flow. */
+@keyframes latent-marquee {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.latent-marquee {
+  animation: latent-marquee 45s linear infinite;
+  will-change: transform;
+}
+.latent-marquee:hover {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .latent-marquee { animation: none; }
+}
