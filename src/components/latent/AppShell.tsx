@@ -19,37 +19,56 @@ function ViewLoading() {
     </div>
   );
 }
+// Task 149 — chunk-load resilience. Through the flaky test tunnel a
+// view's JS chunk can fail mid-download; an unretried dynamic import
+// then throws and Next shows its generic "Application error" screen.
+// Two defences: (1) every lazy import retries up to 3 times, (2) after
+// the first screen settles, ALL view chunks are prefetched quietly in
+// the background, so tab switches are served from the browser cache
+// and never touch the network at click time.
+function retryImport<T>(fn: () => Promise<T>, tries = 3): Promise<T> {
+  return fn().catch((e) =>
+    tries > 1
+      ? new Promise<void>((res) => setTimeout(res, 900)).then(() => retryImport(fn, tries - 1))
+      : Promise.reject(e)
+  );
+}
+
+const reg = <T,>(loader: () => Promise<T>) => { VIEW_LOADERS.push(loader as () => Promise<unknown>); return loader; };
+
 const lazyView = <T extends Record<string, React.ComponentType<any>>>(
   loader: () => Promise<T>,
   name: keyof T
 ) =>
-  dynamic(() => loader().then((m) => m[name] as React.ComponentType<any>), {
+  dynamic(() => retryImport(loader).then((m) => m[name] as React.ComponentType<any>), {
     ssr: false,
     loading: ViewLoading,
   });
 
+const VIEW_LOADERS: (() => Promise<unknown>)[] = [];
+
 const HomeV2 = lazyView(() => import("./HomeV2"), "HomeV2");
-const Onboarding = lazyView(() => import("./Onboarding"), "Onboarding");
-const FundamentalNews = lazyView(() => import("./FundamentalNews"), "FundamentalNews");
-const TechnicalAnalysis = lazyView(() => import("./TechnicalAnalysis"), "TechnicalAnalysis");
-const SignalSection = lazyView(() => import("./SignalSection"), "SignalSection");
-const PortfolioTab = lazyView(() => import("./PortfolioTab"), "PortfolioTab");
-const InvestmentStrategy = lazyView(() => import("./InvestmentStrategy"), "InvestmentStrategy");
-const Dividends = lazyView(() => import("./Dividends"), "Dividends");
-const Tracker = lazyView(() => import("./Tracker"), "Tracker");
-const SignalDetail = lazyView(() => import("./SignalDetail"), "SignalDetail");
-const ExecuteFlow = lazyView(() => import("./ExecuteFlow"), "ExecuteFlow");
-const AiModelSignals = lazyView(() => import("./AiModelSignals"), "AiModelSignals");
-const Calculators = lazyView(() => import("./Calculators"), "Calculators");
-const PatternFinder = lazyView(() => import("./PatternFinder"), "PatternFinder");
-const PricePatternFinder = lazyView(() => import("./PricePatternFinder"), "PricePatternFinder");
-const PaperTradeMonitor = lazyView(() => import("./PaperTradeMonitor"), "PaperTradeMonitor");
-const StockVerdictsView = lazyView(() => import("./StockVerdictsView"), "StockVerdictsView");
-const AiStockAnalysisView = lazyView(() => import("./AiStockAnalysisView"), "AiStockAnalysisView");
-const LlmSignalsView = lazyView(() => import("./LlmSignalsView"), "LlmSignalsView");
-const ModelPerformanceReportView = lazyView(() => import("./ModelPerformanceReportView"), "ModelPerformanceReportView");
-const ModelMView = lazyView(() => import("./ModelMView"), "ModelMView"); // Task 129
-const VolatilityAnalyticsView = lazyView(() => import("./VolatilityAnalyticsView"), "VolatilityAnalyticsView");
+const Onboarding = lazyView(reg(() => import("./Onboarding")), "Onboarding");
+const FundamentalNews = lazyView(reg(() => import("./FundamentalNews")), "FundamentalNews");
+const TechnicalAnalysis = lazyView(reg(() => import("./TechnicalAnalysis")), "TechnicalAnalysis");
+const SignalSection = lazyView(reg(() => import("./SignalSection")), "SignalSection");
+const PortfolioTab = lazyView(reg(() => import("./PortfolioTab")), "PortfolioTab");
+const InvestmentStrategy = lazyView(reg(() => import("./InvestmentStrategy")), "InvestmentStrategy");
+const Dividends = lazyView(reg(() => import("./Dividends")), "Dividends");
+const Tracker = lazyView(reg(() => import("./Tracker")), "Tracker");
+const SignalDetail = lazyView(reg(() => import("./SignalDetail")), "SignalDetail");
+const ExecuteFlow = lazyView(reg(() => import("./ExecuteFlow")), "ExecuteFlow");
+const AiModelSignals = lazyView(reg(() => import("./AiModelSignals")), "AiModelSignals");
+const Calculators = lazyView(reg(() => import("./Calculators")), "Calculators");
+const PatternFinder = lazyView(reg(() => import("./PatternFinder")), "PatternFinder");
+const PricePatternFinder = lazyView(reg(() => import("./PricePatternFinder")), "PricePatternFinder");
+const PaperTradeMonitor = lazyView(reg(() => import("./PaperTradeMonitor")), "PaperTradeMonitor");
+const StockVerdictsView = lazyView(reg(() => import("./StockVerdictsView")), "StockVerdictsView");
+const AiStockAnalysisView = lazyView(reg(() => import("./AiStockAnalysisView")), "AiStockAnalysisView");
+const LlmSignalsView = lazyView(reg(() => import("./LlmSignalsView")), "LlmSignalsView");
+const ModelPerformanceReportView = lazyView(reg(() => import("./ModelPerformanceReportView")), "ModelPerformanceReportView");
+const ModelMView = lazyView(reg(() => import("./ModelMView")), "ModelMView"); // Task 129
+const VolatilityAnalyticsView = lazyView(reg(() => import("./VolatilityAnalyticsView")), "VolatilityAnalyticsView");
 import { useI18n } from "@/lib/latent/i18n";
 
 // Task 121: the view switch is presentation-only. On mount (and every 5
@@ -95,6 +114,19 @@ export function AppShell({ initialView }: { initialView?: string }) {
   const setView = useLatentStore((s) => s.setView);
   const auth = useLatentStore((s) => s.auth);
   const setAuth = useLatentStore((s) => s.setAuth);
+
+  // Task 149 — after the first screen settles, quietly prefetch every
+  // view's JS chunk (staggered, failures ignored — the lazy loader
+  // retries on demand anyway). Tab switches then render from cache
+  // instead of waiting on the network, and a flaky connection can no
+  // longer crash a tab switch with a failed chunk download.
+  useEffect(() => {
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    VIEW_LOADERS.forEach((loader, i) => {
+      timers.push(setTimeout(() => { retryImport(loader).catch(() => {}); }, 2500 + i * 500));
+    });
+    return () => timers.forEach(clearTimeout);
+  }, []);
 
   // Resolve the server-side auth context; re-check periodically so admin
   // permission revocations take effect without a re-login.
