@@ -64,6 +64,13 @@ const PatternFinder = lazyView(reg(() => import("./PatternFinder")), "PatternFin
 const PricePatternFinder = lazyView(reg(() => import("./PricePatternFinder")), "PricePatternFinder");
 const PaperTradeMonitor = lazyView(reg(() => import("./PaperTradeMonitor")), "PaperTradeMonitor");
 const StockVerdictsView = lazyView(reg(() => import("./StockVerdictsView")), "StockVerdictsView");
+const CommunityView = lazyView(reg(() => import("./CommunityView")), "CommunityView"); // Task 152
+const LeagueView = lazyView(reg(() => import("./LeagueView")), "LeagueView");
+const MyPortfolioView = lazyView(reg(() => import("./MyPortfolioView")), "MyPortfolioView");
+const CalendarView = lazyView(reg(() => import("./CalendarView")), "CalendarView");
+const AlertsView = lazyView(reg(() => import("./AlertsView")), "AlertsView");
+const LearnView = lazyView(reg(() => import("./LearnView")), "LearnView");
+const PricingView = lazyView(reg(() => import("./PricingView")), "PricingView");
 const AiStockAnalysisView = lazyView(reg(() => import("./AiStockAnalysisView")), "AiStockAnalysisView");
 const LlmSignalsView = lazyView(reg(() => import("./LlmSignalsView")), "LlmSignalsView");
 const ModelPerformanceReportView = lazyView(reg(() => import("./ModelPerformanceReportView")), "ModelPerformanceReportView");
@@ -204,6 +211,20 @@ export function AppShell({ initialView }: { initialView?: string }) {
         return <PaperTradeMonitor />;
       case "stock_verdicts":
         return <StockVerdictsView />;
+      case "community":
+        return <CommunityView />;
+      case "league":
+        return <LeagueView />;
+      case "my_portfolio":
+        return <MyPortfolioView />;
+      case "calendar":
+        return <CalendarView />;
+      case "alerts":
+        return <AlertsView />;
+      case "learn":
+        return <LearnView />;
+      case "pricing":
+        return <PricingView />;
       case "volatility_analytics":
         return <VolatilityAnalyticsView />;
       case "ai_analysis":

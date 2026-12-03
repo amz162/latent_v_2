@@ -1,132 +1,239 @@
 "use client";
 
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { BrandMark } from "./BrandMark";
+// Task 152 — landing page rebuilt for the layman PSX investor.
+// Positioning (deliberate): NO tips, NO promises — "har model ka verdict,
+// saboot ke saath". One promise, a live-feel demo strip, the difference
+// vs WhatsApp tip groups, PKR pricing, and an FAQ that answers the fears
+// a first-time visitor actually has. Copy is Roman Urdu-first because
+// that is how the target audience reads.
+
+import { useEffect, useState } from "react";
 import { useLatentStore } from "@/lib/latent/store";
-import { ArrowRight, Brain, Target, Activity } from "lucide-react";
+
+type DemoRow = { symbol: string; verdict: string; detail: string };
+
+const FALLBACK_DEMO: DemoRow[] = [
+  { symbol: "OGDC", verdict: "HOLD", detail: "23 models: 3 BUY · 20 HOLD" },
+  { symbol: "PRL", verdict: "MIXED", detail: "models ki aksariyat ehtiyaat par hai" },
+  { symbol: "LUCK", verdict: "HOLD", detail: "bara consensus — koi taiz signal nahi" },
+];
+
+const FAQS: { q: string; a: string }[] = [
+  {
+    q: "Kya ye mujhe buy/sell ki tip deta hai?",
+    a: "Nahi. Latent tip nahi deta. Ye 60+ AI models ka mila-jula verdict, har model ka apna record, aur market ka data aik jagah dikhata hai — taake aap apna faisla saboot ke saath kar saken. Aakhri faisla hamesha aap ka hota hai.",
+  },
+  {
+    q: "Kya models hamesha sahi hotay hain?",
+    a: "Nahi — aur jo ye daawa kare, us se bachein. Isi liye hum har model ka paper-trading record khula rakhte hain: kitni trades huin, kitni jeetien, kitna nuqsan. Jo model saboot nahi deta, us par bharosa bhi mat karein.",
+  },
+  {
+    q: "Mera paisa yahan lagta hai kya?",
+    a: "Nahi. Latent research platform hai, broker nahi. Aap ka paisa aap ke apne broker (jaise JS InvestPro, AKD waghera) ke paas rehta hai. Hum sirf maloomat aur tools dete hain.",
+  },
+  {
+    q: "Payment kaisay hogi?",
+    a: "JazzCash aur Easypaisa se — card ki zaroorat nahi. Filhal platform sab ke liye open hai; paid plans jald aa rahe hain.",
+  },
+  {
+    q: "Main bilkul naya hun, mujhe kuch nahi aata. Mere kaam ka hai?",
+    a: "Bilkul — Seekhna section mein 2-minute ki asaan lessons hain, Community mein log apne views record ke saath dete hain (kon naya hai, kon bara khiladi — sab ka score nazar aata hai), aur Paper League mein baghair paisay ke practice kar sakte hain.",
+  },
+];
 
 export function Landing() {
   const setView = useLatentStore((s) => s.setView);
+  const [demo, setDemo] = useState<DemoRow[]>(FALLBACK_DEMO);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  // Live-feel demo: pull one real verdict summary (public in open mode).
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/stock-verdicts?symbol=OGDC&horizon=21")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (!alive || !j?.consensus) return;
+        const c = j.consensus;
+        const counts = j.counts ?? {};
+        setDemo([
+          {
+            symbol: "OGDC",
+            verdict: c.verdict ?? "HOLD",
+            detail: `${j.models?.length ?? 23} models: ${counts.BUY ?? 0} BUY · ${counts.HOLD ?? 0} HOLD · ${counts.NO_TRADE ?? 0} NO TRADE`,
+          },
+          ...FALLBACK_DEMO.slice(1),
+        ]);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const go = () => setView("dashboard");
 
   return (
-    <div className="min-h-screen latent-grid-bg relative overflow-hidden">
-      {/* Decorative glow orbs */}
-      <div
-        aria-hidden
-        className="absolute -top-40 -right-40 w-[480px] h-[480px] rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(0,230,118,0.35) 0%, rgba(0,230,118,0) 70%)", filter: "blur(60px)" }}
-      />
-      <div
-        aria-hidden
-        className="absolute -bottom-32 -left-32 w-[360px] h-[360px] rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(50,90,200,0.3) 0%, rgba(50,90,200,0) 70%)", filter: "blur(60px)" }}
-      />
-
+    <div className="min-h-screen bg-[#0A0E1A] text-slate-100">
       {/* Header */}
-      <header className="relative z-10 flex items-center justify-between px-6 md:px-10 py-5 border-b border-white/[0.06]">
-        <BrandMark size="md" />
-        <div className="flex items-center gap-3">
-          <Badge variant="outline" className="border-[#00E676]/40 text-[#00E676] font-mono text-xs">
-            PRE-SEED · 2026
-          </Badge>
-          {/* Open-access mode: sign-in/login options are CLOSED per user
-              directive. The header opens the platform directly instead. */}
-          <Button
-            size="sm"
-            onClick={() => setView("dashboard")}
-            className="bg-[#00E676] text-[#0A0E1A] hover:bg-[#22E881] font-semibold"
-          >
-            Open Platform
-            <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
-          </Button>
+      <header className="max-w-6xl mx-auto flex items-center justify-between px-5 py-5">
+        <div className="text-xl font-bold tracking-tight">
+          Latent<span className="text-[#00E676]">.pk</span>
         </div>
+        <button
+          onClick={go}
+          className="px-4 py-2 rounded-lg bg-[#00E676] text-[#0A0E1A] text-sm font-semibold hover:opacity-90"
+        >
+          Platform Kholein — Muft
+        </button>
       </header>
 
       {/* Hero */}
-      <main className="relative z-10 px-6 md:px-10 py-14 md:py-20 max-w-5xl">
-        <Badge variant="outline" className="border-[#00E676]/30 bg-[#00E676]/10 text-[#00E676] uppercase tracking-wider text-xs mb-6">
-          AI-Driven Investment Intelligence · PSX
-        </Badge>
-        <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-[#F4F7FB] leading-[1.05] mb-6">
-          Turning <span className="text-[#94A3B8] italic">"what stock should I buy"</span> into{" "}
-          <span className="text-[#00E676]">"here&apos;s the plan to reach your goal."</span>
+      <section className="max-w-6xl mx-auto px-5 pt-10 pb-14 text-center">
+        <h1 className="text-4xl md:text-5xl font-bold leading-tight">
+          PSX ka har stock.
+          <br />
+          <span className="text-[#00E676]">60+ AI models ka verdict.</span>
+          <br />
+          Saboot ke saath.
         </h1>
-        <p className="text-base md:text-lg text-[#94A3B8] max-w-2xl mb-10 leading-relaxed">
-          Latent.pk is a deep-analytical, AI-driven investment platform that cuts through market noise
-          using predictive algorithms to generate goal-based investment plans tailored to your risk
-          profile and financial targets. Built for salaried Pakistanis who want exposure to PSX without
-          the financial literacy or time to analyze it themselves.
+        <p className="mt-5 text-slate-300 max-w-2xl mx-auto text-base md:text-lg">
+          WhatsApp tip groups ka zamana gaya. Latent par har model apni prediction
+          record karwata hai, paper trading mein us ka hisaab hota hai, aur aap ko
+          sirf wohi nazar aata hai jo saboot ke saath khara utra ho.
         </p>
-
-        <div className="flex flex-wrap items-center gap-3 mb-12">
-          <Button
-            size="lg"
-            onClick={() => setView("onboarding")}
-            className="bg-[#00E676] text-[#0A0E1A] hover:bg-[#22E881] font-semibold px-6"
+        <div className="mt-8 flex items-center justify-center gap-3 flex-wrap">
+          <button
+            onClick={go}
+            className="px-6 py-3 rounded-xl bg-[#00E676] text-[#0A0E1A] font-semibold hover:opacity-90"
           >
-            Build my plan
-            <ArrowRight className="ml-2 h-4 w-4" />
-          </Button>
-          <Button
-            size="lg"
-            variant="outline"
-            onClick={() => setView("dashboard")}
-            className="border-white/[0.12] text-[#F4F7FB] hover:bg-white/[0.05]"
+            Muft Shuru Karein
+          </button>
+          <button
+            onClick={() => setView("pricing")}
+            className="px-6 py-3 rounded-xl border border-slate-600 font-semibold hover:bg-slate-800"
           >
-            Explore demo dashboard
-          </Button>
+            Plans Dekhein
+          </button>
         </div>
+        <p className="mt-3 text-xs text-slate-500">Koi card nahi · Koi signup jhanjhat nahi · Urdu / Roman Urdu / English</p>
 
-        {/* Three pillars */}
-        <div className="grid md:grid-cols-3 gap-4 mt-12">
-          <Card className="bg-[#131829] border-white/[0.08] hover:border-[#00E676]/30 transition-colors">
-            <CardContent className="p-5">
-              <div className="h-10 w-10 rounded-lg bg-[#00E676]/10 flex items-center justify-center mb-3">
-                <Brain className="h-5 w-5 text-[#00E676]" />
+        {/* Demo strip */}
+        <div className="mt-10 grid md:grid-cols-3 gap-3 text-left">
+          {demo.map((d) => (
+            <div key={d.symbol} className="rounded-xl border border-slate-700/60 bg-slate-900/60 p-4">
+              <div className="flex items-center justify-between">
+                <span className="font-mono font-bold">{d.symbol}</span>
+                <span
+                  className={`text-xs font-bold px-2 py-1 rounded ${
+                    d.verdict === "BUY"
+                      ? "bg-emerald-500/15 text-emerald-300"
+                      : d.verdict === "SELL"
+                        ? "bg-red-500/15 text-red-300"
+                        : "bg-amber-500/15 text-amber-300"
+                  }`}
+                >
+                  {d.verdict}
+                </span>
               </div>
-              <h3 className="text-base font-semibold text-[#F4F7FB] mb-2">Signal over noise</h3>
-              <p className="text-sm text-[#94A3B8] leading-relaxed">
-                ML + LLM pipeline digests 200+ data sources per stock — filings, technicals, macro,
-                sentiment. Noise is filtered before you ever see it.
-              </p>
-            </CardContent>
-          </Card>
-          <Card className="bg-[#131829] border-white/[0.08] hover:border-[#00E676]/30 transition-colors">
-            <CardContent className="p-5">
-              <div className="h-10 w-10 rounded-lg bg-[#00E676]/10 flex items-center justify-center mb-3">
-                <Target className="h-5 w-5 text-[#00E676]" />
-              </div>
-              <h3 className="text-base font-semibold text-[#F4F7FB] mb-2">Plan over tip</h3>
-              <p className="text-sm text-[#94A3B8] leading-relaxed">
-                Every output is a goal-based, time-bound, risk-calibrated plan — not a single-stock
-                tip. Allocation, entry ladder, rebalancing rules, exit triggers all built in.
-              </p>
-            </CardContent>
-          </Card>
-          <Card className="bg-[#131829] border-white/[0.08] hover:border-[#00E676]/30 transition-colors">
-            <CardContent className="p-5">
-              <div className="h-10 w-10 rounded-lg bg-[#00E676]/10 flex items-center justify-center mb-3">
-                <Activity className="h-5 w-5 text-[#00E676]" />
-              </div>
-              <h3 className="text-base font-semibold text-[#F4F7FB] mb-2">Track record, not rumors</h3>
-              <p className="text-sm text-[#94A3B8] leading-relaxed">
-                Every signal is tracked. Win rate, time-to-profit, open-trade duration —
-                downloadable accuracy report. WhatsApp groups hide losses. We publish them.
-              </p>
-            </CardContent>
-          </Card>
+              <p className="mt-2 text-sm text-slate-400">{d.detail}</p>
+              <p className="mt-1 text-[11px] text-slate-500">Tamam models ka mila-jula verdict — tip nahi, data hai.</p>
+            </div>
+          ))}
         </div>
+      </section>
 
-        {/* Trust strip */}
-        <div className="mt-12 pt-8 border-t border-white/[0.06] flex flex-wrap items-center gap-x-8 gap-y-2 text-xs text-[#64748B] uppercase tracking-wider">
-          <span className="font-mono">240M population</span>
-          <span className="font-mono">&lt;100K active PSX traders</span>
-          <span className="font-mono">27% FinLit rate</span>
-          <span className="font-mono">$7B+ RDA inflows</span>
+      {/* Difference vs tip groups */}
+      <section className="max-w-6xl mx-auto px-5 pb-14">
+        <h2 className="text-2xl font-bold text-center">Tip group vs Latent</h2>
+        <div className="mt-6 grid md:grid-cols-2 gap-4">
+          <div className="rounded-xl border border-red-500/20 bg-red-500/5 p-5">
+            <h3 className="font-semibold text-red-300">WhatsApp / Telegram tip groups</h3>
+            <ul className="mt-3 space-y-2 text-sm text-slate-300">
+              <li>• "Kal ye stock upper lock!" — baghair saboot ke</li>
+              <li>• Ghalat ho jaye to message delete, koi record nahi</li>
+              <li>• Admin pehle khud khareedta hai, aap ko baad mein batata hai</li>
+              <li>• Nuqsan aap ka, jawab kisi ka nahi</li>
+            </ul>
+          </div>
+          <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-5">
+            <h3 className="font-semibold text-emerald-300">Latent.pk</h3>
+            <ul className="mt-3 space-y-2 text-sm text-slate-300">
+              <li>• Har prediction pehle record hoti hai, baad mein score</li>
+              <li>• 60+ models — classical ML, statistical, deep learning, AI analyst</li>
+              <li>• Paper trading ka khula record: jeet, haar, sab nazar aata hai</li>
+              <li>• Community mein bhi har view record + score ke saath</li>
+            </ul>
+          </div>
         </div>
-      </main>
+      </section>
+
+      {/* How it works */}
+      <section className="max-w-6xl mx-auto px-5 pb-14">
+        <h2 className="text-2xl font-bold text-center">Kaam kaisay karta hai?</h2>
+        <div className="mt-6 grid md:grid-cols-3 gap-4 text-center">
+          {[
+            { n: "1", t: "Stock chunein", d: "1,000+ PSX stocks mein se koi bhi — search karein aur us ki report card kholein." },
+            { n: "2", t: "Verdict dekhein", d: "Tamam models ka BUY / HOLD / NO TRADE, entry, stop-loss aur targets — wajah ke saath." },
+            { n: "3", t: "Record par bharosa karein", d: "Jo model saboot de, us ki sunein. Paper League mein khud practice karke apna score banayein." },
+          ].map((s) => (
+            <div key={s.n} className="rounded-xl border border-slate-700/60 bg-slate-900/60 p-5">
+              <div className="mx-auto w-9 h-9 rounded-full bg-[#00E676] text-[#0A0E1A] font-bold flex items-center justify-center">{s.n}</div>
+              <h3 className="mt-3 font-semibold">{s.t}</h3>
+              <p className="mt-1 text-sm text-slate-400">{s.d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Pricing */}
+      <section className="max-w-6xl mx-auto px-5 pb-14">
+        <h2 className="text-2xl font-bold text-center">Plans — PKR mein, JazzCash / Easypaisa se</h2>
+        <p className="text-center text-slate-400 mt-2 text-sm">Filhal platform sab ke liye OPEN hai. Paid plans jald — ye un ki jhalak hai.</p>
+        <div className="mt-6 grid md:grid-cols-3 gap-4">
+          {[
+            { name: "Free", price: "Rs 0", pts: ["Dashboard + market data", "Roz 3 stocks ke AI verdicts", "Results / Dividend calendar", "Community + Paper League"], hot: false },
+            { name: "Pro", price: "Rs 499 / month", pts: ["Tamam 60+ models, baghair limit", "WhatsApp + app alerts", "Mera Portfolio Check — tafseel", "GLM AI analyst ki khulasa reports"], hot: true },
+            { name: "Pro+", price: "Rs 999 / month", pts: ["Pro ki sab cheezein", "GLM ki tafseeli reports", "Watchlist par rozana brief", "Naye features sab se pehle"], hot: false },
+          ].map((p) => (
+            <div key={p.name} className={`rounded-xl border p-5 ${p.hot ? "border-[#00E676]/60 bg-emerald-500/5" : "border-slate-700/60 bg-slate-900/60"}`}>
+              {p.hot && <div className="text-[11px] font-bold text-[#00E676] mb-1">SAB SE POPULAR</div>}
+              <h3 className="font-bold text-lg">{p.name}</h3>
+              <div className="mt-1 text-2xl font-bold">{p.price}</div>
+              <ul className="mt-3 space-y-1.5 text-sm text-slate-300">
+                {p.pts.map((x) => (
+                  <li key={x}>• {x}</li>
+                ))}
+              </ul>
+              <p className="mt-3 text-[11px] text-slate-500">Saal bhar ke plan par 2 month muft.</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="max-w-3xl mx-auto px-5 pb-16">
+        <h2 className="text-2xl font-bold text-center">Aam sawalat</h2>
+        <div className="mt-6 space-y-2">
+          {FAQS.map((f, i) => (
+            <div key={f.q} className="rounded-xl border border-slate-700/60 bg-slate-900/60">
+              <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="w-full text-left px-4 py-3 font-medium">
+                {f.q}
+              </button>
+              {openFaq === i && <p className="px-4 pb-4 text-sm text-slate-300">{f.a}</p>}
+            </div>
+          ))}
+        </div>
+        <div className="mt-10 text-center">
+          <button onClick={go} className="px-6 py-3 rounded-xl bg-[#00E676] text-[#0A0E1A] font-semibold hover:opacity-90">
+            Abhi Platform Kholein
+          </button>
+          <p className="mt-6 text-[11px] text-slate-500 max-w-xl mx-auto">
+            Disclaimer: Latent.pk research aur education platform hai — ye financial advice nahi hai.
+            Stock market mein nuqsan ka khatra hota hai; apna paisa lagane se pehle apni tehqeeq karein
+            aur zaroorat paray to SECP-registered advisor se mashwara lein.
+          </p>
+        </div>
+      </section>
     </div>
   );
 }

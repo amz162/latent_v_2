@@ -882,3 +882,120 @@ model MacroSeries {
   @@unique([seriesId, date])
   @@index([seriesId, date])
 }
+
+// Task 152 — community with scored view-calls + profile levels, price and
+// announcement alerts, in-app notifications, monthly picks league, user
+// holdings for the portfolio check, and referral tracking. Identity: in
+// open-access mode all visitors share the kiosk session, so rows key on an
+// "actor id" (see src/lib/latent/actor.ts): profile:<BetaProfile.id> for
+// real sessions, local:<browser uuid> for open-mode visitors.
+model CommunityProfile {
+  actorId      String   @id
+  handle       String   @unique
+  referralCode String   @unique
+  points       Int      @default(0)
+  callsTotal   Int      @default(0)
+  callsScored  Int      @default(0)
+  callsHit     Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model CommunityPost {
+  id        String   @id @default(cuid())
+  actorId   String
+  handle    String
+  symbol    String?
+  body      String
+  callId    String?
+  createdAt DateTime @default(now())
+
+  @@index([symbol, createdAt])
+  @@index([createdAt])
+}
+
+model CommunityViewCall {
+  id          String    @id @default(cuid())
+  actorId     String
+  handle      String
+  symbol      String
+  stance      String // BULLISH | BEARISH
+  priceAtCall Float
+  callDate    String // YYYY-MM-DD (Asia/Karachi)
+  horizonDays Int       @default(30)
+  status      String    @default("OPEN") // OPEN | SCORED
+  outcomePct  Float?
+  points      Int?
+  scoredAt    DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@index([status, callDate])
+  @@index([actorId])
+}
+
+model PriceAlert {
+  id          String    @id @default(cuid())
+  actorId     String
+  symbol      String
+  direction   String // ABOVE | BELOW
+  targetPrice Float
+  status      String    @default("ACTIVE") // ACTIVE | TRIGGERED | CANCELLED
+  createdAt   DateTime  @default(now())
+  triggeredAt DateTime?
+
+  @@index([actorId, status])
+}
+
+model AnnouncementAlert {
+  id        String   @id @default(cuid())
+  actorId   String
+  symbol    String
+  createdAt DateTime @default(now())
+
+  @@unique([actorId, symbol])
+}
+
+model AppNotification {
+  id        String   @id @default(cuid())
+  actorId   String
+  kind      String // PRICE_ALERT | ANNOUNCEMENT | LEAGUE | SYSTEM
+  title     String
+  body      String
+  symbol    String?
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([actorId, isRead, createdAt])
+}
+
+model LeaguePick {
+  id         String   @id @default(cuid())
+  actorId    String
+  handle     String
+  month      String // YYYY-MM
+  symbol     String
+  entryPrice Float
+  createdAt  DateTime @default(now())
+
+  @@unique([actorId, month, symbol])
+  @@index([month])
+}
+
+model UserHolding {
+  id        String   @id @default(cuid())
+  actorId   String
+  symbol    String
+  qty       Float
+  avgPrice  Float
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([actorId, symbol])
+}
+
+model Referral {
+  id                String   @id @default(cuid())
+  referrerActorId   String
+  referredActorId   String   @unique
+  createdAt         DateTime @default(now())
+}

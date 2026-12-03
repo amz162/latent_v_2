@@ -27,6 +27,12 @@ import {
   Calculator,
   Search,
   Sparkles,
+  Users,
+  Trophy,
+  PieChart,
+  CalendarDays,
+  GraduationCap,
+  CreditCard,
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -55,6 +61,13 @@ const NAV_ITEMS: { view: LatentView; key: string; icon: React.ComponentType<{ cl
   { view: "ai_analysis", key: "nav.ai_analysis", icon: BrainCircuit },
   { view: "llm_signals", key: "nav.llm_signals", icon: ListChecks },
   { view: "model_report", key: "nav.model_report", icon: FileBarChart },
+  { view: "community", key: "nav.community", icon: Users }, // Task 152
+  { view: "league", key: "nav.league", icon: Trophy },
+  { view: "my_portfolio", key: "nav.my_portfolio", icon: PieChart },
+  { view: "calendar", key: "nav.calendar", icon: CalendarDays },
+  { view: "alerts", key: "nav.alerts", icon: Bell },
+  { view: "learn", key: "nav.learn", icon: GraduationCap },
+  { view: "pricing", key: "nav.pricing", icon: CreditCard },
 ];
 
 const LANG_OPTIONS: { value: Language; label: string; native: string }[] = [

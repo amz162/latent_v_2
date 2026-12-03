@@ -695,6 +695,104 @@ def market_meta() -> dict:
     return {"companies": len(companies), "fundamentals": len(fundamentals), "sectors": len(multiples)}
 
 
+# ---------------------------------------------------------------------------
+# Task 152 — community scoring, price/announcement alerts, notifications.
+# WhatsApp delivery is stubbed: dispatch_whatsapp() is the single place to
+# wire a provider (Meta WhatsApp Business API) once the operator configures
+# it; until then alerts land as in-app AppNotification rows only.
+def dispatch_whatsapp(actor_id: str, text: str) -> None:
+    log(f"whatsapp (not configured, in-app only) -> {actor_id}: {text[:80]}")
+
+
+def _notify(con, actor_id, kind, title, body, symbol=None):
+    import time as _t
+    nid = "ntf_" + os.urandom(10).hex()
+    con.execute(
+        "INSERT INTO AppNotification (id, actorId, kind, title, body, symbol, isRead, createdAt) VALUES (?,?,?,?,?,?,0,?)",
+        (nid, actor_id, kind, title, body, symbol, int(_t.time() * 1000)))
+    con.commit()
+
+
+def score_view_calls(con) -> None:
+    """Score OPEN community view-calls whose horizon has elapsed."""
+    rows = con.execute(
+        "SELECT id, actorId, symbol, stance, priceAtCall, callDate, horizonDays FROM CommunityViewCall WHERE status='OPEN'"
+    ).fetchall()
+    scored = 0
+    touched_actors = set()
+    for cid, actor, sym, stance, p0, call_date, horizon in rows:
+        target = con.execute(
+            "SELECT close FROM OhlcvBar WHERE symbol=? AND date>=date(?, '+' || ? || ' days') ORDER BY date ASC LIMIT 1",
+            (sym, call_date, horizon)).fetchone()
+        if not target or not p0:
+            continue
+        outcome = (target[0] / p0 - 1.0) * 100.0
+        signed = outcome if stance == "BULLISH" else -outcome
+        if signed >= 5:
+            pts, hit = 20, 1
+        elif signed >= 2:
+            pts, hit = 10, 1
+        elif signed <= -2:
+            pts, hit = -5, 0
+        else:
+            pts, hit = 0, 0
+        import time as _t
+        con.execute(
+            "UPDATE CommunityViewCall SET status='SCORED', outcomePct=?, points=?, scoredAt=? WHERE id=?",
+            (round(outcome, 2), pts, int(_t.time() * 1000), cid))
+        touched_actors.add(actor)
+        scored += 1
+    for actor in touched_actors:
+        agg = con.execute(
+            "SELECT COUNT(*), COALESCE(SUM(points),0), COALESCE(SUM(CASE WHEN points>0 THEN 1 ELSE 0 END),0) FROM CommunityViewCall WHERE actorId=? AND status='SCORED'",
+            (actor,)).fetchone()
+        con.execute(
+            "UPDATE CommunityProfile SET callsScored=?, points=?, callsHit=? WHERE actorId=?",
+            (agg[0], agg[1], agg[2], actor))
+    con.commit()
+    if scored:
+        log(f"community: scored {scored} view-calls")
+
+
+def check_price_alerts(con) -> None:
+    """Fire ACTIVE price alerts against the latest intraday snapshot."""
+    rows = con.execute(
+        "SELECT id, actorId, symbol, direction, targetPrice FROM PriceAlert WHERE status='ACTIVE'"
+    ).fetchall()
+    for aid, actor, sym, direction, target in rows:
+        snap = con.execute(
+            "SELECT price FROM IntradaySnapshot WHERE symbol=? AND price IS NOT NULL ORDER BY ts DESC LIMIT 1",
+            (sym,)).fetchone()
+        if not snap:
+            continue
+        price = snap[0]
+        hit = (direction == "ABOVE" and price >= target) or (direction == "BELOW" and price <= target)
+        if hit:
+            import time as _t
+            con.execute("UPDATE PriceAlert SET status='TRIGGERED', triggeredAt=? WHERE id=?",
+                        (int(_t.time() * 1000), aid))
+            con.commit()
+            msg = f"{sym} Rs {price:,.2f} par aa gaya hai (aap ka alert: {direction} Rs {target:,.2f})"
+            _notify(con, actor, "PRICE_ALERT", f"Price Alert: {sym}", msg, sym)
+            dispatch_whatsapp(actor, msg)
+
+
+def notify_announcement_alerts(con, since_ms: int) -> None:
+    """Notify AnnouncementAlert subscribers about announcements inserted
+    after since_ms (captured before the harvest ran)."""
+    rows = con.execute(
+        "SELECT symbol, title FROM CompanyAnnouncement WHERE createdAt>? AND symbol IS NOT NULL",
+        (since_ms,)).fetchall()
+    sent = 0
+    for sym, title in rows:
+        subs = con.execute("SELECT actorId FROM AnnouncementAlert WHERE symbol=?", (sym,)).fetchall()
+        for (actor,) in subs:
+            _notify(con, actor, "ANNOUNCEMENT", f"{sym}: nayi announcement", (title or "")[:180], sym)
+            sent += 1
+    if sent:
+        log(f"community: {sent} announcement-alert notifications sent")
+
+
 def daemon() -> None:
     con = db()
     log("daemon: started (board 09:15–15:45 Mon–Fri every 120s; intraday paper cycle every ~30 min in market hours; EOD at/after 17:00)")
@@ -707,6 +805,7 @@ def daemon() -> None:
             hm = t.hour * 60 + t.minute
             if t.weekday() < 5 and 9 * 60 + 15 <= hm <= 15 * 60 + 45:
                 board_once(con)
+                check_price_alerts(con)
                 # Intraday paper-trading advancement: exits are judged on the
                 # live snapshot path the SAME day (first touch), not left to
                 # the evening EOD run. Non-blocking: polling continues while
@@ -726,12 +825,18 @@ def daemon() -> None:
             if hm >= 17 * 60 and last_eod_date != t.date():
                 today_sweep(con)   # today's bar from DPS (Lens publishes it later)
                 eod_harvest(con)   # Lens refresh of the recent window (overwrites with its values where present)
+                import time as _t0
+                _ann_since = int(_t0.time() * 1000)
+                _pre = con.execute("SELECT MAX(createdAt) FROM CompanyAnnouncement").fetchone()
+                if _pre and _pre[0]: _ann_since = _pre[0]
                 announcements_harvest(con)  # DPS company announcements -> CompanyAnnouncement
+                notify_announcement_alerts(con, _ann_since)  # Task 152: alert subscribers
                 payouts_harvest(con)        # DPS payouts tab -> DividendPayout
                 index_harvest(con)          # KSE100/KSE30/ALLSHR levels -> IndexBar
                 macro_import(con)           # SBP macro rows pushed via the bus -> MacroSeries
                 market_meta()               # companies/fundamentals/sector multiples JSON
                 last_eod_date = t.date()
+                score_view_calls(con)  # Task 152: score matured community view-calls
                 daily_paper_cycle()  # Task 133: predictions -> risk levels -> paper lifecycle -> GLM tracker
             time.sleep(60)
         except KeyboardInterrupt:

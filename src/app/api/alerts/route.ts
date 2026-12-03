@@ -1,0 +1,122 @@
+import { NextRequest, NextResponse } from "next/server";
+import { db } from "@/lib/db";
+import { getActorId } from "@/lib/latent/actor";
+
+export const dynamic = "force-dynamic";
+
+/**
+ * Task 152 — /api/alerts: per-actor price alerts, announcement alerts
+ * and in-app notifications.
+ *
+ * Identity is the actor id from src/lib/latent/actor.ts (signed-in
+ * profile, or the open-mode local UUID sent as `x-local-user`). No
+ * actor -> 401; every query is scoped to the caller's actorId, and
+ * mutations only ever touch the caller's own rows.
+ *
+ * GET  -> { priceAlerts, announcementAlerts, notifications, unreadCount }
+ * POST -> body.kind:
+ *   "price"        { symbol, direction: "ABOVE"|"BELOW", targetPrice }
+ *   "announcement" { symbol }            (duplicate pairs are ignored)
+ *   "cancel"       { id }                (my PriceAlert -> CANCELLED)
+ *   "read"         {}                    (all my notifications read)
+ * Every successful POST returns the same payload shape as GET so the
+ * client can re-render from one response.
+ */
+
+const SYMBOL_RE = /^[A-Z0-9][A-Z0-9.\-]{0,11}$/;
+
+function cleanSymbol(raw: unknown): string | null {
+  if (typeof raw !== "string") return null;
+  const s = raw.trim().toUpperCase();
+  return SYMBOL_RE.test(s) ? s : null;
+}
+
+async function payload(actorId: string) {
+  const [priceAlerts, announcementAlerts, notifications, unreadCount] = await Promise.all([
+    db.priceAlert.findMany({
+      where: { actorId },
+      orderBy: { createdAt: "desc" },
+    }),
+    db.announcementAlert.findMany({
+      where: { actorId },
+      orderBy: { createdAt: "desc" },
+    }),
+    db.appNotification.findMany({
+      where: { actorId },
+      orderBy: { createdAt: "desc" },
+      take: 30,
+    }),
+    db.appNotification.count({ where: { actorId, isRead: false } }),
+  ]);
+  return { priceAlerts, announcementAlerts, notifications, unreadCount };
+}
+
+export async function GET(req: NextRequest) {
+  const actorId = await getActorId(req);
+  if (!actorId) {
+    return NextResponse.json({ error: "actor_required" }, { status: 401 });
+  }
+  return NextResponse.json(await payload(actorId));
+}
+
+export async function POST(req: NextRequest) {
+  const actorId = await getActorId(req);
+  if (!actorId) {
+    return NextResponse.json({ error: "actor_required" }, { status: 401 });
+  }
+  const body = (await req.json().catch(() => null)) as Record<string, unknown> | null;
+  if (!body || typeof body.kind !== "string") {
+    return NextResponse.json({ error: "invalid_body" }, { status: 400 });
+  }
+
+  switch (body.kind) {
+    case "price": {
+      const symbol = cleanSymbol(body.symbol);
+      const direction = body.direction === "ABOVE" || body.direction === "BELOW" ? body.direction : null;
+      const targetPrice = typeof body.targetPrice === "number" ? body.targetPrice : Number(body.targetPrice);
+      if (!symbol) return NextResponse.json({ error: "invalid_symbol" }, { status: 400 });
+      if (!direction) return NextResponse.json({ error: "invalid_direction" }, { status: 400 });
+      if (!Number.isFinite(targetPrice) || targetPrice <= 0) {
+        return NextResponse.json({ error: "invalid_target_price" }, { status: 400 });
+      }
+      await db.priceAlert.create({
+        data: { actorId, symbol, direction, targetPrice, status: "ACTIVE" },
+      });
+      return NextResponse.json(await payload(actorId));
+    }
+
+    case "announcement": {
+      const symbol = cleanSymbol(body.symbol);
+      if (!symbol) return NextResponse.json({ error: "invalid_symbol" }, { status: 400 });
+      // Unique (actorId, symbol): re-adding the same stock is a no-op.
+      await db.announcementAlert.upsert({
+        where: { actorId_symbol: { actorId, symbol } },
+        create: { actorId, symbol },
+        update: {},
+      });
+      return NextResponse.json(await payload(actorId));
+    }
+
+    case "cancel": {
+      const id = typeof body.id === "string" ? body.id : null;
+      if (!id) return NextResponse.json({ error: "invalid_id" }, { status: 400 });
+      // Scoped by actorId: a caller can only cancel their own alert.
+      await db.priceAlert.updateMany({
+        where: { id, actorId },
+        data: { status: "CANCELLED" },
+      });
+      return NextResponse.json(await payload(actorId));
+    }
+
+    case "read": {
+      await db.appNotification.updateMany({
+        where: { actorId, isRead: false },
+        data: { isRead: true },
+      });
+      return NextResponse.json(await payload(actorId));
+    }
+
+    default:
+      return NextResponse.json({ error: "unknown_kind" }, { status: 400 });
+  }
+}
