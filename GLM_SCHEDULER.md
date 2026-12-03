@@ -48,6 +48,47 @@ fixes). The z.ai job must **never run on a stale clone**:
 5. **Never force-push.** A rejected push means the repo moved; the
    answer is always re-sync, never `--force`.
 
+## Rate-limit protocol (MANDATORY — z.ai API HTTP 429)
+
+The z.ai GLM API throttles bursts: after roughly 50–60 calls in ~15
+minutes the provider answers `429 Too many requests` for a while
+(observed recovery: back off 2–15 minutes, then a slow trickle of ~2–3
+decisions/minute). The runner is append-only per (symbol, dataCutoff): a
+FAILED attempt writes an `llm_unavailable` history record plus an
+`llm_cache/` entry that BLOCK any later successful retry at the same
+cutoff. Therefore:
+
+1. Never use `--mock`. Never widen batches past the point of failure.
+2. Run in small paced chunks (2–5 symbols) with 45–60 s sleeps; on a
+   zero-ok chunk, back off ≥240 s.
+3. BEFORE every run and after every failed chunk, delete every failed
+   artifact: history files whose `llmState` is `llm_unavailable`, the
+   matching `task111/llm_cache/<SYM>_*.json`, and
+   `task111/signals/<SYM>.json`. (Skipping this turns one rate-limit
+   burst into a permanently blocked symbol for that cutoff.)
+4. Symbol `786` fails permanently with `validation_error:invalid_symbol`
+   (numeric ticker cannot be echoed by the model). Exclude it and note it
+   in the status file; do not loop on it.
+5. Push only `ok` records: before `git add`, remove `llm_unavailable`
+   artifacts so the bus never carries blockers for future runs.
+6. A session that cannot finish the universe writes the status file with
+   `status: "partial"` — the next scheduled run resumes at the same
+   cutoff. That is normal, not a failure.
+
+## Pushing without git credentials (z.ai sandbox reality)
+
+The sandbox has no git push credentials (`.zcredentials/` holds no token
+by design). "commit + push" therefore means the GitHub MCP path:
+`push_files` (one commit per batch, message `glm decisions: batch`),
+uploading the decision JSON files' exact content. Before each MCP push,
+run `git fetch origin` and confirm the remote tip (this replaces the
+pull --rebase guard of rule 4 — there is no local commit to rebase).
+After each push, `git fetch origin && git log --oneline origin/main -1`
+to verify the new commit SHA landed. Keep each MCP push small enough to
+fit the session context (~15–25 files per call is safe). Evidence
+packages stay local (the repo has never tracked them; production reads
+`llm_signal_history` only).
+
 ## z.ai-side job specification
 
 Create ONE recurring scheduled task in the z.ai project with:
