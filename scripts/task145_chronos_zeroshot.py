@@ -75,11 +75,31 @@ def apply_token():
         os.environ["HUGGING_FACE_HUB_TOKEN"] = token
 
 
+def _manual_snapshot() -> str:
+    """Per-file assembly fallback.
+
+    The /api/models/<repo>/revision resolver can return 429 (anonymous or
+    otherwise) while the /resolve/<file> endpoints still serve the files;
+    fetch the two needed files through hf_hub_download into a manual dir.
+    """
+    import shutil
+    from huggingface_hub import hf_hub_download
+    dest = (Path(os.environ.get("HF_HOME", "/home/z/my-project/.hf_cache"))
+            / "manual" / "chronos-t5-tiny")
+    dest.mkdir(parents=True, exist_ok=True)
+    for f in ("config.json", "model.safetensors"):
+        tgt = dest / f
+        if not tgt.exists() or tgt.stat().st_size < 1000:
+            shutil.copyfile(hf_hub_download(HF_REPO, f), tgt)
+    return str(dest)
+
+
 def load_pipeline():
     """Download (token-authenticated) then build the Chronos pipeline.
 
     Cache-first fallback: if the network call fails but the snapshot is
-    already in the local HF cache, load from cache instead of re-downloading.
+    already in the local HF cache, load from cache instead of re-downloading;
+    last resort is the per-file assembly fallback.
     """
     from huggingface_hub import snapshot_download
     import torch
@@ -90,7 +110,10 @@ def load_pipeline():
         try:
             path = snapshot_download(HF_REPO, local_files_only=True)
         except Exception:
-            raise net_err  # surface the exact original error (429 etc.)
+            try:
+                path = _manual_snapshot()
+            except Exception:
+                raise net_err  # surface the exact original error (429 etc.)
     pipe = ChronosPipeline.from_pretrained(
         path, device_map="cpu", torch_dtype=torch.float32)
     return pipe
@@ -144,9 +167,12 @@ def main():
         closes = sdf["close"].tail(LOOKBACK).values.astype(np.float32)
         try:
             with torch.no_grad():
-                fc, _ = pipe.predict(context=torch.tensor(closes),
-                                     horizon=21, num_samples=NUM_SAMPLES)
-            arr = fc.numpy()[0]  # [num_samples, 21]
+                # chronos-forecasting >= 2: predict(inputs=, prediction_length=)
+                # returns a plain [batch, num_samples, horizon] tensor
+                fc = pipe.predict(inputs=torch.tensor(closes),
+                                  prediction_length=21,
+                                  num_samples=NUM_SAMPLES)
+            arr = np.asarray(fc)[0]  # [num_samples, 21]
             rs = [float(np.median(arr[:, h - 1])) / cp - 1.0 for h in HORIZONS]
         except Exception:
             n_fail += 1
