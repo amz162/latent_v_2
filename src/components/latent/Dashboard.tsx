@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useLatentStore } from "@/lib/latent/store";
+import { useI18n } from "@/lib/latent/i18n";
 import { TrackRecordStats } from "@/lib/latent/types";
 import { TrendingUp, Target, Activity, Zap, ArrowRight, Sparkles, LineChart } from "lucide-react";
 
@@ -28,7 +29,16 @@ interface DashboardSignal {
   avgReturn: number;
 }
 
+interface MarketPulse {
+  available: boolean;
+  close?: number;
+  date?: string;
+  changePct?: number;
+  marketOpen?: boolean;
+}
+
 export function Dashboard() {
+  const t = useI18n((s) => s.t);
   const setView = useLatentStore((s) => s.setView);
   const selectSymbol = useLatentStore((s) => s.selectSymbol);
   const plan = useLatentStore((s) => s.plan);
@@ -36,6 +46,7 @@ export function Dashboard() {
   const riskProfile = useLatentStore((s) => s.riskProfile);
   const [signals, setSignals] = useState<DashboardSignal[]>([]);
   const [stats, setStats] = useState<TrackRecordStats | null>(null);
+  const [pulse, setPulse] = useState<MarketPulse | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -43,10 +54,12 @@ export function Dashboard() {
       // Same data source as SignalSection → counts always match (Issue 1)
       fetch("/api/signals/all").then((r) => r.json()),
       fetch("/api/track-record").then((r) => r.json()),
+      fetch("/api/market-pulse").then((r) => r.json()).catch(() => null),
     ])
-      .then(([sigs, track]) => {
+      .then(([sigs, track, p]) => {
         setSignals(sigs.signals || []);
         setStats(track.stats);
+        setPulse(p);
       })
       .finally(() => setLoading(false));
   }, []);
@@ -72,17 +85,43 @@ export function Dashboard() {
           </h1>
           <p className="text-sm text-[#94A3B8] mt-1">
             {plan
-              ? `Your ${plan.profileBucket} plan is on track. ${activeSignals.length} active signal${activeSignals.length === 1 ? "" : "s"} to review.`
-              : "No plan yet. Build one to start receiving personalized signals."}
+              ? `${t("dash.your_plan")}: ${plan.profileBucket} · ${activeSignals.length} ${t("dash.active_signals")}`
+              : t("dash.no_plan")}
           </p>
         </div>
+
+        {/* Market today strip (Task 140 — the first thing a layman asks:
+            "aaj market kaisa hai?") */}
+        {pulse?.available && (
+          <Card className="bg-[#131829] border-white/[0.08] mb-6">
+            <CardContent className="p-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <div>
+                <div className="text-[10px] uppercase tracking-wider text-[#64748B]">
+                  {t("dash.market_today")} · KSE-100
+                </div>
+                <div className="text-xl font-bold text-[#F4F7FB] font-mono">
+                  {pulse.close?.toLocaleString("en-PK", { maximumFractionDigits: 0 })}{" "}
+                  <span className={(pulse.changePct ?? 0) >= 0 ? "text-[#00E676] text-sm" : "text-[#FF5C5C] text-sm"}>
+                    {(pulse.changePct ?? 0) >= 0 ? "+" : ""}{pulse.changePct?.toFixed(2)}%
+                  </span>
+                </div>
+              </div>
+              <div className="text-xs text-[#94A3B8]">
+                <span className={pulse.marketOpen ? "text-[#00E676]" : "text-[#FFC107]"}>
+                  ● {pulse.marketOpen ? t("dash.market_open") : t("dash.market_closed")}
+                </span>
+                <span className="text-[#64748B]"> · {pulse.date}</span>
+              </div>
+            </CardContent>
+          </Card>
+        )}
 
         {/* KPI strip */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
           <Card className="bg-[#131829] border-white/[0.08]">
             <CardContent className="p-4">
               <div className="flex items-center justify-between mb-1">
-                <span className="text-[10px] uppercase tracking-wider text-[#64748B]">Portfolio value</span>
+                <span className="text-[10px] uppercase tracking-wider text-[#64748B]">{t("dash.portfolio_value")}</span>
                 <TrendingUp className="h-3 w-3 text-[#00E676]" />
               </div>
               {loading ? (
@@ -90,7 +129,7 @@ export function Dashboard() {
               ) : (
                 <div className="text-2xl font-bold text-[#F4F7FB] font-mono">PKR 0</div>
               )}
-              <div className="text-[10px] text-[#64748B] mt-1">No positions yet — execute your first signal</div>
+              <div className="text-[10px] text-[#64748B] mt-1">{t("dash.no_positions")}</div>
             </CardContent>
           </Card>
           <Card className="bg-[#131829] border-white/[0.08]">
@@ -104,19 +143,19 @@ export function Dashboard() {
               ) : (
                 <div className="text-2xl font-bold text-[#00E676] font-mono">{activeSignals.length}</div>
               )}
-              <div className="text-[10px] text-[#64748B] mt-1">Across 4 trade horizons</div>
+              <div className="text-[10px] text-[#64748B] mt-1">{t("dash.across_horizons")}</div>
             </CardContent>
           </Card>
           <Card className="bg-[#131829] border-white/[0.08]">
             <CardContent className="p-4">
               <div className="flex items-center justify-between mb-1">
-                <span className="text-[10px] uppercase tracking-wider text-[#64748B]">Plan bucket</span>
+                <span className="text-[10px] uppercase tracking-wider text-[#64748B]">{t("dash.your_plan")}</span>
                 <Target className="h-3 w-3 text-[#00E676]" />
               </div>
               {plan ? (
                 <>
                   <div className="text-2xl font-bold text-[#F4F7FB] capitalize">{plan.profileBucket}</div>
-                  <div className="text-[10px] text-[#64748B] mt-1">{plan.expectedReturnPct}% target annualized</div>
+                  <div className="text-[10px] text-[#64748B] mt-1">{plan.expectedReturnPct}% {t("dash.target_annualized")}</div>
                 </>
               ) : (
                 <>
@@ -127,7 +166,7 @@ export function Dashboard() {
                     className="h-auto p-0 text-[10px] text-[#00E676]"
                     onClick={() => setView("onboarding")}
                   >
-                    Build plan →
+                    {t("dash.build_plan")} →
                   </Button>
                 </>
               )}
@@ -136,7 +175,7 @@ export function Dashboard() {
           <Card className="bg-[#131829] border-white/[0.08]">
             <CardContent className="p-4">
               <div className="flex items-center justify-between mb-1">
-                <span className="text-[10px] uppercase tracking-wider text-[#64748B]">Win rate</span>
+                <span className="text-[10px] uppercase tracking-wider text-[#64748B]">{t("dash.win_rate")}</span>
                 <Activity className="h-3 w-3 text-[#00E676]" />
               </div>
               {loading || !stats ? (
@@ -145,7 +184,7 @@ export function Dashboard() {
                 <div className="text-2xl font-bold text-[#F4F7FB] font-mono">{stats.winRate}%</div>
               )}
               <div className="text-[10px] text-[#64748B] mt-1">
-                {stats ? `${stats.wins}/${stats.wins + stats.losses} closed trades` : ""}
+                {stats ? `${stats.wins}/${stats.wins + stats.losses} ${t("dash.closed_trades")}` : ""}
               </div>
             </CardContent>
           </Card>
@@ -158,8 +197,8 @@ export function Dashboard() {
             <CardContent className="p-5">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h2 className="text-lg font-semibold text-[#F4F7FB]">Active signals</h2>
-                  <p className="text-xs text-[#94A3B8]">Latest recommendations from your plan</p>
+                  <h2 className="text-lg font-semibold text-[#F4F7FB]">{t("dash.active_signals")}</h2>
+                  <p className="text-xs text-[#94A3B8]">{t("dash.latest_recs")}</p>
                 </div>
                 <Button
                   variant="outline"
@@ -167,7 +206,7 @@ export function Dashboard() {
                   onClick={() => setView("signals_v2")}
                   className="border-white/[0.12] text-[#94A3B8] hover:text-[#F4F7FB]"
                 >
-                  See all
+                  {t("dash.see_all")}
                   <ArrowRight className="h-3 w-3 ml-1" />
                 </Button>
               </div>
@@ -182,8 +221,7 @@ export function Dashboard() {
                 <div className="text-center py-8">
                   <Zap className="h-8 w-8 text-[#00E676]/30 mx-auto mb-2" />
                   <p className="text-xs text-[#94A3B8]">
-                    No actionable signals right now — the CL Ensemble consensus across
-                    361 PSX stocks didn&apos;t surface any BUY/SEL setups with R:R ≥ 1:2.
+                    {t("dash.no_signals")}
                   </p>
                   <Button
                     variant="link"
@@ -191,7 +229,7 @@ export function Dashboard() {
                     onClick={() => setView("signals_v2")}
                     className="text-[10px] text-[#00E676] mt-2"
                   >
-                    Open Signal Section →
+                    {t("dash.open_signals")} →
                   </Button>
                 </div>
               ) : (
@@ -252,7 +290,7 @@ export function Dashboard() {
             <Card className="bg-[#131829] border-white/[0.08]">
               <CardContent className="p-5">
                 <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-base font-semibold text-[#F4F7FB]">Your plan</h3>
+                  <h3 className="text-base font-semibold text-[#F4F7FB]">{t("dash.your_plan")}</h3>
                   <Button
                     variant="ghost"
                     size="sm"
@@ -341,7 +379,7 @@ export function Dashboard() {
             <Card className="bg-[#131829] border-white/[0.08]">
               <CardContent className="p-5">
                 <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-base font-semibold text-[#F4F7FB]">Track record</h3>
+                  <h3 className="text-base font-semibold text-[#F4F7FB]">{t("dash.track_record")}</h3>
                   <Button
                     variant="ghost"
                     size="sm"
@@ -355,7 +393,7 @@ export function Dashboard() {
                   <div className="grid grid-cols-2 gap-2 text-center">
                     <div className="rounded-lg bg-[#0A0E1A] border border-white/[0.06] p-2.5">
                       <div className="text-lg font-bold text-[#00E676] font-mono">{stats.winRate}%</div>
-                      <div className="text-[10px] text-[#64748B] uppercase">Win rate</div>
+                      <div className="text-[10px] text-[#64748B] uppercase">{t("dash.win_rate")}</div>
                     </div>
                     <div className="rounded-lg bg-[#0A0E1A] border border-white/[0.06] p-2.5">
                       <div className="text-lg font-bold text-[#F4F7FB] font-mono">{stats.totalTrades}</div>
@@ -377,7 +415,7 @@ export function Dashboard() {
             {riskProfile && (
               <Card className="bg-[#131829] border-white/[0.08]">
                 <CardContent className="p-5">
-                  <h3 className="text-base font-semibold text-[#F4F7FB] mb-3">Your goal</h3>
+                  <h3 className="text-base font-semibold text-[#F4F7FB] mb-3">{t("dash.your_goal")}</h3>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
                       <span className="text-[#94A3B8]">Goal</span>

@@ -167,6 +167,27 @@ const dict: Dict = {
   "tracker.win_rate": { en: "Win rate", roman_urdu: "Win rate", urdu: "کامیابی کی شرح" },
   "tracker.roi": { en: "ROI %", roman_urdu: "ROI %", urdu: "آر او آئی %" },
 
+  // Task 140 — main dashboard (layman-first labels)
+  "dash.market_today": { en: "Market today", roman_urdu: "Aaj ki market", urdu: "آج کی مارکیٹ" },
+  "dash.market_open": { en: "Market open", roman_urdu: "Market khula hai", urdu: "مارکیٹ کھلی ہے" },
+  "dash.market_closed": { en: "Market closed", roman_urdu: "Market band hai", urdu: "مارکیٹ بند ہے" },
+  "dash.portfolio_value": { en: "Portfolio value", roman_urdu: "Portfolio ki qeemat", urdu: "پورٹفولیو کی قیمت" },
+  "dash.no_positions": { en: "No positions yet — pick your first signal below", roman_urdu: "Abhi koi position nahi — neeche se pehla signal chunein", urdu: "ابھی کوئی پوزیشن نہیں — نیچے سے پہلا سگنل چنیں" },
+  "dash.active_signals": { en: "Active signals", roman_urdu: "Active signals", urdu: "فعال سگنلز" },
+  "dash.across_horizons": { en: "Short, medium and long term", roman_urdu: "Chhoti, darmiyani aur lambi muddat ke", urdu: "چھوٹی، درمیانی اور لمبی مدت کے" },
+  "dash.your_plan": { en: "Your plan", roman_urdu: "Aap ka plan", urdu: "آپ کا پلان" },
+  "dash.win_rate": { en: "Win rate", roman_urdu: "Jeet ki sharah", urdu: "کامیابی کی شرح" },
+  "dash.closed_trades": { en: "closed trades", roman_urdu: "mukammal trades", urdu: "مکمل ٹریڈز" },
+  "dash.latest_recs": { en: "Latest recommendations from your plan", roman_urdu: "Aap ke plan ki taza tareen recommendations", urdu: "آپ کے پلان کی تازہ ترین سفارشات" },
+  "dash.see_all": { en: "See all", roman_urdu: "Sab dekhein", urdu: "تمام دیکھیں" },
+  "dash.no_signals": { en: "No strong signals right now. When the market offers a clear opportunity, it will appear here.", roman_urdu: "Filhaal koi mazboot signal nahi hai. Jab market saaf mauqa degi, wo yahan nazar aayega.", urdu: "فی الحال کوئی مضبوط سگنل نہیں ہے۔ جب مارکیٹ صاف موقع دے گی، وہ یہاں نظر آئے گا۔" },
+  "dash.open_signals": { en: "Open Signal Section", roman_urdu: "Signal Section kholein", urdu: "سگنل سیکشن کھولیں" },
+  "dash.track_record": { en: "Track record", roman_urdu: "Track record", urdu: "کارکردگی ریکارڈ" },
+  "dash.your_goal": { en: "Your goal", roman_urdu: "Aap ka goal", urdu: "آپ کا ہدف" },
+  "dash.build_plan": { en: "Build plan", roman_urdu: "Plan banayein", urdu: "پلان بنائیں" },
+  "dash.no_plan": { en: "No plan yet. Build one to start receiving personalized signals.", roman_urdu: "Abhi koi plan nahi. Plan banayein taake aap ko apne hisab ke signals milna shuru hon.", urdu: "ابھی کوئی پلان نہیں۔ پلان بنائیں تاکہ آپ کو اپنے حساب کے سگنلز ملنا شروع ہوں۔" },
+  "dash.target_annualized": { en: "target per year", roman_urdu: "saalana target", urdu: "سالانہ ہدف" },
+
   // Landing
   "landing.cta.build_plan": { en: "Build my plan", roman_urdu: "Apna plan banayein", urdu: "اپنا پلان بنائیں" },
   "landing.cta.explore": { en: "Explore the platform", roman_urdu: "Platform explore karein", urdu: "پلیٹ فارم ایکسپلور کریں" },

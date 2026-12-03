@@ -45,6 +45,14 @@
 
 :root {
   --radius: 0.625rem;
+  /* Task 140 — font stacks (loaded via Google Fonts links in layout.tsx).
+     Before this, --font-inter-sans / --font-jetbrains-mono / --font-urdu
+     were referenced across the app but never defined anywhere, so every
+     surface silently fell back to system fonts and Urdu mode never got
+     its Nastaliq typeface. */
+  --font-inter-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-jetbrains-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-urdu: "Noto Nastaliq Urdu", "Inter", serif;
   /* Latent.pk dark fintech premium — applied as default root theme */
   --background: oklch(0.13 0.02 250);          /* #0A0E1A deep navy */
   --foreground: oklch(0.97 0 0);              /* #F4F7FB off-white */
@@ -174,4 +182,33 @@
 .custom-scroll {
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.1) rgba(255, 255, 255, 0.02);
+}
+
+/* Task 140 — mobile safety net.
+   1) Nothing may push the page wider than the phone screen: a single
+      stray wide element used to drag the whole layout sideways
+      ("cheezain idhar udhar"). Clipping at the root fixes the class.
+   2) Data tables become horizontally scrollable blocks on small
+      screens instead of overflowing their cards.
+   3) Nastaliq needs generous line-height or Urdu glyphs clip. */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+@media (max-width: 767px) {
+  table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+body.font-urdu {
+  line-height: 2;
+}
+body.font-urdu h1,
+body.font-urdu h2,
+body.font-urdu h3 {
+  line-height: 2.2;
 }

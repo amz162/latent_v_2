@@ -14,7 +14,20 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
-      <body className="antialiased bg-background text-foreground" style={{ fontFamily: "system-ui, -apple-system, sans-serif" }}>
+      <head>
+        {/* Fonts (Task 140): Inter (EN/Roman Urdu) + JetBrains Mono (numbers)
+            + Noto Nastaliq Urdu (Urdu script). Loaded at runtime so the
+            production build never depends on Google Fonts being reachable
+            from the build sandbox. The CSS variables are defined in
+            globals.css :root. */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="antialiased bg-background text-foreground">
         <LanguageDirSync />
         {children}
         <Toaster />
