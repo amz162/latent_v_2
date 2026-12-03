@@ -220,6 +220,18 @@ function PlanSwitchCard({ currentKey }: { currentKey: string | null }) {
         ))}
       </div>
       {err && <p className="mt-2 text-xs text-red-300">{err}</p>}
+      <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between gap-3 flex-wrap">
+        <p className="text-xs text-[#94A3B8]">
+          Admin panel: users, plans, permissions, tabs, models, monitoring aur audit — sab options wahan hain.
+          Open mode mein baghair login khul jata hai.
+        </p>
+        <a
+          href="/admin"
+          className="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-sm font-medium text-[#F4F7FB]"
+        >
+          Admin Panel Kholein →
+        </a>
+      </div>
     </div>
   );
 }
