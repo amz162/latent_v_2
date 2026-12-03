@@ -4,15 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Latent.pk — Live App</title>
-<meta http-equiv="refresh" content="0; url=https://sigoz-2a04-4e41-4c-2828--e1d2-2828.run.pinggy-free.link/dashboard">
-<style>body{background:#0B1220;color:#F4F7FB;font-family:system-ui;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;text-align:center}a{color:#7DD3FC}</style>
+<style>
+  body{background:#0B1220;color:#F4F7FB;font-family:system-ui;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;text-align:center;padding:20px}
+  a{color:#7DD3FC}
+  .muted{color:#94A3B8;font-size:13px}
+  .spin{display:inline-block;width:18px;height:18px;border:3px solid #1E293B;border-top-color:#7DD3FC;border-radius:50%;animation:s 0.9s linear infinite;vertical-align:-3px;margin-right:8px}
+  @keyframes s{to{transform:rotate(360deg)}}
+</style>
 </head>
 <body>
 <div>
-<h2>Latent.pk khul raha hai…</h2>
-<p>Agar khud na khulay to <a href="https://sigoz-2a04-4e41-4c-2828--e1d2-2828.run.pinggy-free.link/dashboard">yahan tap karein</a>.</p>
-<p style="color:#94A3B8;font-size:13px">Ye permanent bookmark hai — app ka link badalta rahe to bhi yehi page aap ko live app par le jayega.</p>
+  <h2><span class="spin"></span>Latent.pk khul raha hai…</h2>
+  <p id="msg" class="muted">Live link check ho raha hai.</p>
+  <p>Agar dair lage to <a id="manual" href="#">yahan tap karein</a>.</p>
+  <p class="muted">Ye permanent bookmark hai — link badalta rahe to bhi ye page khud naya link dhoond kar aap ko live app par le jayega. Is page ko band na karein, intezaar karein.</p>
 </div>
-<script>location.replace("https://sigoz-2a04-4e41-4c-2828--e1d2-2828.run.pinggy-free.link/dashboard");</script>
+<script>
+  var current = "https://bkhvk-2a04-4e41-8-554f--451-d54f.run.pinggy-free.link";
+  var manual = document.getElementById('manual');
+  var msg = document.getElementById('msg');
+  manual.href = current + "/dashboard";
+
+  function tryGo(url) {
+    msg.textContent = "Link mil gaya — app khul raha hai…";
+    location.replace(url + "/dashboard");
+  }
+  function probe(url) {
+    return Promise.race([
+      fetch(url, { mode: 'no-cors', cache: 'no-store' }).then(function () { return true; }).catch(function () { return false; }),
+      new Promise(function (r) { setTimeout(function () { r(false); }, 8000); })
+    ]);
+  }
+  function pollFresh(deadUrl) {
+    msg.textContent = "Purana link band ho gaya tha — naya link dhoond rahe hain, bas chand second…";
+    fetch('url.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j && j.url && j.url !== deadUrl) {
+          probe(j.url).then(function (ok) { if (ok) { tryGo(j.url); } else { setTimeout(function () { pollFresh(deadUrl); }, 10000); } });
+        } else {
+          setTimeout(function () { pollFresh(deadUrl); }, 10000);
+        }
+      })
+      .catch(function () { setTimeout(function () { pollFresh(deadUrl); }, 10000); });
+  }
+  probe(current).then(function (ok) {
+    if (ok) { tryGo(current); }
+    else {
+      probe(current).then(function (ok2) {
+        if (ok2) { tryGo(current); } else { pollFresh(current); }
+      });
+    }
+  });
+</script>
 </body>
 </html>
