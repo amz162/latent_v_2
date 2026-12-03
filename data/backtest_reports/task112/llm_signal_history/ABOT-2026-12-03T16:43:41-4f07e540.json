@@ -1,0 +1,174 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "ABOT",
+ "decisionTimestamp": "2026-12-03T16:43:41.610Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "4f07e540",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/ABOT_4f07e540.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "ABOT",
+  "decision_timestamp": "2026-12-03T16:43:41.610Z",
+  "analysis_horizon": "21d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "bullish",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (1025 > 991.32)",
+   "Golden cross occurred 35 sessions ago",
+   "Positive 5-day (0.49%) and 20-day (5.72%) price changes",
+   "Revenue trend improving (4.1% YoY growth)",
+   "Revenue growth accelerating",
+   "Universe breadth shows 48% of stocks above their 30-session mean"
+  ],
+  "bearish_evidence": [
+   "Net margin trend deteriorating",
+   "Gross margin contraction",
+   "Earnings stability mixed",
+   "No recent company news available",
+   "BB width of 5.21% indicates some volatility"
+  ],
+  "conflicting_evidence": [
+   "Revenue improving but margins deteriorating",
+   "Technical indicators bullish but no company-specific news to support",
+   "Price patterns show mixed signals with some confirmed and some unconfirmed patterns"
+  ],
+  "missing_evidence": [
+   "Recent company-specific news",
+   "Dividend information beyond latest quarter",
+   "Longer-term financial trends beyond 64 quarters",
+   "Analyst recommendations or price targets"
+  ],
+  "main_risks": [
+   "Margin deterioration could pressure profitability",
+   "Lack of recent company news creates uncertainty",
+   "Market volatility (16.5% 20-day annualized) could impact short-term performance"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Net margin continues to deteriorate",
+   "Significant negative company news emerges"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Evidence is partially complete with strong technicals and fundamentals but missing recent company news and longer-term context.",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 1025,
+  "stop_loss": 991,
+  "target_1": 1050,
+  "target_2": 1080,
+  "target_3": 1100,
+  "risk_reward_ratio": null,
+  "decision_reason": "The technical indicators show a bullish golden cross pattern with price above key moving averages, and fundamentals reveal improving revenue trends with 4.1% YoY growth. However, the evidence is weakened by deteriorating margins and lack of recent company-specific news. The mixed price patterns and earnings stability also create some uncertainty in the bullish thesis.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps not point-in-time verified",
+   "No historical as-of use allowed",
+   "Missing recent company news",
+   "No implied volatility data available for PSX"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (best_net_rr_1.42_below_min_1.5); downgraded to NO_TRADE. The technical indicators show a bullish golden cross pattern with price above key moving averages, and fundamentals reveal improving revenue trends with 4.1% YoY growth. However, the evidence is weakened by deteriorating margins and lack of recent company-specific news. The mixed price patterns and earnings stability also create some uncertainty in the bullish thesis.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "ABOT",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 1025,
+  "atr14": 18.21071428571429,
+  "stopLoss": 997.6839285714286,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 1043.2107142857144,
+   "tp2": 1061.4214285714286,
+   "tp3": 1079.6321428571428
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 19,
+  "positionNotional": 19475,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -578.4811644521419,
+  "rr_to_tp1": 0.4032776776890976,
+  "rr_to_tp2": 0.9107575726743874,
+  "rr_to_tp3": 1.4182374676596772,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19475,
+    "brokerage": 29.212500000000002,
+    "psxFee": 0.0681625,
+    "nccplFee": 0.1577475,
+    "cdcFee": 0.7011000000000001,
+    "slippage": 0,
+    "sideTotal": 30.13951
+   },
+   "totalBrokerage": 59.463010714285716,
+   "totalPSX": 0.138747025,
+   "totalNCCPL": 0.3211002578571429,
+   "totalCDC": 1.4271122571428572,
+   "cgt": 103.80107142857145,
+   "slippage": 0,
+   "totalCost": 165.15104168285717,
+   "grossPnl": 692.007142857143,
+   "netPnl": 526.8561011742859,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.42_below_min_1.5"
+  ],
+  "netGainAtTP1": 233.28854058714475,
+  "netGainAtTP2": 526.8561011742859,
+  "netGainAtTP3": 820.423661761427
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "ABOT-2026-12-03T16:43:41-4f07e540",
+ "provenance": "runner_append"
+}

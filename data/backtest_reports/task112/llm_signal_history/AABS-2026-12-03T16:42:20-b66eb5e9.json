@@ -1,0 +1,173 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "AABS",
+ "decisionTimestamp": "2026-12-03T16:42:20.991Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "b66eb5e9",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/AABS_b66eb5e9.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "AABS",
+  "decision_timestamp": "2026-12-03T16:42:20.991Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "mixed",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (721.22) with golden cross 13 sessions ago",
+   "Improving revenue trend and revenue growth acceleration",
+   "Improving net margin trend and gross margin expansion",
+   "Positive 5-day (3.96%) and 20-day (12.78%) price changes",
+   "Universe breadth shows 48% of symbols above their 30-session mean"
+  ],
+  "bearish_evidence": [
+   "YoY revenue decline of 44.5%",
+   "No recent company news available",
+   "Earnings stability rated as mixed",
+   "60-day price change negative at -6.48%",
+   "High volatility with 20-day annualized vol at 31.58%"
+  ],
+  "conflicting_evidence": [
+   "Fundamental metrics show improving trends but YoY revenue is significantly down",
+   "Technical indicators bullish but high volatility suggests uncertainty",
+   "Price patterns show mixed signals with varying success rates"
+  ],
+  "missing_evidence": [
+   "Recent company-specific news",
+   "Sector-specific information",
+   "Future earnings guidance",
+   "Dividend policy information",
+   "Analyst price targets"
+  ],
+  "main_risks": [
+   "High volatility in the stock",
+   "Significant YoY revenue decline",
+   "Lack of recent company news",
+   "Mixed earnings stability"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30 (721.22)",
+   "Negative fundamental trend reversal",
+   "Significant deterioration in margins",
+   "Breakdown of technical support levels"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Evidence is partially complete with missing company news and limited fundamental context",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 760.02,
+  "stop_loss": 721.22,
+  "target_1": 798.82,
+  "target_2": 837.62,
+  "target_3": 876.42,
+  "risk_reward_ratio": null,
+  "decision_reason": "The technical setup shows a golden cross with price above SMA30, and financial patterns indicate improving revenue and margin trends. However, the significant YoY revenue decline and lack of recent company news create uncertainty. The mixed evidence warrants a cautious buy with conviction tempered by the fundamental weaknesses and high volatility.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps not point-in-time verified",
+   "No implied volatility data available for PSX",
+   "Historical backtesting not allowed due to data quality flags"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "BUY",
+ "finalSignalReason": "The technical setup shows a golden cross with price above SMA30, and financial patterns indicate improving revenue and margin trends. However, the significant YoY revenue decline and lack of recent company news create uncertainty. The mixed evidence warrants a cautious buy with conviction tempered by the fundamental weaknesses and high volatility.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "AABS",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 760.02,
+  "atr14": 38.75642857142857,
+  "stopLoss": 701.8853571428572,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 798.7764285714286,
+   "tp2": 837.5328571428571,
+   "tp3": 876.2892857142857
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 26,
+  "positionNotional": 19760.52,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1570.3242772842843,
+  "rr_to_tp1": 0.5054974031396074,
+  "rr_to_tp2": 1.0499439344234809,
+  "rr_to_tp3": 1.594390465707356,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19760.52,
+    "brokerage": 29.640780000000003,
+    "psxFee": 0.06916182,
+    "nccplFee": 0.160060212,
+    "cdcFee": 0.71137872,
+    "slippage": 0,
+    "sideTotal": 30.581380752000005
+   },
+   "totalBrokerage": 62.30456142857143,
+   "totalPSX": 0.14537730999999998,
+   "totalNCCPL": 0.33644463171428574,
+   "totalCDC": 1.4953094742857145,
+   "cgt": 302.30014285714276,
+   "slippage": 0,
+   "totalCost": 366.5818357017142,
+   "grossPnl": 2015.334285714285,
+   "netPnl": 1648.7524500125708,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": false,
+  "noTradeReasons": [],
+  "netGainAtTP1": 793.7948442542867,
+  "netGainAtTP2": 1648.7524500125708,
+  "netGainAtTP3": 2503.7100557708573
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "AABS-2026-12-03T16:42:20-b66eb5e9",
+ "provenance": "runner_append"
+}

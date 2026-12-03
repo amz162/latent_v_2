@@ -1,0 +1,175 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "ABL",
+ "decisionTimestamp": "2026-12-03T16:43:34.866Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "3f9d5909",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/ABL_3f9d5909.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "ABL",
+  "decision_timestamp": "2026-12-03T16:43:34.866Z",
+  "analysis_horizon": "10d",
+  "signal": "HOLD",
+  "signal_status": "research_only",
+  "fundamental_view": "mixed",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "neutral",
+  "bullish_evidence": [
+   "Revenue growth of 14.3% YoY",
+   "Revenue trend improving",
+   "Revenue growth accelerating",
+   "Price pattern shows gap-up openings get filled with 70.2% success rate",
+   "Heavy-volume days with flat-to-rising price show buying pressure"
+  ],
+  "bearish_evidence": [
+   "Price below SMA30 (170.998)",
+   "Death cross occurred 5 sessions ago",
+   "Net margin trend deteriorating",
+   "Earnings stability mixed",
+   "Recent price performance: -0.57% 5d, -1.26% 20d"
+  ],
+  "conflicting_evidence": [
+   "Revenue improving but net margins deteriorating",
+   "Technical indicators bearish but some price patterns show positive outcomes"
+  ],
+  "missing_evidence": [
+   "Company-specific news",
+   "Sector analysis",
+   "Forward guidance",
+   "Analyst recommendations",
+   "P/E ratio and valuation metrics"
+  ],
+  "main_risks": [
+   "Deteriorating net margins",
+   "Bearish technical signals (death cross)",
+   "Lack of company-specific news to provide directional insight"
+  ],
+  "invalidation_conditions": [
+   "Price crosses above SMA30",
+   "Strong positive company news emerges",
+   "Net margin trend reverses direction"
+  ],
+  "llm_conviction_score": 40,
+  "evidence_quality_score_note": "Evidence is partially complete with missing company news and limited financial metrics",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "The technical indicators show a bearish signal with a death cross 5 sessions ago and price below the 30-day SMA. While fundamentals show improving revenue growth, the deteriorating net margins and mixed earnings stability create conflicting signals. The lack of company-specific news further limits directional conviction. Given these mixed signals, a HOLD position is appropriate until clearer directional evidence emerges.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No company news available to provide specific insights",
+   "Financial publication timestamps not point-in-time verified",
+   "Limited to long positions only",
+   "No options market data for implied volatility"
+  ]
+ },
+ "llmConvictionScore": 40,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "HOLD",
+ "finalSignalReason": "The technical indicators show a bearish signal with a death cross 5 sessions ago and price below the 30-day SMA. While fundamentals show improving revenue growth, the deteriorating net margins and mixed earnings stability create conflicting signals. The lack of company-specific news further limits directional conviction. Given these mixed signals, a HOLD position is appropriate until clearer directional evidence emerges.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "ABL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 170.21,
+  "atr14": 1.4435714285714272,
+  "stopLoss": 168.04464285714286,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 171.65357142857144,
+   "tp2": 173.09714285714287,
+   "tp3": 174.5407142857143
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 117,
+  "positionNotional": 19914.57,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -314.59428329271475,
+  "rr_to_tp1": 0.2595794632025522,
+  "rr_to_tp2": 0.7150924838075045,
+  "rr_to_tp3": 1.1706055044124566,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19914.57,
+    "brokerage": 29.871855,
+    "psxFee": 0.069700995,
+    "nccplFee": 0.161308017,
+    "cdcFee": 0.71692452,
+    "slippage": 0,
+    "sideTotal": 30.819788532
+   },
+   "totalBrokerage": 60.25040357142858,
+   "totalPSX": 0.140584275,
+   "totalNCCPL": 0.3253521792857143,
+   "totalCDC": 1.446009685714286,
+   "cgt": 50.66935714285723,
+   "slippage": 0,
+   "totalCost": 112.83170685428581,
+   "grossPnl": 337.7957142857149,
+   "netPnl": 224.96400743142908,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.17_below_min_1.5"
+  ],
+  "netGainAtTP1": 81.66221518371454,
+  "netGainAtTP2": 224.96400743142908,
+  "netGainAtTP3": 368.26579967914364
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "ABL-2026-12-03T16:43:34-3f9d5909",
+ "provenance": "runner_append"
+}
