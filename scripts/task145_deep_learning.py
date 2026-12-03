@@ -103,7 +103,7 @@ def global_train_predict(torch, net_cls, Xtr, ytr, Xp, epochs=EPOCHS, batch=BATC
         return net(torch.from_numpy(Xp[:, None, :])).numpy()
 
 
-# ── task83 architectures (verbatim) ─────────────────────────────────────
+# ── task83 architectures (verbatim) ─────────────────────────────────────────
 def arch_lstm(torch):
     import torch.nn as nn
 
@@ -276,7 +276,7 @@ def arch_transformer_lstm(torch):
     return Net
 
 
-# ── task99 reference architectures (verbatim, PSX adaptation) ───────────
+# ── task99 reference architectures (verbatim, PSX adaptation) ───────────────
 def build_ref_lstm(torch, n_features):
     import torch.nn as nn
 
@@ -345,7 +345,7 @@ def train_reference(torch, model, Xtr_seq, Ytr, Xp_seq, opt_name, epochs=REF_EPO
         return model(torch.from_numpy(Xp_seq)).numpy()  # (N, 3)
 
 
-# ─── foundation-model blocker ledger ────────────────────────────────
+# ─── foundation-model blocker ledger ────────────────────────────────────────
 FOUNDATION_BLOCKED = {
     "Chronos (Amazon)": "BLOCKED: chronos-forecasting installs cleanly, but the zero-shot "
                         "weights (amazon/chronos-t5-tiny) cannot be downloaded — every request to "
@@ -378,7 +378,7 @@ def mark_foundation_blocked():
                blocked_reason=reason)
 
 
-# ─── main ────────────────────────────────────────────────────────────────
+# ─── main ────────────────────────────────────────────────────────────────────
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", default="")
