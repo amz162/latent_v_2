@@ -1,0 +1,174 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "ATRL",
+ "decisionTimestamp": "2026-12-04T17:10:58.567Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "416b87c6",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/ATRL_416b87c6.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "ATRL",
+  "decision_timestamp": "2026-12-04T17:10:58.567Z",
+  "analysis_horizon": "21d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "bullish",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "mixed",
+  "technical_view": "bearish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Strong revenue growth of 142.4% YoY in Q1 FY27",
+   "Improving revenue trend and revenue growth acceleration",
+   "Gross margin expansion improving",
+   "Company resumed operations after previous disruption"
+  ],
+  "bearish_evidence": [
+   "Price below 30-day SMA (980.57) indicating short-term downtrend",
+   "Death cross occurred 27 sessions ago",
+   "Significant price decline: -10.25% over 20 days, -17.69% over 60 days",
+   "High volatility with 60-day annualized volatility at 35.9%"
+  ],
+  "conflicting_evidence": [
+   "Strong fundamental performance vs. weak technical indicators",
+   "Company news mixed: blocked upgrade deal but resumed operations",
+   "Price patterns show both confirmed historical patterns and unconfirmed candidates"
+  ],
+  "missing_evidence": [
+   "No information on future earnings guidance or analyst estimates",
+   "No dividend information beyond latest quarter",
+   "No information on sector-specific trends or competitive position",
+   "No information on management changes or strategic direction"
+  ],
+  "main_risks": [
+   "High volatility could lead to further price declines",
+   "Technical indicators suggest continued downward pressure",
+   "No confirmation of sustained operational improvements",
+   "Potential impact of tax changes mentioned in company news"
+  ],
+  "invalidation_conditions": [
+   "Price closes above 30-day SMA (980.57)",
+   "Sustified upward momentum confirmed by technical indicators",
+   "Positive earnings surprise in next quarterly report"
+  ],
+  "llm_conviction_score": 30,
+  "evidence_quality_score_note": "Evidence is partially complete with strong fundamentals but limited company-specific news and no forward guidance",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Despite strong fundamental performance with 142.4% YoY revenue growth and improving margins, the technical indicators show a clear bearish trend with the price below the 30-day SMA and a death cross 27 sessions ago. The high volatility and recent price declines create significant downside risk that outweighs the fundamental strength at this time.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_company",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps are not point-in-time verified, limiting historical analysis",
+   "No implied volatility data available for PSX",
+   "Limited company news with only 2 recent items"
+  ]
+ },
+ "llmConvictionScore": 30,
+ "evidenceQualityScore": 85,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 12,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Despite strong fundamental performance with 142.4% YoY revenue growth and improving margins, the technical indicators show a clear bearish trend with the price below the 30-day SMA and a death cross 27 sessions ago. The high volatility and recent price declines create significant downside risk that outweighs the fundamental strength at this time.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "ATRL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 900.53,
+  "atr14": 16.306428571428576,
+  "stopLoss": 876.0703571428571,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 916.8364285714285,
+   "tp2": 933.1428571428571,
+   "tp3": 949.4492857142857
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 22,
+  "positionNotional": 19811.66,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -598.6004105368571,
+  "rr_to_tp1": 0.40603710211436905,
+  "rr_to_tp2": 0.9145149125085804,
+  "rr_to_tp3": 1.4229927229027917,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19811.66,
+    "brokerage": 29.71749,
+    "psxFee": 0.06934081,
+    "nccplFee": 0.160474446,
+    "cdcFee": 0.71321976,
+    "slippage": 0,
+    "sideTotal": 30.660525016
+   },
+   "totalBrokerage": 60.511204285714285,
+   "totalPSX": 0.14119281,
+   "totalNCCPL": 0.3267605031428571,
+   "totalCDC": 1.452268902857143,
+   "cgt": 107.62242857142856,
+   "slippage": 0,
+   "totalCost": 170.05385507314284,
+   "grossPnl": 717.482857142857,
+   "netPnl": 547.4290020697142,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.42_below_min_1.5"
+  ],
+  "netGainAtTP1": 243.0539760188571,
+  "netGainAtTP2": 547.4290020697142,
+  "netGainAtTP3": 851.8040281205713
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "ATRL-2026-12-04T17:10:58-416b87c6",
+ "provenance": "runner_append"
+}
