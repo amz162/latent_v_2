@@ -1,0 +1,169 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "BRRG",
+ "decisionTimestamp": "2026-12-04T17:22:21.055Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "ecb561e5",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/BRRG_ecb561e5.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "BRRG",
+  "decision_timestamp": "2026-12-04T17:22:21.055Z",
+  "analysis_horizon": "5d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "mixed",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (39.24)",
+   "Golden cross occurred 7 sessions ago",
+   "Heavy-volume days with flat-to-rising price pattern confirmed historically (40% success rate)"
+  ],
+  "bearish_evidence": [
+   "5-day price change (-7.6%)",
+   "High volatility (20d ann. vol 49.9%)",
+   "No verified quarterly financial-result snapshot available",
+   "No recent company news retrieved"
+  ],
+  "conflicting_evidence": [
+   "Price above SMA30 but recent downward trend (5-day change -7.6%)",
+   "High volatility with mixed price patterns (gap patterns confirmed but pressure patterns have low success rates)"
+  ],
+  "missing_evidence": [
+   "Verified quarterly financial statements",
+   "Company news",
+   "Fundamental metrics",
+   "Sector information",
+   "Historical financial patterns"
+  ],
+  "main_risks": [
+   "High volatility (20d ann. vol 49.9%)",
+   "Lack of fundamental data",
+   "No recent company news",
+   "Limited financial pattern history"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Further significant downward price movement",
+   "Negative company news announcement"
+  ],
+  "llm_conviction_score": 0,
+  "evidence_quality_score_note": "Evidence is incomplete with missing fundamentals and company news, though technical data is verified",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Insufficient evidence to make a trading decision. While technical indicators show a golden cross and price above SMA30, the lack of fundamental data, company news, and high volatility create too much uncertainty. The recent 5-day price decline of -7.6% further weakens the case for entering a position without additional information.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental analysis possible due to unavailable data",
+   "No company news to assess recent developments",
+   "Limited financial pattern history (0 verified quarters)"
+  ]
+ },
+ "llmConvictionScore": 0,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Insufficient evidence to make a trading decision. While technical indicators show a golden cross and price above SMA30, the lack of fundamental data, company news, and high volatility create too much uncertainty. The recent 5-day price decline of -7.6% further weakens the case for entering a position without additional information.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "BRRG",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 39.78,
+  "atr14": 3.292142857142857,
+  "stopLoss": 34.84178571428571,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 43.07214285714286,
+   "tp2": 46.364285714285714,
+   "tp3": 49.65642857142857
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 502,
+  "positionNotional": 19969.56,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -2536.95687856543,
+  "rr_to_tp1": 0.5283455688081607,
+  "rr_to_tp2": 1.0810548872071115,
+  "rr_to_tp3": 1.6337642056060622,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19969.56,
+    "brokerage": 29.954340000000002,
+    "psxFee": 0.06989346,
+    "nccplFee": 0.16175343600000003,
+    "cdcFee": 0.71890416,
+    "slippage": 0,
+    "sideTotal": 30.904891056000004
+   },
+   "totalBrokerage": 64.86664714285715,
+   "totalPSX": 0.15135551,
+   "totalNCCPL": 0.3502798945714286,
+   "totalCDC": 1.5567995314285714,
+   "cgt": 495.79671428571413,
+   "slippage": 0,
+   "totalCost": 562.7217963645712,
+   "grossPnl": 3305.3114285714278,
+   "netPnl": 2742.5896322068565,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 1340.3899250474283,
+  "netGainAtTP2": 2742.5896322068565,
+  "netGainAtTP3": 4144.789339366285
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "BRRG-2026-12-04T17:22:21-ecb561e5",
+ "provenance": "runner_append"
+}

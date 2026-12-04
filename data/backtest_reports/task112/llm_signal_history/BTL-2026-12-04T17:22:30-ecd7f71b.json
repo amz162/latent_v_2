@@ -1,0 +1,170 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "BTL",
+ "decisionTimestamp": "2026-12-04T17:22:30.732Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "ecd7f71b",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/BTL_ecd7f71b.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "BTL",
+  "decision_timestamp": "2026-12-04T17:22:30.732Z",
+  "analysis_horizon": "10d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "bullish",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Revenue trend improving (Q1 FY27)",
+   "Revenue growth accelerating (Q1 FY27)",
+   "YoY revenue growth of 24.3% (Q1 FY27)",
+   "Positive gap-up pattern historical success rate (63.7%)"
+  ],
+  "bearish_evidence": [
+   "Price below SMA30 (796.89 vs 806.46)",
+   "Death cross occurred 12 sessions ago",
+   "Recent price decline (-1.5% 5d, -4.25% 20d, -16.54% 60d)",
+   "High volatility (20d ann. vol 51.7%)",
+   "Earnings stability mixed (n=65)"
+  ],
+  "conflicting_evidence": [
+   "Fundamentals improving but technicals weak",
+   "Price patterns show mixed signals with both gap-up and gap-down patterns confirmed historically"
+  ],
+  "missing_evidence": [
+   "Recent company news",
+   "Sector-specific information",
+   "Forward guidance or analyst estimates",
+   "Dividend policy information beyond latest quarter"
+  ],
+  "main_risks": [
+   "High volatility environment",
+   "Death cross technical signal",
+   "Lack of recent company news to assess current operational status"
+  ],
+  "invalidation_conditions": [
+   "Price closes above SMA30",
+   "Sustified upward momentum confirmed by technical indicators",
+   "Positive material company news announcement"
+  ],
+  "llm_conviction_score": 30,
+  "evidence_quality_score_note": "Evidence is partially complete with missing company news and limited fundamental context beyond latest quarter.",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Despite improving fundamentals with accelerating revenue growth and strong YoY performance, the technical picture is bearish with a death cross 12 sessions ago and price below the 30-day SMA. The high volatility environment and lack of recent company news further cloud the outlook. The conflicting signals between improving fundamentals and weak technicals warrant a wait-and-see approach rather than establishing a new position at this time.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No company news available to assess recent developments",
+   "Financial publication timestamps not point-in-time verified",
+   "Historical analysis not allowed due to data quality flags"
+  ]
+ },
+ "llmConvictionScore": 30,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Despite improving fundamentals with accelerating revenue growth and strong YoY performance, the technical picture is bearish with a death cross 12 sessions ago and price below the 30-day SMA. The high volatility environment and lack of recent company news further cloud the outlook. The conflicting signals between improving fundamentals and weak technicals warrant a wait-and-see approach rather than establishing a new position at this time.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "BTL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 796.89,
+  "atr14": 28.980714285714296,
+  "stopLoss": 753.4189285714285,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 825.8707142857143,
+   "tp2": 854.8514285714285,
+   "tp3": 883.8321428571429
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 25,
+  "positionNotional": 19922.25,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1146.7582381607153,
+  "rr_to_tp1": 0.4822773869257389,
+  "rr_to_tp2": 1.018326655446069,
+  "rr_to_tp3": 1.5543759239664015,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19922.25,
+    "brokerage": 29.883375,
+    "psxFee": 0.069727875,
+    "nccplFee": 0.161370225,
+    "cdcFee": 0.717201,
+    "slippage": 0,
+    "sideTotal": 30.8316741
+   },
+   "totalBrokerage": 61.94030357142857,
+   "totalPSX": 0.14452737499999999,
+   "totalNCCPL": 0.3344776392857143,
+   "totalCDC": 1.4865672857142855,
+   "cgt": 217.35535714285703,
+   "slippage": 0,
+   "totalCost": 281.2612330142856,
+   "grossPnl": 1449.0357142857135,
+   "netPnl": 1167.774481271428,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": false,
+  "noTradeReasons": [],
+  "netGainAtTP1": 553.055566535714,
+  "netGainAtTP2": 1167.774481271428,
+  "netGainAtTP3": 1782.4933960071446
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "BTL-2026-12-04T17:22:30-ecd7f71b",
+ "provenance": "runner_append"
+}

@@ -1,0 +1,173 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "BPL",
+ "decisionTimestamp": "2026-12-04T17:22:09.914Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "2282b764",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/BPL_2282b764.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "BPL",
+  "decision_timestamp": "2026-12-04T17:22:09.914Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "bullish",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Strong revenue growth (531.6% YoY) in Q1 FY27",
+   "Revenue trend improving and growth accelerating",
+   "Price above 30-day SMA (golden cross occurred 20 sessions ago)",
+   "Significant price appreciation over 60 days (+95.05%)"
+  ],
+  "bearish_evidence": [
+   "Gross margin contraction (deteriorating)",
+   "Recent 5-day price decline (-13.49%)",
+   "High volatility (20-day annualized vol 117.2%)",
+   "No dividend payment in latest quarter"
+  ],
+  "conflicting_evidence": [
+   "Strong revenue growth vs. gross margin contraction",
+   "Recent price decline vs. positive technical indicators",
+   "Mixed earnings stability despite strong revenue growth"
+  ],
+  "missing_evidence": [
+   "Company-specific news",
+   "Sector-specific analysis",
+   "Future earnings guidance",
+   "Debt levels and balance sheet strength",
+   "Analyst price targets"
+  ],
+  "main_risks": [
+   "High volatility could lead to continued price swings",
+   "Gross margin deterioration could pressure profitability",
+   "No recent company news to provide operational insights",
+   "Lack of dividend history may limit income appeal"
+  ],
+  "invalidation_conditions": [
+   "Price falls below 30-day SMA (83.58)",
+   "Revenue growth decelerates in next quarter",
+   "Gross margin continues to contract",
+   "Significant negative company news emerges"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Fundamentals and technicals are well-supported but missing company news and sector context.",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 102.5,
+  "stop_loss": 83.58,
+  "target_1": 118.82,
+  "target_2": 130,
+  "target_3": 145,
+  "risk_reward_ratio": null,
+  "decision_reason": "BPL shows strong fundamental performance with exceptional revenue growth and improving trends, supported by bullish technical indicators including a golden cross. However, the recent price pullback and gross margin contraction present risks. The stock appears to be in a consolidation phase after a strong run-up, with potential for a technical rebound if support holds.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No company news available for operational insights",
+   "Financial publication timestamps not point-in-time verified",
+   "Historical backtesting not allowed due to data quality flags"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "BUY",
+ "finalSignalReason": "BPL shows strong fundamental performance with exceptional revenue growth and improving trends, supported by bullish technical indicators including a golden cross. However, the recent price pullback and gross margin contraction present risks. The stock appears to be in a consolidation phase after a strong run-up, with potential for a technical rebound if support holds.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "BPL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 102.5,
+  "atr14": 11.767142857142856,
+  "stopLoss": 84.84928571428571,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 114.26714285714286,
+   "tp2": 126.03428571428572,
+   "tp3": 137.80142857142857
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 195,
+  "positionNotional": 19987.5,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -3498.4279278557146,
+  "rr_to_tp1": 0.5388098727593558,
+  "rr_to_tp2": 1.0953034912684543,
+  "rr_to_tp3": 1.6517971097775532,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19987.5,
+    "brokerage": 29.98125,
+    "psxFee": 0.06995625,
+    "nccplFee": 0.16189875,
+    "cdcFee": 0.71955,
+    "slippage": 0,
+    "sideTotal": 30.932655
+   },
+   "totalBrokerage": 66.84627857142857,
+   "totalPSX": 0.15597465,
+   "totalNCCPL": 0.3609699042857143,
+   "totalCDC": 1.6043106857142857,
+   "cgt": 688.3778571428571,
+   "slippage": 0,
+   "totalCost": 757.3453909542857,
+   "grossPnl": 4589.185714285714,
+   "netPnl": 3831.8403233314284,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": false,
+  "noTradeReasons": [],
+  "netGainAtTP1": 1884.9875066657144,
+  "netGainAtTP2": 3831.8403233314284,
+  "netGainAtTP3": 5778.693139997144
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "BPL-2026-12-04T17:22:09-2282b764",
+ "provenance": "runner_append"
+}
