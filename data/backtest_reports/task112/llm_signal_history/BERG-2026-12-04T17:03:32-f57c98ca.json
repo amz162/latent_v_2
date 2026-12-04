@@ -1,0 +1,178 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "BERG",
+ "decisionTimestamp": "2026-12-04T17:03:32.137Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "f57c98ca",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/BERG_f57c98ca.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "BERG",
+  "decision_timestamp": "2026-12-04T17:03:32.137Z",
+  "analysis_horizon": "10d",
+  "signal": "HOLD",
+  "signal_status": "research_only",
+  "fundamental_view": "bullish",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "neutral",
+  "bullish_evidence": [
+   "Revenue growth of 21.1% YoY in Q1 FY27",
+   "Sequential revenue improvement of 11.7%",
+   "Revenue trend improving according to financial patterns",
+   "Revenue growth accelerating according to financial patterns"
+  ],
+  "bearish_evidence": [
+   "Price below SMA30 (105.39)",
+   "Death cross occurred 7 sessions ago",
+   "Net margin trend stable but low at 2.6%",
+   "Earnings stability mixed according to financial patterns",
+   "60-day price decline of 19.8%",
+   "High volatility (20d ann. vol 31.5%, 60d 40.9%)"
+  ],
+  "conflicting_evidence": [
+   "Short-term technical indicators bearish while fundamental metrics show strong revenue growth",
+   "Recent price decline contradicts improving revenue trends",
+   "Mixed earnings stability despite improving revenue trends"
+  ],
+  "missing_evidence": [
+   "Recent company-specific news",
+   "Long-term debt and cash flow information",
+   "Dividend history and policy",
+   "Analyst price targets",
+   "Forward P/E and other valuation metrics"
+  ],
+  "main_risks": [
+   "High volatility in the stock price",
+   "Potential continuation of downtrend after death cross",
+   "Low net margins despite revenue growth",
+   "No recent company news to assess operational changes"
+  ],
+  "invalidation_conditions": [
+   "Price breaks below SMA30 with increasing volume",
+   "Revenue growth decelerates in next quarter",
+   "Net margins deteriorate further",
+   "Significant negative company news emerges"
+  ],
+  "llm_conviction_score": 40,
+  "evidence_quality_score_note": "Fundamental and technical data complete but missing company news and long-term financial metrics",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "The stock shows strong fundamental performance with improving revenue trends and YoY growth of 21.1%, but technical indicators are bearish with a death cross 7 sessions ago and price below the 30-day SMA. The high volatility and recent price decline create uncertainty. The mixed earnings stability and low net margins (2.6%) are concerns. Without recent company news, it's difficult to assess operational developments. The conflicting signals between strong fundamentals and weak technicals suggest a hold position is appropriate until clearer direction emerges.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No company news available to assess recent developments",
+   "Financial publication timestamps not point-in-time verified",
+   "No implied volatility data available for PSX",
+   "Historical analysis not permitted due to data quality flags"
+  ]
+ },
+ "llmConvictionScore": 40,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "HOLD",
+ "finalSignalReason": "The stock shows strong fundamental performance with improving revenue trends and YoY growth of 21.1%, but technical indicators are bearish with a death cross 7 sessions ago and price below the 30-day SMA. The high volatility and recent price decline create uncertainty. The mixed earnings stability and low net margins (2.6%) are concerns. Without recent company news, it's difficult to assess operational developments. The conflicting signals between strong fundamentals and weak technicals suggest a hold position is appropriate until clearer direction emerges.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "BERG",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 103.16,
+  "atr14": 2.4164285714285723,
+  "stopLoss": 99.53535714285714,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 105.57642857142856,
+   "tp2": 107.99285714285715,
+   "tp3": 110.40928571428572
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 193,
+  "positionNotional": 19909.88,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -760.0984990284289,
+  "rr_to_tp1": 0.43950657931365467,
+  "rr_to_tp2": 0.9600882569925508,
+  "rr_to_tp3": 1.480669934671444,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19909.88,
+    "brokerage": 29.86482,
+    "psxFee": 0.06968458,
+    "nccplFee": 0.161270028,
+    "cdcFee": 0.71675568,
+    "slippage": 0,
+    "sideTotal": 30.812530288
+   },
+   "totalBrokerage": 61.12875214285715,
+   "totalPSX": 0.142633755,
+   "totalNCCPL": 0.3300952615714286,
+   "totalCDC": 1.4670900514285714,
+   "cgt": 139.91121428571452,
+   "slippage": 0,
+   "totalCost": 202.97978549657168,
+   "grossPnl": 932.7414285714301,
+   "netPnl": 729.7616430748584,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.48_below_min_1.5"
+  ],
+  "netGainAtTP1": 334.06829124942806,
+  "netGainAtTP2": 729.7616430748584,
+  "netGainAtTP3": 1125.4549949002865
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "BERG-2026-12-04T17:03:32-f57c98ca",
+ "provenance": "runner_append"
+}

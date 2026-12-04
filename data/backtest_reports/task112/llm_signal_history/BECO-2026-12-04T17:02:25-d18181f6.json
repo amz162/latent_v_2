@@ -1,0 +1,180 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "BECO",
+ "decisionTimestamp": "2026-12-04T17:02:25.581Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "d18181f6",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/BECO_d18181f6.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "BECO",
+  "decision_timestamp": "2026-12-04T17:02:25.581Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "mixed",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (4.17)",
+   "Golden cross occurred 15 sessions ago",
+   "SMA7 (4.20) above SMA30 indicating short-term momentum",
+   "Heavy-volume days with flat-to-rising price show buying pressure pattern with 42.2% success rate",
+   "Unusually heavy volume days show 74.5% success rate"
+  ],
+  "bearish_evidence": [
+   "Revenue declined 36.3% YoY",
+   "Sequential revenue change -37.9%",
+   "Net margin trend deteriorating",
+   "Price down 3.28% in 5 days",
+   "Price down 9.43% in 60 days",
+   "No recent company news available",
+   "Heavy-volume days with flat-to-falling price show selling pressure pattern"
+  ],
+  "conflicting_evidence": [
+   "Revenue trend improving but net margin deteriorating",
+   "Technical indicators bullish but recent price performance weak",
+   "Price patterns show both buying and selling pressure confirmation"
+  ],
+  "missing_evidence": [
+   "Recent company-specific news",
+   "Dividend information beyond latest quarter",
+   "Analyst recommendations",
+   "Forward-looking guidance",
+   "Industry-specific performance metrics",
+   "Debt levels and financial health metrics beyond latest quarter"
+  ],
+  "main_risks": [
+   "Deteriorating net margins",
+   "Significant YoY revenue decline",
+   "High volatility (28.3% annualized 20-day vol)",
+   "No recent company news to assess current developments"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "SMA7 crosses below SMA30",
+   "Significant negative company news emerges",
+   "Revenue continues declining in next quarter"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Evidence is partially complete with verified technicals and fundamentals but missing company news and forward-looking metrics",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 4.13,
+  "stop_loss": 4,
+  "target_1": 4.3,
+  "target_2": 4.5,
+  "target_3": 4.7,
+  "risk_reward_ratio": null,
+  "decision_reason": "Technical indicators show bullish momentum with price above SMA30 and a recent golden cross, while price patterns indicate some buying pressure. However, fundamentals show significant YoY revenue decline and deteriorating net margins. The mixed evidence suggests a short-term technical bounce may be possible despite weak fundamentals, with the strongest bullish signal coming from the golden cross pattern and price above moving averages.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps not point-in-time verified",
+   "No implied volatility data available for PSX",
+   "Historical backtesting not allowed with current data",
+   "Missing recent company news"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (best_net_rr_1.04_below_min_1.5); downgraded to NO_TRADE. Technical indicators show bullish momentum with price above SMA30 and a recent golden cross, while price patterns indicate some buying pressure. However, fundamentals show significant YoY revenue decline and deteriorating net margins. The mixed evidence suggests a short-term technical bounce may be possible despite weak fundamentals, with the strongest bullish signal coming from the golden cross pattern and price above moving averages.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "BECO",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 4.13,
+  "atr14": 0.125,
+  "stopLoss": 3.9425,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 4.255,
+   "tp2": 4.38,
+   "tp3": 4.505
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 4842,
+  "positionNotional": 19997.46,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1200.255543342,
+  "rr_to_tp1": 0.18496888695038557,
+  "rr_to_tp2": 0.6135723563979061,
+  "rr_to_tp3": 1.0421758258454263,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19997.46,
+    "brokerage": 145.26,
+    "psxFee": 0.06999111,
+    "nccplFee": 0.161979426,
+    "cdcFee": 0.71990856,
+    "slippage": 0,
+    "sideTotal": 146.21187909599996
+   },
+   "totalBrokerage": 290.52,
+   "totalPSX": 0.14421897,
+   "totalNCCPL": 0.333763902,
+   "totalCDC": 1.48339512,
+   "cgt": 181.575,
+   "slippage": 0,
+   "totalCost": 474.05637799199997,
+   "grossPnl": 1210.5,
+   "netPnl": 736.443622008,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.04_below_min_1.5"
+  ],
+  "netGainAtTP1": 222.009931908,
+  "netGainAtTP2": 736.443622008,
+  "netGainAtTP3": 1250.8773121079998
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "BECO-2026-12-04T17:02:25-d18181f6",
+ "provenance": "runner_append"
+}

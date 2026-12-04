@@ -1,0 +1,168 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "BELA",
+ "decisionTimestamp": "2026-12-04T17:03:26.085Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "0f30f684",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/BELA_0f30f684.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "BELA",
+  "decision_timestamp": "2026-12-04T17:03:26.085Z",
+  "analysis_horizon": "5d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (87.85 vs 63.45)",
+   "Golden cross occurred 2 sessions ago",
+   "Strong 5-day price change of +45.16%",
+   "Universe breadth shows 48% of stocks above their 30-session mean"
+  ],
+  "bearish_evidence": [
+   "No fundamental data available",
+   "No company news available",
+   "High volatility (20d ann. vol 67.8%, 60d 73.3%)",
+   "BBW of 32.55% indicates high volatility"
+  ],
+  "conflicting_evidence": [
+   "Price pattern shows confirmed historical gap-down openings with negative outcomes (-4.96%)",
+   "Heavy-volume days with flat-to-falling price pattern confirmed historically (-3.48%)"
+  ],
+  "missing_evidence": [
+   "Quarterly financial statements",
+   "Company-specific news",
+   "Fundamental metrics",
+   "Sector analysis"
+  ],
+  "main_risks": [
+   "Extreme volatility with no fundamental support",
+   "No company news to explain recent price surge",
+   "High volatility could lead to sharp reversals"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Sustained move below last close (87.85)",
+   "Negative company news emerges"
+  ],
+  "llm_conviction_score": 60,
+  "evidence_quality_score_note": "Technical evidence is complete but fundamental and company-specific data is missing",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 87.85,
+  "stop_loss": 63.45,
+  "target_1": 95,
+  "target_2": 105,
+  "target_3": 115,
+  "risk_reward_ratio": null,
+  "decision_reason": "The technical indicators show a golden cross and price above SMA30, suggesting bullish momentum. However, the absence of fundamental data and company news creates uncertainty. The high volatility and lack of fundamental support are significant risks that could lead to sharp reversals.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental analysis possible due to missing data",
+   "No company news to explain price movement",
+   "High volatility makes price targets speculative"
+  ]
+ },
+ "llmConvictionScore": 60,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (fundamentals_not_point_in_time_safe_for_the_thesis); downgraded to NO_TRADE. The technical indicators show a golden cross and price above SMA30, suggesting bullish momentum. However, the absence of fundamental data and company news creates uncertainty. The high volatility and lack of fundamental support are significant risks that could lead to sharp reversals.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "BELA",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 87.85,
+  "atr14": 3.5849999999999995,
+  "stopLoss": 82.4725,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 91.43499999999999,
+   "tp2": 95.02,
+   "tp3": 98.60499999999999
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 227,
+  "positionNotional": 19941.949999999997,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1280.5276799269993,
+  "rr_to_tp1": 0.4910022696688933,
+  "rr_to_tp2": 1.0302067958040595,
+  "rr_to_tp3": 1.5694113219392238,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19941.949999999997,
+    "brokerage": 29.912924999999998,
+    "psxFee": 0.06979682499999999,
+    "nccplFee": 0.16152979499999998,
+    "cdcFee": 0.7179101999999999,
+    "slippage": 0,
+    "sideTotal": 30.862161819999997
+   },
+   "totalBrokerage": 62.267235,
+   "totalPSX": 0.145290215,
+   "totalNCCPL": 0.336243069,
+   "totalCDC": 1.4944136399999999,
+   "cgt": 244.13850000000005,
+   "slippage": 0,
+   "totalCost": 308.3816819240001,
+   "grossPnl": 1627.5900000000004,
+   "netPnl": 1319.2083180760003,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 628.7419972179988,
+  "netGainAtTP2": 1319.2083180760003,
+  "netGainAtTP3": 2009.6746389339992
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "BELA-2026-12-04T17:03:26-0f30f684",
+ "provenance": "runner_append"
+}

@@ -1,0 +1,183 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "BGL",
+ "decisionTimestamp": "2026-12-04T17:05:44.352Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "964c503d",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/BGL_964c503d.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "BGL",
+  "decision_timestamp": "2026-12-04T17:05:44.352Z",
+  "analysis_horizon": "10d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "bearish",
+  "financial_pattern_view": "bearish",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (10.71 vs 9.05)",
+   "Golden cross occurred 14 sessions ago",
+   "Strong recent performance: +17.3% 5d, +24.4% 20d",
+   "High success rate for volume spike pattern (82.7%)"
+  ],
+  "bearish_evidence": [
+   "Revenue of 0 in latest quarter",
+   "PAT of -116 in latest quarter",
+   "EPS of -0.18 in latest quarter",
+   "YOY revenue decline of 100%",
+   "Deteriorating revenue trend",
+   "Deteriorating net margin trend",
+   "Deteriorating gross margin trend",
+   "No company news available",
+   "High volatility (20d ann. vol 52.0%)"
+  ],
+  "conflicting_evidence": [
+   "Technical indicators show bullish momentum while fundamentals show complete deterioration",
+   "Price patterns show mixed signals with both confirmed historical and unconfirmed candidate patterns"
+  ],
+  "missing_evidence": [
+   "Recent company-specific news",
+   "Sector-specific information",
+   "Long-term financial outlook",
+   "Dividend history",
+   "Market capitalization data",
+   "P/E ratio",
+   "Debt levels"
+  ],
+  "main_risks": [
+   "Complete revenue cessation in latest quarter",
+   "Negative earnings trend",
+   "High volatility",
+   "No company news to provide operational insights",
+   "Fundamental deterioration contradicts technical momentum"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Sustained decline below 10.00 level",
+   "Negative earnings announcement",
+   "Significant operational setback announcement"
+  ],
+  "llm_conviction_score": 20,
+  "evidence_quality_score_note": "Fundamental data shows severe deterioration while technical indicators show momentum, creating a conflicting picture with limited company news context.",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Despite bullish technical indicators showing a golden cross and recent price momentum, the fundamental evidence is severely negative with zero revenue and negative profits in the latest quarter. The conflicting signals between deteriorating fundamentals and technical momentum create an unacceptable risk profile for establishing a position. The lack of company news further limits visibility into potential operational changes that might explain the disconnect between fundamentals and price action.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No historical backtesting allowed due to data quality flags",
+   "Financial publication timestamps not point-in-time verified",
+   "No implied volatility data available for PSX",
+   "Limited company news available"
+  ]
+ },
+ "llmConvictionScore": 20,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Despite bullish technical indicators showing a golden cross and recent price momentum, the fundamental evidence is severely negative with zero revenue and negative profits in the latest quarter. The conflicting signals between deteriorating fundamentals and technical momentum create an unacceptable risk profile for establishing a position. The lack of company news further limits visibility into potential operational changes that might explain the disconnect between fundamentals and price action.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "BGL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 10.71,
+  "atr14": 0.37571428571428556,
+  "stopLoss": 10.146428571428572,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 11.085714285714287,
+   "tp2": 11.461428571428572,
+   "tp3": 11.837142857142858
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 1867,
+  "positionNotional": 19995.570000000003,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1166.0613512648572,
+  "rr_to_tp1": 0.4135998654780402,
+  "rr_to_tp2": 0.9248992028924594,
+  "rr_to_tp3": 1.436198540306881,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19995.570000000003,
+    "brokerage": 56.01,
+    "psxFee": 0.06998449500000001,
+    "nccplFee": 0.16196411700000005,
+    "cdcFee": 0.7198405200000001,
+    "slippage": 0,
+    "sideTotal": 56.96178913199999
+   },
+   "totalBrokerage": 112.02,
+   "totalPSX": 0.14487919999999999,
+   "totalNCCPL": 0.3352918628571429,
+   "totalCDC": 1.4901860571428571,
+   "cgt": 210.4375714285713,
+   "slippage": 0,
+   "totalCost": 324.4279285485713,
+   "grossPnl": 1402.917142857142,
+   "netPnl": 1078.4892143085706,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.44_below_min_1.5"
+  ],
+  "netGainAtTP1": 482.2828180222867,
+  "netGainAtTP2": 1078.4892143085706,
+  "netGainAtTP3": 1674.6956105948573
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "BGL-2026-12-04T17:05:44-964c503d",
+ "provenance": "runner_append"
+}

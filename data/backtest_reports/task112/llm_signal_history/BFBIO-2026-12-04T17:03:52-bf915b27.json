@@ -1,0 +1,176 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "BFBIO",
+ "decisionTimestamp": "2026-12-04T17:03:52.509Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "bf915b27",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/BFBIO_bf915b27.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "BFBIO",
+  "decision_timestamp": "2026-12-04T17:03:52.509Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "mixed",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (131.81)",
+   "Golden cross occurred 20 sessions ago",
+   "Revenue trend improving (14.5% YoY growth)",
+   "Repeated profitability improving (60% of quarters profitable)"
+  ],
+  "bearish_evidence": [
+   "5-day price decline (-3.24%)",
+   "Revenue growth decelerating",
+   "Net margin trend deteriorating",
+   "No recent company news available"
+  ],
+  "conflicting_evidence": [
+   "Price patterns show mixed signals - gap patterns have high success rates but pressure patterns show lower success rates",
+   "Technical indicators show bullish golden cross but recent price performance is negative",
+   "Fundamentals show improving revenue but deteriorating net margins"
+  ],
+  "missing_evidence": [
+   "Company-specific news",
+   "Sector analysis",
+   "Forward guidance or analyst ratings",
+   "Dividend history beyond latest quarter",
+   "Competitive landscape information"
+  ],
+  "main_risks": [
+   "Deteriorating net margins despite revenue growth",
+   "Recent price decline despite technical golden cross",
+   "Lack of company-specific news to validate business direction",
+   "High volatility (20-day annualized at 18.3%)"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30 level",
+   "Net margin deterioration continues beyond current trend",
+   "Revenue growth decelerates further",
+   "Significant negative company news emerges"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Evidence is partially complete with verified technicals and fundamentals but missing company news and sector context",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 131.8,
+  "stop_loss": 129.5,
+  "target_1": 135,
+  "target_2": 138,
+  "target_3": 142,
+  "risk_reward_ratio": null,
+  "decision_reason": "The technical evidence shows a bullish golden cross signal with price above SMA30, while fundamentals indicate improving revenue trends and repeated profitability. However, the recent price decline and deteriorating net margins create conflicting signals. The lack of company news is a significant limitation. The bullish conviction is moderate as the technical signal is confirmed but fundamental trends are mixed.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No company news available to assess recent developments",
+   "Financial publication timestamps not point-in-time verified",
+   "Historical backtesting not allowed due to data quality flags",
+   "No implied volatility data available for PSX"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (best_net_rr_1.48_below_min_1.5); downgraded to NO_TRADE. The technical evidence shows a bullish golden cross signal with price above SMA30, while fundamentals indicate improving revenue trends and repeated profitability. However, the recent price decline and deteriorating net margins create conflicting signals. The lack of company news is a significant limitation. The bullish conviction is moderate as the technical signal is confirmed but fundamental trends are mixed.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "BFBIO",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 131.8,
+  "atr14": 3.0050000000000017,
+  "stopLoss": 127.2925,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 134.805,
+   "tp2": 137.81,
+   "tp3": 140.81500000000003
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 151,
+  "positionNotional": 19901.800000000003,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -741.1792045030011,
+  "rr_to_tp1": 0.4363175132778432,
+  "rr_to_tp2": 0.9557459003980064,
+  "rr_to_tp3": 1.4751742875181744,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19901.800000000003,
+    "brokerage": 29.852700000000006,
+    "psxFee": 0.0696563,
+    "nccplFee": 0.16120458000000004,
+    "cdcFee": 0.7164648000000001,
+    "slippage": 0,
+    "sideTotal": 30.800025680000005
+   },
+   "totalBrokerage": 61.06666500000001,
+   "totalPSX": 0.142488885,
+   "totalNCCPL": 0.3297599910000001,
+   "totalCDC": 1.46559996,
+   "cgt": 136.1264999999998,
+   "slippage": 0,
+   "totalCost": 199.1310138359998,
+   "grossPnl": 907.5099999999986,
+   "netPnl": 708.3789861639989,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.48_below_min_1.5"
+  ],
+  "netGainAtTP1": 323.3894674019994,
+  "netGainAtTP2": 708.3789861639989,
+  "netGainAtTP3": 1093.3685049260018
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "BFBIO-2026-12-04T17:03:52-bf915b27",
+ "provenance": "runner_append"
+}

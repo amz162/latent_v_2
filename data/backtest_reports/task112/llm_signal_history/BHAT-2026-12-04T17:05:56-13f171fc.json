@@ -1,0 +1,173 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "BHAT",
+ "decisionTimestamp": "2026-12-04T17:05:56.274Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "13f171fc",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/BHAT_13f171fc.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "BHAT",
+  "decision_timestamp": "2026-12-04T17:05:56.274Z",
+  "analysis_horizon": "21d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "bullish",
+  "financial_pattern_view": "bullish",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Revenue trend improving (0.14)",
+   "Revenue growth accelerating (0.05)",
+   "Price above SMA30 (1006.99)",
+   "Golden cross occurred 22 sessions ago",
+   "20-day price change positive (21.54%)",
+   "60-day price change positive (27.08%)"
+  ],
+  "bearish_evidence": [
+   "5-day price decline (-2.48%)",
+   "High volatility (20-day ann. vol 84.5%)",
+   "No recent company news available",
+   "Earnings stability mixed (0.45)"
+  ],
+  "conflicting_evidence": [
+   "Price patterns show mixed signals with varying success rates for different patterns",
+   "Net margin trend stable but not improving",
+   "High volatility creates uncertainty despite positive technical indicators"
+  ],
+  "missing_evidence": [
+   "Company news unavailable",
+   "No dividend information beyond latest quarter",
+   "No long-term debt or ROE data",
+   "No analyst price targets or recommendations"
+  ],
+  "main_risks": [
+   "High volatility (84.5% annualized 20-day vol)",
+   "No recent company news to assess operational changes",
+   "Stable net margins without clear improvement trajectory",
+   "Mixed earnings stability pattern"
+  ],
+  "invalidation_conditions": [
+   "Price closes below SMA30 (1006.99)",
+   "Sustified decline below 1000 level",
+   "Negative earnings report in next quarter"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Fundamentals and technicals verified but missing company news and some financial metrics",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 1044.58,
+  "stop_loss": 1006.99,
+  "target_1": 1150.47,
+  "target_2": 1200,
+  "target_3": 1250,
+  "risk_reward_ratio": null,
+  "decision_reason": "The stock shows improving fundamentals with accelerating revenue growth and positive price momentum above key moving averages. The golden cross signal 22 sessions ago suggests potential upward continuation. However, high volatility and lack of recent company news present risks. The 5-day pullback provides a potential entry point before expected continuation.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No company news available to assess recent developments",
+   "Financial publication timestamps not point-in-time verified",
+   "Historical backtesting not allowed due to data quality flags"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "BUY",
+ "finalSignalReason": "The stock shows improving fundamentals with accelerating revenue growth and positive price momentum above key moving averages. The golden cross signal 22 sessions ago suggests potential upward continuation. However, high volatility and lack of recent company news present risks. The 5-day pullback provides a potential entry point before expected continuation.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "BHAT",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 1044.58,
+  "atr14": 79.40428571428575,
+  "stopLoss": 925.4735714285713,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 1123.9842857142858,
+   "tp2": 1203.3885714285714,
+   "tp3": 1282.7928571428572
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 19,
+  "positionNotional": 19847.019999999997,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -2320.9503860928585,
+  "rr_to_tp1": 0.5250495184665718,
+  "rr_to_tp2": 1.0765668566125677,
+  "rr_to_tp3": 1.6280841947585656,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19847.019999999997,
+    "brokerage": 29.770529999999997,
+    "psxFee": 0.06946456999999999,
+    "nccplFee": 0.16076086199999998,
+    "cdcFee": 0.7144927199999999,
+    "slippage": 0,
+    "sideTotal": 30.715248151999997
+   },
+   "totalBrokerage": 64.06710428571428,
+   "totalPSX": 0.14948991,
+   "totalNCCPL": 0.3459623631428571,
+   "totalCDC": 1.5376105028571427,
+   "cgt": 452.60442857142857,
+   "slippage": 0,
+   "totalCost": 518.7045956331428,
+   "grossPnl": 3017.362857142857,
+   "netPnl": 2498.658261509714,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": false,
+  "noTradeReasons": [],
+  "netGainAtTP1": 1218.6138826028591,
+  "netGainAtTP2": 2498.658261509714,
+  "netGainAtTP3": 3778.7026404165736
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "BHAT-2026-12-04T17:05:56-13f171fc",
+ "provenance": "runner_append"
+}

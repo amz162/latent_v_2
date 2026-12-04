@@ -1,0 +1,170 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "BCL",
+ "decisionTimestamp": "2026-12-04T17:02:13.702Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "5e517d16",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/BCL_5e517d16.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "BCL",
+  "decision_timestamp": "2026-12-04T17:02:13.702Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "mixed",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (75.60), golden cross occurred 30 sessions ago",
+   "Revenue growth accelerating (31.4% YoY)",
+   "Positive 20-day and 60-day price changes (4.33% and 10.90% respectively)"
+  ],
+  "bearish_evidence": [
+   "Sequential revenue decline (-25.39%), EPS of 0.86 is low",
+   "Net margin only 2.6%, recent 5-day price decline (-2.83%)",
+   "High volatility (20d ann. vol 43.0%, 60d 54.1%)"
+  ],
+  "conflicting_evidence": [
+   "Revenue trend stable but growth accelerating while sequential revenue shows decline",
+   "Technical indicators bullish but recent price action shows consolidation at current levels"
+  ],
+  "missing_evidence": [
+   "Recent company-specific news",
+   "Forward guidance or analyst estimates",
+   "Dividend history and policy",
+   "Industry-specific factors affecting BCL"
+  ],
+  "main_risks": [
+   "High volatility environment",
+   "Low net profit margins",
+   "Sequential revenue decline after strong YoY growth",
+   "Lack of recent company news for sentiment assessment"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30 level (75.60)",
+   "Revenue growth decelerates further",
+   "Net margin continues to decline",
+   "Significant negative company-specific news emerges"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Evidence is partially complete with missing company news and limited fundamental context",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 77.55,
+  "stop_loss": 75.6,
+  "target_1": 80.47,
+  "target_2": 83.22,
+  "target_3": 85,
+  "risk_reward_ratio": null,
+  "decision_reason": "The technical setup shows a golden cross 30 sessions ago with price above SMA30, supported by strong YoY revenue growth of 31.4%. However, the evidence is weakened by sequential revenue decline of -25.39%, low net margins of 2.6%, and high volatility. The lack of recent company news further limits the analysis.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps not point-in-time verified",
+   "No historical as-of use allowed",
+   "Missing company news data",
+   "No implied volatility data available for PSX"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "BUY",
+ "finalSignalReason": "The technical setup shows a golden cross 30 sessions ago with price above SMA30, supported by strong YoY revenue growth of 31.4%. However, the evidence is weakened by sequential revenue decline of -25.39%, low net margins of 2.6%, and high volatility. The lack of recent company news further limits the analysis.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "BCL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 77.55,
+  "atr14": 3.441428571428574,
+  "stopLoss": 72.38785714285714,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 80.99142857142857,
+   "tp2": 84.43285714285715,
+   "tp3": 87.87428571428572
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 257,
+  "positionNotional": 19930.35,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1386.305978008285,
+  "rr_to_tp1": 0.496804379866975,
+  "rr_to_tp2": 1.038107175162143,
+  "rr_to_tp3": 1.579409970457311,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19930.35,
+    "brokerage": 29.895525,
+    "psxFee": 0.06975622499999999,
+    "nccplFee": 0.161435835,
+    "cdcFee": 0.7174925999999999,
+    "slippage": 0,
+    "sideTotal": 30.844209659999997
+   },
+   "totalBrokerage": 62.44439142857143,
+   "totalPSX": 0.14570358,
+   "totalNCCPL": 0.3371997137142857,
+   "totalCDC": 1.4986653942857142,
+   "cgt": 265.33414285714304,
+   "slippage": 0,
+   "totalCost": 329.7601029737145,
+   "grossPnl": 1768.894285714287,
+   "netPnl": 1439.1341827405724,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": false,
+  "noTradeReasons": [],
+  "netGainAtTP1": 688.7228817102863,
+  "netGainAtTP2": 1439.1341827405724,
+  "netGainAtTP3": 2189.545483770859
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "BCL-2026-12-04T17:02:13-5e517d16",
+ "provenance": "runner_append"
+}
