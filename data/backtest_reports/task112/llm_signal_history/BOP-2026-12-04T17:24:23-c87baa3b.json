@@ -1,0 +1,178 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "BOP",
+ "decisionTimestamp": "2026-12-04T17:24:23.851Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "c87baa3b",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/BOP_c87baa3b.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "BOP",
+  "decision_timestamp": "2026-12-04T17:24:23.851Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "bullish",
+  "financial_pattern_view": "bullish",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "neutral",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Revenue trend improving (0.16)",
+   "Revenue growth accelerating (0.025)",
+   "Net margin trend improving (0.158)",
+   "Price above SMA30 (30.23)",
+   "Golden cross occurred 19 sessions ago",
+   "Universe breadth at 48% above MA30"
+  ],
+  "bearish_evidence": [
+   "Revenue YoY decline (-2.6%)",
+   "Earnings stability mixed (0)",
+   "5-day price decline (-3.77%)",
+   "20-day price decline (-2.59%)",
+   "60-day price decline (-12.07%)",
+   "High 60-day volatility (33.1%)"
+  ],
+  "conflicting_evidence": [
+   "Price patterns show mixed signals with confirmed historical patterns for gap-ups and heavy-volume days with buying pressure, but also unconfirmed gap-down patterns"
+  ],
+  "missing_evidence": [
+   "No dividend information beyond latest quarter",
+   "No P/E ratio or valuation metrics",
+   "No forward guidance or analyst estimates",
+   "No information about non-performing loans or capital adequacy ratios for the bank"
+  ],
+  "main_risks": [
+   "High short-term volatility (20.5% 20-day annualized)",
+   "Recent price decline despite improving fundamentals",
+   "Potential impact of neutral national monetary policy",
+   "No information on asset quality or credit risk"
+  ],
+  "invalidation_conditions": [
+   "Price closes below SMA30 (30.23)",
+   "Sustained decline in net margins",
+   "Negative revenue growth acceleration",
+   "Breakdown of golden cross pattern"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Fundamentals and technicals are well-supported but missing key banking metrics and valuation data",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 30.1,
+  "stop_loss": 29.5,
+  "target_1": 31.5,
+  "target_2": 32.5,
+  "target_3": 33.5,
+  "risk_reward_ratio": null,
+  "decision_reason": "The Bank of Punjab shows improving fundamentals with revenue trends, growth acceleration, and net margin improvements. Technical indicators show a golden cross pattern and price above the 30-day SMA, suggesting upward momentum. However, the stock has declined significantly over the past 60 days and shows high volatility, creating uncertainty. The mixed price patterns and recent price decline are the weakest parts of the evidence, but the improving fundamentals and technical signals support a bullish outlook for a 10-day horizon.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_company",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No historical as-of analysis allowed due to data quality flags",
+   "Missing key banking metrics like P/E ratio, NPL ratios, and capital adequacy",
+   "No analyst consensus or forward estimates available",
+   "No options market data for implied volatility"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 85,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 12,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (best_net_rr_1.43_below_min_1.5); downgraded to NO_TRADE. The Bank of Punjab shows improving fundamentals with revenue trends, growth acceleration, and net margin improvements. Technical indicators show a golden cross pattern and price above the 30-day SMA, suggesting upward momentum. However, the stock has declined significantly over the past 60 days and shows high volatility, creating uncertainty. The mixed price patterns and recent price decline are the weakest parts of the evidence, but the improving fundamentals and technical signals support a bullish outlook for a 10-day horizon.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "BOP",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 30.1,
+  "atr14": 0.5507142857142858,
+  "stopLoss": 29.273928571428574,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 30.650714285714287,
+   "tp2": 31.201428571428572,
+   "tp3": 31.752142857142857
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 664,
+  "positionNotional": 19986.4,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -609.524457564571,
+  "rr_to_tp1": 0.40752313868595996,
+  "rr_to_tp2": 0.9165383578163647,
+  "rr_to_tp3": 1.4255535769467695,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19986.4,
+    "brokerage": 29.9796,
+    "psxFee": 0.0699524,
+    "nccplFee": 0.16188984,
+    "cdcFee": 0.7195104000000001,
+    "slippage": 0,
+    "sideTotal": 30.93095264
+   },
+   "totalBrokerage": 61.056222857142856,
+   "totalPSX": 0.14246451999999998,
+   "totalNCCPL": 0.3297036034285714,
+   "totalCDC": 1.4653493485714288,
+   "cgt": 109.70228571428562,
+   "slippage": 0,
+   "totalCost": 172.69602604342847,
+   "grossPnl": 731.3485714285708,
+   "netPnl": 558.6525453851424,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.43_below_min_1.5"
+  ],
+  "netGainAtTP1": 248.39532005257118,
+  "netGainAtTP2": 558.6525453851424,
+  "netGainAtTP3": 868.9097707177136
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "BOP-2026-12-04T17:24:23-c87baa3b",
+ "provenance": "runner_append"
+}
