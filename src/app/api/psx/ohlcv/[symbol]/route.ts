@@ -6,9 +6,11 @@ import { guardUser } from "@/lib/latent/access-control";
 export const dynamic = "force-dynamic";
 export const maxDuration = 30;
 
-// LIVE-FIRST OHLCV route: fetches from the psxdata API FIRST (live data),
-// falls back to the DB backup only if the API fails. This ensures the app
-// always works on LIVE data, not stale DB snapshots.
+// OHLCV route (Task 164 label fix): getHistorical is DB-FIRST since
+// Task 133 — it serves OhlcvBar (kept current by the self-hosted Lens/DPS
+// feed) and only asks the upstream provider for range edges the DB does
+// not cover, with DB rows winning overlaps. The response source label now
+// says so; it previously claimed "psxdata-api (live)".
 function toEpochMs(date: unknown): number {
   if (typeof date === "number" && !isNaN(date)) return date;
   if (typeof date === "string") {
@@ -28,7 +30,7 @@ export async function GET(
   const sym = symbol.toUpperCase().replace(/XD$/, "");
   const start = Date.now();
 
-  // 1. LIVE FIRST — fetch from the psxdata API (real-time daily history)
+  // 1. DB-first history via psxClient (provider only for uncovered edges)
   try {
     const hist = await getHistorical(sym);
     if (hist && hist.length > 0) {
@@ -75,7 +77,7 @@ export async function GET(
 
         return NextResponse.json({
           symbol: sym,
-          source: "psxdata-api (live)",
+          source: "db (ohlcv bars, provider edge-fill)",
           rowsCount: ohlcv.length,
           firstDate: ohlcv[0].date,
           lastDate: ohlcv[ohlcv.length - 1].date,
@@ -87,7 +89,7 @@ export async function GET(
     }
   } catch {}
 
-  // 2. DB FALLBACK — only if the live API failed
+  // 2. Direct DB fallback — only if the psxClient path failed
   try {
     const rows = await db.ohlcvBar.findMany({
       where: { symbol: sym },
@@ -101,7 +103,7 @@ export async function GET(
       }));
       return NextResponse.json({
         symbol: sym,
-        source: "db-backup (psxdata API unavailable)",
+        source: "db (ohlcv bars)",
         rowsCount: ohlcv.length,
         firstDate: ohlcv[0].date,
         lastDate: ohlcv[ohlcv.length - 1].date,
