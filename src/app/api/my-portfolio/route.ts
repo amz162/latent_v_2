@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { getActorId } from "@/lib/latent/actor";
+import { buildPortfolioPlan, suggestForHolding } from "@/lib/latent/portfolio-advice";
 
 export const dynamic = "force-dynamic";
 
@@ -14,6 +15,11 @@ export const dynamic = "force-dynamic";
  * consensus at the latest complete prediction cutoff. POST upserts a
  * holding, DELETE removes one. Nothing here is advice — it is the
  * user's own numbers plus the same model counts shown in AI Verdicts.
+ *
+ * Task 159 adds, per holding: sector + a rule-based suggestion
+ * (HOLD / AVERAGE / ADD / REDUCE / SELL), and at the top level a sector
+ * weight profile + a target-allocation plan — all computed by
+ * lib/latent/portfolio-advice.ts from the same numbers above.
  */
 
 async function latestPrice(symbol: string): Promise<number | null> {
@@ -57,6 +63,8 @@ export async function GET(req: NextRequest) {
         holdings: [],
         summary: { totalValue: 0, totalCost: 0, totalPnl: 0, totalPnlPct: 0, holdingCount: 0, topSymbol: null, topWeightPct: 0 },
         cutoff: null,
+        sectors: [],
+        plan: [],
       });
     }
     const symbols = holdings.map((h) => h.symbol);
@@ -71,10 +79,18 @@ export async function GET(req: NextRequest) {
 
     const since365 = new Date(Date.now() - 365 * 24 * 3600 * 1000).toISOString().slice(0, 10);
 
-    const [payouts, consensusRows] = await Promise.all([
+    const [payouts, listedSectors, fundamentalSectors, consensusRows] = await Promise.all([
       db.dividendPayout.findMany({
         where: { symbol: { in: symbols }, announcedDate: { gte: since365 } },
         select: { symbol: true, announcement: true },
+      }),
+      db.listedSymbol.findMany({
+        where: { symbol: { in: symbols } },
+        select: { symbol: true, sector: true },
+      }),
+      db.companyFundamental.findMany({
+        where: { symbol: { in: symbols } },
+        select: { symbol: true, sector: true },
       }),
       cutoff
         ? db.predictionHistory.groupBy({
@@ -84,6 +100,16 @@ export async function GET(req: NextRequest) {
           })
         : Promise.resolve([] as { symbol: string; signal: string; _count: { _all: number } }[]),
     ]);
+
+    // Sector per symbol: ListedSymbol is the master list; CompanyFundamental
+    // fills any gaps. "" when neither knows the symbol.
+    const sectorBySymbol = new Map<string, string>();
+    for (const r of fundamentalSectors) {
+      if (r.sector) sectorBySymbol.set(r.symbol, r.sector);
+    }
+    for (const r of listedSectors) {
+      if (r.sector) sectorBySymbol.set(r.symbol, r.sector);
+    }
 
     const cashBySymbol = new Map<string, number>();
     for (const p of payouts) {
@@ -117,6 +143,7 @@ export async function GET(req: NextRequest) {
         const cash = cashBySymbol.get(h.symbol) ?? 0;
         return {
           symbol: h.symbol,
+          sector: sectorBySymbol.get(h.symbol) ?? "",
           qty: h.qty,
           avgPrice: h.avgPrice,
           latestPrice: price,
@@ -144,8 +171,32 @@ export async function GET(req: NextRequest) {
     }
     const totalPnl = totalValue - totalCost;
 
+    // Task 159 — per-holding suggestion + sector profile + target plan.
+    // Deterministic rules live in lib/latent/portfolio-advice.ts.
+    const withAdvice = enriched.map((h) => ({
+      ...h,
+      suggestion: suggestForHolding({
+        weightPct: h.weightPct,
+        pnlPct: h.pnlPct,
+        dividendYieldPct: h.dividendYieldPct,
+        majority: h.consensus.majority,
+      }),
+    }));
+    const { sectors, plan } = buildPortfolioPlan(
+      withAdvice.map((h) => ({
+        symbol: h.symbol,
+        sector: h.sector,
+        weightPct: h.weightPct,
+        pnlPct: h.pnlPct,
+        dividendYieldPct: h.dividendYieldPct,
+        majority: h.consensus.majority,
+        suggestion: h.suggestion,
+      })),
+      totalValue
+    );
+
     return NextResponse.json({
-      holdings: enriched,
+      holdings: withAdvice,
       summary: {
         totalValue: +totalValue.toFixed(2),
         totalCost: +totalCost.toFixed(2),
@@ -156,6 +207,8 @@ export async function GET(req: NextRequest) {
         topWeightPct,
       },
       cutoff,
+      sectors,
+      plan,
     });
   } catch (e: any) {
     return NextResponse.json({ error: String(e?.message ?? e) }, { status: 500 });
