@@ -1,0 +1,176 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "KOSM",
+ "decisionTimestamp": "2026-12-04T19:01:31.147Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "813bdf14",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/KOSM_813bdf14.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "KOSM",
+  "decision_timestamp": "2026-12-04T19:01:31.147Z",
+  "analysis_horizon": "21d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "bearish",
+  "financial_pattern_view": "bearish",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "neutral",
+  "price_pattern_view": "neutral",
+  "bullish_evidence": [
+   "Price above SMA30 (5.67 > 5.49)",
+   "Golden cross occurred 20 sessions ago",
+   "5-day price change positive (1.43%)",
+   "20-day price change positive (3.47%)"
+  ],
+  "bearish_evidence": [
+   "Q1 FY27 PAT negative (-24)",
+   "Q1 FY27 EPS negative (-0.04)",
+   "Q1 FY27 net margin extremely negative (-480%)",
+   "Revenue trend deteriorating",
+   "Net margin trend deteriorating",
+   "Gross margin contraction deteriorating",
+   "No recent company news available",
+   "High volatility (20d ann. vol 34.5%, 60d 46.4%)"
+  ],
+  "conflicting_evidence": [
+   "Technical indicators show positive momentum (golden cross, price above SMA30) but fundamental metrics show severe financial deterioration"
+  ],
+  "missing_evidence": [
+   "Company-specific news",
+   "Sequential revenue change percentage",
+   "Long-term financial trends beyond Q1 FY27",
+   "Industry-specific factors affecting the textile sector"
+  ],
+  "main_risks": [
+   "Extremely negative net margin (-480%)",
+   "Deteriorating revenue and margin trends",
+   "High volatility",
+   "No dividend payment",
+   "Lack of recent company news"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Negative PAT continues for next quarter",
+   "Further deterioration in margins"
+  ],
+  "llm_conviction_score": 20,
+  "evidence_quality_score_note": "Fundamental data is partially verified but shows severe financial deterioration; technical data is complete but contradicts fundamentals; company news is missing",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Despite some positive technical signals (golden cross, price above SMA30), the fundamental evidence is extremely bearish with a -480% net margin and negative PAT. The conflicting signals between technicals and fundamentals, combined with the lack of company news and high volatility, make this an unsuitable trade opportunity. The weakest part of the evidence is the complete absence of company-specific news which would provide context for the financial deterioration.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps not point-in-time verified",
+   "Historical as-of use not allowed",
+   "No implied volatility data available for PSX"
+  ]
+ },
+ "llmConvictionScore": 20,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Despite some positive technical signals (golden cross, price above SMA30), the fundamental evidence is extremely bearish with a -480% net margin and negative PAT. The conflicting signals between technicals and fundamentals, combined with the lack of company news and high volatility, make this an unsuitable trade opportunity. The weakest part of the evidence is the complete absence of company-specific news which would provide context for the financial deterioration.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "KOSM",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 5.67,
+  "atr14": 0.23500000000000013,
+  "stopLoss": 5.3175,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 5.905,
+   "tp2": 6.140000000000001,
+   "tp3": 6.375
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 3527,
+  "positionNotional": 19998.09,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1456.7321386350002,
+  "rr_to_tp1": 0.3370248831539063,
+  "rr_to_tp2": 0.8206270350485696,
+  "rr_to_tp3": 1.304229186943231,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19998.09,
+    "brokerage": 105.81,
+    "psxFee": 0.069993315,
+    "nccplFee": 0.16198452900000002,
+    "cdcFee": 0.71993124,
+    "slippage": 0,
+    "sideTotal": 106.761909084
+   },
+   "totalBrokerage": 211.62,
+   "totalPSX": 0.145788545,
+   "totalNCCPL": 0.33739634700000004,
+   "totalCDC": 1.4995393200000002,
+   "cgt": 248.65350000000035,
+   "slippage": 0,
+   "totalCost": 462.25622421200035,
+   "grossPnl": 1657.6900000000023,
+   "netPnl": 1195.433775788002,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.30_below_min_1.5"
+  ],
+  "netGainAtTP1": 490.95497881000097,
+  "netGainAtTP2": 1195.433775788002,
+  "netGainAtTP3": 1899.9125727660003
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "KOSM-2026-12-04T19:01:31-813bdf14",
+ "provenance": "runner_append"
+}

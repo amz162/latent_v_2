@@ -1,0 +1,170 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "KTML",
+ "decisionTimestamp": "2026-12-04T19:02:58.067Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "4fd58bef",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/KTML_4fd58bef.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "KTML",
+  "decision_timestamp": "2026-12-04T19:02:58.067Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "bullish",
+  "financial_pattern_view": "bullish",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Strong revenue growth of 48.2% YoY (Q1 FY27)",
+   "Improving revenue trend and revenue growth acceleration",
+   "Net margin trend is improving",
+   "Price above SMA30 with golden cross 17 sessions ago",
+   "Positive 5-day and 20-day price changes (2.4% and 12.1%)"
+  ],
+  "bearish_evidence": [
+   "Low net margin of 3.7%",
+   "Earnings stability is mixed",
+   "No recent company news available",
+   "High volatility (32% annualized)"
+  ],
+  "conflicting_evidence": [
+   "Price pattern evidence shows mixed signals with varying success rates for different patterns",
+   "Earnings stability is mixed despite improving revenue trends"
+  ],
+  "missing_evidence": [
+   "Recent company-specific news",
+   "Sector-specific information",
+   "Forward guidance or analyst estimates",
+   "Dividend policy details beyond latest quarter"
+  ],
+  "main_risks": [
+   "High volatility environment (32% annualized)",
+   "Low net margins despite revenue growth",
+   "Lack of recent company news to assess current operational status"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30 level (41.72)",
+   "Revenue growth decelerates in next quarter",
+   "Net margin declines further"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Fundamentals and technicals are well-supported but missing company news and sector context",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 45.26,
+  "stop_loss": 41.72,
+  "target_1": 48,
+  "target_2": 50.5,
+  "target_3": 53,
+  "risk_reward_ratio": null,
+  "decision_reason": "KTML shows strong fundamental improvement with accelerating revenue growth and improving margins, supported by bullish technical indicators including a golden cross pattern. However, the low net margin and mixed earnings stability present concerns. The lack of recent company news is a significant limitation in assessing current operational status.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No company news available to assess recent developments",
+   "Financial publication timestamps not point-in-time verified",
+   "Historical backtesting not allowed due to data quality flags"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "BUY",
+ "finalSignalReason": "KTML shows strong fundamental improvement with accelerating revenue growth and improving margins, supported by bullish technical indicators including a golden cross pattern. However, the low net margin and mixed earnings stability present concerns. The lack of recent company news is a significant limitation in assessing current operational status.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "KTML",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 45.26,
+  "atr14": 1.6128571428571437,
+  "stopLoss": 42.840714285714284,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 46.87285714285714,
+   "tp2": 48.48571428571429,
+   "tp3": 50.09857142857143
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 441,
+  "positionNotional": 19959.66,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1127.0329974539998,
+  "rr_to_tp1": 0.4806421818524531,
+  "rr_to_tp2": 1.016100096493175,
+  "rr_to_tp3": 1.5515580111338971,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19959.66,
+    "brokerage": 29.93949,
+    "psxFee": 0.06985881,
+    "nccplFee": 0.161673246,
+    "cdcFee": 0.71854776,
+    "slippage": 0,
+    "sideTotal": 30.889569815999998
+   },
+   "totalBrokerage": 62.01279,
+   "totalPSX": 0.14469651,
+   "totalNCCPL": 0.334869066,
+   "totalCDC": 1.48830696,
+   "cgt": 213.38100000000026,
+   "slippage": 0,
+   "totalCost": 277.36166253600027,
+   "grossPnl": 1422.5400000000018,
+   "netPnl": 1145.1783374640015,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": false,
+  "noTradeReasons": [],
+  "netGainAtTP1": 541.6995989160007,
+  "netGainAtTP2": 1145.1783374640015,
+  "netGainAtTP3": 1748.6570760120023
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "KTML-2026-12-04T19:02:58-4fd58bef",
+ "provenance": "runner_append"
+}

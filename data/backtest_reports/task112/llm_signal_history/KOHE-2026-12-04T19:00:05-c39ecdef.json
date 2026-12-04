@@ -1,0 +1,175 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "KOHE",
+ "decisionTimestamp": "2026-12-04T19:00:05.070Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "c39ecdef",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/KOHE_c39ecdef.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "KOHE",
+  "decision_timestamp": "2026-12-04T19:00:05.070Z",
+  "analysis_horizon": "10d",
+  "signal": "HOLD",
+  "signal_status": "research_only",
+  "fundamental_view": "bullish",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Strong YoY revenue growth of 460.2%",
+   "Improving net margin trend",
+   "Improving gross margin expansion",
+   "Revenue growth accelerating",
+   "Stable revenue trend"
+  ],
+  "bearish_evidence": [
+   "Price below SMA30",
+   "Death cross occurred 4 sessions ago",
+   "Negative 5-day price change",
+   "Mixed earnings stability",
+   "Mixed EPS growth without revenue support"
+  ],
+  "conflicting_evidence": [
+   "Fundamentals improving but technicals showing weakness",
+   "Short-term price decline despite strong financial performance"
+  ],
+  "missing_evidence": [
+   "Recent company news",
+   "Long-term debt information",
+   "Cash flow data",
+   "Dividend history",
+   "Analyst ratings",
+   "Future earnings guidance"
+  ],
+  "main_risks": [
+   "Technical weakness with death cross pattern",
+   "High 60-day volatility (50.6%)",
+   "No recent company news to confirm business developments"
+  ],
+  "invalidation_conditions": [
+   "Price breaks below SMA30 support",
+   "Sustified decline below 14.00",
+   "Negative earnings report in next quarter"
+  ],
+  "llm_conviction_score": 40,
+  "evidence_quality_score_note": "Fundamentals data is strong but technical indicators show weakness and company news is missing",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "The company shows strong fundamental improvements with accelerating revenue growth and expanding margins, but technical indicators are bearish with a death cross pattern and price below the 30-day SMA. The lack of recent company news creates uncertainty about current business developments. Given this conflicting evidence between strong fundamentals and weak technicals, a HOLD position is appropriate until the technical picture improves or more company information becomes available.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps not point-in-time verified",
+   "No historical as-of use allowed",
+   "Missing company news data"
+  ]
+ },
+ "llmConvictionScore": 40,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "HOLD",
+ "finalSignalReason": "The company shows strong fundamental improvements with accelerating revenue growth and expanding margins, but technical indicators are bearish with a death cross pattern and price below the 30-day SMA. The lack of recent company news creates uncertainty about current business developments. Given this conflicting evidence between strong fundamentals and weak technicals, a HOLD position is appropriate until the technical picture improves or more company information becomes available.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "KOHE",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 14.99,
+  "atr14": 0.3407142857142856,
+  "stopLoss": 14.478928571428572,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 15.330714285714286,
+   "tp2": 15.67142857142857,
+   "tp3": 16.012142857142855
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 1334,
+  "positionNotional": 19996.66,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -763.6805155282855,
+  "rr_to_tp1": 0.3985575191962008,
+  "rr_to_tp2": 0.9044160371291735,
+  "rr_to_tp3": 1.4102745550621463,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19996.66,
+    "brokerage": 40.019999999999996,
+    "psxFee": 0.06998831,
+    "nccplFee": 0.161972946,
+    "cdcFee": 0.71987976,
+    "slippage": 0,
+    "sideTotal": 40.97184101599999
+   },
+   "totalBrokerage": 80.03999999999999,
+   "totalPSX": 0.14315821,
+   "totalNCCPL": 0.3313090002857143,
+   "totalCDC": 1.4724844457142856,
+   "cgt": 136.35385714285698,
+   "slippage": 0,
+   "totalCost": 218.34080879885698,
+   "grossPnl": 909.0257142857132,
+   "netPnl": 690.6849054868562,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.41_below_min_1.5"
+  ],
+  "netGainAtTP1": 304.37061172742915,
+  "netGainAtTP2": 690.6849054868562,
+  "netGainAtTP3": 1076.9991992462833
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "KOHE-2026-12-04T19:00:05-c39ecdef",
+ "provenance": "runner_append"
+}
