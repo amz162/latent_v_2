@@ -1,0 +1,171 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "GEMPAPL",
+ "decisionTimestamp": "2026-12-04T18:16:26.376Z",
+ "dataCutoff": "2026-11-27",
+ "evidenceHash": "ff4148c5",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/GEMPAPL_ff4148c5.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "GEMPAPL",
+  "decision_timestamp": "2026-12-04T18:16:26.376Z",
+  "analysis_horizon": "5d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (11 > 10.47)",
+   "Golden cross occurred 4 sessions ago",
+   "Positive 5-day (4.76%) and 20-day (12.70%) price changes",
+   "Heavy-volume days with flat-to-rising price pattern confirmed historically"
+  ],
+  "bearish_evidence": [
+   "High volatility (20d ann. vol 49.4%, 60d 67.2%)",
+   "No fundamental data available",
+   "No company news available",
+   "Gap-down openings historically confirmed with negative outcomes"
+  ],
+  "conflicting_evidence": [
+   "Technical indicators show bullish momentum but lack fundamental support",
+   "Price patterns show both positive and negative historical outcomes",
+   "High volatility creates uncertainty despite positive price momentum"
+  ],
+  "missing_evidence": [
+   "Quarterly financial statements",
+   "Company-specific news",
+   "Fundamental metrics (P/E, ROE, etc.)",
+   "Longer-term financial pattern data"
+  ],
+  "main_risks": [
+   "High volatility without fundamental backing",
+   "Lack of company-specific information",
+   "No verified quarterly financial data",
+   "Gap-down patterns historically confirmed with negative outcomes"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Negative price change over next 5 sessions",
+   "Significant negative company news emerges"
+  ],
+  "llm_conviction_score": 30,
+  "evidence_quality_score_note": "Technical evidence is verified but fundamental and company news data is completely missing",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Despite bullish technical indicators (golden cross, price above SMA30, positive short-term price changes), the lack of fundamental data and company news makes this an unacceptable trading opportunity. The high volatility (49.4% 20-day annualized) further increases risk without fundamental backing to justify the position.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental analysis possible due to missing data",
+   "High volatility creates uncertainty",
+   "No company-specific news to assess recent developments"
+  ]
+ },
+ "llmConvictionScore": 30,
+ "evidenceQualityScore": 67,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 9,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Despite bullish technical indicators (golden cross, price above SMA30, positive short-term price changes), the lack of fundamental data and company news makes this an unacceptable trading opportunity. The high volatility (49.4% 20-day annualized) further increases risk without fundamental backing to justify the position.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "GEMPAPL",
+  "cutoffDate": "2026-11-27",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 11,
+  "atr14": 0.2607142857142856,
+  "stopLoss": 10.60892857142857,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 11.260714285714286,
+   "tp2": 11.52142857142857,
+   "tp3": 11.782142857142857
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 1818,
+  "positionNotional": 19998,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -821.9178246728583,
+  "rr_to_tp1": 0.35511508081779264,
+  "rr_to_tp2": 0.8452604606124584,
+  "rr_to_tp3": 1.3354058404071272,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19998,
+    "brokerage": 54.54,
+    "psxFee": 0.069993,
+    "nccplFee": 0.1619838,
+    "cdcFee": 0.719928,
+    "slippage": 0,
+    "sideTotal": 55.4919048
+   },
+   "totalBrokerage": 109.08,
+   "totalPSX": 0.14330384999999998,
+   "totalNCCPL": 0.3316460528571429,
+   "totalCDC": 1.473982457142857,
+   "cgt": 142.19357142857115,
+   "slippage": 0,
+   "totalCost": 253.22250378857115,
+   "grossPnl": 947.9571428571411,
+   "netPnl": 694.73463906857,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis",
+   "best_net_rr_1.34_below_min_1.5"
+  ],
+  "netGainAtTP1": 291.8754147342864,
+  "netGainAtTP2": 694.73463906857,
+  "netGainAtTP3": 1097.5938634028562
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "GEMPAPL-2026-12-04T18:16:26-ff4148c5",
+ "provenance": "runner_append"
+}

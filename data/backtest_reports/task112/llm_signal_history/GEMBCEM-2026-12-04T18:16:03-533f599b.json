@@ -1,0 +1,170 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "GEMBCEM",
+ "decisionTimestamp": "2026-12-04T18:16:03.860Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "533f599b",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/GEMBCEM_533f599b.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "GEMBCEM",
+  "decision_timestamp": "2026-12-04T18:16:03.860Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "bullish",
+  "bullish_evidence": [
+   "Price above SMA30 (13.48) with golden cross 19 sessions ago",
+   "Strong recent performance: +9.95% 5d, +38.75% 20d, +53.64% 60d",
+   "Heavy-volume days with flat-to-rising price pattern confirmed historically",
+   "Key price zone around Rs. 10.62-11.26 confirmed historically with 76.2% success rate"
+  ],
+  "bearish_evidence": [
+   "Extremely high realized volatility: 81.0% (20d) and 82.4% (60d) annualized",
+   "Bollinger Band width of 32.39% indicates high uncertainty",
+   "No verified quarterly financial-result snapshot available",
+   "Heavy-volume days with flat-to-falling price pattern confirmed historically with high strength"
+  ],
+  "conflicting_evidence": [
+   "High volatility suggests potential price reversal despite positive technicals",
+   "No company news available to confirm fundamental strength",
+   "Gap-up openings pattern unconfirmed with only 60.6% success rate"
+  ],
+  "missing_evidence": [
+   "Verified quarterly financial statements",
+   "Recent company news",
+   "Sector information",
+   "Company fundamentals and valuation metrics"
+  ],
+  "main_risks": [
+   "Extreme volatility could lead to significant price swings",
+   "Absence of fundamental data makes long-term sustainability uncertain",
+   "No company news to validate business developments"
+  ],
+  "invalidation_conditions": [
+   "Price closes below SMA30 (13.48)",
+   "Significant negative company news emerges",
+   "Price drops below key historical support zone around Rs. 10.62-11.26"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Technical and price pattern evidence verified but fundamental and company news data missing",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 16.9,
+  "stop_loss": 13.48,
+  "target_1": 18.5,
+  "target_2": 20,
+  "target_3": 22,
+  "risk_reward_ratio": null,
+  "decision_reason": "The technical indicators show a bullish golden cross pattern with price above both SMA7 and SMA30, supported by strong recent price performance. Price patterns confirm historical support zones and buying pressure on heavy volume days. However, the extremely high volatility (81-82% annualized) and absence of fundamental data present significant risks to the thesis.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental data available for valuation assessment",
+   "No company news to validate business developments",
+   "Extreme volatility makes price direction uncertain",
+   "Historical pattern success rates vary significantly"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (fundamentals_not_point_in_time_safe_for_the_thesis); downgraded to NO_TRADE. The technical indicators show a bullish golden cross pattern with price above both SMA7 and SMA30, supported by strong recent price performance. Price patterns confirm historical support zones and buying pressure on heavy volume days. However, the extremely high volatility (81-82% annualized) and absence of fundamental data present significant risks to the thesis.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "GEMBCEM",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 16.9,
+  "atr14": 1.395,
+  "stopLoss": 14.807499999999997,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 18.294999999999998,
+   "tp2": 19.689999999999998,
+   "tp3": 21.085
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 1183,
+  "positionNotional": 19992.699999999997,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -2548.192974691001,
+  "rr_to_tp1": 0.521852310481019,
+  "rr_to_tp2": 1.0723065776285412,
+  "rr_to_tp3": 1.6220052769995568,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19992.699999999997,
+    "brokerage": 35.49,
+    "psxFee": 0.06997445,
+    "nccplFee": 0.16194087,
+    "cdcFee": 0.7197372,
+    "slippage": 0,
+    "sideTotal": 36.44165252
+   },
+   "totalBrokerage": 70.98,
+   "totalPSX": 0.15150089499999997,
+   "totalNCCPL": 0.35061635699999993,
+   "totalCDC": 1.5582949199999998,
+   "cgt": 495.0854999999998,
+   "slippage": 0,
+   "totalCost": 568.1259121719997,
+   "grossPnl": 3300.569999999999,
+   "netPnl": 2732.4440878279993,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 1329.7803913939995,
+  "netGainAtTP2": 2732.4440878279993,
+  "netGainAtTP3": 4133.182451762002
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "GEMBCEM-2026-12-04T18:16:03-533f599b",
+ "provenance": "runner_append"
+}

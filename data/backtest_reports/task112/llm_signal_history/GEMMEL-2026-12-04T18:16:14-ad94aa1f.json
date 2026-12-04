@@ -1,0 +1,173 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "GEMMEL",
+ "decisionTimestamp": "2026-12-04T18:16:14.438Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "ad94aa1f",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/GEMMEL_ad94aa1f.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "GEMMEL",
+  "decision_timestamp": "2026-12-04T18:16:14.438Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (40 > 37.10)",
+   "Golden cross occurred 2 sessions ago",
+   "Positive 5-day (3.15%) and 20-day (7.38%) price changes",
+   "Heavy-volume days with flat-to-rising price show historical success rate of 40%",
+   "Unusually heavy volume days show historical success rate of 63.2%"
+  ],
+  "bearish_evidence": [
+   "High volatility: 20-day annualized realized vol at 65.7%",
+   "No verified quarterly financial results available",
+   "No recent company news available",
+   "Heavy-volume days with flat-to-falling price show historical success rate of 45.7%",
+   "Gap-down openings have confirmed historical success rate of 85.3% but negative value (-7.2%)"
+  ],
+  "conflicting_evidence": [
+   "Technical indicators show bullish golden cross but high volatility creates uncertainty",
+   "Price patterns show mixed results with both positive and negative historical success rates",
+   "Market breadth shows only 48% of symbols above their 30-session mean, indicating mixed market conditions"
+  ],
+  "missing_evidence": [
+   "Verified quarterly financial statements",
+   "Recent company news",
+   "Sector-specific information",
+   "Dividend history",
+   "Analyst recommendations"
+  ],
+  "main_risks": [
+   "High volatility (65.7% annualized 20-day)",
+   "Lack of fundamental data for company assessment",
+   "No company news to assess recent developments",
+   "Gap-down openings have high historical success rate (85.3%)"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30 (37.10)",
+   "Negative price change of 5% or more over 5 days",
+   "Volatility increases beyond 70% annualized"
+  ],
+  "llm_conviction_score": 60,
+  "evidence_quality_score_note": "Technical evidence is verified but fundamental and company news data is missing",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 40,
+  "stop_loss": 37.1,
+  "target_1": 43.12,
+  "target_2": 46.24,
+  "target_3": 49.36,
+  "risk_reward_ratio": null,
+  "decision_reason": "The technical evidence shows a bullish golden cross pattern with price above SMA30, supported by positive short-term price changes. However, the lack of fundamental data and high volatility present significant risks. The strongest bullish signal comes from the golden cross pattern, while the main weakness is the absence of financial information to assess company health.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental data available for company assessment",
+   "No company news to evaluate recent developments",
+   "High volatility may lead to unpredictable price movements"
+  ]
+ },
+ "llmConvictionScore": 60,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (fundamentals_not_point_in_time_safe_for_the_thesis); downgraded to NO_TRADE. The technical evidence shows a bullish golden cross pattern with price above SMA30, supported by positive short-term price changes. However, the lack of fundamental data and high volatility present significant risks. The strongest bullish signal comes from the golden cross pattern, while the main weakness is the absence of financial information to assess company health.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "GEMMEL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 40,
+  "atr14": 3.1185714285714283,
+  "stopLoss": 35.32214285714286,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 43.11857142857143,
+   "tp2": 46.23714285714286,
+   "tp3": 49.355714285714285
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 500,
+  "positionNotional": 20000,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -2397.2128455714283,
+  "rr_to_tp1": 0.5260591310868032,
+  "rr_to_tp2": 1.077941584501601,
+  "rr_to_tp3": 1.6298240379163986,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 20000,
+    "brokerage": 30,
+    "psxFee": 0.06999999999999999,
+    "nccplFee": 0.162,
+    "cdcFee": 0.72,
+    "slippage": 0,
+    "sideTotal": 30.951999999999998
+   },
+   "totalBrokerage": 64.67785714285714,
+   "totalPSX": 0.150915,
+   "totalNCCPL": 0.3492604285714286,
+   "totalCDC": 1.5522685714285713,
+   "cgt": 467.7857142857142,
+   "slippage": 0,
+   "totalCost": 534.5160154285713,
+   "grossPnl": 3118.5714285714284,
+   "netPnl": 2584.055413142857,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 1261.0757065714286,
+  "netGainAtTP2": 2584.055413142857,
+  "netGainAtTP3": 3907.0351197142854
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "GEMMEL-2026-12-04T18:16:14-ad94aa1f",
+ "provenance": "runner_append"
+}

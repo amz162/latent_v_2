@@ -1,0 +1,181 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "GRYL",
+ "decisionTimestamp": "2026-12-04T18:20:22.599Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "92e74917",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/GRYL_92e74917.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "GRYL",
+  "decision_timestamp": "2026-12-04T18:20:22.599Z",
+  "analysis_horizon": "5d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "price above SMA30 (60.23 vs 80.98)",
+   "60-day price change of +213.21% showing strong prior momentum",
+   "confirmed historical pattern of gap-ups with 73.8% success rate",
+   "confirmed historical pattern of heavy-volume days with flat-to-rising price showing 44.9% success rate"
+  ],
+  "bearish_evidence": [
+   "5-day price change of -40.95% indicating sharp recent decline",
+   "20-day price change of -9.55% showing recent weakness",
+   "20-day annualized volatility of 163.42% indicating extreme price swings",
+   "Bollinger Band width of 84.68% suggesting high uncertainty",
+   "unconfirmed candidate pattern of gap-down openings with -7.3% average move",
+   "unconfirmed candidate pattern of heavy-volume days with flat-to-falling price"
+  ],
+  "conflicting_evidence": [
+   "Strong 60-day performance (+213.21%) vs. sharp recent 5-day decline (-40.95%)",
+   "Price above SMA30 but significantly below SMA7 (60.23 vs 84.47), indicating short-term weakness despite longer-term trend",
+   "Confirmed historical bullish patterns vs. unconfirmed bearish patterns with similar strength"
+  ],
+  "missing_evidence": [
+   "verified quarterly financial statements",
+   "company news",
+   "sector information",
+   "earnings data",
+   "dividend history",
+   "P/E ratio or other valuation metrics",
+   "company-specific catalysts or events",
+   "insider trading data",
+   "analyst ratings",
+   "institutional ownership data"
+  ],
+  "main_risks": [
+   "Extreme volatility (163.42% annualized 20-day vol) making price direction unpredictable",
+   "Lack of fundamental data prevents proper valuation assessment",
+   "No company news available to understand recent price action",
+   "Sharp recent decline (-40.95% in 5 days) suggests potential fundamental issues not reflected in available data"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30 (80.98)",
+   "Continuation of 5-day decline pattern",
+   "Negative company news if available",
+   "Breakdown of support levels below current price"
+  ],
+  "llm_conviction_score": 20,
+  "evidence_quality_score_note": "Limited to technical and price pattern data with no fundamental or company-specific information",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Despite some technical indicators suggesting potential support (price above SMA30), the extreme volatility (-40.95% 5-day decline, 163.42% annualized vol) and lack of fundamental data make any directional bet highly speculative. The conflicting evidence between strong 60-day performance and sharp recent decline creates an unclear picture. Without fundamental data or company news to explain the recent price action, a trade recommendation cannot be justified with reasonable confidence.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental data available for valuation",
+   "No company news to explain recent price action",
+   "Extreme volatility makes technical analysis less reliable",
+   "Historical patterns are probabilistic, not guaranteed",
+   "No sector context available for peer comparison"
+  ]
+ },
+ "llmConvictionScore": 20,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Despite some technical indicators suggesting potential support (price above SMA30), the extreme volatility (-40.95% 5-day decline, 163.42% annualized vol) and lack of fundamental data make any directional bet highly speculative. The conflicting evidence between strong 60-day performance and sharp recent decline creates an unclear picture. Without fundamental data or company news to explain the recent price action, a trade recommendation cannot be justified with reasonable confidence.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "GRYL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 60.23,
+  "atr14": 13.455714285714283,
+  "stopLoss": 40.04642857142857,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 73.68571428571428,
+   "tp2": 87.14142857142856,
+   "tp3": 100.59714285714284
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 332,
+  "positionNotional": 19996.36,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -6752.468064170285,
+  "rr_to_tp1": 0.552153111050132,
+  "rr_to_tp2": 1.1134721645206973,
+  "rr_to_tp3": 1.6747912179912625,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19996.36,
+    "brokerage": 29.99454,
+    "psxFee": 0.06998726,
+    "nccplFee": 0.161970516,
+    "cdcFee": 0.71986896,
+    "slippage": 0,
+    "sideTotal": 30.946366736
+   },
+   "totalBrokerage": 73.39097142857142,
+   "totalPSX": 0.1712456,
+   "totalNCCPL": 0.3963112457142857,
+   "totalCDC": 1.7613833142857143,
+   "cgt": 1340.1891428571425,
+   "slippage": 0,
+   "totalCost": 1415.909054445714,
+   "grossPnl": 8934.594285714284,
+   "netPnl": 7518.68523126857,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 3728.3962488982856,
+  "netGainAtTP2": 7518.68523126857,
+  "netGainAtTP3": 11308.974213638854
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "GRYL-2026-12-04T18:20:22-92e74917",
+ "provenance": "runner_append"
+}

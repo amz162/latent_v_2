@@ -1,0 +1,174 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "GLAXO",
+ "decisionTimestamp": "2026-12-04T18:19:04.214Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "a32925cc",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/GLAXO_a32925cc.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "GLAXO",
+  "decision_timestamp": "2026-12-04T18:19:04.214Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "bullish",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "neutral",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Revenue trend improving (17% YoY growth)",
+   "Price above SMA30 (328.99 vs 329.06)",
+   "Golden cross occurred 23 sessions ago",
+   "Heavy-volume days with flat-to-rising price show buying pressure (51.4% success rate)"
+  ],
+  "bearish_evidence": [
+   "Revenue growth decelerating",
+   "Earnings stability mixed",
+   "5-day price decline (-1.43%)",
+   "20-day price slightly down (-0.16%)"
+  ],
+  "conflicting_evidence": [
+   "Fundamentals show improving revenue but decelerating growth; technicals show golden cross but recent price decline",
+   "Price patterns show mixed signals with both buying pressure and drift patterns"
+  ],
+  "missing_evidence": [
+   "No dividend information beyond latest quarter",
+   "No specific guidance from company",
+   "No analyst price targets",
+   "No P/E ratio or valuation metrics"
+  ],
+  "main_risks": [
+   "Revenue growth deceleration could continue",
+   "Earnings stability remains mixed",
+   "Recent price decline could continue despite technical indicators",
+   "No dividend yield information available"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Revenue growth continues to decelerate below 10%",
+   "Earnings stability deteriorates further"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Evidence is partially complete with verified financials and technicals but missing valuation metrics and dividend information",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 328.99,
+  "stop_loss": 325,
+  "target_1": 335,
+  "target_2": 340,
+  "target_3": 345,
+  "risk_reward_ratio": null,
+  "decision_reason": "The company shows strong fundamental revenue growth (17% YoY) and a bullish technical signal with a golden cross, though recent price performance has been weak. The mixed earnings stability and decelerating revenue growth present risks. The technical indicators suggest potential upside if the current price action stabilizes above key moving averages.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_company",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps not point-in-time verified",
+   "No historical as-of use allowed for financial data",
+   "No implied volatility data available for PSX",
+   "Limited company news with only one recent item"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 85,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 12,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (best_net_rr_1.35_below_min_1.5); downgraded to NO_TRADE. The company shows strong fundamental revenue growth (17% YoY) and a bullish technical signal with a golden cross, though recent price performance has been weak. The mixed earnings stability and decelerating revenue growth present risks. The technical indicators suggest potential upside if the current price action stabilizes above key moving averages.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "GLAXO",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 328.99,
+  "atr14": 4.557857142857143,
+  "stopLoss": 322.1532142857143,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 333.54785714285714,
+   "tp2": 338.10571428571427,
+   "tp3": 342.66357142857146
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 60,
+  "positionNotional": 19739.4,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -470.6696971628578,
+  "rr_to_tp1": 0.3631635944553118,
+  "rr_to_tp2": 0.8561366736688053,
+  "rr_to_tp3": 1.349109752882305,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19739.4,
+    "brokerage": 29.6091,
+    "psxFee": 0.06908790000000001,
+    "nccplFee": 0.15988914,
+    "cdcFee": 0.7106184000000001,
+    "slippage": 0,
+    "sideTotal": 30.548695440000003
+   },
+   "totalBrokerage": 60.03861428571429,
+   "totalPSX": 0.1400901,
+   "totalNCCPL": 0.32420851714285714,
+   "totalCDC": 1.440926742857143,
+   "cgt": 82.04142857142836,
+   "slippage": 0,
+   "totalCost": 143.98526821714265,
+   "grossPnl": 546.9428571428557,
+   "netPnl": 402.957588925713,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.35_below_min_1.5"
+  ],
+  "netGainAtTP1": 170.93009902285652,
+  "netGainAtTP2": 402.957588925713,
+  "netGainAtTP3": 634.9850788285725
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "GLAXO-2026-12-04T18:19:04-a32925cc",
+ "provenance": "runner_append"
+}
