@@ -1,0 +1,167 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "HBLTETF",
+ "decisionTimestamp": "2026-12-04T18:27:25.625Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "140c8c38",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/HBLTETF_140c8c38.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "HBLTETF",
+  "decision_timestamp": "2026-12-04T18:27:25.625Z",
+  "analysis_horizon": "5d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (107.72), SMA7 (108.27) above SMA30 indicating short-term bullish momentum",
+   "5-day price change positive at 0.23%",
+   "20-day price change positive at 1.02%",
+   "Heavy-volume days with flat-to-rising price pattern shows 83.2% success rate with high strength"
+  ],
+  "bearish_evidence": [
+   "Pattern:pressure with 9.6% success rate (occurrences=73, strength=high)",
+   "Pattern:gap with 25.7% success rate (occurrences=35, strength=high)"
+  ],
+  "conflicting_evidence": [
+   "Technical indicators show bullish momentum but some price patterns have low success rates",
+   "No fundamental data available to confirm ETF's underlying asset performance",
+   "No company news to assess specific ETF developments"
+  ],
+  "missing_evidence": [
+   "Quarterly financial statements",
+   "Company-specific news",
+   "Fundamental metrics for the ETF",
+   "Information about the ETF's underlying assets and holdings"
+  ],
+  "main_risks": [
+   "No fundamental data available to assess underlying asset performance",
+   "Lack of company news makes it difficult to assess ETF-specific developments",
+   "Some price patterns show low success rates despite high strength"
+  ],
+  "invalidation_conditions": [
+   "Price closes below SMA30",
+   "Significant negative news affecting the ETF or its underlying assets"
+  ],
+  "llm_conviction_score": 30,
+  "evidence_quality_score_note": "Technical data is complete but fundamental and company-specific information is missing",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Despite bullish technical indicators showing price above SMAs and positive short-term momentum, the lack of fundamental data and company-specific news makes it impossible to make a confident investment decision. The ETF's performance cannot be properly assessed without information about its underlying assets or financial metrics.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental data available for analysis",
+   "No company news to assess specific ETF developments",
+   "Historical analysis not permitted per data quality flags"
+  ]
+ },
+ "llmConvictionScore": 30,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Despite bullish technical indicators showing price above SMAs and positive short-term momentum, the lack of fundamental data and company-specific news makes it impossible to make a confident investment decision. The ETF's performance cannot be properly assessed without information about its underlying assets or financial metrics.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "HBLTETF",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 108.48,
+  "atr14": 1.6285714285714274,
+  "stopLoss": 106.03714285714287,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 110.10857142857144,
+   "tp2": 111.73714285714286,
+   "tp3": 113.36571428571429
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 184,
+  "positionNotional": 19960.32,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -510.57127265828444,
+  "rr_to_tp1": 0.37695743939573095,
+  "rr_to_tp2": 0.8749189104956638,
+  "rr_to_tp3": 1.372880381595601,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19960.32,
+    "brokerage": 29.94048,
+    "psxFee": 0.06986112,
+    "nccplFee": 0.161678592,
+    "cdcFee": 0.71857152,
+    "slippage": 0,
+    "sideTotal": 30.890591232000002
+   },
+   "totalBrokerage": 60.77993142857143,
+   "totalPSX": 0.14181983999999997,
+   "totalNCCPL": 0.32821162971428575,
+   "totalCDC": 1.4587183542857143,
+   "cgt": 89.89714285714273,
+   "slippage": 0,
+   "totalCost": 152.60582410971415,
+   "grossPnl": 599.3142857142849,
+   "netPnl": 446.70846160457074,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis",
+   "best_net_rr_1.37_below_min_1.5"
+  ],
+  "netGainAtTP1": 192.4636395702865,
+  "netGainAtTP2": 446.70846160457074,
+  "netGainAtTP3": 700.9532836388572
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "HBLTETF-2026-12-04T18:27:25-140c8c38",
+ "provenance": "runner_append"
+}

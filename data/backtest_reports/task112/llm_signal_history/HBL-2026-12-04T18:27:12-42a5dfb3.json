@@ -1,0 +1,177 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "HBL",
+ "decisionTimestamp": "2026-12-04T18:27:12.604Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "42a5dfb3",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/HBL_42a5dfb3.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "HBL",
+  "decision_timestamp": "2026-12-04T18:27:12.604Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "bullish",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "bullish",
+  "technical_view": "bullish",
+  "price_pattern_view": "bullish",
+  "bullish_evidence": [
+   "Q1 FY27 revenue growth of 15.6% YoY",
+   "Revenue trend improving",
+   "Company news showing SME export partnership",
+   "Price above SMA30",
+   "Golden cross occurred 18 sessions ago",
+   "Confirmed historical pattern of gap-up openings with 72.8% success rate",
+   "Confirmed historical pattern of heavy-volume days with flat-to-rising price showing 56.5% success rate"
+  ],
+  "bearish_evidence": [
+   "Revenue growth decelerating",
+   "Net margin trend deteriorating",
+   "5-day price decline of -3.08%",
+   "Unconfirmed candidate pattern of gap-down openings with 64.2% success rate",
+   "Unconfirmed candidate pattern of heavy-volume days with flat-to-falling price showing 49.4% success rate"
+  ],
+  "conflicting_evidence": [
+   "Fundamentals show improving revenue but decelerating growth and deteriorating margins",
+   "Technical indicators show golden cross but recent price decline",
+   "Price patterns show confirmed bullish patterns but also unconfirmed bearish patterns"
+  ],
+  "missing_evidence": [
+   "No information on P/E ratio or valuation metrics",
+   "No information on loan growth or NPL ratios",
+   "No information on future guidance or analyst recommendations",
+   "No information on dividend yield or payout ratio"
+  ],
+  "main_risks": [
+   "Deteriorating net margin trend",
+   "Decelerating revenue growth",
+   "Recent price decline",
+   "Unconfirmed bearish price patterns"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Revenue growth continues to decelerate below 10%",
+   "Net margin falls below 8%"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Evidence is partially complete with verified financials and technicals but missing key valuation metrics and banking-specific indicators",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 294.66,
+  "stop_loss": 285,
+  "target_1": 305,
+  "target_2": 315,
+  "target_3": 325,
+  "risk_reward_ratio": null,
+  "decision_reason": "HBL shows strong fundamental revenue growth of 15.6% YoY and improving revenue trend, supported by bullish technical indicators including a golden cross and price above SMA30. The company's SME export partnership provides positive catalysts. However, the evidence is weakened by deteriorating net margins and decelerating revenue growth, along with recent price weakness and some unconfirmed bearish patterns.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_company"
+  ],
+  "limitations": [
+   "Financial publication timestamps are not point-in-time verified, limiting historical analysis",
+   "No information on P/E ratio or valuation metrics",
+   "No information on loan growth or NPL ratios",
+   "No information on future guidance or analyst recommendations",
+   "No information on dividend yield or payout ratio"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 85,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 12,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (best_net_rr_1.41_below_min_1.5); downgraded to NO_TRADE. HBL shows strong fundamental revenue growth of 15.6% YoY and improving revenue trend, supported by bullish technical indicators including a golden cross and price above SMA30. The company's SME export partnership provides positive catalysts. However, the evidence is weakened by deteriorating net margins and decelerating revenue growth, along with recent price weakness and some unconfirmed bearish patterns.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "HBL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 294.66,
+  "atr14": 5.0064285714285734,
+  "stopLoss": 287.15035714285716,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 299.6664285714286,
+   "tp2": 304.6728571428572,
+   "tp3": 309.67928571428575
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 67,
+  "positionNotional": 19742.22,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -563.4735219124291,
+  "rr_to_tp1": 0.3966306605976795,
+  "rr_to_tp2": 0.9017067351637191,
+  "rr_to_tp3": 1.406782809729753,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19742.22,
+    "brokerage": 29.61333,
+    "psxFee": 0.06909777,
+    "nccplFee": 0.159911982,
+    "cdcFee": 0.7107199200000001,
+    "slippage": 0,
+    "sideTotal": 30.553059672
+   },
+   "totalBrokerage": 60.23295214285715,
+   "totalPSX": 0.14054355500000001,
+   "totalNCCPL": 0.3252579415714286,
+   "totalCDC": 1.4455908514285718,
+   "cgt": 100.62921428571457,
+   "slippage": 0,
+   "totalCost": 162.77355877657172,
+   "grossPnl": 670.8614285714305,
+   "netPnl": 508.08786979485876,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.41_below_min_1.5"
+  ],
+  "netGainAtTP1": 223.49087522542777,
+  "netGainAtTP2": 508.08786979485876,
+  "netGainAtTP3": 792.6848643642866
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "HBL-2026-12-04T18:27:12-42a5dfb3",
+ "provenance": "runner_append"
+}

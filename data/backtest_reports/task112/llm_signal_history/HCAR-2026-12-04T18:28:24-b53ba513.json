@@ -1,0 +1,177 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "HCAR",
+ "decisionTimestamp": "2026-12-04T18:28:24.063Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "b53ba513",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/HCAR_b53ba513.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "HCAR",
+  "decision_timestamp": "2026-12-04T18:28:24.063Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "bullish",
+  "financial_pattern_view": "bullish",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "neutral",
+  "technical_view": "bullish",
+  "price_pattern_view": "neutral",
+  "bullish_evidence": [
+   "Revenue growth of 27.9% YoY in Q1 FY27",
+   "Improving revenue trend and revenue growth acceleration",
+   "Gross margin expansion improving",
+   "Price above SMA30 with golden cross 15 sessions ago",
+   "Heavy volume days with flat-to-rising price show buying pressure"
+  ],
+  "bearish_evidence": [
+   "Net margin trend is stable at 4.5%",
+   "Sequential revenue change of -12.6%",
+   "5-day price decline of -2.08%",
+   "Earnings stability is mixed",
+   "60-day price decline of -11.7%"
+  ],
+  "conflicting_evidence": [
+   "Company news about hybrid car entry is neutral/high materiality but price impact uncertain",
+   "Price patterns show mixed signals with gap patterns having varying success rates"
+  ],
+  "missing_evidence": [
+   "No dividend information beyond latest quarter",
+   "No specific guidance on future earnings or revenue",
+   "No information on debt levels or cash flow",
+   "No analyst price targets available"
+  ],
+  "main_risks": [
+   "High volatility with 20-day annualized volatility at 23.8%",
+   "Potential execution risk for hybrid car expansion plan",
+   "No dividend history to assess income potential",
+   "Sequential revenue decline despite YoY growth"
+  ],
+  "invalidation_conditions": [
+   "Price closes below SMA30",
+   "Revenue growth decelerates in next quarter",
+   "Net margin declines below 4%",
+   "Negative news regarding hybrid car expansion plan"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Evidence is partially complete with verified financials and technicals but missing some fundamental metrics and analyst coverage",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 202.9,
+  "stop_loss": 197,
+  "target_1": 210,
+  "target_2": 215,
+  "target_3": 220,
+  "risk_reward_ratio": null,
+  "decision_reason": "The stock shows strong fundamental growth with 27.9% YoY revenue growth and improving gross margins. Technical indicators are bullish with price above SMA30 and a recent golden cross. However, the sequential revenue decline and mixed earnings stability present some risk. The company's hybrid car expansion plan could be a positive catalyst but is still in early stages.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_company",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps are not point-in-time verified",
+   "Historical backtesting is not allowed due to data quality flags",
+   "No implied volatility data available for PSX",
+   "Limited news coverage with potential materiality gaps"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 85,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 12,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (best_net_rr_1.49_below_min_1.5); downgraded to NO_TRADE. The stock shows strong fundamental growth with 27.9% YoY revenue growth and improving gross margins. Technical indicators are bullish with price above SMA30 and a recent golden cross. However, the sequential revenue decline and mixed earnings stability present some risk. The company's hybrid car expansion plan could be a positive catalyst but is still in early stages.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "HCAR",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 202.9,
+  "atr14": 5.031428571428571,
+  "stopLoss": 195.35285714285715,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 207.93142857142857,
+   "tp2": 212.96285714285716,
+   "tp3": 217.99428571428572
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 98,
+  "positionNotional": 19884.2,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -800.0209399280001,
+  "rr_to_tp1": 0.44599999293032416,
+  "rr_to_tp2": 0.9689299420259723,
+  "rr_to_tp3": 1.4918598911216174,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19884.2,
+    "brokerage": 29.826300000000003,
+    "psxFee": 0.0695947,
+    "nccplFee": 0.16106202,
+    "cdcFee": 0.7158312,
+    "slippage": 0,
+    "sideTotal": 30.772787920000003
+   },
+   "totalBrokerage": 61.131840000000004,
+   "totalPSX": 0.14264095999999998,
+   "totalNCCPL": 0.330111936,
+   "totalCDC": 1.46716416,
+   "cgt": 147.92400000000018,
+   "slippage": 0,
+   "totalCost": 210.99575705600017,
+   "grossPnl": 986.1600000000012,
+   "netPnl": 775.164242944001,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.49_below_min_1.5"
+  ],
+  "netGainAtTP1": 356.8093335519993,
+  "netGainAtTP2": 775.164242944001,
+  "netGainAtTP3": 1193.5191523360002
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "HCAR-2026-12-04T18:28:24-b53ba513",
+ "provenance": "runner_append"
+}
