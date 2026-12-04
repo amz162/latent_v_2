@@ -1,0 +1,172 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "AHTM",
+ "decisionTimestamp": "2026-12-04T03:41:00.968Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "d02553be",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/AHTM_d02553be.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "AHTM",
+  "decision_timestamp": "2026-12-04T03:41:00.968Z",
+  "analysis_horizon": "21d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "neutral",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Revenue growth YoY 18.2% (Q1 FY27)",
+   "Price pattern: Gap-up openings have 69.1% success rate",
+   "Price pattern: Heavy-volume days with flat-to-rising price show buying pressure"
+  ],
+  "bearish_evidence": [
+   "Price below SMA30 (88.27)",
+   "Death cross occurred 5 sessions ago",
+   "Net margin low at 0.7%",
+   "20-day price change -5.4%",
+   "60-day price change -8.9%",
+   "High volatility (20d ann. vol 59.4%)"
+  ],
+  "conflicting_evidence": [
+   "Revenue trend stable but growth accelerating",
+   "Earnings stability mixed while net margin trend stable"
+  ],
+  "missing_evidence": [
+   "Recent company-specific news",
+   "Sector analysis",
+   "Forward guidance",
+   "Debt levels",
+   "Valuation multiples",
+   "Analyst recommendations"
+  ],
+  "main_risks": [
+   "High volatility (59.4% annualized)",
+   "Negative price momentum (death cross)",
+   "Low net margins (0.7%)"
+  ],
+  "invalidation_conditions": [
+   "Price moves above SMA30",
+   "Sustained increase in net margins",
+   "Positive company-specific news materiality"
+  ],
+  "llm_conviction_score": 20,
+  "evidence_quality_score_note": "Evidence is partially complete with missing company news and limited fundamental context",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "The technical indicators show a bearish trend with a death cross and price below SMA30, while fundamentals show revenue growth but low net margins. The high volatility and lack of recent company news create uncertainty. The evidence is insufficient to justify a trade recommendation at this time.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No company news available",
+   "Financial publication timestamps not point-in-time verified",
+   "Historical analysis not allowed"
+  ]
+ },
+ "llmConvictionScore": 20,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "The technical indicators show a bearish trend with a death cross and price below SMA30, while fundamentals show revenue growth but low net margins. The high volatility and lack of recent company news create uncertainty. The evidence is insufficient to justify a trade recommendation at this time.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "AHTM",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 87.04,
+  "atr14": 5.989999999999999,
+  "stopLoss": 78.055,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 93.03,
+   "tp2": 99.02000000000001,
+   "tp3": 105.01
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 229,
+  "positionNotional": 19932.16,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -2116.074734038,
+  "rr_to_tp1": 0.5208401207403704,
+  "rr_to_tp2": 1.0708351766253401,
+  "rr_to_tp3": 1.6208302325103083,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19932.16,
+    "brokerage": 29.89824,
+    "psxFee": 0.06976256,
+    "nccplFee": 0.161450496,
+    "cdcFee": 0.71755776,
+    "slippage": 0,
+    "sideTotal": 30.847010816
+   },
+   "totalBrokerage": 63.91161,
+   "totalPSX": 0.14912709000000002,
+   "totalNCCPL": 0.34512269400000006,
+   "totalCDC": 1.5338786400000002,
+   "cgt": 411.51300000000015,
+   "slippage": 0,
+   "totalCost": 477.45273842400013,
+   "grossPnl": 2743.420000000001,
+   "netPnl": 2265.967261576001,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": false,
+  "noTradeReasons": [],
+  "netGainAtTP1": 1102.1366199719992,
+  "netGainAtTP2": 2265.967261576001,
+  "netGainAtTP3": 3429.79790318
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "AHTM-2026-12-04T03:41:00-d02553be",
+ "provenance": "runner_append"
+}
