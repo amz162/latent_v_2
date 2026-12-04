@@ -724,6 +724,11 @@ const dict: Dict = {
   "port2.plan_note": { en: "How this plan is made: stocks the models favour and that pay a good dividend get a bigger target share, and no single stock is targeted above 25%.", roman_urdu: "Ye plan kaisay banta hai: jin stocks par models ka rujhan acha hai aur dividend yield zyada hai, un ka target hissa bara rakha jata hai — aur kisi bhi stock ka target 25% se zyada nahi hota.", urdu: "یہ پلان کیسے بنتا ہے: جن اسٹاکس پر ماڈلز کا رجحان اچھا ہے اور ڈیویڈنڈ ییلڈ زیادہ ہے، ان کا ہدف حصہ بڑا رکھا جاتا ہے — اور کسی بھی اسٹاک کا ہدف 25٪ سے زیادہ نہیں ہوتا۔" },
   "port2.disclaimer": { en: "These suggestions are data-based indications from model consensus, portfolio weight and dividend yield — not financial advice. Please decide on your own research.", roman_urdu: "Ye mashware model consensus, portfolio weight aur dividend yield par mabni data-based isharay hain — ye financial advice nahi hai. Faisla apni tehqeeq se karein.", urdu: "یہ مشورے ماڈل کنسینسس، پورٹفولیو ویٹ اور ڈیویڈنڈ ییلڈ پر مبنی ڈیٹا پر مبنی اشارے ہیں — یہ مالی مشورہ نہیں ہے۔ فیصلہ اپنی تحقیق سے کریں۔" },
   "port2.sector_unknown": { en: "Other / unknown sector", roman_urdu: "Deegar / maloom nahi sector", urdu: "دیگر / معلوم نہیں سیکٹر" },
+  "port3.title": { en: "Model plan", roman_urdu: "Model plan", urdu: "ماڈل پلان" },
+  "port3.intro": { en: "Built from your sector interest: the portfolio is spread across the sectors you lean toward, and each sector's stocks are picked by model consensus and dividend yield.", roman_urdu: "Ye plan aap ke sector rujhan se banta hai: portfolio un sectors mein taqseem hota hai jin ki taraf aap ka jhukao hai, aur har sector ke stocks model consensus aur dividend yield dekh kar chune jate hain.", urdu: "یہ پلان آپ کے سیکٹر رجحان سے بنتا ہے: پورٹفولیو ان سیکٹرز میں تقسیم ہوتا ہے جن کی طرف آپ کا جھکاؤ ہے، اور ہر سیکٹر کے اسٹاکس ماڈل کنسینسس اور ڈیویڈنڈ ییلڈ دیکھ کر چنے جاتے ہیں۔" },
+  "port3.chart_caption": { en: "Model plan", roman_urdu: "Model plan", urdu: "ماڈل پلان" },
+  "port3.sectors_label": { en: "Sector split:", roman_urdu: "Sector taqseem:", urdu: "سیکٹر تقسیم:" },
+  "port3.th_sector": { en: "Sector", roman_urdu: "Sector", urdu: "سیکٹر" },
 };
 
 interface I18nState {

@@ -189,3 +189,233 @@ export function buildPortfolioPlan(
   });
   return { sectors, plan };
 }
+
+/* ------------------------------------------------------------------ */
+/* Task 160 — interest-based MODEL PLAN                                */
+/*                                                                     */
+/* A second, independent plan: instead of re-weighting what the user  */
+/* already holds, it PICKS stocks. Sector targets come from the       */
+/* user's interest profile (where their money leans today), spread    */
+/* across up to 4 sectors with a 40% per-sector cap — "lean toward    */
+/* his choice, but divided across sectors". Within each sector the    */
+/* picks are the ListedSymbol names the models favour most at the     */
+/* latest cutoff (score = BUY − SELL), with a dividend-yield bonus    */
+/* applied on the shortlist. Per-stock cap 25%. All percentages are   */
+/* whole numbers; sector targets and pick targets each sum to 100.    */
+/* ------------------------------------------------------------------ */
+
+/** Per-sector cap inside the model plan. */
+export const MODEL_PLAN_SECTOR_CAP_PCT = 40;
+/** Per-stock cap inside the model plan. */
+export const MODEL_PLAN_STOCK_CAP_PCT = 25;
+/** Max sectors the model plan spreads across. */
+export const MODEL_PLAN_MAX_SECTORS = 4;
+/** Picks kept per sector. */
+export const MODEL_PLAN_PICKS_PER_SECTOR = 2;
+/** Extra score for a shortlisted pick yielding at least HIGH_YIELD_PCT. */
+export const MODEL_PLAN_YIELD_BONUS = 2;
+
+export interface ConsensusCounts {
+  BUY: number;
+  SELL: number;
+  HOLD: number;
+  majority: string | null;
+}
+
+export interface ModelPlanCandidate {
+  symbol: string;
+  consensus: ConsensusCounts | null;
+}
+
+export interface ModelPlanSectorTarget {
+  sector: string;
+  targetPct: number;
+}
+
+export interface ModelPlanShortlistItem {
+  sector: string;
+  symbol: string;
+  consensus: ConsensusCounts | null;
+  /** BUY − SELL at the cutoff; −999 when the symbol has no predictions. */
+  baseScore: number;
+}
+
+export interface ModelPlanDraft {
+  sectors: ModelPlanSectorTarget[];
+  shortlist: ModelPlanShortlistItem[];
+}
+
+export interface ModelPlanPick {
+  symbol: string;
+  sector: string;
+  targetPct: number;
+  consensus: ConsensusCounts | null;
+  dividendYieldPct: number | null;
+}
+
+export interface ModelPlan {
+  sectors: ModelPlanSectorTarget[];
+  picks: ModelPlanPick[];
+}
+
+function consensusScore(c: ConsensusCounts | null): number {
+  if (!c) return -999;
+  const total = c.BUY + c.SELL + c.HOLD;
+  return total > 0 ? c.BUY - c.SELL : -999;
+}
+
+/**
+ * The sector names the model plan uses, in interest order: the top
+ * sectors of the interest profile, skipping the "" unknown bucket —
+ * unless "" is the only bucket there is.
+ */
+export function modelPlanSectorNames(interest: SectorWeight[]): string[] {
+  const named = interest.filter((s) => s.sector !== "");
+  const pool = named.length > 0 ? named : interest;
+  return pool.slice(0, MODEL_PLAN_MAX_SECTORS).map((s) => s.sector);
+}
+
+/** Clip values at `cap`, redistributing the excess to the values still
+ *  below the cap, proportionally (up to `passes` rounds). Sum-preserving
+ *  unless everything is capped. */
+function capWithRedistribution(values: number[], cap: number, passes = 5): number[] {
+  let out = values.slice();
+  for (let pass = 0; pass < passes; pass++) {
+    let excess = 0;
+    out = out.map((v) => {
+      if (v > cap) {
+        excess += v - cap;
+        return cap;
+      }
+      return v;
+    });
+    if (excess <= 1e-9) break;
+    const open = out
+      .map((v, i) => ({ v, i }))
+      .filter((x) => x.v > 0 && x.v < cap);
+    const openTotal = open.reduce((a, x) => a + x.v, 0);
+    if (open.length === 0 || openTotal <= 0) break;
+    for (const x of open) out[x.i] += excess * (x.v / openTotal);
+  }
+  return out;
+}
+
+/** Round to whole numbers summing to exactly 100 (drift fixed on the
+ *  largest value; a shortfall left by capping is also absorbed there,
+ *  mirroring the few-holdings corner of buildPortfolioPlan). All-zero
+ *  input stays all-zero. */
+function roundSummingTo100(values: number[]): number[] {
+  const total = values.reduce((a, b) => a + b, 0);
+  if (values.length === 0 || total <= 0) return values.map(() => 0);
+  const rounded = values.map((v) => Math.round(v));
+  const sum = rounded.reduce((a, b) => a + b, 0);
+  if (sum !== 100) {
+    let li = 0;
+    values.forEach((v, i) => {
+      if (v > values[li]) li = i;
+    });
+    rounded[li] += 100 - sum;
+    if (rounded[li] < 0) rounded[li] = 0;
+  }
+  return rounded;
+}
+
+const byScoreThenSymbol = (
+  a: { baseScore: number; symbol: string },
+  b: { baseScore: number; symbol: string }
+) => b.baseScore - a.baseScore || (a.symbol < b.symbol ? -1 : a.symbol > b.symbol ? 1 : 0);
+
+/**
+ * Phase 1 of the model plan (no yield data needed yet): sector targets
+ * from the interest profile + the top-2 consensus picks per sector.
+ * Returns null when no usable sector has any candidate stock.
+ */
+export function draftModelPlan(
+  interest: SectorWeight[],
+  candidatesBySector: Record<string, ModelPlanCandidate[]>
+): ModelPlanDraft | null {
+  const weightOf = new Map(interest.map((s) => [s.sector, s.weightPct]));
+  const usable = modelPlanSectorNames(interest).filter(
+    (n) => (candidatesBySector[n] ?? []).length > 0
+  );
+  if (usable.length === 0) return null;
+
+  const totalWeight = usable.reduce((a, n) => a + (weightOf.get(n) ?? 0), 0);
+  let shares = usable.map((n) =>
+    totalWeight > 0 ? ((weightOf.get(n) ?? 0) / totalWeight) * 100 : 100 / usable.length
+  );
+  shares = capWithRedistribution(shares, MODEL_PLAN_SECTOR_CAP_PCT);
+  const sectorTargets = roundSummingTo100(shares);
+  const sectors: ModelPlanSectorTarget[] = usable.map((sector, i) => ({
+    sector,
+    targetPct: sectorTargets[i],
+  }));
+
+  const shortlist: ModelPlanShortlistItem[] = [];
+  for (const sector of usable) {
+    const ranked = (candidatesBySector[sector] ?? [])
+      .map((c) => ({ symbol: c.symbol, consensus: c.consensus, baseScore: consensusScore(c.consensus) }))
+      .sort(byScoreThenSymbol)
+      .slice(0, MODEL_PLAN_PICKS_PER_SECTOR);
+    for (const r of ranked) shortlist.push({ sector, ...r });
+  }
+  if (shortlist.length === 0) return null;
+  return { sectors, shortlist };
+}
+
+/**
+ * Phase 2: apply the dividend-yield bonus on each sector's shortlist,
+ * re-rank, split the sector target 60/40 between the two picks (a lone
+ * pick takes all), enforce the 25% per-stock cap across all picks, and
+ * round so pick targets sum to exactly 100.
+ */
+export function finalizeModelPlan(
+  draft: ModelPlanDraft,
+  yieldsBySymbol: Record<string, number | null>
+): ModelPlan {
+  const targetOf = new Map(draft.sectors.map((s) => [s.sector, s.targetPct]));
+  const bySector = new Map<string, ModelPlanShortlistItem[]>();
+  for (const item of draft.shortlist) {
+    const arr = bySector.get(item.sector) ?? [];
+    arr.push(item);
+    bySector.set(item.sector, arr);
+  }
+
+  const raw: { symbol: string; sector: string; consensus: ConsensusCounts | null; dividendYieldPct: number | null; value: number }[] = [];
+  for (const [sector, items] of bySector) {
+    const sectorTarget = targetOf.get(sector) ?? 0;
+    const ranked = items
+      .map((it) => {
+        const y = yieldsBySymbol[it.symbol] ?? null;
+        return {
+          ...it,
+          dividendYieldPct: y,
+          baseScore: it.baseScore + (y != null && y >= HIGH_YIELD_PCT ? MODEL_PLAN_YIELD_BONUS : 0),
+        };
+      })
+      .sort(byScoreThenSymbol);
+    ranked.forEach((it, idx) => {
+      const share = ranked.length === 1 ? 1 : idx === 0 ? 0.6 : 0.4;
+      raw.push({
+        symbol: it.symbol,
+        sector,
+        consensus: it.consensus,
+        dividendYieldPct: it.dividendYieldPct,
+        value: sectorTarget * share,
+      });
+    });
+  }
+
+  const values = capWithRedistribution(raw.map((r) => r.value), MODEL_PLAN_STOCK_CAP_PCT);
+  const rounded = roundSummingTo100(values);
+  const picks: ModelPlanPick[] = raw
+    .map((r, i) => ({
+      symbol: r.symbol,
+      sector: r.sector,
+      targetPct: rounded[i],
+      consensus: r.consensus,
+      dividendYieldPct: r.dividendYieldPct,
+    }))
+    .sort((a, b) => b.targetPct - a.targetPct || (a.symbol < b.symbol ? -1 : a.symbol > b.symbol ? 1 : 0));
+  return { sectors: draft.sectors, picks };
+}

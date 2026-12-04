@@ -1,7 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { getActorId } from "@/lib/latent/actor";
-import { buildPortfolioPlan, suggestForHolding } from "@/lib/latent/portfolio-advice";
+import {
+  buildPortfolioPlan,
+  draftModelPlan,
+  finalizeModelPlan,
+  modelPlanSectorNames,
+  suggestForHolding,
+  type ConsensusCounts,
+  type ModelPlan,
+} from "@/lib/latent/portfolio-advice";
 
 export const dynamic = "force-dynamic";
 
@@ -20,6 +28,10 @@ export const dynamic = "force-dynamic";
  * (HOLD / AVERAGE / ADD / REDUCE / SELL), and at the top level a sector
  * weight profile + a target-allocation plan — all computed by
  * lib/latent/portfolio-advice.ts from the same numbers above.
+ *
+ * Task 160 adds `modelPlan`: an interest-based model portfolio — sector
+ * targets from the interest profile, stocks picked per sector by model
+ * consensus + dividend yield (same lib, two-phase draft/finalize).
  */
 
 async function latestPrice(symbol: string): Promise<number | null> {
@@ -35,6 +47,29 @@ async function latestPrice(symbol: string): Promise<number | null> {
     select: { close: true },
   });
   return bar?.close ?? null;
+}
+
+type ConsRow = { symbol: string; signal: string; _count: { _all: number } };
+
+/** BUY/SELL/HOLD counts per symbol from PredictionHistory groupBy rows,
+ *  with the majority signal (ties resolve to HOLD, then BUY). */
+function buildConsensusMap(rows: ConsRow[]): Map<string, ConsensusCounts> {
+  const map = new Map<string, ConsensusCounts>();
+  for (const r of rows) {
+    const c = map.get(r.symbol) ?? { BUY: 0, SELL: 0, HOLD: 0, majority: null };
+    if (r.signal === "BUY" || r.signal === "SELL" || r.signal === "HOLD") {
+      c[r.signal as "BUY" | "SELL" | "HOLD"] += r._count._all;
+    }
+    map.set(r.symbol, c);
+  }
+  for (const c of map.values()) {
+    const total = c.BUY + c.SELL + c.HOLD;
+    if (total > 0) {
+      const max = Math.max(c.BUY, c.SELL, c.HOLD);
+      c.majority = c.HOLD === max ? "HOLD" : c.BUY === max ? "BUY" : "SELL";
+    }
+  }
+  return map;
 }
 
 /** Cash per share (Rs) from a DividendPayout announcement like
@@ -65,6 +100,7 @@ export async function GET(req: NextRequest) {
         cutoff: null,
         sectors: [],
         plan: [],
+        modelPlan: null,
       });
     }
     const symbols = holdings.map((h) => h.symbol);
@@ -117,22 +153,7 @@ export async function GET(req: NextRequest) {
       if (cash > 0) cashBySymbol.set(p.symbol, (cashBySymbol.get(p.symbol) ?? 0) + cash);
     }
 
-    type Cons = { BUY: number; SELL: number; HOLD: number; majority: string | null };
-    const consBySymbol = new Map<string, Cons>();
-    for (const r of consensusRows) {
-      const c = consBySymbol.get(r.symbol) ?? { BUY: 0, SELL: 0, HOLD: 0, majority: null };
-      if (r.signal === "BUY" || r.signal === "SELL" || r.signal === "HOLD") {
-        c[r.signal as "BUY" | "SELL" | "HOLD"] += r._count._all;
-      }
-      consBySymbol.set(r.symbol, c);
-    }
-    for (const c of consBySymbol.values()) {
-      const total = c.BUY + c.SELL + c.HOLD;
-      if (total > 0) {
-        const max = Math.max(c.BUY, c.SELL, c.HOLD);
-        c.majority = c.HOLD === max ? "HOLD" : c.BUY === max ? "BUY" : "SELL";
-      }
-    }
+    const consBySymbol = buildConsensusMap(consensusRows);
 
     const enriched = await Promise.all(
       holdings.map(async (h) => {
@@ -195,6 +216,62 @@ export async function GET(req: NextRequest) {
       totalValue
     );
 
+    // Task 160 — interest-based MODEL PLAN. Sector targets come from the
+    // interest profile above; the picks are ListedSymbol names in those
+    // sectors ranked by model consensus at the same cutoff, with the
+    // dividend-yield bonus applied on the shortlist (<= 2 per sector).
+    // All math lives in lib/latent/portfolio-advice.ts.
+    let modelPlan: ModelPlan | null = null;
+    const mpSectorNames = modelPlanSectorNames(sectors);
+    if (mpSectorNames.length > 0) {
+      const listed = await db.listedSymbol.findMany({
+        where: { sector: { in: mpSectorNames } },
+        select: { symbol: true, sector: true },
+      });
+      const candSymbols = [...new Set(listed.map((r) => r.symbol))];
+      if (candSymbols.length > 0) {
+        const candConsRows = cutoff
+          ? await db.predictionHistory.groupBy({
+              by: ["symbol", "signal"],
+              where: { dataCutoff: cutoff, horizon: 21, symbol: { in: candSymbols } },
+              _count: { _all: true },
+            })
+          : ([] as ConsRow[]);
+        const candCons = buildConsensusMap(candConsRows);
+        const candidatesBySector: Record<string, { symbol: string; consensus: ConsensusCounts | null }[]> = {};
+        for (const r of listed) {
+          (candidatesBySector[r.sector] ??= []).push({
+            symbol: r.symbol,
+            consensus: candCons.get(r.symbol) ?? null,
+          });
+        }
+        const draft = draftModelPlan(sectors, candidatesBySector);
+        if (draft) {
+          // Yields only for the shortlist (<= 8 symbols): same trailing
+          // 365d "(D)" payout logic as the holdings above.
+          const shortSymbols = draft.shortlist.map((x) => x.symbol);
+          const mpPayouts = await db.dividendPayout.findMany({
+            where: { symbol: { in: shortSymbols }, announcedDate: { gte: since365 } },
+            select: { symbol: true, announcement: true },
+          });
+          const mpCash = new Map<string, number>();
+          for (const p of mpPayouts) {
+            const cash = cashPerShare(p.announcement);
+            if (cash > 0) mpCash.set(p.symbol, (mpCash.get(p.symbol) ?? 0) + cash);
+          }
+          const yields: Record<string, number | null> = {};
+          await Promise.all(
+            shortSymbols.map(async (sym) => {
+              const price = await latestPrice(sym);
+              const cash = mpCash.get(sym) ?? 0;
+              yields[sym] = price != null && price > 0 ? +((cash / price) * 100).toFixed(2) : null;
+            })
+          );
+          modelPlan = finalizeModelPlan(draft, yields);
+        }
+      }
+    }
+
     return NextResponse.json({
       holdings: withAdvice,
       summary: {
@@ -209,6 +286,7 @@ export async function GET(req: NextRequest) {
       cutoff,
       sectors,
       plan,
+      modelPlan,
     });
   } catch (e: any) {
     return NextResponse.json({ error: String(e?.message ?? e) }, { status: 500 });
