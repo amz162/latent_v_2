@@ -1,0 +1,171 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "DWTM",
+ "decisionTimestamp": "2026-12-04T17:48:43.283Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "d3f05281",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/DWTM_d3f05281.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "DWTM",
+  "decision_timestamp": "2026-12-04T17:48:43.283Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "bearish",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "bullish",
+  "bullish_evidence": [
+   "Price above SMA30 (10.55 vs 10.34)",
+   "Golden cross occurred 38 sessions ago",
+   "20-day price change positive at +5.61%",
+   "Heavy-volume days with flat-to-rising price show historical buying pressure",
+   "Gap-up openings have 71.1% historical success rate"
+  ],
+  "bearish_evidence": [
+   "Latest quarter revenue is 0",
+   "Latest quarter PAT is -28",
+   "Latest quarter EPS is -0.61",
+   "Revenue trend is deteriorating",
+   "No recent company news available"
+  ],
+  "conflicting_evidence": [
+   "Financial patterns show improving net margins and gross margins but deteriorating revenue",
+   "Technical indicators show bullish momentum but fundamental data shows poor financial performance"
+  ],
+  "missing_evidence": [
+   "Recent quarterly financial results beyond Q3 FY26",
+   "Company-specific news updates",
+   "Forward guidance or analyst recommendations",
+   "Dividend history beyond latest quarter"
+  ],
+  "main_risks": [
+   "Continued negative earnings",
+   "Revenue deterioration",
+   "High volatility (42.4% annualized 20-day vol)"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Negative earnings trend continues",
+   "Significant deterioration in gross margins"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Fundamental data is incomplete with no recent financials, but technical and price pattern data is comprehensive",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 10.55,
+  "stop_loss": 10.34,
+  "target_1": 11.29,
+  "target_2": 12.03,
+  "target_3": 12.77,
+  "risk_reward_ratio": null,
+  "decision_reason": "Technical indicators show bullish momentum with price above SMA30 and a golden cross 38 sessions ago, while price patterns confirm historical buying pressure. However, fundamental data is concerning with zero revenue and negative earnings in the latest quarter. The improving net and gross margins provide some counterbalance to the deteriorating revenue trend. The main weakness is the lack of recent financial data beyond Q3 FY26.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps are not point-in-time verified",
+   "No company news available",
+   "Historical backtesting not allowed due to data quality flags"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "BUY",
+ "finalSignalReason": "Technical indicators show bullish momentum with price above SMA30 and a golden cross 38 sessions ago, while price patterns confirm historical buying pressure. However, fundamental data is concerning with zero revenue and negative earnings in the latest quarter. The improving net and gross margins provide some counterbalance to the deteriorating revenue trend. The main weakness is the lack of recent financial data beyond Q3 FY26.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "DWTM",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 10.55,
+  "atr14": 0.737857142857143,
+  "stopLoss": 9.443214285714287,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 11.287857142857144,
+   "tp2": 12.025714285714287,
+   "tp3": 12.76357142857143
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 1895,
+  "positionNotional": 19992.25,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -2212.8623564864274,
+  "rr_to_tp1": 0.4848171289653023,
+  "rr_to_tp2": 1.0218757639877434,
+  "rr_to_tp3": 1.5589343990101843,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19992.25,
+    "brokerage": 56.85,
+    "psxFee": 0.069972875,
+    "nccplFee": 0.16193722500000002,
+    "cdcFee": 0.719721,
+    "slippage": 0,
+    "sideTotal": 57.8016311
+   },
+   "totalBrokerage": 113.7,
+   "totalPSX": 0.149733425,
+   "totalNCCPL": 0.3465259264285715,
+   "totalCDC": 1.5401152285714286,
+   "cgt": 419.4717857142858,
+   "slippage": 0,
+   "totalCost": 535.2081602942858,
+   "grossPnl": 2796.4785714285717,
+   "netPnl": 2261.270411134286,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": false,
+  "noTradeReasons": [],
+  "netGainAtTP1": 1072.833574467143,
+  "netGainAtTP2": 2261.270411134286,
+  "netGainAtTP3": 3449.707247801429
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "DWTM-2026-12-04T17:48:43-d3f05281",
+ "provenance": "runner_append"
+}

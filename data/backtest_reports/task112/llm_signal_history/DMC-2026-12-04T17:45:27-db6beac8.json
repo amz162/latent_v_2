@@ -1,0 +1,172 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "DMC",
+ "decisionTimestamp": "2026-12-04T17:45:27.262Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "db6beac8",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/DMC_db6beac8.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "DMC",
+  "decision_timestamp": "2026-12-04T17:45:27.262Z",
+  "analysis_horizon": "21d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "bearish",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "neutral",
+  "bullish_evidence": [
+   "Revenue grew YoY by 25%",
+   "Net margin trend is improving",
+   "Gross margin is expanding"
+  ],
+  "bearish_evidence": [
+   "Company reported a net loss of -7",
+   "EPS is negative at -2.44",
+   "Net margin is -70%",
+   "Price is below 30-day SMA",
+   "Death cross occurred 22 sessions ago",
+   "High volatility (20-day annualized vol at 39.1%)"
+  ],
+  "conflicting_evidence": [
+   "Revenue grew YoY but sequentially dropped by -90.65%",
+   "Financial patterns show mixed signals with deteriorating revenue trend but improving margins"
+  ],
+  "missing_evidence": [
+   "Recent company news",
+   "Sector-specific information",
+   "Future earnings guidance",
+   "Dividend policy details"
+  ],
+  "main_risks": [
+   "Continued negative earnings",
+   "High volatility",
+   "Potential margin deterioration despite current improvement trend"
+  ],
+  "invalidation_conditions": [
+   "Revenue shows sustained sequential growth",
+   "Net margin turns positive",
+   "Price moves above 30-day SMA",
+   "Death cross is reversed with a golden cross"
+  ],
+  "llm_conviction_score": 20,
+  "evidence_quality_score_note": "Evidence is partially complete with missing company news and financial publication timestamp verification issues.",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "The company is experiencing significant financial distress with negative earnings and margins, despite some positive trends in margin improvement. The technical picture is bearish with the stock below its 30-day SMA and a death cross signal. While there are some positive fundamental factors like YoY revenue growth, the sequential revenue drop of over 90% is concerning. The high volatility and lack of recent company news further reduce confidence in any directional bet.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps not point-in-time verified",
+   "No historical as-of use allowed",
+   "Missing company news data",
+   "No implied volatility data available for PSX"
+  ]
+ },
+ "llmConvictionScore": 20,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "The company is experiencing significant financial distress with negative earnings and margins, despite some positive trends in margin improvement. The technical picture is bearish with the stock below its 30-day SMA and a death cross signal. While there are some positive fundamental factors like YoY revenue growth, the sequential revenue drop of over 90% is concerning. The high volatility and lack of recent company news further reduce confidence in any directional bet.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "DMC",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 148.31,
+  "atr14": 10.64642857142857,
+  "stopLoss": 132.34035714285716,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 158.95642857142857,
+   "tp2": 169.60285714285715,
+   "tp3": 180.24928571428572
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 134,
+  "positionNotional": 19873.54,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -2198.1329648808555,
+  "rr_to_tp1": 0.5226743842664363,
+  "rr_to_tp2": 1.0733327813249895,
+  "rr_to_tp3": 1.623991178383543,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19873.54,
+    "brokerage": 29.81031,
+    "psxFee": 0.06955739,
+    "nccplFee": 0.160975674,
+    "cdcFee": 0.71544744,
+    "slippage": 0,
+    "sideTotal": 30.756290504
+   },
+   "totalBrokerage": 63.90048428571429,
+   "totalPSX": 0.14910113,
+   "totalNCCPL": 0.3450626151428572,
+   "totalCDC": 1.5336116228571428,
+   "cgt": 427.9864285714286,
+   "slippage": 0,
+   "totalCost": 493.91468822514287,
+   "grossPnl": 2853.2428571428572,
+   "netPnl": 2359.3281689177143,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": false,
+  "noTradeReasons": [],
+  "netGainAtTP1": 1148.9077939548572,
+  "netGainAtTP2": 2359.3281689177143,
+  "netGainAtTP3": 3569.7485438805716
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "DMC-2026-12-04T17:45:27-db6beac8",
+ "provenance": "runner_append"
+}

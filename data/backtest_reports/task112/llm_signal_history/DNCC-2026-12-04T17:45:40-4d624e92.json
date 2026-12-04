@@ -1,0 +1,170 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "DNCC",
+ "decisionTimestamp": "2026-12-04T17:45:40.017Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "4d624e92",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/DNCC_4d624e92.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "DNCC",
+  "decision_timestamp": "2026-12-04T17:45:40.017Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "bullish",
+  "financial_pattern_view": "bullish",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "mixed",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Strong revenue growth (42.8% YoY) in Q1 FY27",
+   "Improving net margin trend (5.0%)",
+   "Price above 30-day SMA (28.46)",
+   "Positive 20-day price change (45.4%)"
+  ],
+  "bearish_evidence": [
+   "Recent 5-day price decline (-18.7%)",
+   "High volatility (20-day annualized vol: 94.4%)",
+   "Earnings stability mixed",
+   "No recent company news available"
+  ],
+  "conflicting_evidence": [
+   "Price patterns show mixed signals with both confirmed historical patterns and unconfirmed candidates",
+   "Technical indicators show a golden cross 47 sessions ago but recent price decline",
+   "Heavy volume days show both buying and selling pressure patterns"
+  ],
+  "missing_evidence": [
+   "Recent company-specific news",
+   "Forward guidance or analyst estimates",
+   "Dividend policy information",
+   "Industry-specific factors affecting cement sector"
+  ],
+  "main_risks": [
+   "High volatility could lead to continued price swings",
+   "No company news to assess recent developments",
+   "Mixed earnings stability suggests potential volatility in future results"
+  ],
+  "invalidation_conditions": [
+   "Price falls below 30-day SMA (28.46)",
+   "Negative earnings report in next quarter",
+   "Significant deterioration in margins"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Fundamentals and technicals are partially verified but missing company news and forward-looking guidance",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 32.36,
+  "stop_loss": 28.46,
+  "target_1": 36.12,
+  "target_2": 39.79,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "The company shows strong fundamental improvement with growing revenue and margins, and the price is above its 30-day SMA. However, recent price volatility and lack of company news create uncertainty. The technical golden cross suggests a longer-term bullish trend, but the recent 5-day decline indicates short-term weakness. The mixed price patterns and high volatility make this a moderate conviction buy with careful risk management.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps not point-in-time verified",
+   "No historical as-of use allowed",
+   "Missing company news source"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "BUY",
+ "finalSignalReason": "The company shows strong fundamental improvement with growing revenue and margins, and the price is above its 30-day SMA. However, recent price volatility and lack of company news create uncertainty. The technical golden cross suggests a longer-term bullish trend, but the recent 5-day decline indicates short-term weakness. The mixed price patterns and high volatility make this a moderate conviction buy with careful risk management.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "DNCC",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 32.36,
+  "atr14": 3.672142857142856,
+  "stopLoss": 26.851785714285715,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 36.03214285714286,
+   "tp2": 39.70428571428571,
+   "tp3": 43.37642857142857
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 618,
+  "positionNotional": 19998.48,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -3460.707575186571,
+  "rr_to_tp1": 0.5384925504259357,
+  "rr_to_tp2": 1.0948714128129908,
+  "rr_to_tp3": 1.6512502752000473,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19998.48,
+    "brokerage": 29.99772,
+    "psxFee": 0.06999468,
+    "nccplFee": 0.161987688,
+    "cdcFee": 0.71994528,
+    "slippage": 0,
+    "sideTotal": 30.949647648000003
+   },
+   "totalBrokerage": 66.80359285714286,
+   "totalPSX": 0.15587505,
+   "totalNCCPL": 0.3607394014285714,
+   "totalCDC": 1.6032862285714287,
+   "cgt": 680.8152857142853,
+   "slippage": 0,
+   "totalCost": 749.7387792514282,
+   "grossPnl": 4538.768571428569,
+   "netPnl": 3789.0297921771407,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": false,
+  "noTradeReasons": [],
+  "netGainAtTP1": 1863.5652484405723,
+  "netGainAtTP2": 3789.0297921771407,
+  "netGainAtTP3": 5714.494335913713
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "DNCC-2026-12-04T17:45:40-4d624e92",
+ "provenance": "runner_append"
+}

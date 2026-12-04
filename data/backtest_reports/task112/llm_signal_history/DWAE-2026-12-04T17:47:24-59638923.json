@@ -1,0 +1,166 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "DWAE",
+ "decisionTimestamp": "2026-12-04T17:47:24.814Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "59638923",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/DWAE_59638923.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "DWAE",
+  "decision_timestamp": "2026-12-04T17:47:24.814Z",
+  "analysis_horizon": "5d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (22.32), SMA7 (23.00) above SMA30 indicating golden cross 16 sessions ago",
+   "20-day price change positive at 13.04%",
+   "Universe breadth shows 48% of symbols above their 30-session mean"
+  ],
+  "bearish_evidence": [
+   "5-day price change negative at -1.83%",
+   "High volatility with 20-day annualized realized vol at 63.6%",
+   "No fundamental or financial pattern data available",
+   "No company news available"
+  ],
+  "conflicting_evidence": [
+   "Technical indicators show bullish trend but recent 5-day price action is negative",
+   "Price pattern analysis shows mixed signals with both positive and negative patterns confirmed historically"
+  ],
+  "missing_evidence": [
+   "Quarterly financial statements and fundamentals",
+   "Recent company-specific news",
+   "Longer-term financial pattern data (4+ quarters)"
+  ],
+  "main_risks": [
+   "High volatility with 20-day annualized realized vol at 63.6%",
+   "Lack of fundamental data to assess company financial health",
+   "No recent company news to assess operational developments"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30 level (22.32)",
+   "SMA7 crosses below SMA30 indicating trend reversal",
+   "Significant negative company news if available"
+  ],
+  "llm_conviction_score": 20,
+  "evidence_quality_score_note": "Limited due to missing fundamental data and company news, technical data is complete",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Despite technical indicators showing a golden cross and positive 20-day price change, the lack of fundamental data, company news, and high volatility make this an unsuitable trade recommendation. The recent 5-day negative price action further weakens the bullish case.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental analysis possible due to unavailable data",
+   "No company news to assess recent developments",
+   "High volatility increases risk without corresponding fundamental justification"
+  ]
+ },
+ "llmConvictionScore": 20,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Despite technical indicators showing a golden cross and positive 20-day price change, the lack of fundamental data, company news, and high volatility make this an unsuitable trade recommendation. The recent 5-day negative price action further weakens the bullish case.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "DWAE",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 23.06,
+  "atr14": 1.3549999999999998,
+  "stopLoss": 21.0275,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 24.415,
+   "tp2": 25.77,
+   "tp3": 27.125
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 867,
+  "positionNotional": 19993.02,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1821.3327496049992,
+  "rr_to_tp1": 0.5132871834829463,
+  "rr_to_tp2": 1.0605508029122732,
+  "rr_to_tp3": 1.6078144223416004,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19993.02,
+    "brokerage": 29.989530000000002,
+    "psxFee": 0.06997557,
+    "nccplFee": 0.161943462,
+    "cdcFee": 0.71974872,
+    "slippage": 0,
+    "sideTotal": 30.941197752
+   },
+   "totalBrokerage": 63.503415000000004,
+   "totalPSX": 0.148174635,
+   "totalNCCPL": 0.342918441,
+   "totalCDC": 1.5240819600000002,
+   "cgt": 352.4355000000001,
+   "slippage": 0,
+   "totalCost": 417.95409003600014,
+   "grossPnl": 2349.5700000000006,
+   "netPnl": 1931.6159099640004,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 934.8667572300003,
+  "netGainAtTP2": 1931.6159099640004,
+  "netGainAtTP3": 2928.3650626980007
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "DWAE-2026-12-04T17:47:24-59638923",
+ "provenance": "runner_append"
+}
