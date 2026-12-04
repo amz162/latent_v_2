@@ -1,0 +1,169 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "CWHC",
+ "decisionTimestamp": "2026-12-04T17:37:47.188Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "e1054f80",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/CWHC_e1054f80.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "CWHC",
+  "decision_timestamp": "2026-12-04T17:37:47.188Z",
+  "analysis_horizon": "5d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "pattern:gap:unconfirmed_candidate (71.5% success rate)",
+   "pattern:pressure:confirmed_historical (45.2-47.9% success rate)"
+  ],
+  "bearish_evidence": [
+   "price below SMA30 (20.85)",
+   "DEATH cross 90 sessions ago",
+   "-7.76% 5-day change",
+   "-38.15% 60-day change",
+   "high volatility (53.4% 20d ann, 73.3% 60d ann)"
+  ],
+  "conflicting_evidence": [
+   "Some price patterns show historical success but current technicals are bearish",
+   "No company news available to confirm fundamental status"
+  ],
+  "missing_evidence": [
+   "verified quarterly financial statements",
+   "company news",
+   "sector information",
+   "dividend history",
+   "earnings history"
+  ],
+  "main_risks": [
+   "High volatility (53.4% 20d ann. vol)",
+   "Significant downward price trend (-38.15% 60d)",
+   "No fundamental data available for analysis"
+  ],
+  "invalidation_conditions": [
+   "Price moves above SMA30",
+   "Positive company news with material impact",
+   "Fundamental data becomes available showing strong financials"
+  ],
+  "llm_conviction_score": 0,
+  "evidence_quality_score_note": "Limited due to missing fundamental data and company news",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Insufficient evidence to make a trading decision. While some price patterns show historical success, the technical indicators are bearish with price below SMA30 and a death cross 90 sessions ago. Additionally, fundamental data and company news are unavailable, making it impossible to assess the company's financial health or recent developments. The high volatility and significant downward trend further support a cautious approach.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental data available",
+   "No company news available",
+   "Historical analysis not allowed",
+   "No sector context available"
+  ]
+ },
+ "llmConvictionScore": 0,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Insufficient evidence to make a trading decision. While some price patterns show historical success, the technical indicators are bearish with price below SMA30 and a death cross 90 sessions ago. Additionally, fundamental data and company news are unavailable, making it impossible to assess the company's financial health or recent developments. The high volatility and significant downward trend further support a cautious approach.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "CWHC",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 19.02,
+  "atr14": 0.821428571428571,
+  "stopLoss": 17.787857142857142,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 19.84142857142857,
+   "tp2": 20.662857142857142,
+   "tp3": 21.48428571428571
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 1051,
+  "positionNotional": 19990.02,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1359.8835516111433,
+  "rr_to_tp1": 0.4918208397250769,
+  "rr_to_tp2": 1.0306442742992208,
+  "rr_to_tp3": 1.569283878532267,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19990.02,
+    "brokerage": 31.529999999999998,
+    "psxFee": 0.06996507,
+    "nccplFee": 0.161919162,
+    "cdcFee": 0.71964072,
+    "slippage": 0,
+    "sideTotal": 32.481524951999994
+   },
+   "totalBrokerage": 64.10499428571428,
+   "totalPSX": 0.14597338999999998,
+   "totalNCCPL": 0.33782413114285714,
+   "totalCDC": 1.5014405828571429,
+   "cgt": 258.9964285714285,
+   "slippage": 0,
+   "totalCost": 325.0866609611428,
+   "grossPnl": 1726.6428571428567,
+   "netPnl": 1401.5561961817139,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 668.8190702817125,
+  "netGainAtTP2": 1401.5561961817139,
+  "netGainAtTP3": 2134.043334224569
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "CWHC-2026-12-04T17:37:47-e1054f80",
+ "provenance": "runner_append"
+}

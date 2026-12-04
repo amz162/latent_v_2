@@ -1,0 +1,177 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "CSIL",
+ "decisionTimestamp": "2026-12-04T17:36:23.106Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "e2f24097",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/CSIL_e2f24097.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "CSIL",
+  "decision_timestamp": "2026-12-04T17:36:23.106Z",
+  "analysis_horizon": "10d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "bearish",
+  "financial_pattern_view": "bearish",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "neutral",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above 30-day SMA (5.61)",
+   "20-day price change positive (+5.90%)",
+   "Golden cross occurred 19 sessions ago"
+  ],
+  "bearish_evidence": [
+   "Negative PAT (-31) in latest quarter",
+   "Negative EPS (-0.21) in latest quarter",
+   "Negative net margin (-103.3%) in latest quarter",
+   "Revenue growth decelerating",
+   "Net margin trend deteriorating",
+   "5-day price change negative (-1.71%)",
+   "High volatility (20-day annualized vol: 51.2%)"
+  ],
+  "conflicting_evidence": [
+   "Revenue showing YoY growth (+36.4%) but with deteriorating margins",
+   "Price patterns show mixed signals with both confirmed historical and unconfirmed patterns"
+  ],
+  "missing_evidence": [
+   "Recent company news",
+   "Long-term financial trends beyond latest quarter",
+   "Dividend history and policy",
+   "Future earnings guidance",
+   "Industry-specific factors affecting insurance sector"
+  ],
+  "main_risks": [
+   "Continued negative profitability",
+   "High volatility in stock price",
+   "Deteriorating net margins despite revenue growth",
+   "No recent company news to assess operational changes"
+  ],
+  "invalidation_conditions": [
+   "Profit returns to positive territory",
+   "Significant improvement in net margins",
+   "Clear upward trend in technical indicators",
+   "Positive company news regarding operational improvements"
+  ],
+  "llm_conviction_score": 20,
+  "evidence_quality_score_note": "Evidence is partially complete with missing company news and limited long-term financial data",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "The company is experiencing significant financial distress with negative profits, negative EPS, and severely negative net margins (-103.3%) despite revenue growth. While technical indicators show a golden cross and price above 30-day SMA, the fundamental deterioration is severe and recent price performance has been negative. The high volatility (51.2% annualized) further increases risk. Without positive company news or clear signs of profitability improvement, the risk-reward profile is unfavorable for a new position.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps not point-in-time verified",
+   "No historical as-of use allowed",
+   "Missing company news data",
+   "No implied volatility data available for PSX"
+  ]
+ },
+ "llmConvictionScore": 20,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "The company is experiencing significant financial distress with negative profits, negative EPS, and severely negative net margins (-103.3%) despite revenue growth. While technical indicators show a golden cross and price above 30-day SMA, the fundamental deterioration is severe and recent price performance has been negative. The high volatility (51.2% annualized) further increases risk. Without positive company news or clear signs of profitability improvement, the risk-reward profile is unfavorable for a new position.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "CSIL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 5.74,
+  "atr14": 0.2871428571428572,
+  "stopLoss": 5.309285714285714,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 6.027142857142858,
+   "tp2": 6.314285714285715,
+   "tp3": 6.601428571428572
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 3484,
+  "positionNotional": 19998.16,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1711.4809672925726,
+  "rr_to_tp1": 0.37356735202861424,
+  "rr_to_tp2": 0.8703869217933664,
+  "rr_to_tp3": 1.3672064915581186,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19998.16,
+    "brokerage": 104.52,
+    "psxFee": 0.06999356,
+    "nccplFee": 0.161985096,
+    "cdcFee": 0.71993376,
+    "slippage": 0,
+    "sideTotal": 105.471912416
+   },
+   "totalBrokerage": 209.04,
+   "totalPSX": 0.14698996,
+   "totalNCCPL": 0.34017676457142865,
+   "totalCDC": 1.5118967314285716,
+   "cgt": 300.1217142857145,
+   "slippage": 0,
+   "totalCost": 511.1607777417145,
+   "grossPnl": 2000.81142857143,
+   "netPnl": 1489.6506508297155,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.37_below_min_1.5"
+  ],
+  "netGainAtTP1": 639.3534129988577,
+  "netGainAtTP2": 1489.6506508297155,
+  "netGainAtTP3": 2339.9478886605734
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "CSIL-2026-12-04T17:36:23-e2f24097",
+ "provenance": "runner_append"
+}

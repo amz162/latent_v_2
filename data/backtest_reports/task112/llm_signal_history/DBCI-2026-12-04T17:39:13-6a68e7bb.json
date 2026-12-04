@@ -1,0 +1,166 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "DBCI",
+ "decisionTimestamp": "2026-12-04T17:39:13.288Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "6a68e7bb",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/DBCI_6a68e7bb.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "DBCI",
+  "decision_timestamp": "2026-12-04T17:39:13.288Z",
+  "analysis_horizon": "5d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "neutral",
+  "price_pattern_view": "neutral",
+  "bullish_evidence": [
+   "Price above SMA30 (10.27)",
+   "Golden cross occurred 10 sessions ago",
+   "Universe breadth shows 48% of symbols above their 30-session mean"
+  ],
+  "bearish_evidence": [
+   "5-day price change of -7.23%",
+   "High volatility (20d ann. vol 50.2%, 60d 54.7%)",
+   "No recent company news available",
+   "No fundamental data available"
+  ],
+  "conflicting_evidence": [
+   "Mixed price patterns with both positive and negative historical success rates",
+   "20-day price change positive (+3.42%) but 5-day and 60-day changes negative"
+  ],
+  "missing_evidence": [
+   "Quarterly financial statements",
+   "Company-specific news",
+   "Fundamental metrics (P/E, ROE, etc.)",
+   "Longer-term technical indicators"
+  ],
+  "main_risks": [
+   "High volatility with no fundamental support",
+   "Lack of company-specific information",
+   "Recent price decline of 7.23% in 5 days"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Further significant price decline without fundamental support"
+  ],
+  "llm_conviction_score": 0,
+  "evidence_quality_score_note": "Evidence is incomplete with missing fundamentals and company news, though technical data is verified",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Insufficient evidence to make a trading decision due to unavailable fundamental data and company news. While technical indicators show a golden cross and price above SMA30, the high volatility and recent price decline create uncertainty without fundamental context to support the technical signals.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental analysis possible due to missing data",
+   "No company-specific news to assess recent developments",
+   "High volatility makes price direction uncertain"
+  ]
+ },
+ "llmConvictionScore": 0,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Insufficient evidence to make a trading decision due to unavailable fundamental data and company news. While technical indicators show a golden cross and price above SMA30, the high volatility and recent price decline create uncertainty without fundamental context to support the technical signals.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "DBCI",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 10.27,
+  "atr14": 0.612857142857143,
+  "stopLoss": 9.350714285714286,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 10.882857142857143,
+   "tp2": 11.495714285714286,
+   "tp3": 12.108571428571429
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 1947,
+  "positionNotional": 19995.69,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1908.4876785762845,
+  "rr_to_tp1": 0.4692026839111898,
+  "rr_to_tp2": 1.0006135712185718,
+  "rr_to_tp3": 1.5320244585259537,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19995.69,
+    "brokerage": 58.41,
+    "psxFee": 0.069984915,
+    "nccplFee": 0.161965089,
+    "cdcFee": 0.7198448399999999,
+    "slippage": 0,
+    "sideTotal": 59.361794843999995
+   },
+   "totalBrokerage": 116.82,
+   "totalPSX": 0.14832246,
+   "totalNCCPL": 0.3432605502857143,
+   "totalCDC": 1.5256024457142856,
+   "cgt": 357.9698571428572,
+   "slippage": 0,
+   "totalCost": 476.8070425988572,
+   "grossPnl": 2386.465714285715,
+   "netPnl": 1909.6586716868578,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 895.4675409994288,
+  "netGainAtTP2": 1909.6586716868578,
+  "netGainAtTP3": 2923.8498023742864
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "DBCI-2026-12-04T17:39:13-6a68e7bb",
+ "provenance": "runner_append"
+}
