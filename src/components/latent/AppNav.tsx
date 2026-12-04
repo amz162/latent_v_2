@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { BrandMark } from "./BrandMark";
 import { useLatentStore, LatentView } from "@/lib/latent/store";
 import { useI18n, type Language } from "@/lib/latent/i18n";
+import { VIEW_PERMISSION } from "@/lib/latent/view-acl";
 import {
   Newspaper,
   BarChart3,
@@ -76,9 +77,40 @@ const LANG_OPTIONS: { value: Language; label: string; native: string }[] = [
   { value: "urdu", label: "اردو", native: "اردو" },
 ];
 
+// Small padlock glyph shown next to tabs the current plan locks.
+function LockGlyph({ className }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+    </svg>
+  );
+}
+
 export function AppNav() {
   const view = useLatentStore((s) => s.view);
   const setView = useLatentStore((s) => s.setView);
+  const auth = useLatentStore((s) => s.auth);
+
+  // Task 158 — every tab renders for everyone; server-resolved permissions
+  // only mark tabs LOCKED (lock glyph + dimmed). Clicking a locked tab still
+  // navigates — the shell shows the lock screen. Locks are computed only
+  // once /api/me has answered (no flash of wrong states); admins never lock.
+  const lockedFor = (itemView: LatentView) => {
+    if (!auth.loaded) return false;
+    const key = VIEW_PERMISSION[itemView];
+    return !!key && !auth.isAdmin && !auth.permissions.includes(key);
+  };
   const userName = useLatentStore((s) => s.userName);
   const userEmail = useLatentStore((s) => s.userEmail);
   const reset = useLatentStore((s) => s.reset);
@@ -179,6 +211,7 @@ export function AppNav() {
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               if (item.view === ("beta_entry" as LatentView) && !betaEnabled) return null;
+              const locked = lockedFor(item.view);
               const active = view === item.view ||
                 (view === "signal_detail" && item.view === "signals_v2") ||
                 (view === "execute" && item.view === "signals_v2");
@@ -192,10 +225,11 @@ export function AppNav() {
                     active
                       ? "bg-[#00E676]/10 text-[#00E676] hover:bg-[#00E676]/15"
                       : "text-[#94A3B8] hover:text-[#F4F7FB] hover:bg-white/[0.04]"
-                  } gap-1.5 text-[11px] xl:text-xs`}
+                  }${locked ? " opacity-60" : ""} gap-1.5 text-[11px] xl:text-xs`}
                 >
                   <Icon className="h-3 w-3 xl:h-3.5 xl:w-3.5 shrink-0" />
                   <span className="whitespace-nowrap">{t(item.key)}</span>
+                  {locked && <LockGlyph className="h-3 w-3 shrink-0" />}
                 </Button>
               );
             })}
@@ -346,6 +380,7 @@ export function AppNav() {
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           if (item.view === ("beta_entry" as LatentView) && !betaEnabled) return null;
+          const locked = lockedFor(item.view);
           const active = view === item.view;
           return (
             <Button
@@ -353,10 +388,11 @@ export function AppNav() {
               variant="ghost"
               size="sm"
               onClick={() => (item.view === ("beta_entry" as LatentView) ? (window.location.href = "/beta") : setView(item.view))}
-              className={`shrink-0 px-2 h-8 ${active ? "bg-[#00E676]/10 text-[#00E676]" : "text-[#94A3B8]"} gap-1.5 text-[10px] sm:text-xs`}
+              className={`shrink-0 px-2 h-8 ${active ? "bg-[#00E676]/10 text-[#00E676]" : "text-[#94A3B8]"}${locked ? " opacity-60" : ""} gap-1.5 text-[10px] sm:text-xs`}
             >
               <Icon className="h-3 w-3 shrink-0" />
               <span className="whitespace-nowrap">{t(item.key)}</span>
+              {locked && <LockGlyph className="h-3 w-3 shrink-0" />}
             </Button>
           );
         })}

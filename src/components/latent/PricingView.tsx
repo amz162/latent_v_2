@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useI18n } from "@/lib/latent/i18n";
+import { InviteRewards } from "./InviteRewards";
 
 /**
  * Task 152 — Plans (pricing) tab. Task 154d — all UI text via i18n
@@ -19,6 +20,7 @@ type PlanCard = {
   key: string; // AccessPlan key this card represents
   name: string;
   price: string;
+  monthly: number; // Rs per month (0 for Free) — yearly totals derive from this
   periodKey: string; // i18n key
   taglineKey: string; // i18n key
   featureKeys: string[]; // i18n keys
@@ -30,6 +32,7 @@ const PLANS: PlanCard[] = [
     key: "BASIC",
     name: "Free",
     price: "Rs 0",
+    monthly: 0,
     periodKey: "price.free_period",
     taglineKey: "price.free_tagline",
     featureKeys: ["price.free_f1", "price.free_f2", "price.free_f3", "price.free_f4", "price.free_f5"],
@@ -38,6 +41,7 @@ const PLANS: PlanCard[] = [
     key: "STANDARD",
     name: "Pro",
     price: "Rs 499",
+    monthly: 499,
     periodKey: "price.period_month",
     taglineKey: "price.pro_tagline",
     popular: true,
@@ -47,6 +51,7 @@ const PLANS: PlanCard[] = [
     key: "PREMIUM",
     name: "Pro+",
     price: "Rs 999",
+    monthly: 999,
     periodKey: "price.period_month",
     taglineKey: "price.plus_tagline",
     featureKeys: ["price.plus_f1", "price.plus_f2", "price.plus_f3", "price.plus_f4", "price.plus_f5"],
@@ -57,6 +62,11 @@ export function PricingView() {
   const t = useI18n((s) => s.t);
   const [currentKey, setCurrentKey] = useState<string | null>(null);
   const [currentLabel, setCurrentLabel] = useState<string | null>(null);
+  // Task 158b — Monthly/Yearly toggle. The yearly discount (free months)
+  // is admin-configurable, so it is fetched from /api/pricing-config;
+  // yearly price = monthly × (12 − freeMonths). Default 2 until loaded.
+  const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
+  const [freeMonths, setFreeMonths] = useState(2);
 
   useEffect(() => {
     fetch("/api/me")
@@ -69,6 +79,19 @@ export function PricingView() {
       })
       .catch(() => {});
   }, []);
+
+  useEffect(() => {
+    fetch("/api/pricing-config")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        const m = j?.annualFreeMonths;
+        if (typeof m === "number" && Number.isInteger(m) && m >= 0 && m <= 6) setFreeMonths(m);
+      })
+      .catch(() => {});
+  }, []);
+
+  const yearlyFor = (monthly: number) => monthly * (12 - freeMonths);
+  const fmtRs = (n: number) => `Rs ${n.toLocaleString("en-US")}`;
 
   return (
     <div className="space-y-4">
@@ -88,6 +111,34 @@ export function PricingView() {
       </div>
 
       <PlanSwitchCard currentKey={currentKey} />
+
+      <div className="flex items-center gap-3">
+        <div className="inline-flex rounded-full border border-white/10 bg-[#111726] p-1">
+          <button
+            onClick={() => setBilling("monthly")}
+            className={`px-4 py-1.5 rounded-full text-sm font-medium ${
+              billing === "monthly" ? "bg-[#00E676] text-[#0A0E1A]" : "text-[#C6D2E3] hover:bg-white/5"
+            }`}
+          >
+            {t("price2.toggle_monthly")}
+          </button>
+          <button
+            onClick={() => setBilling("yearly")}
+            className={`px-4 py-1.5 rounded-full text-sm font-medium ${
+              billing === "yearly" ? "bg-[#00E676] text-[#0A0E1A]" : "text-[#C6D2E3] hover:bg-white/5"
+            }`}
+          >
+            {t("price2.toggle_yearly")}
+            {freeMonths > 0 && (
+              <span className={`ml-2 rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                billing === "yearly" ? "bg-[#0A0E1A]/15 text-[#0A0E1A]" : "bg-[#00E676]/15 text-[#00E676]"
+              }`}>
+                {freeMonths} {t("price2.months_free")}
+              </span>
+            )}
+          </button>
+        </div>
+      </div>
 
       <div className="grid gap-4 md:grid-cols-3">
         {PLANS.map((p) => {
@@ -110,10 +161,29 @@ export function PricingView() {
                 </span>
               )}
               <div className="text-sm font-semibold text-[#94A3B8] uppercase tracking-wide">{p.name}</div>
-              <div className="mt-2 flex items-baseline gap-2">
-                <span className="text-3xl font-bold text-[#F4F7FB]">{p.price}</span>
-                <span className="text-xs text-[#64748B]">{t(p.periodKey)}</span>
-              </div>
+              {billing === "yearly" && p.monthly > 0 ? (
+                <>
+                  <div className="mt-2 flex items-baseline gap-2">
+                    <span className="text-3xl font-bold text-[#F4F7FB]">{fmtRs(yearlyFor(p.monthly))}</span>
+                    <span className="text-xs text-[#64748B]">{t("price2.period_year")}</span>
+                  </div>
+                  <div className="mt-1 flex items-center gap-2 flex-wrap">
+                    <span className="text-xs text-[#94A3B8]">
+                      ≈ {fmtRs(p.monthly)} {t("price2.effective_note")}
+                    </span>
+                    {freeMonths > 0 && (
+                      <span className="rounded-full bg-[#00E676]/15 px-2 py-0.5 text-[11px] font-semibold text-[#00E676]">
+                        {freeMonths} {t("price2.months_free")} · {t("price2.save")} {fmtRs(p.monthly * freeMonths)}
+                      </span>
+                    )}
+                  </div>
+                </>
+              ) : (
+                <div className="mt-2 flex items-baseline gap-2">
+                  <span className="text-3xl font-bold text-[#F4F7FB]">{p.price}</span>
+                  <span className="text-xs text-[#64748B]">{t(p.periodKey)}</span>
+                </div>
+              )}
               <p className="mt-1.5 text-sm text-[#94A3B8] leading-snug">{t(p.taglineKey)}</p>
               <ul className="mt-4 space-y-2 flex-1">
                 {p.featureKeys.map((f) => (
@@ -136,11 +206,15 @@ export function PricingView() {
 
       <div className="rounded-xl border border-white/10 bg-[#111726] p-4 text-sm text-[#94A3B8]">
         <span className="text-[#F4F7FB] font-medium">{t("price.annual_label")}</span> {t("price.annual_before")}{" "}
-        <span className="text-[#00E676] font-medium">{t("price.annual_free")}</span> {t("price.annual_mid")}{" "}
+        <span className="text-[#00E676] font-medium">{freeMonths} {t("price2.months_free")}</span>{" "}
+        (Pro {fmtRs(yearlyFor(499))} / {t("price2.year_word")}, Pro+ {fmtRs(yearlyFor(999))} / {t("price2.year_word")}).{" "}
+        {t("price2.payment_methods")}:{" "}
         <span className="text-[#F4F7FB]">{t("price.annual_payment")}</span> {t("price.annual_after")}
       </div>
 
       <p className="text-xs text-[#64748B] leading-relaxed">{t("price.disclaimer")}</p>
+
+      <InviteRewards />
     </div>
   );
 }

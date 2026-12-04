@@ -1061,3 +1061,35 @@ model Referral {
   referredActorId   String   @unique
   createdAt         DateTime @default(now())
 }
+
+// Task 158c — free-Pro reward grants. A grant is created when an invite
+// milestone is reached (INVITES_7 / INVITES_10) or a social follow is
+// claimed with a configured reward (SOCIAL_FB / SOCIAL_REDDIT /
+// SOCIAL_INSTA). Grants chain: expiresAt extends from the latest active
+// grant's expiry. prePlanKey is captured on the FIRST grant of a chain
+// (the plan the actor held before the trial) so the trial can revert
+// cleanly when the whole chain expires.
+model RewardGrant {
+  id         String   @id @default(cuid())
+  actorId    String
+  milestone  String // INVITES_7 | INVITES_10 | SOCIAL_FB | SOCIAL_REDDIT | SOCIAL_INSTA
+  days       Int
+  grantedAt  DateTime @default(now())
+  expiresAt  DateTime
+  prePlanKey String?
+
+  @@unique([actorId, milestone])
+  @@index([actorId, expiresAt])
+}
+
+// Task 158c — one claim per social platform per actor. Recording the
+// claim is the whole feature for now; a day-grant is only attached when
+// the admin sets social.follow_reward_days > 0.
+model SocialFollowClaim {
+  id        String   @id @default(cuid())
+  actorId   String
+  platform  String // FB | REDDIT | INSTA
+  claimedAt DateTime @default(now())
+
+  @@unique([actorId, platform])
+}

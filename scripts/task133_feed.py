@@ -735,6 +735,46 @@ def _first_touch_intraday(con, sym, date_str, direction, sl, tp):
     return None
 
 
+def expire_trials(con) -> None:
+    """Task 158c: revert free-Pro invite trials whose RewardGrant chain
+    has fully expired. Mirrors expireTrials() in src/lib/latent/invite.ts:
+    an actor is reverted only when (a) no grant is still active,
+    (b) the latest chain started from BASIC (its prePlanKey), and
+    (c) the actor's ProfileAccess is still STANDARD — a plan the user
+    changed themselves in the meantime (e.g. PREMIUM) is left alone.
+    DateTime columns are epoch-ms integers in this DB."""
+    try:
+        now_ms = int(time.time() * 1000)
+        rows = con.execute(
+            "SELECT actorId, MAX(expiresAt) FROM RewardGrant GROUP BY actorId"
+        ).fetchall()
+        reverted = 0
+        for actor_id, max_exp in rows:
+            if max_exp is None or max_exp > now_ms:
+                continue  # a grant in this chain is still active
+            if not actor_id.startswith("profile:"):
+                continue  # local actors have no plan row
+            start = con.execute(
+                "SELECT prePlanKey FROM RewardGrant WHERE actorId = ? "
+                "AND prePlanKey IS NOT NULL ORDER BY grantedAt DESC LIMIT 1",
+                (actor_id,),
+            ).fetchone()
+            if not start or start[0] != "BASIC":
+                continue
+            profile_id = actor_id[len("profile:"):]
+            cur = con.execute(
+                "UPDATE ProfileAccess SET planKey = 'BASIC', updatedAt = ? "
+                "WHERE profileId = ? AND planKey = 'STANDARD'",
+                (now_ms, profile_id),
+            )
+            reverted += cur.rowcount
+        if reverted:
+            con.commit()
+            log(f"expire_trials: reverted {reverted} expired invite trial(s) to BASIC")
+    except Exception as e:
+        log(f"expire_trials: skipped ({type(e).__name__} {str(e)[:120]})")
+
+
 def score_trade_calls(con) -> None:
     """Task 157: resolve OPEN community trade calls by FIRST TOUCH of TP
     or SL. (Replaces the Task 152 30-day stance scoring — CommunityViewCall
@@ -871,6 +911,7 @@ def daemon() -> None:
                 market_meta()               # companies/fundamentals/sector multiples JSON
                 last_eod_date = t.date()
                 score_trade_calls(con)  # Task 157: resolve community trade calls on first TP/SL touch
+                expire_trials(con)      # Task 158c: revert expired free-Pro invite trials
                 daily_paper_cycle()  # Task 133: predictions -> risk levels -> paper lifecycle -> GLM tracker
             time.sleep(60)
         except KeyboardInterrupt:

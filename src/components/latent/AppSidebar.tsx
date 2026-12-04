@@ -72,19 +72,44 @@ const NAV_ITEMS: { view: LatentView; key: string; icon: React.ComponentType<{ cl
   { view: "pricing", key: "nav.pricing", icon: CreditCard },
 ];
 
+// Small padlock glyph shown next to tabs the current plan locks.
+function LockGlyph({ className }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+    </svg>
+  );
+}
+
 export function AppSidebar() {
   const view = useLatentStore((s) => s.view);
   const setView = useLatentStore((s) => s.setView);
   const t = useI18n((s) => s.t);
   const auth = useLatentStore((s) => s.auth);
 
-  // Server-resolved permissions decide what is NAVIGABLE. Until /api/me has
-  // answered we render nothing (no flash of restricted tabs); admins see all.
+  // Task 158 — ALL tabs render for everyone; server-resolved permissions
+  // only decide which ones are marked LOCKED (lock glyph + dimmed). Clicking
+  // a locked tab still navigates — the shell shows the lock screen. Until
+  // /api/me has answered we render nothing (no flash of wrong lock states);
+  // admins never see locks.
   const can = (key: string | null) =>
     !!key && (auth.isAdmin || auth.permissions.includes(key));
-  const items = !auth.loaded
-    ? []
-    : NAV_ITEMS.filter((item) => can(VIEW_PERMISSION[item.view]));
+  const items = !auth.loaded ? [] : NAV_ITEMS;
+  const lockedFor = (itemView: LatentView) => {
+    const key = VIEW_PERMISSION[itemView];
+    return !!key && !can(key);
+  };
 
   const signOut = async () => {
     try {
@@ -119,6 +144,7 @@ export function AppSidebar() {
         <SidebarMenu>
           {items.map((item) => {
             const Icon = item.icon;
+            const locked = lockedFor(item.view);
             const active =
               view === item.view ||
               (view === "signal_detail" && item.view === "signals_v2") ||
@@ -130,22 +156,19 @@ export function AppSidebar() {
                   onClick={() => setView(item.view)}
                   tooltip={t(item.key)}
                   className={
-                    active
+                    (active
                       ? "bg-[#00E676]/10 text-[#00E676] hover:bg-[#00E676]/15"
-                      : "text-[#94A3B8] hover:text-[#F4F7FB] hover:bg-white/[0.04]"
+                      : "text-[#94A3B8] hover:text-[#F4F7FB] hover:bg-white/[0.04]") +
+                    (locked ? " opacity-60" : "")
                   }
                 >
                   <Icon className="h-4 w-4 shrink-0" />
                   <span className="text-xs whitespace-nowrap">{t(item.key)}</span>
+                  {locked && <LockGlyph className="ml-auto h-3 w-3 shrink-0" />}
                 </SidebarMenuButton>
               </SidebarMenuItem>
             );
           })}
-          {auth.loaded && items.length === 0 && (
-            <div className="px-3 py-2 text-[10px] text-[#64748B] font-mono">
-              no authorized tabs
-            </div>
-          )}
         </SidebarMenu>
       </SidebarContent>
 

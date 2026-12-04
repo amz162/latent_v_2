@@ -85,32 +85,131 @@ import { useI18n } from "@/lib/latent/i18n";
 // enforced by every backing API, so editing this client code or localStorage
 // cannot expose restricted data.
 
-function AccessNotice({ view, authenticated }: { view: string; authenticated: boolean }) {
+// Task 158 — lock screen title per view (nav.* label keys; views without a
+// nav entry fall back to a sibling tab's label or the raw view id).
+const VIEW_TITLE_KEY: Record<string, string> = {
+  dashboard: "nav.dashboard",
+  fundamental_news: "nav.fundamental_news",
+  technical_analysis: "nav.technical_analysis",
+  signals_v2: "nav.signals",
+  signal_detail: "nav.signals",
+  execute: "nav.signals",
+  ai_model_signals: "nav.ai_model_signals",
+  calculators: "nav.calculators",
+  pattern_finder: "nav.pattern_finder",
+  pattern_finder_financial: "nav.pattern_finder",
+  portfolio: "nav.portfolio",
+  strategy: "nav.strategy",
+  dividends: "nav.dividends",
+  tracker: "nav.tracker",
+  paper_monitor: "nav.paper_monitor",
+  stock_verdicts: "nav.stock_verdicts",
+  volatility_analytics: "nav.volatility_analytics",
+  ai_analysis: "nav.ai_analysis",
+  llm_signals: "nav.llm_signals",
+  model_report: "nav.model_report",
+  model_m: "nav.model_m",
+  community: "nav.community",
+  league: "nav.league",
+  my_portfolio: "nav.my_portfolio",
+  calendar: "nav.calendar",
+  alerts: "nav.alerts",
+  learn: "nav.learn",
+  pricing: "nav.pricing",
+  plan: "nav.strategy",
+  track_record: "nav.dashboard",
+  signals: "nav.signals",
+};
+
+// Task 158 — which plan first unlocks each permission key (mirrors the
+// Task 153 tier matrix: Free denies these tabs, Pro opens all but the two
+// Pro+ tabs). Keys absent here fall back to the generic "paid plan" line.
+const UNLOCK_PLAN: Record<string, "Pro" | "Pro+"> = {
+  "tab.technical_analysis": "Pro",
+  "tab.strategy": "Pro",
+  "tab.ai_model_signals": "Pro",
+  "tab.paper_monitor": "Pro",
+  "tab.volatility_analytics": "Pro",
+  "tab.llm_signals": "Pro",
+  "tab.pattern_finder": "Pro",
+  "tab.pattern_finder_financial": "Pro",
+  "tab.alerts": "Pro",
+  "tab.execute": "Pro",
+  "tab.signal_detail": "Pro",
+  "tab.model_report": "Pro+",
+  "tab.model_m": "Pro+",
+};
+
+function AccessNotice({
+  view,
+  authenticated,
+  planLabel,
+}: {
+  view: string;
+  authenticated: boolean;
+  planLabel?: string | null;
+}) {
   const t = useI18n((s) => s.t);
   const setView = useLatentStore((s) => s.setView);
+  const perm = permissionForView(view as Parameters<typeof permissionForView>[0]);
+  const unlockPlan = perm ? UNLOCK_PLAN[perm] : undefined;
+  const unlockLine = !authenticated
+    ? t("lock.unavailable")
+    : unlockPlan === "Pro+"
+      ? t("lock.unlock_pro_plus")
+      : unlockPlan === "Pro"
+        ? t("lock.unlock_pro")
+        : t("lock.unlock_paid");
+  const titleKey = VIEW_TITLE_KEY[view];
   return (
     <div className="min-h-[60vh] flex items-center justify-center p-6">
-      <div className="max-w-md w-full rounded-xl border border-white/10 bg-[#111726] p-6 text-center">
-        <div className="text-3xl mb-3" aria-hidden>🔒</div>
-        <h2 className="text-lg font-semibold text-[#F4F7FB] mb-2">
-          {authenticated ? "Feature not available on your plan" : "Section unavailable"}
+      <div className="max-w-md w-full rounded-xl border border-white/10 bg-[#111726] p-8 text-center">
+        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-[#94A3B8]">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="h-8 w-8"
+            aria-hidden
+          >
+            <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+        </div>
+        <h2 className="text-xl font-semibold text-[#F4F7FB] mb-1">
+          {titleKey ? t(titleKey) : view}
         </h2>
-        <p className="text-sm text-[#94A3B8] mb-5">
-          {authenticated
-            ? "Your account does not have permission for this section. Ask your administrator to enable it."
-            : "Open-access mode is active — return to the dashboard to continue using the platform."}
+        <p className="text-[11px] font-mono uppercase tracking-wider text-[#FFB74D] mb-3">
+          {t("lock.locked")}
         </p>
-        <div className="flex items-center justify-center gap-3">
+        <p className="text-sm text-[#94A3B8]">{unlockLine}</p>
+        {authenticated && planLabel && (
+          <p className="text-xs text-[#64748B] mt-2">
+            {t("lock.current_plan")}{" "}
+            <span className="text-[#F4F7FB] font-medium">{planLabel}</span>
+          </p>
+        )}
+        <div className="flex items-center justify-center gap-3 mt-6">
           {/* Open-access mode: no sign-in option is offered (user directive).
               Every fallback routes back into the open platform. */}
           <button
-            onClick={() => setView("dashboard")}
+            onClick={() => setView("pricing")}
             className="px-4 py-2 rounded-lg bg-[#00E676] text-[#0A0E1A] text-sm font-medium hover:opacity-90"
           >
-            {t("nav.dashboard")}
+            {t("lock.view_plans")}
+          </button>
+          <button
+            onClick={() => setView("dashboard")}
+            className="px-4 py-2 rounded-lg border border-white/10 text-sm text-[#F4F7FB] hover:bg-white/[0.04]"
+          >
+            {t("lock.back_dashboard")}
           </button>
         </div>
-        <p className="mt-4 text-[10px] font-mono text-[#64748B]">view: {view}</p>
+        <p className="mt-5 text-[10px] font-mono text-[#64748B]">view: {view}</p>
       </div>
     </div>
   );
@@ -133,6 +232,21 @@ export function AppShell({ initialView }: { initialView?: string }) {
       timers.push(setTimeout(() => { retryImport(loader).catch(() => {}); }, 2500 + i * 500));
     });
     return () => timers.forEach(clearTimeout);
+  }, []);
+
+  // Task 158c — capture ?ref=CODE from invite links landing anywhere in
+  // the app (the shared link points at "/"). Stored under the same
+  // localStorage key CommunityView uses ("latent_ref"), plus the `ref`
+  // cookie the community profile route reads as a fallback, so the
+  // referral is recorded whenever the visitor's profile is ensured.
+  useEffect(() => {
+    try {
+      const ref = new URLSearchParams(window.location.search).get("ref");
+      if (ref) {
+        window.localStorage.setItem("latent_ref", ref);
+        document.cookie = `ref=${encodeURIComponent(ref)}; path=/; max-age=${60 * 60 * 24 * 30}`;
+      }
+    } catch { /* ignore */ }
   }, []);
 
   // Resolve the server-side auth context; re-check periodically so admin
@@ -248,7 +362,7 @@ export function AppShell({ initialView }: { initialView?: string }) {
 
   return (
     <AppFrame>
-      {allow ? content : <AccessNotice view={view} authenticated={auth.authenticated} />}
+      {allow ? content : <AccessNotice view={view} authenticated={auth.authenticated} planLabel={auth.planLabel} />}
     </AppFrame>
   );
 }

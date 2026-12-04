@@ -6,6 +6,9 @@ import {
   requireAdmin, assertSameOrigin, audit, authErrorResponse,
 } from "@/lib/latent/access-control";
 import { db } from "@/lib/db";
+import {
+  ANNUAL_FREE_MONTHS_KEY, getAnnualFreeMonths, setAnnualFreeMonths, isValidAnnualFreeMonths,
+} from "@/lib/latent/pricing-config";
 
 export const dynamic = "force-dynamic";
 
@@ -26,11 +29,13 @@ function sanitizeLimits(raw: unknown): Record<string, number | null> | null {
 export async function GET(req: NextRequest) {
   try {
     await requireAdmin(req);
-    const [plans, registry] = await Promise.all([
+    const [plans, registry, annualFreeMonths] = await Promise.all([
       db.accessPlan.findMany({ include: { planPermissions: true, _count: { select: { profiles: true } } }, orderBy: { sortOrder: "asc" } }),
       db.permissionRegistry.findMany({ orderBy: { sortOrder: "asc" } }),
+      getAnnualFreeMonths(),
     ]);
     return NextResponse.json({
+      pricing: { annualFreeMonths },
       plans: plans.map((p) => ({
         key: p.key, label: p.label, isEnabled: p.isEnabled, isDefault: p.isDefault,
         sortOrder: p.sortOrder, limits: JSON.parse(p.limitsJson || "{}"),
@@ -49,6 +54,26 @@ export async function POST(req: NextRequest) {
     const admin = await requireAdmin(req);
     assertSameOrigin(req);
     const body = (await req.json()) as Record<string, unknown>;
+
+    // Task 158b — yearly-billing discount (free months), stored in
+    // PlatformSetting; not tied to a single plan, so handled before the
+    // plan lookup below.
+    if (body.action === "set_annual_discount") {
+      const months = body.months;
+      if (!isValidAnnualFreeMonths(months)) {
+        return NextResponse.json({ ok: false, error: "invalid_months" }, { status: 400 });
+      }
+      const beforeMonths = await getAnnualFreeMonths();
+      await setAnnualFreeMonths(months, admin.adminId);
+      await audit({
+        actorType: "admin", actorId: admin.adminId, action: "plan.annual_discount_updated",
+        targetType: "setting", targetId: ANNUAL_FREE_MONTHS_KEY,
+        before: { annualFreeMonths: beforeMonths }, after: { annualFreeMonths: months },
+        correlationId: admin.correlationId, route: "/api/admin/plans",
+      });
+      return NextResponse.json({ ok: true, annualFreeMonths: months });
+    }
+
     const key = String(body.key ?? "");
     const plan = await db.accessPlan.findUnique({ where: { key }, include: { planPermissions: true } });
     if (!plan) return NextResponse.json({ ok: false, error: "unknown_plan" }, { status: 404 });

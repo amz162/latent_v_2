@@ -11,6 +11,7 @@ interface Plan {
 interface PlansData {
   plans: Plan[];
   registry: Array<{ key: string; label: string; category: string }>;
+  pricing?: { annualFreeMonths: number };
 }
 
 const LIMIT_LABELS: Record<string, string> = {
@@ -35,6 +36,14 @@ export default function AdminPlansPage() {
     if (r.ok) reload();
   };
 
+  const saveDiscount = async (months: number) => {
+    setBusy("discount");
+    const r = await adminPost("/api/admin/plans", { action: "set_annual_discount", months });
+    setBusy(null);
+    setMsg({ ok: r.ok, text: r.ok ? `Yearly discount saved: ${months} free month(s)` : `Discount failed: ${(r.data.error as string) ?? r.status}` });
+    if (r.ok) reload();
+  };
+
   if (loading) return <div className="text-sm text-[#64748B] animate-pulse">Loading plans…</div>;
   if (error || !data) return <div className="text-sm text-[#FF5C5C]">Error: {error}</div>;
 
@@ -45,6 +54,32 @@ export default function AdminPlansPage() {
         Limits are enforced server-side with race-safe atomic counters. Blank/empty = unlimited. Plan grants apply to every profile on the plan; per-user overrides live in Permissions.
       </p>
       {msg && <div className={`mb-3 rounded-lg border px-3 py-2 text-xs ${msg.ok ? "border-[#00E676]/30 bg-[#00E676]/10 text-[#00E676]" : "border-[#FF5C5C]/30 bg-[#FF5C5C]/10 text-[#FF5C5C]"}`}>{msg.text}</div>}
+
+      <div className="rounded-xl border border-white/[0.06] bg-[#111726] p-4 mb-4 max-w-md">
+        <div className="font-semibold text-sm mb-1">Yearly discount — free months</div>
+        <p className="text-[11px] text-[#64748B] mb-3">
+          Yearly price on the Plans page = monthly × (12 − free months). Currently:{" "}
+          <span className="text-[#F4F7FB] font-medium">{data.pricing?.annualFreeMonths ?? 2} free month(s)</span>{" "}
+          (e.g. Pro Rs 499/mo → Rs {(499 * (12 - (data.pricing?.annualFreeMonths ?? 2))).toLocaleString()}/year).
+        </p>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            const raw = String(new FormData(e.currentTarget).get("annualFreeMonths") ?? "").trim();
+            const n = parseInt(raw, 10);
+            if (Number.isInteger(n) && n >= 0 && n <= 6) saveDiscount(n);
+          }}
+          className="flex items-end gap-2"
+        >
+          <div className="flex-1">
+            <label className="block text-[10px] text-[#64748B]">Free months (0–6)</label>
+            <input name="annualFreeMonths" type="number" min={0} max={6} step={1}
+              defaultValue={data.pricing?.annualFreeMonths ?? 2}
+              className="w-full rounded border border-white/10 bg-[#0A0E1A] px-2 py-1.5 text-xs font-mono" />
+          </div>
+          <button disabled={busy !== null} className="rounded bg-[#00E676] px-4 py-1.5 text-xs font-semibold text-[#0A0E1A] disabled:opacity-40">Save discount</button>
+        </form>
+      </div>
 
       <div className="grid lg:grid-cols-3 gap-4">
         {data.plans.map((p) => (
