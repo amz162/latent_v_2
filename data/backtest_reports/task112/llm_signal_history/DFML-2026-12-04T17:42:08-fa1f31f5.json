@@ -1,0 +1,173 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "DFML",
+ "decisionTimestamp": "2026-12-04T17:42:08.361Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "fa1f31f5",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/DFML_fa1f31f5.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "DFML",
+  "decision_timestamp": "2026-12-04T17:42:08.361Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "mixed",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "neutral",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (17.27 vs 16.25)",
+   "Golden cross occurred 11 sessions ago",
+   "20-day price change positive at +13.1%",
+   "Heavy-volume days with flat-to-rising price pattern (unconfirmed candidate)"
+  ],
+  "bearish_evidence": [
+   "Negative PAT of -217 (Q4 FY24)",
+   "Negative EPS of -1.56 (Q4 FY24)",
+   "Extreme negative net margin of -2170% (Q4 FY24)",
+   "Revenue trend deteriorating",
+   "5-day price change negative at -2.2%",
+   "High volatility (20d ann. vol 48.0%)"
+  ],
+  "conflicting_evidence": [
+   "Improving net margin trend vs deteriorating revenue trend",
+   "Mixed earnings stability vs improving gross margin expansion",
+   "Unconfirmed heavy-volume buying pressure pattern vs confirmed historical selling pressure patterns"
+  ],
+  "missing_evidence": [
+   "No information on debt levels or cash flow",
+   "No forward guidance or analyst estimates",
+   "No information on EV manufacturing timeline or investment requirements",
+   "No information on competitive positioning in EV market"
+  ],
+  "main_risks": [
+   "Continued financial losses despite margin improvements",
+   "High volatility may lead to significant price swings",
+   "Uncertainty around EV manufacturing execution and market reception",
+   "Potential dilution if capital is raised for EV initiatives"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30 level",
+   "Negative news regarding EV manufacturing plans",
+   "Further deterioration in financial results",
+   "Sustained move below 16.00 level"
+  ],
+  "llm_conviction_score": 45,
+  "evidence_quality_score_note": "Evidence is partially complete with verified technicals but limited financial and company-specific information",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 17.27,
+  "stop_loss": 16.25,
+  "target_1": 18.5,
+  "target_2": 19.75,
+  "target_3": 21,
+  "risk_reward_ratio": null,
+  "decision_reason": "The technical evidence shows a bullish golden cross pattern with price above the 30-day SMA, suggesting short-term momentum. However, the fundamental evidence is extremely weak with massive losses and negative margins. The company's announcement to manufacture EVs provides potential future catalyst but lacks specifics. The mixed evidence leads to a cautious buy recommendation with conviction tempered by the poor financial fundamentals.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_company"
+  ],
+  "limitations": [
+   "Financial data is not point-in-time verified for historical use",
+   "No information on debt levels or cash flow",
+   "No forward guidance or analyst estimates",
+   "No details on EV manufacturing timeline or investment requirements"
+  ]
+ },
+ "llmConvictionScore": 45,
+ "evidenceQualityScore": 85,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 12,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "BUY",
+ "finalSignalReason": "The technical evidence shows a bullish golden cross pattern with price above the 30-day SMA, suggesting short-term momentum. However, the fundamental evidence is extremely weak with massive losses and negative margins. The company's announcement to manufacture EVs provides potential future catalyst but lacks specifics. The mixed evidence leads to a cautious buy recommendation with conviction tempered by the poor financial fundamentals.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "DFML",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 17.27,
+  "atr14": 1.0299999999999991,
+  "stopLoss": 15.725000000000001,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 18.299999999999997,
+   "tp2": 19.33,
+   "tp3": 20.359999999999996
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 1158,
+  "positionNotional": 19998.66,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1860.4087107959979,
+  "rr_to_tp1": 0.5065490973436615,
+  "rr_to_tp2": 1.0514681894189972,
+  "rr_to_tp3": 1.5960511618038722,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19998.66,
+    "brokerage": 34.74,
+    "psxFee": 0.06999531,
+    "nccplFee": 0.161989146,
+    "cdcFee": 0.71995176,
+    "slippage": 0,
+    "sideTotal": 35.69193621600001
+   },
+   "totalBrokerage": 69.48,
+   "totalPSX": 0.14833980000000002,
+   "totalNCCPL": 0.34330068,
+   "totalCDC": 1.5257808000000002,
+   "cgt": 357.8219999999998,
+   "slippage": 0,
+   "totalCost": 429.3194212799998,
+   "grossPnl": 2385.4799999999987,
+   "netPnl": 1956.1605787199987,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": false,
+  "noTradeReasons": [],
+  "netGainAtTP1": 942.3883531439977,
+  "netGainAtTP2": 1956.1605787199987,
+  "netGainAtTP3": 2969.3074842959963
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "DFML-2026-12-04T17:42:08-fa1f31f5",
+ "provenance": "runner_append"
+}

@@ -1,0 +1,170 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "DCR",
+ "decisionTimestamp": "2026-12-04T17:40:49.539Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "13482a21",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/DCR_13482a21.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "DCR",
+  "decision_timestamp": "2026-12-04T17:40:49.539Z",
+  "analysis_horizon": "10d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "pattern:drift:unconfirmed_candidate with 54% success rate",
+   "pattern:pressure:unconfirmed_candidate with 50.4% success rate",
+   "pattern:volume_spike:unconfirmed_candidate with 47.9% success rate"
+  ],
+  "bearish_evidence": [
+   "price below SMA30 (39.00)",
+   "death cross occurred 5 sessions ago",
+   "5-day price change of -0.82%",
+   "20-day price change of -0.36%",
+   "60-day price change of -5.13%",
+   "pattern:pressure:confirmed_historical with only 38.2% success rate"
+  ],
+  "conflicting_evidence": [
+   "unconfirmed price patterns show mixed signals while confirmed patterns show bearish tendencies",
+   "neutral market context (48% of PSX above their 30-day MA) vs bearish technical indicators for DCR"
+  ],
+  "missing_evidence": [
+   "verified quarterly financial statements",
+   "company news",
+   "fundamental metrics",
+   "sufficient financial history for pattern analysis"
+  ],
+  "main_risks": [
+   "lack of fundamental data makes valuation difficult",
+   "death cross suggests short-term bearish momentum",
+   "confirmed historical pressure pattern has low success rate"
+  ],
+  "invalidation_conditions": [
+   "price moves above SMA30",
+   "death cross is reversed with a golden cross",
+   "significant positive company news or fundamental data release"
+  ],
+  "llm_conviction_score": 20,
+  "evidence_quality_score_note": "Limited evidence with no fundamentals or company news; technical data is complete but shows bearish signals",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Insufficient evidence to make a trade recommendation due to unavailable fundamental data and company news. Technical indicators show bearish momentum with a death cross confirmed 5 sessions ago and price below the 30-day SMA. While some unconfirmed price patterns suggest potential upside, the confirmed bearish patterns and lack of fundamental data make this an unsuitable candidate for a trade at this time.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental data available for valuation",
+   "No company news to assess recent developments",
+   "Historical financial pattern analysis not possible due to insufficient data"
+  ]
+ },
+ "llmConvictionScore": 20,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Insufficient evidence to make a trade recommendation due to unavailable fundamental data and company news. Technical indicators show bearish momentum with a death cross confirmed 5 sessions ago and price below the 30-day SMA. While some unconfirmed price patterns suggest potential upside, the confirmed bearish patterns and lack of fundamental data make this an unsuitable candidate for a trade at this time.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "DCR",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 38.65,
+  "atr14": 0.39000000000000007,
+  "stopLoss": 38.065,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 39.04,
+   "tp2": 39.43,
+   "tp3": 39.82
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 517,
+  "positionNotional": 19982.05,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -363.8253772780004,
+  "rr_to_tp1": 0.3002127478549716,
+  "rr_to_tp2": 0.7704203476983501,
+  "rr_to_tp3": 1.2406279475417288,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19982.05,
+    "brokerage": 29.973074999999998,
+    "psxFee": 0.06993717499999999,
+    "nccplFee": 0.161854605,
+    "cdcFee": 0.7193538,
+    "slippage": 0,
+    "sideTotal": 30.924220579999997
+   },
+   "totalBrokerage": 60.55104,
+   "totalPSX": 0.14128575999999998,
+   "totalNCCPL": 0.326975616,
+   "totalCDC": 1.45322496,
+   "cgt": 60.48900000000008,
+   "slippage": 0,
+   "totalCost": 122.96152633600008,
+   "grossPnl": 403.26000000000056,
+   "netPnl": 280.2984736640005,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis",
+   "best_net_rr_1.24_below_min_1.5"
+  ],
+  "netGainAtTP1": 109.22501625200024,
+  "netGainAtTP2": 280.2984736640005,
+  "netGainAtTP3": 451.3719310760008
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "DCR-2026-12-04T17:40:49-13482a21",
+ "provenance": "runner_append"
+}
