@@ -9,6 +9,7 @@ import { useLatentStore } from "@/lib/latent/store";
 import { useI18n } from "@/lib/latent/i18n";
 import { TrackRecordStats } from "@/lib/latent/types";
 import { TrendingUp, Target, Activity, Zap, ArrowRight, Sparkles, LineChart } from "lucide-react";
+import { CheckInCard } from "@/components/latent/CheckInCard";
 
 // Shape returned by /api/signals/all (batch endpoint that filters the CL
 // Ensemble consensus across all 361 PSX stocks to BUY/SELL signals with
@@ -115,6 +116,9 @@ export function Dashboard() {
             </CardContent>
           </Card>
         )}
+
+        {/* Daily check-in streak (Task 162) */}
+        <CheckInCard />
 
         {/* KPI strip */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">

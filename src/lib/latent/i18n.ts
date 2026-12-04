@@ -729,6 +729,18 @@ const dict: Dict = {
   "port3.chart_caption": { en: "Model plan", roman_urdu: "Model plan", urdu: "ماڈل پلان" },
   "port3.sectors_label": { en: "Sector split:", roman_urdu: "Sector taqseem:", urdu: "سیکٹر تقسیم:" },
   "port3.th_sector": { en: "Sector", roman_urdu: "Sector", urdu: "سیکٹر" },
+  "checkin.title": { en: "Daily check-in", roman_urdu: "Roz ka check-in", urdu: "روزانہ چیک ان" },
+  "checkin.subtitle": { en: "Come back every day — longer streaks earn more points.", roman_urdu: "Har roz ayen — lambi streak par zyada points milte hain.", urdu: "ہر روز آئیں — لمبی اسٹریک پر زیادہ پوائنٹس ملتے ہیں۔" },
+  "checkin.streak_label": { en: "day streak", roman_urdu: "din ki streak", urdu: "دن کی اسٹریک" },
+  "checkin.points_label": { en: "points", roman_urdu: "points", urdu: "پوائنٹس" },
+  "checkin.total_points": { en: "Total points", roman_urdu: "Kul points", urdu: "کل پوائنٹس" },
+  "checkin.button": { en: "Check in", roman_urdu: "Check-in karein", urdu: "چیک ان کریں" },
+  "checkin.button_points": { en: "Check in · +{points} pts", roman_urdu: "Check-in karein · +{points} pts", urdu: "چیک ان کریں · +{points} پوائنٹس" },
+  "checkin.done": { en: "Checked in today", roman_urdu: "Aaj ka check-in ho gaya", urdu: "آج کا چیک ان ہو گیا" },
+  "checkin.earned": { en: "You earned +{points} points!", roman_urdu: "Aap ko +{points} points mile!", urdu: "آپ کو +{points} پوائنٹس ملے!" },
+  "checkin.come_tomorrow": { en: "Come back tomorrow to keep the streak going.", roman_urdu: "Streak jari rakhne ke liye kal phir ayen.", urdu: "اسٹریک جاری رکھنے کے لیے کل پھر آئیں۔" },
+  "checkin.day": { en: "Day {n}", roman_urdu: "Din {n}", urdu: "دن {n}" },
+  "checkin.loading": { en: "Loading…", roman_urdu: "Load ho raha hai…", urdu: "لوڈ ہو رہا ہے…" },
 };
 
 interface I18nState {

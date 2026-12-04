@@ -1093,3 +1093,17 @@ model SocialFollowClaim {
 
   @@unique([actorId, platform])
 }
+
+// Task 162 — daily check-in streak (Daraz-style escalating 7-day cycle).
+// One row per actor per Asia/Karachi calendar day; points follow the
+// cycle position of the streak on that day: [5,5,10,10,15,20,30].
+model DailyCheckIn {
+  id        String   @id @default(cuid())
+  actorId   String
+  day       String // YYYY-MM-DD in Asia/Karachi
+  points    Int
+  createdAt DateTime @default(now())
+
+  @@unique([actorId, day])
+  @@index([actorId])
+}
