@@ -1,0 +1,173 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "ICL",
+ "decisionTimestamp": "2026-12-04T18:36:47.628Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "6fe1e92e",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/ICL_6fe1e92e.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "ICL",
+  "decision_timestamp": "2026-12-04T18:36:47.628Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "bullish",
+  "financial_pattern_view": "bullish",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "neutral",
+  "bullish_evidence": [
+   "Revenue trend improving (Q1 FY27)",
+   "Revenue growth accelerating (Q1 FY27)",
+   "YoY revenue growth 33.2% (Q1 FY27)",
+   "Price above SMA30",
+   "Golden cross occurred 20 sessions ago",
+   "Heavy-volume days with flat-to-rising price show buying pressure (49.9% success rate)"
+  ],
+  "bearish_evidence": [
+   "Net margin trend stable (not improving)",
+   "Earnings stability mixed",
+   "Recent price decline from 144.79 to 139 (5 days)",
+   "No recent company news available",
+   "Universe breadth only 48% above MA30"
+  ],
+  "conflicting_evidence": [
+   "Strong revenue growth but stable net margins suggest potential margin pressure",
+   "Recent price decline despite positive technical indicators like golden cross"
+  ],
+  "missing_evidence": [
+   "Company-specific news",
+   "Sector analysis",
+   "Forward guidance or analyst ratings",
+   "Debt levels and balance sheet strength",
+   "Dividend history and policy"
+  ],
+  "main_risks": [
+   "Margin pressure despite revenue growth",
+   "Recent price volatility (20-day annualized vol 27.8%)",
+   "No company news to assess operational developments",
+   "Neutral market breadth (only 48% above MA30)"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30 (137.07)",
+   "Revenue growth decelerates in next quarter",
+   "Net margins decline significantly",
+   "Negative company-specific news emerges"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Fundamentals and technicals verified but missing company news and sector context",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 139,
+  "stop_loss": 137.07,
+  "target_1": 145,
+  "target_2": 150,
+  "target_3": 155,
+  "risk_reward_ratio": null,
+  "decision_reason": "Strong revenue growth (33.2% YoY) and improving revenue trend support a bullish fundamental view. Technical indicators show a golden cross 20 sessions ago and price above SMA30, suggesting upward momentum. However, the recent price decline and stable net margins create some uncertainty. The absence of company news is a significant limitation in assessing current operational developments.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No company news available to assess recent developments",
+   "Financial publication timestamps not point-in-time verified",
+   "Historical analysis not allowed due to data quality flags"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "BUY",
+ "finalSignalReason": "Strong revenue growth (33.2% YoY) and improving revenue trend support a bullish fundamental view. Technical indicators show a golden cross 20 sessions ago and price above SMA30, suggesting upward momentum. However, the recent price decline and stable net margins create some uncertainty. The absence of company news is a significant limitation in assessing current operational developments.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "ICL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 139,
+  "atr14": 5.202142857142856,
+  "stopLoss": 131.1967857142857,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 144.20214285714286,
+   "tp2": 149.40428571428572,
+   "tp3": 154.60642857142858
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 143,
+  "positionNotional": 19877,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1175.6560288738576,
+  "rr_to_tp1": 0.4845344984472306,
+  "rr_to_tp2": 1.0214000264549798,
+  "rr_to_tp3": 1.5582655544627295,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19877,
+    "brokerage": 29.8155,
+    "psxFee": 0.06956949999999999,
+    "nccplFee": 0.1610037,
+    "cdcFee": 0.715572,
+    "slippage": 0,
+    "sideTotal": 30.7616452
+   },
+   "totalBrokerage": 61.862719285714284,
+   "totalPSX": 0.144346345,
+   "totalNCCPL": 0.3340586841428571,
+   "totalCDC": 1.4847052628571429,
+   "cgt": 223.17192857142868,
+   "slippage": 0,
+   "totalCost": 286.99775814914295,
+   "grossPnl": 1487.8128571428579,
+   "netPnl": 1200.8150989937149,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": false,
+  "noTradeReasons": [],
+  "netGainAtTP1": 569.6459042968575,
+  "netGainAtTP2": 1200.8150989937149,
+  "netGainAtTP3": 1831.9842936905725
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "ICL-2026-12-04T18:36:47-6fe1e92e",
+ "provenance": "runner_append"
+}

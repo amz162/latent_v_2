@@ -1,0 +1,169 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "ICIBL",
+ "decisionTimestamp": "2026-12-04T18:36:41.406Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "ab2df80e",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/ICIBL_ab2df80e.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "ICIBL",
+  "decision_timestamp": "2026-12-04T18:36:41.406Z",
+  "analysis_horizon": "5d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (17.01 > 16.56)",
+   "Golden cross occurred 17 sessions ago",
+   "Positive 5-day change (1.25%)",
+   "Positive 20-day change (6.38%)",
+   "Heavy-volume days with flat-to-rising price pattern confirmed historically (3% average return)"
+  ],
+  "bearish_evidence": [
+   "High 60-day realized volatility (48.1%)",
+   "No fundamental data available",
+   "No company news available",
+   "Gap-down openings confirmed historically (-3.12% average return)"
+  ],
+  "conflicting_evidence": [
+   "Technical indicators show bullish momentum but lack fundamental support",
+   "Price patterns show both bullish (heavy-volume with rising price) and bearish (gap-down) confirmed patterns"
+  ],
+  "missing_evidence": [
+   "Quarterly financial statements",
+   "Company-specific news",
+   "Fundamental metrics (P/E, ROE, etc.)",
+   "Longer-term financial history"
+  ],
+  "main_risks": [
+   "High volatility (60-day ann. vol 48.1%)",
+   "Absence of fundamental data for fundamental analysis",
+   "No company news to assess recent developments"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30 (16.56)",
+   "Significant negative company news emerges",
+   "Fundamental data reveals deteriorating financials"
+  ],
+  "llm_conviction_score": 30,
+  "evidence_quality_score_note": "Technical evidence is complete but fundamental and company-specific evidence is missing",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Despite bullish technical signals (golden cross, price above SMA30, positive short-term returns), the absence of fundamental data and company-specific news makes a trade recommendation inappropriate. The high volatility and lack of financial context create too much uncertainty for a confident position.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental analysis possible due to missing data",
+   "No company news to assess recent developments",
+   "Historical financial patterns not available for longer-term analysis"
+  ]
+ },
+ "llmConvictionScore": 30,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Despite bullish technical signals (golden cross, price above SMA30, positive short-term returns), the absence of fundamental data and company-specific news makes a trade recommendation inappropriate. The high volatility and lack of financial context create too much uncertainty for a confident position.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "ICIBL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 17.01,
+  "atr14": 0.527142857142857,
+  "stopLoss": 16.219285714285718,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 17.537142857142857,
+   "tp2": 18.064285714285717,
+   "tp3": 18.591428571428573
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 1175,
+  "positionNotional": 19986.750000000004,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1001.4477996642834,
+  "rr_to_tp1": 0.45339528133532225,
+  "rr_to_tp2": 0.9790886281557105,
+  "rr_to_tp3": 1.5047819749760953,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19986.750000000004,
+    "brokerage": 35.25,
+    "psxFee": 0.069953625,
+    "nccplFee": 0.16189267500000004,
+    "cdcFee": 0.7195230000000001,
+    "slippage": 0,
+    "sideTotal": 36.201369299999996
+   },
+   "totalBrokerage": 70.5,
+   "totalPSX": 0.144243,
+   "totalNCCPL": 0.3338195142857143,
+   "totalCDC": 1.4836422857142861,
+   "cgt": 185.8178571428573,
+   "slippage": 0,
+   "totalCost": 258.2795619428573,
+   "grossPnl": 1238.7857142857154,
+   "netPnl": 980.5061523428581,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 454.0517068714272,
+  "netGainAtTP2": 980.5061523428581,
+  "netGainAtTP3": 1506.9605978142854
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "ICIBL-2026-12-04T18:36:41-ab2df80e",
+ "provenance": "runner_append"
+}

@@ -1,0 +1,174 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "HUBC",
+ "decisionTimestamp": "2026-12-04T18:34:00.108Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "b9cb89a9",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/HUBC_b9cb89a9.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "HUBC",
+  "decision_timestamp": "2026-12-04T18:34:00.108Z",
+  "analysis_horizon": "21d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "bullish",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "neutral",
+  "technical_view": "bullish",
+  "price_pattern_view": "neutral",
+  "bullish_evidence": [
+   "Strong financial performance with 66.1% net margin and 27.1% YoY revenue growth",
+   "Price above 30-day SMA (204.08) indicating short-term bullish momentum",
+   "Golden cross occurred 19 sessions ago suggesting potential upward trend",
+   "Universe breadth shows 48% of stocks above their 30-session mean"
+  ],
+  "bearish_evidence": [
+   "Revenue growth is decelerating",
+   "EPS growth without revenue support is mixed",
+   "Earnings stability is mixed",
+   "5-day price change is negative (-0.71%)",
+   "Company news indicates falling power demand due to high tariffs"
+  ],
+  "conflicting_evidence": [
+   "Strong financial metrics (revenue, margins) are positive, but revenue growth is decelerating",
+   "Technical indicators show bullish momentum but recent price performance is mixed",
+   "Company is planning EV production but also facing falling power demand"
+  ],
+  "missing_evidence": [
+   "No information on future earnings guidance or analyst price targets",
+   "No information on dividend policy beyond the latest payment",
+   "No information on debt levels or interest coverage",
+   "No information on regulatory changes affecting the power sector"
+  ],
+  "main_risks": [
+   "Decelerating revenue growth could impact future profitability",
+   "Falling power demand due to high tariffs could affect revenue",
+   "No information on potential regulatory changes in the power sector"
+  ],
+  "invalidation_conditions": [
+   "Price falls below 30-day SMA (204.08)",
+   "Revenue growth continues to decelerate below 20%",
+   "Net margin falls below 60%"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Evidence is partially complete with strong financial data but missing some forward-looking information",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 210.47,
+  "stop_loss": 204.08,
+  "target_1": 220,
+  "target_2": 230,
+  "target_3": 240,
+  "risk_reward_ratio": null,
+  "decision_reason": "The company shows strong financial performance with high margins and revenue growth, supported by technical indicators showing a golden cross and price above key moving averages. However, the evidence shows mixed signals with decelerating revenue growth and mixed earnings stability. The bullish momentum from technical indicators and strong fundamentals outweigh the recent negative price performance and mixed financial patterns.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_company",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps are not point-in-time verified, limiting historical analysis",
+   "No implied volatility data available for PSX",
+   "Missing forward-looking guidance and analyst estimates"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 85,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 12,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (best_net_rr_1.35_below_min_1.5); downgraded to NO_TRADE. The company shows strong financial performance with high margins and revenue growth, supported by technical indicators showing a golden cross and price above key moving averages. However, the evidence shows mixed signals with decelerating revenue growth and mixed earnings stability. The bullish momentum from technical indicators and strong fundamentals outweigh the recent negative price performance and mixed financial patterns.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "HUBC",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 210.47,
+  "atr14": 2.9192857142857127,
+  "stopLoss": 206.09107142857144,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 213.3892857142857,
+   "tp2": 216.3085714285714,
+   "tp3": 219.22785714285715
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 95,
+  "positionNotional": 19994.65,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -477.2418561292846,
+  "rr_to_tp1": 0.3633706459252955,
+  "rr_to_tp2": 0.8564186030192801,
+  "rr_to_tp3": 1.3494665601132696,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19994.65,
+    "brokerage": 29.991975000000004,
+    "psxFee": 0.06998127500000001,
+    "nccplFee": 0.16195666500000003,
+    "cdcFee": 0.7198074000000001,
+    "slippage": 0,
+    "sideTotal": 30.943720340000006
+   },
+   "totalBrokerage": 60.815946428571436,
+   "totalPSX": 0.141903875,
+   "totalNCCPL": 0.3284061107142857,
+   "totalCDC": 1.4595827142857143,
+   "cgt": 83.19964285714263,
+   "slippage": 0,
+   "totalCost": 145.94548198571408,
+   "grossPnl": 554.6642857142842,
+   "netPnl": 408.71880372857015,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.35_below_min_1.5"
+  ],
+  "netGainAtTP1": 173.41568152428508,
+  "netGainAtTP2": 408.71880372857015,
+  "netGainAtTP3": 644.0219259328576
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "HUBC-2026-12-04T18:34:00-b9cb89a9",
+ "provenance": "runner_append"
+}

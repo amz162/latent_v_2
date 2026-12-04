@@ -1,0 +1,169 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "HGFA",
+ "decisionTimestamp": "2026-12-04T18:32:46.893Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "4204eace",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/HGFA_4204eace.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "HGFA",
+  "decision_timestamp": "2026-12-04T18:32:46.893Z",
+  "analysis_horizon": "5d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "neutral",
+  "price_pattern_view": "neutral",
+  "bullish_evidence": [
+   "Price above SMA30 (13.43 vs 13.45)",
+   "Golden cross detected 0 sessions ago",
+   "5-day price change positive (0.60%)",
+   "Universe breadth at 48% above MA30"
+  ],
+  "bearish_evidence": [
+   "60-day price change negative (-6.15%)",
+   "No fundamental data available",
+   "No company news available",
+   "Financial pattern history insufficient"
+  ],
+  "conflicting_evidence": [
+   "Technical indicators show golden cross but price action is mixed with recent volatility",
+   "Price patterns show both confirmed historical patterns and unconfirmed candidates"
+  ],
+  "missing_evidence": [
+   "Quarterly financial statements",
+   "Company-specific news",
+   "Fundamental metrics (P/E, ROE, etc.)",
+   "Longer-term financial pattern history"
+  ],
+  "main_risks": [
+   "Lack of fundamental data makes company-specific valuation difficult",
+   "High volatility (28.2% annualized 20-day) suggests price instability",
+   "No company news available to assess recent developments"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Significant negative company news emerges",
+   "Technical indicators reverse to death cross"
+  ],
+  "llm_conviction_score": 20,
+  "evidence_quality_score_note": "Limited due to missing fundamental data and company news, though technical and price pattern data is complete",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Insufficient evidence to make a trade recommendation due to unavailable fundamental data and company news. While technical indicators show a golden cross and price is above SMA30, the lack of financial information and company-specific developments creates too much uncertainty for a confident recommendation.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental analysis possible due to missing data",
+   "No company news to assess recent developments",
+   "High volatility makes price direction uncertain"
+  ]
+ },
+ "llmConvictionScore": 20,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Insufficient evidence to make a trade recommendation due to unavailable fundamental data and company news. While technical indicators show a golden cross and price is above SMA30, the lack of financial information and company-specific developments creates too much uncertainty for a confident recommendation.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "HGFA",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 13.43,
+  "atr14": 0.4764285714285713,
+  "stopLoss": 12.715357142857142,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 13.90642857142857,
+   "tp2": 14.382857142857143,
+   "tp3": 14.859285714285713
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 1489,
+  "positionNotional": 19997.27,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1155.296303076715,
+  "rr_to_tp1": 0.44292906713178576,
+  "rr_to_tp2": 0.9648367823047777,
+  "rr_to_tp3": 1.4867444974777675,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19997.27,
+    "brokerage": 44.67,
+    "psxFee": 0.069990445,
+    "nccplFee": 0.16197788700000001,
+    "cdcFee": 0.7199017200000001,
+    "slippage": 0,
+    "sideTotal": 45.621870052000006
+   },
+   "totalBrokerage": 89.34,
+   "totalPSX": 0.144946705,
+   "totalNCCPL": 0.3354480887142858,
+   "totalCDC": 1.4908803942857145,
+   "cgt": 212.82064285714284,
+   "slippage": 0,
+   "totalCost": 304.1319180451428,
+   "grossPnl": 1418.8042857142857,
+   "netPnl": 1114.672367669143,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis",
+   "best_net_rr_1.49_below_min_1.5"
+  ],
+  "netGainAtTP1": 511.71431378257023,
+  "netGainAtTP2": 1114.672367669143,
+  "netGainAtTP3": 1717.6304215557132
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "HGFA-2026-12-04T18:32:46-4204eace",
+ "provenance": "runner_append"
+}
