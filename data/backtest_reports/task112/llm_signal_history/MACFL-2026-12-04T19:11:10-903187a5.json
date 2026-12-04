@@ -1,0 +1,172 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "MACFL",
+ "decisionTimestamp": "2026-12-04T19:11:10.121Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "903187a5",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/MACFL_903187a5.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "MACFL",
+  "decision_timestamp": "2026-12-04T19:11:10.121Z",
+  "analysis_horizon": "21d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "mixed",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "neutral",
+  "bullish_evidence": [
+   "Revenue growth of 68.9% YoY in Q1 FY27",
+   "Sequential revenue improvement of 29.5%",
+   "Revenue trend improving",
+   "Revenue growth accelerating"
+  ],
+  "bearish_evidence": [
+   "Price below SMA30 (52.76) with SMA7 at 51.54",
+   "Death cross occurred 27 sessions ago",
+   "Net margin trend deteriorating",
+   "High volatility (20d ann. vol 51.6%, 60d 94.2%)",
+   "Price down 4.3% in 5 days and 26.6% in 60 days"
+  ],
+  "conflicting_evidence": [
+   "Strong revenue growth but deteriorating net margins",
+   "Price patterns show mixed signals with both positive and negative patterns confirmed historically"
+  ],
+  "missing_evidence": [
+   "Recent company news",
+   "Sector-specific information",
+   "Forward guidance or analyst estimates",
+   "Dividend policy details"
+  ],
+  "main_risks": [
+   "High volatility could lead to significant price swings",
+   "Deteriorating net margins despite revenue growth",
+   "Death cross suggests potential continued downward momentum",
+   "No company news available to assess recent developments"
+  ],
+  "invalidation_conditions": [
+   "Price moves above SMA30 and SMA7",
+   "Improvement in net margins",
+   "Positive company news with material impact"
+  ],
+  "llm_conviction_score": 30,
+  "evidence_quality_score_note": "Evidence is partially complete with missing company news and limited fundamental context",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Despite strong revenue growth (68.9% YoY) and improving revenue trends, the technical picture is bearish with a death cross 27 sessions ago and price below both SMA7 and SMA30. The high volatility (51.6% 20d ann. vol) and deteriorating net margins further weaken the bullish case. The conflicting evidence between strong top-line growth and weakening margins creates uncertainty, warranting a NO_TRADE decision until clearer technical or fundamental signals emerge.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No company news available to assess recent developments",
+   "Financial publication timestamps not point-in-time verified",
+   "Limited fundamental context beyond latest quarter",
+   "No implied volatility data available for PSX"
+  ]
+ },
+ "llmConvictionScore": 30,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Despite strong revenue growth (68.9% YoY) and improving revenue trends, the technical picture is bearish with a death cross 27 sessions ago and price below both SMA7 and SMA30. The high volatility (51.6% 20d ann. vol) and deteriorating net margins further weaken the bullish case. The conflicting evidence between strong top-line growth and weakening margins creates uncertainty, warranting a NO_TRADE decision until clearer technical or fundamental signals emerge.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "MACFL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 50.59,
+  "atr14": 1.8771428571428583,
+  "stopLoss": 47.77428571428572,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 52.46714285714286,
+   "tp2": 54.34428571428572,
+   "tp3": 56.221428571428575
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 395,
+  "positionNotional": 19983.050000000003,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1172.337427442857,
+  "rr_to_tp1": 0.483863829187955,
+  "rr_to_tp2": 1.0204868170550905,
+  "rr_to_tp3": 1.5571098049222258,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19983.050000000003,
+    "brokerage": 29.974575000000005,
+    "psxFee": 0.06994067500000001,
+    "nccplFee": 0.16186270500000002,
+    "cdcFee": 0.7193898000000001,
+    "slippage": 0,
+    "sideTotal": 30.925768180000006
+   },
+   "totalBrokerage": 62.17356428571429,
+   "totalPSX": 0.14507165,
+   "totalNCCPL": 0.3357372471428572,
+   "totalCDC": 1.492165542857143,
+   "cgt": 222.4414285714286,
+   "slippage": 0,
+   "totalCost": 286.5879672971429,
+   "grossPnl": 1482.9428571428573,
+   "netPnl": 1196.3548898457143,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": false,
+  "noTradeReasons": [],
+  "netGainAtTP1": 567.2516767428572,
+  "netGainAtTP2": 1196.3548898457143,
+  "netGainAtTP3": 1825.4581029485712
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "MACFL-2026-12-04T19:11:10-903187a5",
+ "provenance": "runner_append"
+}

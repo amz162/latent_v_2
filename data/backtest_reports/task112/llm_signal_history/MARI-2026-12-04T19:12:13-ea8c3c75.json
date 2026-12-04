@@ -1,0 +1,176 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "MARI",
+ "decisionTimestamp": "2026-12-04T19:12:13.914Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "ea8c3c75",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/MARI_ea8c3c75.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "MARI",
+  "decision_timestamp": "2026-12-04T19:12:13.914Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "bullish",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "neutral",
+  "technical_view": "bullish",
+  "price_pattern_view": "neutral",
+  "bullish_evidence": [
+   "Strong revenue growth of 24% YoY in Q1 FY27",
+   "Improving net margin trend at 38.7%",
+   "Price above 30-day SMA (720.32 vs 684.85)",
+   "Golden cross occurred 21 sessions ago",
+   "Positive 20-day price change of 9.4%"
+  ],
+  "bearish_evidence": [
+   "Revenue growth decelerating",
+   "Earnings stability mixed",
+   "Recent 5-day price decline of -0.23%",
+   "High volatility with 20-day annualized realized vol at 26.4%"
+  ],
+  "conflicting_evidence": [
+   "Fundamentals show strong revenue growth but decelerating growth rate",
+   "Technical indicators show golden cross but recent short-term price decline",
+   "Company news shows profit surge but also neutral investment news"
+  ],
+  "missing_evidence": [
+   "No information on future earnings guidance",
+   "No dividend payment information beyond latest quarter",
+   "No analyst price targets",
+   "No information on debt levels or cash flow",
+   "No information on sector-specific performance"
+  ],
+  "main_risks": [
+   "High volatility could lead to significant price swings",
+   "Revenue growth deceleration could impact future performance",
+   "No dividend payments may reduce appeal for income investors"
+  ],
+  "invalidation_conditions": [
+   "Price falls below 30-day SMA (684.85)",
+   "Revenue growth continues to decelerate below 10%",
+   "Net margin falls below 35%"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Evidence is partially complete with strong financial data but missing some key fundamental metrics and analyst coverage",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 720.32,
+  "stop_loss": 684.85,
+  "target_1": 740,
+  "target_2": 760,
+  "target_3": 780,
+  "risk_reward_ratio": null,
+  "decision_reason": "The bullish thesis is supported by strong fundamental metrics with 24% YoY revenue growth and improving net margins, along with technical indicators showing a golden cross pattern. However, the evidence shows mixed signals with decelerating revenue growth and high volatility. The weakest part of the evidence is the lack of forward-looking guidance and comprehensive analyst coverage.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_company",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps are not point-in-time verified, limiting historical analysis",
+   "No implied volatility data available for PSX",
+   "Missing key fundamental metrics like debt levels and cash flow",
+   "No analyst price targets or forward guidance available"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 85,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 12,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (best_net_rr_1.45_below_min_1.5); downgraded to NO_TRADE. The bullish thesis is supported by strong fundamental metrics with 24% YoY revenue growth and improving net margins, along with technical indicators showing a golden cross pattern. However, the evidence shows mixed signals with decelerating revenue growth and high volatility. The weakest part of the evidence is the lack of forward-looking guidance and comprehensive analyst coverage.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "MARI",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 720.32,
+  "atr14": 14.780714285714291,
+  "stopLoss": 698.1489285714287,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 735.1007142857144,
+   "tp2": 749.8814285714286,
+   "tp3": 764.662142857143
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 27,
+  "positionNotional": 19448.640000000003,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -657.8899364455706,
+  "rr_to_tp1": 0.42317465552173833,
+  "rr_to_tp2": 0.9378500730907432,
+  "rr_to_tp3": 1.4525254906597518,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19448.640000000003,
+    "brokerage": 29.172960000000007,
+    "psxFee": 0.06807024,
+    "nccplFee": 0.15753398400000004,
+    "cdcFee": 0.7001510400000002,
+    "slippage": 0,
+    "sideTotal": 30.09871526400001
+   },
+   "totalBrokerage": 59.543157857142866,
+   "totalPSX": 0.138934035,
+   "totalNCCPL": 0.32153305242857144,
+   "totalCDC": 1.4290357885714289,
+   "cgt": 119.72378571428568,
+   "slippage": 0,
+   "totalCost": 181.15644644742855,
+   "grossPnl": 798.1585714285712,
+   "netPnl": 617.0021249811427,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.45_below_min_1.5"
+  ],
+  "netGainAtTP1": 278.40234722657266,
+  "netGainAtTP2": 617.0021249811427,
+  "netGainAtTP3": 955.6019027357154
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "MARI-2026-12-04T19:12:13-ea8c3c75",
+ "provenance": "runner_append"
+}
