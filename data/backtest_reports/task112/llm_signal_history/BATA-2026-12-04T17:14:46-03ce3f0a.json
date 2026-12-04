@@ -1,0 +1,177 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "BATA",
+ "decisionTimestamp": "2026-12-04T17:14:46.646Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "03ce3f0a",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/BATA_03ce3f0a.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "BATA",
+  "decision_timestamp": "2026-12-04T17:14:46.646Z",
+  "analysis_horizon": "10d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "bearish",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Revenue trend improving (Q1 FY27)",
+   "Revenue growth YoY 15.1% (Q1 FY27)",
+   "Gross margin expansion (45.9%)"
+  ],
+  "bearish_evidence": [
+   "PAT negative (-442) in Q1 FY27",
+   "EPS negative (-58.5) in Q1 FY27",
+   "Net margin negative (-9.7%) in Q1 FY27",
+   "Price below 30-day SMA (794.52)",
+   "Death cross occurred 99 sessions ago",
+   "Revenue growth decelerating",
+   "Net margin trend deteriorating"
+  ],
+  "conflicting_evidence": [
+   "Revenue trend improving but growth decelerating",
+   "Gross margin expanding but net margin deteriorating",
+   "Price pattern shows mixed signals with both gap-up and gap-down patterns confirmed historically"
+  ],
+  "missing_evidence": [
+   "Recent company news",
+   "Long-term financial projections",
+   "Industry-specific news",
+   "Analyst recommendations",
+   "Dividend history beyond latest quarter"
+  ],
+  "main_risks": [
+   "Continued net losses despite revenue growth",
+   "Deteriorating net margins",
+   "Death cross technical signal",
+   "Below average market breadth (48% above MA30)"
+  ],
+  "invalidation_conditions": [
+   "Price moves above 30-day SMA (794.52)",
+   "Positive PAT in next quarterly report",
+   "Significant improvement in net margins"
+  ],
+  "llm_conviction_score": 20,
+  "evidence_quality_score_note": "Evidence is partially complete with missing company news and limited financial history",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "The company shows improving revenue trends but is experiencing significant profitability issues with negative PAT and EPS. The technical indicators are bearish with a death cross signal and price below the 30-day SMA. While there are some positive signs like gross margin expansion, the overall fundamental and technical picture doesn't support a bullish position at this time.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps not point-in-time verified",
+   "Historical analysis not allowed due to data quality flags",
+   "No implied volatility data available for PSX",
+   "Missing recent company news"
+  ]
+ },
+ "llmConvictionScore": 20,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "The company shows improving revenue trends but is experiencing significant profitability issues with negative PAT and EPS. The technical indicators are bearish with a death cross signal and price below the 30-day SMA. While there are some positive signs like gross margin expansion, the overall fundamental and technical picture doesn't support a bullish position at this time.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "BATA",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 782.14,
+  "atr14": 10.097142857142858,
+  "stopLoss": 766.9942857142858,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 792.2371428571429,
+   "tp2": 802.3342857142857,
+   "tp3": 812.4314285714286
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 25,
+  "positionNotional": 19553.5,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -438.5788626571416,
+  "rr_to_tp1": 0.35033980690779587,
+  "rr_to_tp2": 0.8386753047919501,
+  "rr_to_tp3": 1.3270108026761098,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19553.5,
+    "brokerage": 29.33025,
+    "psxFee": 0.06843725,
+    "nccplFee": 0.15838335,
+    "cdcFee": 0.703926,
+    "slippage": 0,
+    "sideTotal": 30.2609966
+   },
+   "totalBrokerage": 59.41778571428571,
+   "totalPSX": 0.1386415,
+   "totalNCCPL": 0.32085604285714286,
+   "totalCDC": 1.4260268571428572,
+   "cgt": 75.72857142857131,
+   "slippage": 0,
+   "totalCost": 137.03188154285704,
+   "grossPnl": 504.8571428571421,
+   "netPnl": 367.82526131428506,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.33_below_min_1.5"
+  ],
+  "netGainAtTP1": 153.65163405714372,
+  "netGainAtTP2": 367.82526131428506,
+  "netGainAtTP3": 581.9988885714288
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "BATA-2026-12-04T17:14:46-03ce3f0a",
+ "provenance": "runner_append"
+}

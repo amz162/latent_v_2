@@ -1,0 +1,176 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "BAHL",
+ "decisionTimestamp": "2026-12-04T17:14:32.249Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "c9c6e3bc",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/BAHL_c9c6e3bc.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "BAHL",
+  "decision_timestamp": "2026-12-04T17:14:32.249Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "bullish",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Revenue trend improving (13.4% YoY growth)",
+   "Price above SMA30 (160.22 > 162.01)",
+   "Golden cross occurred 22 sessions ago",
+   "Universe breadth shows 48% of symbols above their 30-session mean"
+  ],
+  "bearish_evidence": [
+   "Revenue growth decelerating",
+   "Net margin trend deteriorating",
+   "5-day price decline of -5.56%",
+   "Heavy-volume days with flat-falling price (selling pressure) unconfirmed candidate"
+  ],
+  "conflicting_evidence": [
+   "Mixed earnings stability pattern despite improving profitability",
+   "Neutral national news on interest rates despite potential banking sector impact",
+   "Price patterns show both confirmed historical patterns and unconfirmed candidates"
+  ],
+  "missing_evidence": [
+   "Recent company news",
+   "Gross margin percentage",
+   "Forward guidance or analyst estimates",
+   "Dividend yield information",
+   "P/E ratio or valuation metrics"
+  ],
+  "main_risks": [
+   "Deteriorating net margin trend",
+   "Decelerating revenue growth",
+   "High short-term volatility (20d ann. vol 26.5%)",
+   "Potential interest rate impact on banking sector"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Revenue growth continues to decelerate below 10%",
+   "Net margin falls below 8%",
+   "Negative company news emerges"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Fundamental and technical data verified but missing company news and key valuation metrics",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 160.22,
+  "stop_loss": 158,
+  "target_1": 165,
+  "target_2": 170,
+  "target_3": 175,
+  "risk_reward_ratio": null,
+  "decision_reason": "BAHL shows improving revenue trends and a bullish technical setup with price above SMA30 and a recent golden cross. However, the deteriorating net margin and decelerating revenue growth present fundamental concerns. The recent 5-day price decline may present an entry opportunity, but high volatility remains a risk. The absence of company news is a significant limitation in this analysis.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No company news available",
+   "Financial publication timestamps not point-in-time verified",
+   "No implied volatility data for PSX",
+   "Historical analysis not allowed due to data quality flags"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (best_net_rr_1.43_below_min_1.5); downgraded to NO_TRADE. BAHL shows improving revenue trends and a bullish technical setup with price above SMA30 and a recent golden cross. However, the deteriorating net margin and decelerating revenue growth present fundamental concerns. The recent 5-day price decline may present an entry opportunity, but high volatility remains a risk. The absence of company news is a significant limitation in this analysis.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "BAHL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 160.22,
+  "atr14": 2.9635714285714294,
+  "stopLoss": 155.77464285714285,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 163.18357142857144,
+   "tp2": 166.14714285714285,
+   "tp3": 169.1107142857143
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 124,
+  "positionNotional": 19867.28,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -611.8644160657149,
+  "rr_to_tp1": 0.4090751161100915,
+  "rr_to_tp2": 0.9186515907587266,
+  "rr_to_tp3": 1.4282280654073665,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19867.28,
+    "brokerage": 29.800919999999998,
+    "psxFee": 0.06953548,
+    "nccplFee": 0.160924968,
+    "cdcFee": 0.71522208,
+    "slippage": 0,
+    "sideTotal": 30.746602527999997
+   },
+   "totalBrokerage": 60.70428857142856,
+   "totalPSX": 0.14164334,
+   "totalNCCPL": 0.32780315828571427,
+   "totalCDC": 1.4569029257142856,
+   "cgt": 110.24485714285709,
+   "slippage": 0,
+   "totalCost": 172.87549513828566,
+   "grossPnl": 734.965714285714,
+   "netPnl": 562.0902191474283,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.43_below_min_1.5"
+  ],
+  "netGainAtTP1": 250.29850704571564,
+  "netGainAtTP2": 562.0902191474283,
+  "netGainAtTP3": 873.8819312491439
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "BAHL-2026-12-04T17:14:32-c9c6e3bc",
+ "provenance": "runner_append"
+}
