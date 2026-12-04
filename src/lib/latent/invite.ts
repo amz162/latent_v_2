@@ -3,8 +3,11 @@
 // The referral system existed (Referral rows + a code on every
 // CommunityProfile) but was invisible and paid nothing. Now it pays:
 //
-//   7 invites  → +15 days of Pro (STANDARD) free   (milestone INVITES_7)
-//   10 invites → +15 more days                     (milestone INVITES_10)
+//   7 invites  → 15 days of Pro (STANDARD) free    (milestone INVITES_7)
+//   10 invites → a SEPARATE full month (30 days)  (milestone INVITES_10)
+//                — the user's rule: the 10-invite reward is its own
+//                month, on top of the 15 days (grants chain, so a user
+//                who earns both gets 45 days in sequence).
 //
 // Grants chain: a new grant's expiry extends from the latest ACTIVE
 // grant's expiry (or from now when no trial is running). The first
@@ -25,7 +28,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 
 export const INVITE_MILESTONES = [
   { key: "INVITES_7", at: 7, days: 15 },
-  { key: "INVITES_10", at: 10, days: 15 },
+  { key: "INVITES_10", at: 10, days: 30 },
 ] as const;
 
 export const SOCIAL_PLATFORMS = [

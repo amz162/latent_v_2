@@ -688,7 +688,7 @@ const dict: Dict = {
   "invite.copied": { en: "Copied!", roman_urdu: "Copy ho gaya!", urdu: "کاپی ہو گیا!" },
   "invite.invites_label": { en: "Friends joined through your link", roman_urdu: "Aap ke link se join hone wale dost", urdu: "آپ کے لنک سے جوائن ہونے والے دوست" },
   "invite.milestone_7": { en: "7 invites — 15 days of Pro free", roman_urdu: "7 invites — 15 din Pro muft", urdu: "7 انوائٹس — 15 دن پرو مفت" },
-  "invite.milestone_10": { en: "10 invites — 15 more days of Pro free (30 total)", roman_urdu: "10 invites — 15 din mazeed Pro muft (kul 30)", urdu: "10 انوائٹس — 15 دن مزید پرو مفت (کل 30)" },
+  "invite.milestone_10": { en: "10 invites — a separate full month of Pro free", roman_urdu: "10 invites — alag se pura 1 mahina Pro muft", urdu: "10 انوائٹس — الگ سے پورا 1 مہینہ پرو مفت" },
   "invite.granted": { en: "Granted", roman_urdu: "Mil gaya", urdu: "مل گیا" },
   "invite.trial_active": { en: "Your free Pro trial is active until", roman_urdu: "Aap ka muft Pro trial is tareekh tak active hai:", urdu: "آپ کا مفت پرو ٹرائل اس تاریخ تک فعال ہے:" },
   "invite.social_title": { en: "Follow us & earn", roman_urdu: "Follow karein aur payein", urdu: "فالو کریں اور پائیں" },
