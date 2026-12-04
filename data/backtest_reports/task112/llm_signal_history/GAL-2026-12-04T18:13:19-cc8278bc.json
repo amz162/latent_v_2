@@ -1,0 +1,175 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "GAL",
+ "decisionTimestamp": "2026-12-04T18:13:19.733Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "cc8278bc",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/GAL_cc8278bc.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "GAL",
+  "decision_timestamp": "2026-12-04T18:13:19.733Z",
+  "analysis_horizon": "10d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "bullish",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Revenue trend improving (Q1 FY27)",
+   "Revenue growth accelerating (Q1 FY27)",
+   "YOY revenue growth of 16.3% (Q1 FY27)",
+   "Sequential revenue growth of 22.3% (Q1 FY27)"
+  ],
+  "bearish_evidence": [
+   "Price below SMA30 (520.36 vs 530.00)",
+   "Death cross occurred 0 sessions ago",
+   "5-day price decline of 3.01%",
+   "60-day price decline of 15.62%",
+   "High volatility (20d ann. vol 32.7%)"
+  ],
+  "conflicting_evidence": [
+   "Fundamentals improving but technicals showing bearish momentum",
+   "Earnings stability mixed despite improving revenue trends",
+   "Price patterns show both buying and selling pressure confirmation"
+  ],
+  "missing_evidence": [
+   "Recent company news",
+   "Sector-specific information",
+   "Future earnings guidance",
+   "Dividend policy updates",
+   "Analyst price targets"
+  ],
+  "main_risks": [
+   "High volatility environment",
+   "Bearish technical momentum despite strong fundamentals",
+   "Potential market-wide weakness (only 48% of PSX above MA30)"
+  ],
+  "invalidation_conditions": [
+   "Price breaks above SMA30",
+   "Sustained move above 540 level",
+   "Death cross confirmed with follow-through selling"
+  ],
+  "llm_conviction_score": 30,
+  "evidence_quality_score_note": "Fundamentals and technicals verified but missing company news and sector context",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Despite strong fundamental performance with improving revenue trends and growth acceleration, the technical picture shows clear bearish momentum with a death cross confirmation and price below key moving averages. The high volatility environment and lack of recent company news further cloud the outlook. The conflicting signals between improving fundamentals and deteriorating technicals warrant a no-trade decision until clearer directional evidence emerges.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No company news available",
+   "Financial publication timestamps not point-in-time verified",
+   "No implied volatility data for PSX",
+   "Historical analysis not permitted"
+  ]
+ },
+ "llmConvictionScore": 30,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Despite strong fundamental performance with improving revenue trends and growth acceleration, the technical picture shows clear bearish momentum with a death cross confirmation and price below key moving averages. The high volatility environment and lack of recent company news further cloud the outlook. The conflicting signals between improving fundamentals and deteriorating technicals warrant a no-trade decision until clearer directional evidence emerges.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "GAL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 520.36,
+  "atr14": 11.516428571428573,
+  "stopLoss": 503.08535714285716,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 531.8764285714286,
+   "tp2": 543.3928571428571,
+   "tp3": 554.9092857142857
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 38,
+  "positionNotional": 19773.68,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -716.6240218905712,
+  "rr_to_tp1": 0.4327232575297691,
+  "rr_to_tp2": 0.9508518217007133,
+  "rr_to_tp3": 1.4689803858716626,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19773.68,
+    "brokerage": 29.66052,
+    "psxFee": 0.06920788,
+    "nccplFee": 0.16016680800000002,
+    "cdcFee": 0.71185248,
+    "slippage": 0,
+    "sideTotal": 30.601747168000003
+   },
+   "totalBrokerage": 60.63391285714286,
+   "totalPSX": 0.14147913,
+   "totalNCCPL": 0.32742312942857144,
+   "totalCDC": 1.4552139085714284,
+   "cgt": 131.28728571428545,
+   "slippage": 0,
+   "totalCost": 193.84531473942832,
+   "grossPnl": 875.2485714285697,
+   "netPnl": 681.4032566891414,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.47_below_min_1.5"
+  ],
+  "netGainAtTP1": 310.0998811765725,
+  "netGainAtTP2": 681.4032566891414,
+  "netGainAtTP3": 1052.706632201714
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "GAL-2026-12-04T18:13:19-cc8278bc",
+ "provenance": "runner_append"
+}

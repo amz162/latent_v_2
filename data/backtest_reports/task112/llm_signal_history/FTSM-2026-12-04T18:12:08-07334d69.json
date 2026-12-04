@@ -1,0 +1,168 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "FTSM",
+ "decisionTimestamp": "2026-12-04T18:12:08.619Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "07334d69",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/FTSM_07334d69.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "FTSM",
+  "decision_timestamp": "2026-12-04T18:12:08.619Z",
+  "analysis_horizon": "5d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (29.03)",
+   "Golden cross occurred 6 sessions ago",
+   "20-day positive change (20.65%)",
+   "Universe breadth shows 48% of stocks above their 30-session mean"
+  ],
+  "bearish_evidence": [
+   "High 60-day volatility (90.52%)",
+   "Negative 60-day price change (-19.27%)",
+   "No fundamental data available",
+   "No company news available"
+  ],
+  "conflicting_evidence": [
+   "Technical indicators show bullish momentum but lack fundamental support",
+   "Price patterns show mixed signals with varying success rates"
+  ],
+  "missing_evidence": [
+   "Quarterly financial statements",
+   "Company-specific news",
+   "Fundamental metrics (P/E, ROE, etc.)",
+   "Sector-specific information"
+  ],
+  "main_risks": [
+   "High volatility (90.52% annualized 60-day)",
+   "Lack of fundamental data for proper valuation",
+   "No company news to assess recent developments"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Sustained decline below 29.00 level",
+   "Negative reversal in technical indicators"
+  ],
+  "llm_conviction_score": 60,
+  "evidence_quality_score_note": "Technical evidence is complete but fundamental and company news data is missing",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 31.38,
+  "stop_loss": 29.03,
+  "target_1": 33,
+  "target_2": 35,
+  "target_3": 37,
+  "risk_reward_ratio": null,
+  "decision_reason": "The technical evidence shows a bullish golden cross pattern with price above the 30-day SMA, supporting a short-term buy signal. However, the lack of fundamental data and company news represents a significant weakness in the analysis. The high volatility and negative 60-day price change add caution to the recommendation.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental analysis possible due to missing data",
+   "High volatility makes price prediction challenging",
+   "No company-specific news to assess recent developments"
+  ]
+ },
+ "llmConvictionScore": 60,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (fundamentals_not_point_in_time_safe_for_the_thesis); downgraded to NO_TRADE. The technical evidence shows a bullish golden cross pattern with price above the 30-day SMA, supporting a short-term buy signal. However, the lack of fundamental data and company news represents a significant weakness in the analysis. The high volatility and negative 60-day price change add caution to the recommendation.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "FTSM",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 31.38,
+  "atr14": 1.7828571428571425,
+  "stopLoss": 28.705714285714286,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 33.16285714285714,
+   "tp2": 34.94571428571428,
+   "tp3": 36.72857142857143
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 637,
+  "positionNotional": 19989.059999999998,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1762.7537709599987,
+  "rr_to_tp1": 0.511529345717373,
+  "rr_to_tp2": 1.058157262506475,
+  "rr_to_tp3": 1.6047851792955792,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19989.059999999998,
+    "brokerage": 29.983589999999996,
+    "psxFee": 0.06996171,
+    "nccplFee": 0.161911386,
+    "cdcFee": 0.7196061599999999,
+    "slippage": 0,
+    "sideTotal": 30.935069256
+   },
+   "totalBrokerage": 63.374219999999994,
+   "totalPSX": 0.14787318,
+   "totalNCCPL": 0.342220788,
+   "totalCDC": 1.52098128,
+   "cgt": 340.70399999999967,
+   "slippage": 0,
+   "totalCost": 406.08929524799964,
+   "grossPnl": 2271.359999999998,
+   "netPnl": 1865.2707047519982,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 901.70028312,
+  "netGainAtTP2": 1865.2707047519982,
+  "netGainAtTP3": 2828.841126384
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "FTSM-2026-12-04T18:12:08-07334d69",
+ "provenance": "runner_append"
+}

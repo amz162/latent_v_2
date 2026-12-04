@@ -1,0 +1,174 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "GAMON",
+ "decisionTimestamp": "2026-12-04T18:13:30.807Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "829b7abd",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/GAMON_829b7abd.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "GAMON",
+  "decision_timestamp": "2026-12-04T18:13:30.807Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (20.61)",
+   "Golden cross occurred 16 sessions ago",
+   "20-day price change positive at 29.88%",
+   "Heavy-volume days with flat-to-rising price pattern confirmed historically",
+   "Unusually heavy volume days confirmed historically"
+  ],
+  "bearish_evidence": [
+   "High 20-day realized volatility at 69.86%",
+   "BBW width at 31.17% indicating high volatility",
+   "Gap-down openings pattern unconfirmed with 59% success rate",
+   "Heavy-volume days with flat-to-falling price pattern confirmed historically"
+  ],
+  "conflicting_evidence": [
+   "Price pattern evidence shows both bullish (heavy volume with rising price) and bearish (heavy volume with falling price) patterns confirmed historically",
+   "High volatility could indicate uncertainty despite technical indicators",
+   "No fundamental data available to confirm company's financial health"
+  ],
+  "missing_evidence": [
+   "Quarterly financial statements",
+   "Company news",
+   "Fundamental metrics",
+   "Dividend history",
+   "Analyst recommendations"
+  ],
+  "main_risks": [
+   "High volatility (69.86% annualized 20-day)",
+   "Lack of fundamental data to assess company health",
+   "No recent company news to assess current developments",
+   "Market-wide uncertainty with only 48% of PSX symbols above their 30-session mean"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Price closes below 20.61 (SMA30)",
+   "Significant negative company news emerges",
+   "Technical indicators reverse (death cross)"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Technical evidence is complete but fundamental and company-specific data is missing",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 23.08,
+  "stop_loss": 20.61,
+  "target_1": 25,
+  "target_2": 27,
+  "target_3": 29,
+  "risk_reward_ratio": null,
+  "decision_reason": "The technical indicators show a bullish picture with a golden cross 16 sessions ago and price above SMA30. The stock has shown strong 20-day performance at 29.88%. However, the evidence is weakened by high volatility, lack of fundamental data, and conflicting price patterns. The decision is based primarily on technical indicators while acknowledging the significant data limitations.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental data available to assess company financial health",
+   "No recent company news to assess current developments",
+   "High volatility may indicate uncertainty despite technical indicators",
+   "Analysis limited to technical and price pattern evidence only"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (fundamentals_not_point_in_time_safe_for_the_thesis); downgraded to NO_TRADE. The technical indicators show a bullish picture with a golden cross 16 sessions ago and price above SMA30. The stock has shown strong 20-day performance at 29.88%. However, the evidence is weakened by high volatility, lack of fundamental data, and conflicting price patterns. The decision is based primarily on technical indicators while acknowledging the significant data limitations.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "GAMON",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 23.08,
+  "atr14": 1.7521428571428566,
+  "stopLoss": 20.451785714285712,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 24.832142857142856,
+   "tp2": 26.584285714285713,
+   "tp3": 28.33642857142857
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 866,
+  "positionNotional": 19987.28,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -2334.3758109294286,
+  "rr_to_tp1": 0.5249966447756678,
+  "rr_to_tp2": 1.076494861734509,
+  "rr_to_tp3": 1.62799307869335,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19987.28,
+    "brokerage": 29.980919999999998,
+    "psxFee": 0.06995548,
+    "nccplFee": 0.161896968,
+    "cdcFee": 0.71954208,
+    "slippage": 0,
+    "sideTotal": 30.932314528
+   },
+   "totalBrokerage": 64.51390714285714,
+   "totalPSX": 0.15053244999999998,
+   "totalNCCPL": 0.34837509857142857,
+   "totalCDC": 1.5483337714285712,
+   "cgt": 455.2067142857143,
+   "slippage": 0,
+   "totalCost": 521.7678627485715,
+   "grossPnl": 3034.7114285714288,
+   "netPnl": 2512.943565822857,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 1225.5394683834286,
+  "netGainAtTP2": 2512.943565822857,
+  "netGainAtTP3": 3800.347663262286
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "GAMON-2026-12-04T18:13:30-829b7abd",
+ "provenance": "runner_append"
+}

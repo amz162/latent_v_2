@@ -1,0 +1,172 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "FSWL",
+ "decisionTimestamp": "2026-12-04T18:10:59.612Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "d667e57c",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/FSWL_d667e57c.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "FSWL",
+  "decision_timestamp": "2026-12-04T18:10:59.612Z",
+  "analysis_horizon": "21d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "bearish",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "60-day price performance shows 33.99% gain",
+   "Net margin trend is improving",
+   "Gap-up openings have a 75.2% success rate with high strength"
+  ],
+  "bearish_evidence": [
+   "Price is below 30-day SMA (215.17 vs 206.37)",
+   "20-day price performance shows -27.16% decline",
+   "Revenue trend is deteriorating",
+   "Latest quarter shows zero revenue and negative profit",
+   "Death cross occurred 7 sessions ago",
+   "High volatility (84.5% annualized)"
+  ],
+  "conflicting_evidence": [
+   "Net margin improving despite zero revenue",
+   "60-day positive performance vs 20-day negative performance",
+   "Mixed earnings stability pattern"
+  ],
+  "missing_evidence": [
+   "Recent company-specific news",
+   "Sequential revenue change percentage",
+   "Dividend history beyond latest quarter",
+   "Future earnings guidance"
+  ],
+  "main_risks": [
+   "Extremely high volatility (84.5% annualized)",
+   "Zero revenue in latest quarter",
+   "Negative profit trend",
+   "Death cross signal"
+  ],
+  "invalidation_conditions": [
+   "Price moves above 30-day SMA (215.17)",
+   "Revenue returns to positive growth",
+   "Profitability improves materially"
+  ],
+  "llm_conviction_score": 20,
+  "evidence_quality_score_note": "Fundamental data is incomplete with zero revenue reported; technical indicators show clear bearish signals but price patterns show mixed signals",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "The evidence shows a fundamentally weak company with zero revenue and negative profits, confirmed by a deteriorating revenue trend. Technical indicators are bearish with the price below the 30-day SMA and a recent death cross. Despite some positive patterns like improving net margins and 60-day price gains, the lack of recent company news and extremely high volatility make this too risky to recommend a trade.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No company news available to assess recent developments",
+   "Financial publication timestamps not point-in-time verified",
+   "Historical backtesting not allowed due to data quality flags"
+  ]
+ },
+ "llmConvictionScore": 20,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "The evidence shows a fundamentally weak company with zero revenue and negative profits, confirmed by a deteriorating revenue trend. Technical indicators are bearish with the price below the 30-day SMA and a recent death cross. Despite some positive patterns like improving net margins and 60-day price gains, the lack of recent company news and extremely high volatility make this too risky to recommend a trade.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "FSWL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 206.37,
+  "atr14": 26.79214285714286,
+  "stopLoss": 166.18178571428572,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 233.16214285714287,
+   "tp2": 259.95428571428573,
+   "tp3": 286.74642857142857
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 96,
+  "positionNotional": 19811.52,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -3913.418441211428,
+  "rr_to_tp1": 0.5419654898531313,
+  "rr_to_tp2": 1.09960030247999,
+  "rr_to_tp3": 1.6572351151068485,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19811.52,
+    "brokerage": 29.717280000000002,
+    "psxFee": 0.06934032,
+    "nccplFee": 0.160473312,
+    "cdcFee": 0.7132147200000001,
+    "slippage": 0,
+    "sideTotal": 30.660308352
+   },
+   "totalBrokerage": 67.15069714285715,
+   "totalPSX": 0.15668495999999998,
+   "totalNCCPL": 0.3626137645714286,
+   "totalCDC": 1.6116167314285716,
+   "cgt": 771.6137142857144,
+   "slippage": 0,
+   "totalCost": 840.8953268845715,
+   "grossPnl": 5144.09142857143,
+   "netPnl": 4303.196101686858,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": false,
+  "noTradeReasons": [],
+  "netGainAtTP1": 2120.937742491429,
+  "netGainAtTP2": 4303.196101686858,
+  "netGainAtTP3": 6485.454460882285
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "FSWL-2026-12-04T18:10:59-d667e57c",
+ "provenance": "runner_append"
+}
