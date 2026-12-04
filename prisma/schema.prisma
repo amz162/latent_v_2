@@ -893,6 +893,10 @@ model CommunityProfile {
   actorId      String   @id
   handle       String   @unique
   referralCode String   @unique
+  // Task 157 — the app collects no account names, so the community identity
+  // is auto-allotted: a generated displayName + one of 10 avatars (index).
+  displayName  String   @default("")
+  avatarIndex  Int      @default(0)
   points       Int      @default(0)
   callsTotal   Int      @default(0)
   callsScored  Int      @default(0)
@@ -908,10 +912,68 @@ model CommunityPost {
   symbol    String?
   body      String
   callId    String?
+  // Task 157 — DISCUSSION (plain post) | CALL (trade call, callId → TradeCall)
+  kind      String   @default("DISCUSSION")
   createdAt DateTime @default(now())
 
   @@index([symbol, createdAt])
   @@index([createdAt])
+}
+
+// Task 157 — one vote per actor per post; value 1 (up) | -1 (down).
+// A vote of 0 from the API deletes the row.
+model PostVote {
+  id        String   @id @default(cuid())
+  postId    String
+  actorId   String
+  value     Int // 1 | -1
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([postId, actorId])
+  @@index([postId])
+}
+
+// Task 157 — post comments. Author name/avatar are snapshotted at creation
+// so the thread renders without profile joins.
+model PostComment {
+  id          String   @id @default(cuid())
+  postId      String
+  actorId     String
+  displayName String
+  avatarIndex Int      @default(0)
+  body        String
+  createdAt   DateTime @default(now())
+
+  @@index([postId, createdAt])
+}
+
+// Task 157 — trade calls: the scored community instrument (replaces the
+// Task 152 30-day stance view-calls, which are now dormant). A call carries
+// entry / stop-loss / take-profit; the feed daemon resolves it by FIRST
+// TOUCH of TP or SL on the daily bars (intraday snapshots break same-day
+// ties, SL wins when no intraday evidence). TP pays round(10 × rMultiple)
+// points, SL costs 10.
+model TradeCall {
+  id            String    @id @default(cuid())
+  actorId       String
+  displayName   String
+  avatarIndex   Int       @default(0)
+  symbol        String
+  direction     String // LONG | SHORT
+  entry         Float
+  stopLoss      Float
+  takeProfit    Float
+  rMultiple     Float // |TP-entry| / |SL-entry|, 2dp
+  status        String    @default("OPEN") // OPEN | TP_HIT | SL_HIT | CANCELLED
+  points        Int?
+  resolvedPrice Float?
+  resolvedAt    DateTime?
+  callDate      String // YYYY-MM-DD (Asia/Karachi)
+  createdAt     DateTime  @default(now())
+
+  @@index([status])
+  @@index([actorId])
 }
 
 model CommunityViewCall {

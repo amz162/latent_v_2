@@ -1,40 +1,42 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
-import { getActorId, levelFor } from "@/lib/latent/actor";
+import { getActorId } from "@/lib/latent/actor";
+import { ensureCommunityProfile, shapeProfile } from "@/lib/latent/community-profile";
 
 export const dynamic = "force-dynamic";
 
 /**
- * Task 152 — Community feed + posting.
+ * Task 157 — Community v2.
+ *
+ * Identity is auto-allotted (see community-profile.ts) — the API never
+ * asks for a username. Two post kinds:
+ *   DISCUSSION — a plain post (optionally tagged with a symbol).
+ *   CALL       — a trade call (symbol, LONG|SHORT, entry, SL, TP) backed
+ *                by a TradeCall row, scored by the feed daemon on first
+ *                touch of TP/SL. The Task 152 30-day stance view-calls
+ *                are gone: nothing here writes CommunityViewCall anymore.
  *
  * GET  /api/community[?symbol=OGDC]
- *   → { posts: [...latest 50, newest first], leaderboard: [...top 20] }
- *   Each post is enriched with the author's level and, when the post
- *   carries a view-call, the call's stance/status/outcome.
- *
- * POST /api/community { symbol?, body, stance? }
- *   Requires an actor (401) with a CommunityProfile (409 needsHandle).
- *   When symbol + stance are present the post ALSO records a
- *   CommunityViewCall at the latest close (30-day horizon, scored later
- *   by the daemon) and bumps the profile's callsTotal.
+ *   → { profile, feed: [...latest 50, newest first], leaderboard }
+ * POST /api/community { kind, ... } → the created feed item (201).
  */
 
-/** Latest known price for a symbol: newest OhlcvBar close, else the
- *  newest intraday snapshot price. (The brief calls the bar table
- *  "DailyBar"; in this schema it is OhlcvBar — symbol/date/close.) */
+/** Latest known price: newest intraday snapshot price, else newest
+ *  OhlcvBar close. */
 async function latestPrice(symbol: string): Promise<number | null> {
-  const bar = await db.ohlcvBar.findFirst({
-    where: { symbol },
-    orderBy: { date: "desc" },
-    select: { close: true },
-  });
-  if (bar && bar.close > 0) return bar.close;
   const snap = await db.intradaySnapshot.findFirst({
     where: { symbol },
     orderBy: { ts: "desc" },
     select: { price: true, ldcp: true },
   });
-  return snap?.price ?? snap?.ldcp ?? null;
+  const p = snap?.price ?? snap?.ldcp ?? null;
+  if (p != null && p > 0) return p;
+  const bar = await db.ohlcvBar.findFirst({
+    where: { symbol },
+    orderBy: { date: "desc" },
+    select: { close: true },
+  });
+  return bar && bar.close > 0 ? bar.close : null;
 }
 
 /** Today (YYYY-MM-DD) in Asia/Karachi — call dates are PKT-anchored. */
@@ -49,75 +51,110 @@ function pktToday(): string {
   return `${get("year")}-${get("month")}-${get("day")}`;
 }
 
-function profileShape(p: {
+const round2 = (x: number) => Math.round(x * 100) / 100;
+
+type PostRow = {
+  id: string;
   actorId: string;
   handle: string;
-  points: number;
-  callsTotal: number;
-  callsScored: number;
-  callsHit: number;
-}) {
-  return {
-    actorId: p.actorId,
-    handle: p.handle,
-    points: p.points,
-    level: levelFor(p.points),
-    callsTotal: p.callsTotal,
-    callsScored: p.callsScored,
-    callsHit: p.callsHit,
-    hitRate: p.callsScored > 0 ? Math.round((p.callsHit / p.callsScored) * 1000) / 10 : null,
-  };
-}
+  symbol: string | null;
+  body: string;
+  callId: string | null;
+  kind: string;
+  createdAt: Date;
+};
 
-export async function GET(req: NextRequest) {
-  const symbol = (req.nextUrl.searchParams.get("symbol") || "").toUpperCase().trim();
-  const posts = await db.communityPost.findMany({
-    where: symbol ? { symbol } : {},
-    orderBy: { createdAt: "desc" },
-    take: 50,
-  });
-
-  // Enrich posts with author levels + linked view-calls.
+/** Shape CommunityPost rows into the contract feed items, enriching with
+ *  author identity, vote score, the caller's own vote, comment counts and
+ *  (for CALL posts) the trade call + live distance to TP/SL. */
+async function buildFeedItems(posts: PostRow[], myActorId: string | null) {
   const actorIds = [...new Set(posts.map((p) => p.actorId))];
+  const postIds = posts.map((p) => p.id);
   const callIds = posts.map((p) => p.callId).filter((x): x is string => !!x);
-  const [profiles, calls, top] = await Promise.all([
+  const [profiles, votes, commentGroups, calls] = await Promise.all([
     db.communityProfile.findMany({ where: { actorId: { in: actorIds } } }),
-    db.communityViewCall.findMany({ where: { id: { in: callIds } } }),
-    db.communityProfile.findMany({ orderBy: { points: "desc" }, take: 20 }),
+    db.postVote.findMany({ where: { postId: { in: postIds } }, select: { postId: true, actorId: true, value: true } }),
+    db.postComment.groupBy({ by: ["postId"], where: { postId: { in: postIds } }, _count: { _all: true } }),
+    db.tradeCall.findMany({ where: { id: { in: callIds } } }),
   ]);
   const profByActor = new Map(profiles.map((p) => [p.actorId, p]));
   const callById = new Map(calls.map((c) => [c.id, c]));
+  const scoreByPost = new Map<string, number>();
+  const myVoteByPost = new Map<string, number>();
+  for (const v of votes) {
+    scoreByPost.set(v.postId, (scoreByPost.get(v.postId) ?? 0) + v.value);
+    if (myActorId && v.actorId === myActorId) myVoteByPost.set(v.postId, v.value);
+  }
+  const commentsByPost = new Map(commentGroups.map((g) => [g.postId, g._count._all]));
 
-  return NextResponse.json({
-    posts: posts.map((p) => {
-      const prof = profByActor.get(p.actorId);
-      const call = p.callId ? callById.get(p.callId) : undefined;
-      return {
-        id: p.id,
-        actorId: p.actorId,
-        handle: p.handle,
-        symbol: p.symbol,
-        body: p.body,
-        callId: p.callId,
-        createdAt: p.createdAt.toISOString(),
-        level: prof ? levelFor(prof.points) : null,
-        points: prof ? prof.points : null,
-        call: call
-          ? {
-              id: call.id,
-              symbol: call.symbol,
-              stance: call.stance,
-              priceAtCall: call.priceAtCall,
-              callDate: call.callDate,
-              horizonDays: call.horizonDays,
-              status: call.status,
-              outcomePct: call.outcomePct,
-              points: call.points,
-            }
-          : null,
+  // One live price per distinct call symbol.
+  const callSymbols = [...new Set(calls.map((c) => c.symbol))];
+  const priceBySymbol = new Map<string, number | null>();
+  await Promise.all(
+    callSymbols.map(async (s) => {
+      priceBySymbol.set(s, await latestPrice(s));
+    })
+  );
+
+  return posts.map((p) => {
+    const prof = profByActor.get(p.actorId);
+    const call = p.callId ? callById.get(p.callId) : undefined;
+    let callShape: any = null;
+    if (call) {
+      const cur = priceBySymbol.get(call.symbol) ?? null;
+      callShape = {
+        id: call.id,
+        direction: call.direction,
+        entry: call.entry,
+        stopLoss: call.stopLoss,
+        takeProfit: call.takeProfit,
+        rMultiple: call.rMultiple,
+        status: call.status,
+        points: call.points,
+        currentPrice: cur,
+        distTpPct: cur ? round2(((call.takeProfit - cur) / cur) * 100) : null,
+        distSlPct: cur ? round2(((call.stopLoss - cur) / cur) * 100) : null,
       };
+    }
+    return {
+      id: p.id,
+      kind: p.kind,
+      body: p.body,
+      symbol: p.symbol,
+      createdAt: p.createdAt.toISOString(),
+      authorName: prof?.displayName || p.handle,
+      authorAvatar: prof?.avatarIndex ?? 0,
+      score: scoreByPost.get(p.id) ?? 0,
+      myVote: myVoteByPost.get(p.id) ?? 0,
+      commentCount: commentsByPost.get(p.id) ?? 0,
+      call: callShape,
+    };
+  });
+}
+
+export async function GET(req: NextRequest) {
+  const actorId = await getActorId(req);
+  const symbol = (req.nextUrl.searchParams.get("symbol") || "").toUpperCase().trim();
+  const [profile, posts, top] = await Promise.all([
+    actorId ? ensureCommunityProfile(actorId) : Promise.resolve(null),
+    db.communityPost.findMany({
+      where: symbol ? { symbol } : {},
+      orderBy: { createdAt: "desc" },
+      take: 50,
     }),
-    leaderboard: top.map(profileShape),
+    db.communityProfile.findMany({ orderBy: { points: "desc" }, take: 20 }),
+  ]);
+  const feed = await buildFeedItems(posts, actorId);
+  return NextResponse.json({
+    profile: profile ? shapeProfile(profile) : null,
+    feed,
+    leaderboard: top.map((p) => ({
+      displayName: p.displayName || p.handle,
+      avatarIndex: p.avatarIndex,
+      points: p.points,
+      callsHit: p.callsHit,
+      callsScored: p.callsScored,
+    })),
   });
 }
 
@@ -126,10 +163,7 @@ export async function POST(req: NextRequest) {
   if (!actorId) {
     return NextResponse.json({ error: "actor_required" }, { status: 401 });
   }
-  const profile = await db.communityProfile.findUnique({ where: { actorId } });
-  if (!profile) {
-    return NextResponse.json({ needsHandle: true, error: "handle_required" }, { status: 409 });
-  }
+  const profile = await ensureCommunityProfile(actorId);
 
   let payload: any;
   try {
@@ -137,87 +171,83 @@ export async function POST(req: NextRequest) {
   } catch {
     return NextResponse.json({ error: "invalid_json" }, { status: 400 });
   }
+  const kind = typeof payload?.kind === "string" ? payload.kind.toUpperCase().trim() : "DISCUSSION";
+  if (kind !== "DISCUSSION" && kind !== "CALL") {
+    return NextResponse.json({ error: "invalid_kind" }, { status: 400 });
+  }
   const body = typeof payload?.body === "string" ? payload.body.trim() : "";
-  if (!body) return NextResponse.json({ error: "body_required" }, { status: 400 });
   if (body.length > 500) return NextResponse.json({ error: "body_too_long" }, { status: 400 });
-
   const symbol =
     typeof payload?.symbol === "string" && payload.symbol.trim()
       ? payload.symbol.toUpperCase().trim()
       : null;
-  const stance =
-    typeof payload?.stance === "string" && payload.stance.trim()
-      ? payload.stance.toUpperCase().trim()
-      : null;
-  if (stance !== null && stance !== "BULLISH" && stance !== "BEARISH") {
-    return NextResponse.json({ error: "invalid_stance" }, { status: 400 });
-  }
-  if (stance && !symbol) {
-    return NextResponse.json({ error: "stance_needs_symbol" }, { status: 400 });
+
+  if (kind === "DISCUSSION") {
+    if (!body) return NextResponse.json({ error: "body_required" }, { status: 400 });
+    const post = await db.communityPost.create({
+      data: { actorId, handle: profile.handle, symbol, body, kind: "DISCUSSION" },
+    });
+    const [item] = await buildFeedItems([post], actorId);
+    return NextResponse.json(item, { status: 201 });
   }
 
-  // Symbol + stance → this post is a scored view-call.
-  let call: any = null;
-  if (symbol && stance) {
-    const price = await latestPrice(symbol);
-    if (price == null) {
-      return NextResponse.json({ error: "price_not_found", symbol }, { status: 400 });
-    }
-    call = await db.communityViewCall.create({
-      data: {
-        actorId,
-        handle: profile.handle,
-        symbol,
-        stance,
-        priceAtCall: price,
-        callDate: pktToday(),
-        horizonDays: 30,
-        status: "OPEN",
-      },
-    });
-    await db.communityProfile.update({
-      where: { actorId },
-      data: { callsTotal: { increment: 1 } },
-    });
-  }
+  // ---- CALL ----
+  if (!symbol) return NextResponse.json({ error: "symbol_required" }, { status: 400 });
+  const listed = await db.listedSymbol.findUnique({ where: { symbol } });
+  if (!listed) return NextResponse.json({ error: "unknown_symbol", symbol }, { status: 400 });
 
+  const direction = typeof payload?.direction === "string" ? payload.direction.toUpperCase().trim() : "";
+  if (direction !== "LONG" && direction !== "SHORT") {
+    return NextResponse.json({ error: "invalid_direction" }, { status: 400 });
+  }
+  const num = (v: any) => (typeof v === "number" && Number.isFinite(v) && v > 0 ? v : null);
+  const entry = num(payload?.entry);
+  const stopLoss = num(payload?.stopLoss);
+  const takeProfit = num(payload?.takeProfit);
+  if (entry == null || stopLoss == null || takeProfit == null) {
+    return NextResponse.json({ error: "invalid_levels" }, { status: 400 });
+  }
+  const ordered =
+    direction === "LONG"
+      ? stopLoss < entry && entry < takeProfit
+      : takeProfit < entry && entry < stopLoss;
+  if (!ordered) {
+    return NextResponse.json(
+      { error: "levels_out_of_order", message: "LONG: SL < entry < TP · SHORT: TP < entry < SL" },
+      { status: 400 }
+    );
+  }
+  const rMultiple = round2(Math.abs(takeProfit - entry) / Math.abs(entry - stopLoss));
+
+  const call = await db.tradeCall.create({
+    data: {
+      actorId,
+      displayName: profile.displayName,
+      avatarIndex: profile.avatarIndex,
+      symbol,
+      direction,
+      entry,
+      stopLoss,
+      takeProfit,
+      rMultiple,
+      status: "OPEN",
+      callDate: pktToday(),
+    },
+  });
+  await db.communityProfile.update({
+    where: { actorId },
+    data: { callsTotal: { increment: 1 } },
+  });
   const post = await db.communityPost.create({
     data: {
       actorId,
       handle: profile.handle,
       symbol,
       body,
-      callId: call ? call.id : null,
+      kind: "CALL",
+      callId: call.id,
     },
   });
-
-  return NextResponse.json(
-    {
-      post: {
-        id: post.id,
-        actorId: post.actorId,
-        handle: post.handle,
-        symbol: post.symbol,
-        body: post.body,
-        callId: post.callId,
-        createdAt: post.createdAt.toISOString(),
-        level: levelFor(profile.points),
-        points: profile.points,
-        call: call
-          ? {
-              id: call.id,
-              symbol: call.symbol,
-              stance: call.stance,
-              priceAtCall: call.priceAtCall,
-              callDate: call.callDate,
-              horizonDays: call.horizonDays,
-              status: call.status,
-              outcomePct: call.outcomePct,
-              points: call.points,
-            }
-          : null,
-      },
-    },
-    { status: 201 }
-  );
+  const [item] = await buildFeedItems([post], actorId);
+  return NextResponse.json(item, { status: 201 });
 }

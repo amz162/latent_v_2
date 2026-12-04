@@ -713,45 +713,79 @@ def _notify(con, actor_id, kind, title, body, symbol=None):
     con.commit()
 
 
-def score_view_calls(con) -> None:
-    """Score OPEN community view-calls whose horizon has elapsed."""
+def _first_touch_intraday(con, sym, date_str, direction, sl, tp):
+    """Task 157: when a day's bar touches BOTH the SL and the TP of a trade
+    call, walk that day's intraday snapshots in time order — the first
+    snapshot price that crosses either level decides. Returns
+    (status, level) or None when no snapshot crosses either level."""
     rows = con.execute(
-        "SELECT id, actorId, symbol, stance, priceAtCall, callDate, horizonDays FROM CommunityViewCall WHERE status='OPEN'"
-    ).fetchall()
-    scored = 0
-    touched_actors = set()
-    for cid, actor, sym, stance, p0, call_date, horizon in rows:
-        target = con.execute(
-            "SELECT close FROM OhlcvBar WHERE symbol=? AND date>=date(?, '+' || ? || ' days') ORDER BY date ASC LIMIT 1",
-            (sym, call_date, horizon)).fetchone()
-        if not target or not p0:
-            continue
-        outcome = (target[0] / p0 - 1.0) * 100.0
-        signed = outcome if stance == "BULLISH" else -outcome
-        if signed >= 5:
-            pts, hit = 20, 1
-        elif signed >= 2:
-            pts, hit = 10, 1
-        elif signed <= -2:
-            pts, hit = -5, 0
+        "SELECT price FROM IntradaySnapshot WHERE symbol=? AND substr(ts,1,10)=? AND price IS NOT NULL ORDER BY ts ASC",
+        (sym, date_str)).fetchall()
+    for (price,) in rows:
+        if direction == "LONG":
+            if price >= tp:
+                return ("TP_HIT", tp)
+            if price <= sl:
+                return ("SL_HIT", sl)
         else:
-            pts, hit = 0, 0
+            if price <= tp:
+                return ("TP_HIT", tp)
+            if price >= sl:
+                return ("SL_HIT", sl)
+    return None
+
+
+def score_trade_calls(con) -> None:
+    """Task 157: resolve OPEN community trade calls by FIRST TOUCH of TP
+    or SL. (Replaces the Task 152 30-day stance scoring — CommunityViewCall
+    is dormant now and is neither written nor scored anymore.)
+
+    Walk the symbol's daily bars from callDate (inclusive) forward. LONG:
+    SL touched when low <= stopLoss, TP when high >= takeProfit; SHORT is
+    mirrored. A day touching both is settled by the intraday snapshots
+    (see _first_touch_intraday); with no intraday evidence the SL wins
+    (conservative). TP pays round(10 x rMultiple) points, SL costs 10.
+    Idempotent: only OPEN calls are walked and resolution flips status."""
+    rows = con.execute(
+        "SELECT id, actorId, symbol, direction, stopLoss, takeProfit, rMultiple, callDate FROM TradeCall WHERE status='OPEN'"
+    ).fetchall()
+    resolved = 0
+    for cid, actor, sym, direction, sl, tp, rmult, call_date in rows:
+        bars = con.execute(
+            "SELECT date, high, low FROM OhlcvBar WHERE symbol=? AND date>=? ORDER BY date ASC",
+            (sym, call_date)).fetchall()
+        outcome = None
+        for bdate, high, low in bars:
+            if direction == "LONG":
+                sl_hit = low <= sl
+                tp_hit = high >= tp
+            else:
+                sl_hit = high >= sl
+                tp_hit = low <= tp
+            if not sl_hit and not tp_hit:
+                continue
+            if sl_hit and tp_hit:
+                outcome = _first_touch_intraday(con, sym, bdate, direction, sl, tp) or ("SL_HIT", sl)
+            elif tp_hit:
+                outcome = ("TP_HIT", tp)
+            else:
+                outcome = ("SL_HIT", sl)
+            break
+        if not outcome:
+            continue
+        status, level = outcome
+        pts = int(10 * rmult + 0.5) if status == "TP_HIT" else -10
         import time as _t
         con.execute(
-            "UPDATE CommunityViewCall SET status='SCORED', outcomePct=?, points=?, scoredAt=? WHERE id=?",
-            (round(outcome, 2), pts, int(_t.time() * 1000), cid))
-        touched_actors.add(actor)
-        scored += 1
-    for actor in touched_actors:
-        agg = con.execute(
-            "SELECT COUNT(*), COALESCE(SUM(points),0), COALESCE(SUM(CASE WHEN points>0 THEN 1 ELSE 0 END),0) FROM CommunityViewCall WHERE actorId=? AND status='SCORED'",
-            (actor,)).fetchone()
+            "UPDATE TradeCall SET status=?, points=?, resolvedPrice=?, resolvedAt=? WHERE id=? AND status='OPEN'",
+            (status, pts, level, int(_t.time() * 1000), cid))
         con.execute(
-            "UPDATE CommunityProfile SET callsScored=?, points=?, callsHit=? WHERE actorId=?",
-            (agg[0], agg[1], agg[2], actor))
+            "UPDATE CommunityProfile SET points = points + ?, callsScored = callsScored + 1, callsHit = callsHit + ? WHERE actorId=?",
+            (pts, 1 if status == "TP_HIT" else 0, actor))
+        resolved += 1
     con.commit()
-    if scored:
-        log(f"community: scored {scored} view-calls")
+    if resolved:
+        log(f"community: resolved {resolved} trade calls")
 
 
 def check_price_alerts(con) -> None:
@@ -836,7 +870,7 @@ def daemon() -> None:
                 macro_import(con)           # SBP macro rows pushed via the bus -> MacroSeries
                 market_meta()               # companies/fundamentals/sector multiples JSON
                 last_eod_date = t.date()
-                score_view_calls(con)  # Task 152: score matured community view-calls
+                score_trade_calls(con)  # Task 157: resolve community trade calls on first TP/SL touch
                 daily_paper_cycle()  # Task 133: predictions -> risk levels -> paper lifecycle -> GLM tracker
             time.sleep(60)
         except KeyboardInterrupt:
