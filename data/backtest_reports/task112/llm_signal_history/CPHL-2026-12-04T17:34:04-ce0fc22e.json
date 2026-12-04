@@ -1,0 +1,177 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "CPHL",
+ "decisionTimestamp": "2026-12-04T17:34:04.053Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "ce0fc22e",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/CPHL_ce0fc22e.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "CPHL",
+  "decision_timestamp": "2026-12-04T17:34:04.053Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "mixed",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "neutral",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (62.87 vs 62.00)",
+   "Golden cross occurred 15 sessions ago",
+   "Recent positive 5-day price change (0.66%)",
+   "Heavy volume days with rising price show buying pressure",
+   "48% of PSX universe above their 30-session mean"
+  ],
+  "bearish_evidence": [
+   "60-day price decline (-10.89%)",
+   "Revenue growth decelerating",
+   "YOY revenue decline (-0.2%)",
+   "Earnings stability rated as mixed",
+   "High 60-day volatility (31.6% annualized)"
+  ],
+  "conflicting_evidence": [
+   "Improving revenue trend but decelerating growth",
+   "Gross margin improving but net margin stable",
+   "Price patterns show both buying and selling pressure confirmation"
+  ],
+  "missing_evidence": [
+   "No forward guidance or analyst estimates",
+   "No information on debt levels or cash flow",
+   "No sector-specific news or competitive analysis",
+   "No information on regulatory environment for pharma sector"
+  ],
+  "main_risks": [
+   "High volatility (31.6% 60-day annualized)",
+   "Revenue growth deceleration",
+   "YOY revenue decline",
+   "Earnings instability"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Negative earnings announcement",
+   "Significant deterioration in revenue growth"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Evidence is partially complete with verified technicals and financials but missing forward-looking estimates and sector context",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 62.87,
+  "stop_loss": 61.99,
+  "target_1": 64.12,
+  "target_2": 65.5,
+  "target_3": 67,
+  "risk_reward_ratio": null,
+  "decision_reason": "The technical indicators show a bullish golden cross pattern with price above the 30-day SMA, supporting a short-term buy signal. However, the fundamental evidence is mixed with improving revenue but decelerating growth and a slight YOY decline. The recent price action shows positive momentum with buying pressure on heavy volume days, but the 60-day decline and high volatility present risks. The strongest bullish signal comes from the technicals, while the fundamentals show caution.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_company",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps not point-in-time verified",
+   "No historical as-of use allowed",
+   "Missing forward-looking estimates",
+   "No sector-specific analysis available"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 85,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 12,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (best_net_rr_1.44_below_min_1.5); downgraded to NO_TRADE. The technical indicators show a bullish golden cross pattern with price above the 30-day SMA, supporting a short-term buy signal. However, the fundamental evidence is mixed with improving revenue but decelerating growth and a slight YOY decline. The recent price action shows positive momentum with buying pressure on heavy volume days, but the 60-day decline and high volatility present risks. The strongest bullish signal comes from the technicals, while the fundamentals show caution.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "CPHL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 62.87,
+  "atr14": 1.2135714285714292,
+  "stopLoss": 61.04964285714286,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 64.08357142857143,
+   "tp2": 65.29714285714286,
+   "tp3": 66.51071428571429
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 318,
+  "positionNotional": 19992.66,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -639.8589879214279,
+  "rr_to_tp1": 0.41501305407002986,
+  "rr_to_tp2": 0.9267369184906626,
+  "rr_to_tp3": 1.4384607829112959,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19992.66,
+    "brokerage": 29.98899,
+    "psxFee": 0.06997431,
+    "nccplFee": 0.16194054600000002,
+    "cdcFee": 0.7197357600000001,
+    "slippage": 0,
+    "sideTotal": 30.940640616
+   },
+   "totalBrokerage": 61.13572714285715,
+   "totalPSX": 0.14265002999999998,
+   "totalNCCPL": 0.33013292657142856,
+   "totalCDC": 1.4672574514285714,
+   "cgt": 115.77471428571448,
+   "slippage": 0,
+   "totalCost": 178.85048183657165,
+   "grossPnl": 771.8314285714299,
+   "netPnl": 592.9809467348582,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.44_below_min_1.5"
+  ],
+  "netGainAtTP1": 265.54983275143013,
+  "netGainAtTP2": 592.9809467348582,
+  "netGainAtTP3": 920.4120607182866
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "CPHL-2026-12-04T17:34:04-ce0fc22e",
+ "provenance": "runner_append"
+}

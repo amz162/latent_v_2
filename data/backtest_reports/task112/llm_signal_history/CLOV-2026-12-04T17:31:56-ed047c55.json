@@ -1,0 +1,173 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "CLOV",
+ "decisionTimestamp": "2026-12-04T17:31:56.569Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "ed047c55",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/CLOV_ed047c55.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "CLOV",
+  "decision_timestamp": "2026-12-04T17:31:56.569Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "mixed",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (6.17 vs 6.08)",
+   "Golden cross occurred 18 sessions ago",
+   "Revenue trend improving (141.1% YoY growth)",
+   "Heavy-volume days with flat-to-rising price pattern confirmed historically (43.8% success rate)"
+  ],
+  "bearish_evidence": [
+   "Net margin trend deteriorating",
+   "Gross margin contraction deteriorating",
+   "Earnings stability mixed",
+   "60-day price decline (-7.08%)",
+   "20-day volatility elevated (42.0% annualized)",
+   "Gap-down openings pattern confirmed historically (58.2% success rate)"
+  ],
+  "conflicting_evidence": [
+   "Revenue improving but margins deteriorating",
+   "Short-term technical bullish signal vs. longer-term price decline",
+   "Heavy-volume buying pressure pattern confirmed but gap-down pattern also confirmed"
+  ],
+  "missing_evidence": [
+   "Recent company-specific news",
+   "Forward guidance or analyst estimates",
+   "Sector-specific performance data",
+   "Dividend policy information"
+  ],
+  "main_risks": [
+   "Margin deterioration despite revenue growth",
+   "Elevated volatility in the medium term",
+   "Lack of recent company news for context"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Net margin continues to deteriorate",
+   "Significant negative company news emerges"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Evidence is partially complete with missing company news and limited forward-looking information",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 6.17,
+  "stop_loss": 6.08,
+  "target_1": 6.35,
+  "target_2": 6.5,
+  "target_3": 6.7,
+  "risk_reward_ratio": null,
+  "decision_reason": "The stock shows a technical golden cross signal and is trading above its 30-day SMA, with improving revenue trends. However, this is tempered by deteriorating margins and elevated volatility. The bullish technical pattern is supported by confirmed historical heavy-volume buying pressure, but the lack of recent company news and margin concerns create uncertainty.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps not point-in-time verified",
+   "Historical backtesting not allowed due to data quality flags"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (best_net_rr_1.19_below_min_1.5); downgraded to NO_TRADE. The stock shows a technical golden cross signal and is trading above its 30-day SMA, with improving revenue trends. However, this is tempered by deteriorating margins and elevated volatility. The bullish technical pattern is supported by confirmed historical heavy-volume buying pressure, but the lack of recent company news and margin concerns create uncertainty.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "CLOV",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 6.17,
+  "atr14": 0.17285714285714285,
+  "stopLoss": 5.910714285714286,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 6.3428571428571425,
+   "tp2": 6.515714285714286,
+   "tp3": 6.688571428571429
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 3241,
+  "positionNotional": 19996.97,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1036.668711122,
+  "rr_to_tp1": 0.2699079450417313,
+  "rr_to_tp2": 0.7292338877883181,
+  "rr_to_tp3": 1.1885598305349026,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19996.97,
+    "brokerage": 97.22999999999999,
+    "psxFee": 0.06998939500000001,
+    "nccplFee": 0.16197545700000002,
+    "cdcFee": 0.7198909200000001,
+    "slippage": 0,
+    "sideTotal": 98.18185577199998
+   },
+   "totalBrokerage": 194.45999999999998,
+   "totalPSX": 0.1439004,
+   "totalNCCPL": 0.33302664000000004,
+   "totalCDC": 1.4801184000000003,
+   "cgt": 168.06900000000016,
+   "slippage": 0,
+   "totalCost": 364.48604544000017,
+   "grossPnl": 1120.4600000000012,
+   "netPnl": 755.973954560001,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.19_below_min_1.5"
+  ],
+  "netGainAtTP1": 279.8051215079993,
+  "netGainAtTP2": 755.973954560001,
+  "netGainAtTP3": 1232.1427876120003
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "CLOV-2026-12-04T17:31:56-ed047c55",
+ "provenance": "runner_append"
+}

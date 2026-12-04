@@ -1,0 +1,175 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "CNERGY",
+ "decisionTimestamp": "2026-12-04T17:32:14.272Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "2cf36516",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/CNERGY_2cf36516.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "CNERGY",
+  "decision_timestamp": "2026-12-04T17:32:14.272Z",
+  "analysis_horizon": "10d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "bullish",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "neutral",
+  "technical_view": "bearish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Strong YoY revenue growth of 135.6%",
+   "Improving net margin trend",
+   "Improving gross margin expansion",
+   "Company approved for 30,000 tonnes of FO export",
+   "Company approved for 60,000 tonnes of furnace oil export"
+  ],
+  "bearish_evidence": [
+   "Price below SMA30 (11.97 vs last close 11.25)",
+   "Death cross occurred 19 sessions ago",
+   "Negative 5-day (-4.66%) and 20-day (-6.02%) price changes",
+   "Revenue growth decelerating pattern",
+   "High volatility (20d ann. vol 33.9%, 60d 50.4%)",
+   "Company halting refinery operations amid petroleum glut"
+  ],
+  "conflicting_evidence": [
+   "Fundamentals show strong revenue growth but technicals show downward trend",
+   "Financial patterns show improving margins but decelerating revenue growth",
+   "Company news shows export approvals but also refinery halt announcement"
+  ],
+  "missing_evidence": [
+   "No information on future earnings guidance",
+   "No information on debt levels or cash flow",
+   "No information on competitive position or industry outlook",
+   "No information on valuation multiples (P/E, P/B, etc.)"
+  ],
+  "main_risks": [
+   "Refinery operations halt could impact future revenue",
+   "High volatility suggests continued price instability",
+   "Revenue growth deceleration could continue",
+   "No dividend history (0 dividend per share)"
+  ],
+  "invalidation_conditions": [
+   "Price crosses above SMA30",
+   "Strong positive earnings surprise in next quarter",
+   "Export volumes significantly exceed expectations",
+   "Refinery operations resume earlier than expected"
+  ],
+  "llm_conviction_score": 30,
+  "evidence_quality_score_note": "Evidence is partially complete with strong financials but limited technical and company-specific information",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Despite strong fundamental performance with improving margins and YoY revenue growth of 135.6%, the technical indicators show a clear bearish trend with the price below SMA30 and a death cross 19 sessions ago. The conflicting signals between improving fundamentals and deteriorating technicals, combined with high volatility and the company's announcement to halt refinery operations, create too much uncertainty for a confident trade recommendation.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_company"
+  ],
+  "limitations": [
+   "Financial publication timestamps not point-in-time verified",
+   "Historical analysis not allowed due to data quality flags",
+   "Limited company-specific information beyond recent news"
+  ]
+ },
+ "llmConvictionScore": 30,
+ "evidenceQualityScore": 85,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 12,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Despite strong fundamental performance with improving margins and YoY revenue growth of 135.6%, the technical indicators show a clear bearish trend with the price below SMA30 and a death cross 19 sessions ago. The conflicting signals between improving fundamentals and deteriorating technicals, combined with high volatility and the company's announcement to halt refinery operations, create too much uncertainty for a confident trade recommendation.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "CNERGY",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 11.25,
+  "atr14": 0.3049999999999997,
+  "stopLoss": 10.7925,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 11.555,
+   "tp2": 11.86,
+   "tp3": 12.165
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 1777,
+  "positionNotional": 19991.25,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -921.4619692709992,
+  "rr_to_tp1": 0.38215172872797826,
+  "rr_to_tp2": 0.8820762691606614,
+  "rr_to_tp3": 1.3820008095933447,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19991.25,
+    "brokerage": 53.309999999999995,
+    "psxFee": 0.069969375,
+    "nccplFee": 0.161929125,
+    "cdcFee": 0.719685,
+    "slippage": 0,
+    "sideTotal": 54.26158349999999
+   },
+   "totalBrokerage": 106.61999999999999,
+   "totalPSX": 0.143732645,
+   "totalNCCPL": 0.332638407,
+   "totalCDC": 1.47839292,
+   "cgt": 162.59549999999982,
+   "slippage": 0,
+   "totalCost": 271.1702639719998,
+   "grossPnl": 1083.969999999999,
+   "netPnl": 812.7997360279991,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.38_below_min_1.5"
+  ],
+  "netGainAtTP1": 352.13828451399957,
+  "netGainAtTP2": 812.7997360279991,
+  "netGainAtTP3": 1273.4611875419987
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "CNERGY-2026-12-04T17:32:14-2cf36516",
+ "provenance": "runner_append"
+}
