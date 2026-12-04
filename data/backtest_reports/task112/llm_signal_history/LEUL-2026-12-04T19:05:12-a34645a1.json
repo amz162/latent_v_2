@@ -1,0 +1,175 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "LEUL",
+ "decisionTimestamp": "2026-12-04T19:05:12.773Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "a34645a1",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/LEUL_a34645a1.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "LEUL",
+  "decision_timestamp": "2026-12-04T19:05:12.773Z",
+  "analysis_horizon": "5d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (109.06)",
+   "20-day price change of +119.14% showing strong recent momentum",
+   "Heavy-volume days with flat-to-rising price pattern confirmed historically with 47.9% success rate",
+   "Gap-up openings confirmed historically with 70.9% success rate"
+  ],
+  "bearish_evidence": [
+   "5-day price change of -9.58% showing recent pullback",
+   "SMA7 (184.86) significantly above current price (160.43) indicating short-term downtrend",
+   "High volatility with 20-day annualized realized vol at 118.89%",
+   "Bollinger Band width of 159.08% suggesting extreme price dispersion",
+   "Heavy-volume days with flat-to-falling price pattern confirmed historically",
+   "Gap-down openings unconfirmed candidate with 65.9% success rate"
+  ],
+  "conflicting_evidence": [
+   "Strong 20-day momentum (+119.14%) vs. recent 5-day pullback (-9.58%)",
+   "Price above SMA30 but below SMA7 indicating mixed short-term signals",
+   "High volatility could support both continued upside and downside moves"
+  ],
+  "missing_evidence": [
+   "Quarterly financial statements and metrics",
+   "Recent company news",
+   "Sector-specific information",
+   "Dividend history",
+   "Market capitalization data",
+   "P/E ratio or other valuation metrics"
+  ],
+  "main_risks": [
+   "Extreme volatility with 20-day annualized realized vol at 118.89%",
+   "No fundamental data available to assess company's financial health",
+   "Recent sharp pullback after significant gains",
+   "High Bollinger Band width suggesting continued price instability"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30 (109.06)",
+   "Continued decline below recent low of 160.43",
+   "Breakdown below key support levels identified in price patterns"
+  ],
+  "llm_conviction_score": 20,
+  "evidence_quality_score_note": "Limited due to missing fundamental data and company news, with technical indicators showing mixed signals",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "NO_TRADE due to insufficient evidence and extreme volatility. While the stock shows strong medium-term momentum (20-day +119.14%), the recent 5-day pullback (-9.58%) combined with extreme volatility (118.89% annualized) and lack of fundamental data makes any directional bet too risky. The mixed technical signals (price above SMA30 but below SMA7) further support waiting for clearer confirmation before taking a position.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental data available for company assessment",
+   "No recent company news to provide context",
+   "Extreme volatility makes price direction difficult to predict",
+   "Historical patterns may not repeat in current market conditions"
+  ]
+ },
+ "llmConvictionScore": 20,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "NO_TRADE due to insufficient evidence and extreme volatility. While the stock shows strong medium-term momentum (20-day +119.14%), the recent 5-day pullback (-9.58%) combined with extreme volatility (118.89% annualized) and lack of fundamental data makes any directional bet too risky. The mixed technical signals (price above SMA30 but below SMA7) further support waiting for clearer confirmation before taking a position.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "LEUL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 160.43,
+  "atr14": 19.571428571428566,
+  "stopLoss": 131.07285714285717,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 180.00142857142856,
+   "tp2": 199.57285714285715,
+   "tp3": 219.1442857142857
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 124,
+  "positionNotional": 19893.32,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -3696.2258121782825,
+  "rr_to_tp1": 0.5404158362481392,
+  "rr_to_tp2": 1.0974902337403265,
+  "rr_to_tp3": 1.6545646312325129,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19893.32,
+    "brokerage": 29.83998,
+    "psxFee": 0.06962662,
+    "nccplFee": 0.161135892,
+    "cdcFee": 0.71615952,
+    "slippage": 0,
+    "sideTotal": 30.786902032000004
+   },
+   "totalBrokerage": 66.96053142857143,
+   "totalPSX": 0.15624124,
+   "totalNCCPL": 0.3615868697142857,
+   "totalCDC": 1.6070527542857143,
+   "cgt": 728.0571428571428,
+   "slippage": 0,
+   "totalCost": 797.1425551497142,
+   "grossPnl": 4853.714285714285,
+   "netPnl": 4056.571730564571,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 1997.4989632502839,
+  "netGainAtTP2": 4056.571730564571,
+  "netGainAtTP3": 6115.644497878855
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "LEUL-2026-12-04T19:05:12-a34645a1",
+ "provenance": "runner_append"
+}

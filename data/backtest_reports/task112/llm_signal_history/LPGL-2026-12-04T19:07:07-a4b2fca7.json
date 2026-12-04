@@ -1,0 +1,168 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "LPGL",
+ "decisionTimestamp": "2026-12-04T19:07:07.351Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "a4b2fca7",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/LPGL_a4b2fca7.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "LPGL",
+  "decision_timestamp": "2026-12-04T19:07:07.351Z",
+  "analysis_horizon": "5d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "price above SMA30 (106.3 vs 92.74)",
+   "golden cross occurred 24 sessions ago",
+   "positive 20-day and 60-day price changes (16.5% and 18.8% respectively)"
+  ],
+  "bearish_evidence": [
+   "5-day price decline (-2.06%)",
+   "high volatility (20d ann. vol 90.9%)",
+   "no fundamental or company news data available"
+  ],
+  "conflicting_evidence": [
+   "price pattern evidence shows mixed signals with both confirmed historical patterns and unconfirmed candidates",
+   "high volatility suggests uncertainty despite technical indicators",
+   "no financial data to confirm fundamental strength"
+  ],
+  "missing_evidence": [
+   "quarterly financial statements",
+   "company news",
+   "sector information",
+   "dividend history",
+   "earnings reports"
+  ],
+  "main_risks": [
+   "extremely high volatility (90.9% annualized 20-day)",
+   "lack of fundamental data to support technical signals",
+   "no company news to assess recent developments"
+  ],
+  "invalidation_conditions": [
+   "price falls below SMA30",
+   "significant negative company news emerges",
+   "technical indicators reverse (death cross)"
+  ],
+  "llm_conviction_score": 30,
+  "evidence_quality_score_note": "Limited due to missing fundamental data and company news, though technical data is complete",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Despite bullish technical indicators (golden cross, price above SMA30), the lack of fundamental data and company news makes this an unacceptable risk. The extremely high volatility (90.9% annualized) further increases uncertainty. Without financial metrics to assess the company's actual health, any trading decision would be purely speculative.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental or company news data available",
+   "Historical analysis not permitted",
+   "No options market data for implied volatility"
+  ]
+ },
+ "llmConvictionScore": 30,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Despite bullish technical indicators (golden cross, price above SMA30), the lack of fundamental data and company news makes this an unacceptable risk. The extremely high volatility (90.9% annualized) further increases uncertainty. Without financial metrics to assess the company's actual health, any trading decision would be purely speculative.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "LPGL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 106.3,
+  "atr14": 9.855714285714287,
+  "stopLoss": 91.51642857142856,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 116.15571428571428,
+   "tp2": 126.01142857142857,
+   "tp3": 135.86714285714285
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 188,
+  "positionNotional": 19984.399999999998,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -2836.8658810845723,
+  "rr_to_tp1": 0.5323550647220565,
+  "rr_to_tp2": 1.0865143730963902,
+  "rr_to_tp3": 1.6406736814707237,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19984.399999999998,
+    "brokerage": 29.976599999999998,
+    "psxFee": 0.06994539999999999,
+    "nccplFee": 0.16187363999999999,
+    "cdcFee": 0.7194383999999999,
+    "slippage": 0,
+    "sideTotal": 30.92785744
+   },
+   "totalBrokerage": 65.51182285714285,
+   "totalPSX": 0.15286091999999998,
+   "totalNCCPL": 0.3537638434285714,
+   "totalCDC": 1.5722837485714285,
+   "cgt": 555.8622857142857,
+   "slippage": 0,
+   "totalCost": 623.4530170834286,
+   "grossPnl": 3705.7485714285713,
+   "netPnl": 3082.2955543451426,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 1510.2199197325713,
+  "netGainAtTP2": 3082.2955543451426,
+  "netGainAtTP3": 4654.3711889577135
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "LPGL-2026-12-04T19:07:07-a4b2fca7",
+ "provenance": "runner_append"
+}
