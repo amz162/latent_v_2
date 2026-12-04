@@ -1,0 +1,176 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "EFERT",
+ "decisionTimestamp": "2026-12-04T17:50:33.998Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "ef9bcec4",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/EFERT_ef9bcec4.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "EFERT",
+  "decision_timestamp": "2026-12-04T17:50:33.998Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "bullish",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "neutral",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Strong revenue growth of 45.3% YoY",
+   "Revenue trend improving",
+   "Revenue growth accelerating",
+   "Price above 30-day SMA (golden cross 62 sessions ago)",
+   "Positive 20-day and 60-day price changes (4.6% and 16.7%)",
+   "Heavy volume days with flat-to-rising price pattern confirmed historically"
+  ],
+  "bearish_evidence": [
+   "Net margin trend deteriorating",
+   "Earnings stability mixed",
+   "Recent 5-day price decline (-0.99%)",
+   "Company news about higher gas prices pushing up urea rates (neutral)"
+  ],
+  "conflicting_evidence": [
+   "Strong revenue growth vs. deteriorating net margins",
+   "Mixed earnings stability despite improving revenue trends",
+   "Neutral company news about higher gas prices affecting urea costs"
+  ],
+  "missing_evidence": [
+   "No forward guidance or analyst estimates",
+   "No information on debt levels or cash flow",
+   "No information on competitive position or industry outlook",
+   "No information on valuation multiples (P/E, P/B, etc.)"
+  ],
+  "main_risks": [
+   "Deteriorating net margins could pressure profitability",
+   "Higher gas prices affecting urea production costs",
+   "Potential impact of monetary policy decisions on the sector"
+  ],
+  "invalidation_conditions": [
+   "Price falls below 30-day SMA (208.85)",
+   "Revenue growth decelerates significantly",
+   "Net margins continue to deteriorate"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Evidence is partially complete with strong financial metrics but missing valuation and forward-looking information",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 217.53,
+  "stop_loss": 208.85,
+  "target_1": 225,
+  "target_2": 235,
+  "target_3": 245,
+  "risk_reward_ratio": null,
+  "decision_reason": "The stock shows strong fundamental momentum with 45.3% YoY revenue growth and improving revenue trends, supported by technical indicators showing a golden cross pattern and price above key moving averages. However, the deteriorating net margins and mixed earnings stability present a risk to the bullish thesis. The recent 5-day price decline provides an entry opportunity before potential continuation of the medium-term uptrend.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_company",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No forward guidance available",
+   "No valuation metrics provided",
+   "No competitive analysis included",
+   "Historical financial data publication timestamps not point-in-time verified"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 85,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 12,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (best_net_rr_1.46_below_min_1.5); downgraded to NO_TRADE. The stock shows strong fundamental momentum with 45.3% YoY revenue growth and improving revenue trends, supported by technical indicators showing a golden cross pattern and price above key moving averages. However, the deteriorating net margins and mixed earnings stability present a risk to the bullish thesis. The recent 5-day price decline provides an entry opportunity before potential continuation of the medium-term uptrend.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "EFERT",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 217.53,
+  "atr14": 4.612142857142857,
+  "stopLoss": 210.6117857142857,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 222.14214285714286,
+   "tp2": 226.75428571428571,
+   "tp3": 231.36642857142857
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 91,
+  "positionNotional": 19795.23,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -689.8533927090012,
+  "rr_to_tp1": 0.42737996473167594,
+  "rr_to_tp2": 0.9435761859948979,
+  "rr_to_tp3": 1.4597724072581197,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19795.23,
+    "brokerage": 29.692845,
+    "psxFee": 0.069283305,
+    "nccplFee": 0.16034136300000001,
+    "cdcFee": 0.71262828,
+    "slippage": 0,
+    "sideTotal": 30.635097948
+   },
+   "totalBrokerage": 60.644805,
+   "totalPSX": 0.14150454499999998,
+   "totalNCCPL": 0.327481947,
+   "totalCDC": 1.4554753200000001,
+   "cgt": 125.91149999999998,
+   "slippage": 0,
+   "totalCost": 188.48076681199996,
+   "grossPnl": 839.4099999999999,
+   "netPnl": 650.9292331879999,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.46_below_min_1.5"
+  ],
+  "netGainAtTP1": 294.82951864599994,
+  "netGainAtTP2": 650.9292331879999,
+  "netGainAtTP3": 1007.0289477299998
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "EFERT-2026-12-04T17:50:33-ef9bcec4",
+ "provenance": "runner_append"
+}

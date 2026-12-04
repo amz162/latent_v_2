@@ -1,0 +1,172 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "ENGROH",
+ "decisionTimestamp": "2026-12-04T17:53:30.726Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "a1513ea5",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/ENGROH_a1513ea5.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "ENGROH",
+  "decision_timestamp": "2026-12-04T17:53:30.726Z",
+  "analysis_horizon": "21d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "mixed",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (277.92)",
+   "Golden cross occurred 19 sessions ago",
+   "Strong revenue growth (28.3% YoY)",
+   "Positive 20-day price change (9.28%)"
+  ],
+  "bearish_evidence": [
+   "Net margin trend is deteriorating",
+   "Recent 5-day price decline (-3.95%)",
+   "High volatility (20d ann. vol 32.8%)",
+   "No recent company news available",
+   "Earnings stability is mixed"
+  ],
+  "conflicting_evidence": [
+   "Revenue improving but net margins deteriorating",
+   "Price patterns show mixed success rates",
+   "Technical indicators bullish but recent price decline"
+  ],
+  "missing_evidence": [
+   "Company news",
+   "Dividend information beyond latest quarter",
+   "Forward guidance or analyst ratings",
+   "Full financial statements with balance sheet data"
+  ],
+  "main_risks": [
+   "Deteriorating net margins",
+   "High volatility",
+   "Lack of recent company news",
+   "Mixed earnings stability"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Net margin continues to deteriorate",
+   "Significant negative company news emerges"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Evidence is partially complete with missing company news and limited financial metrics",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 294.85,
+  "stop_loss": 277.92,
+  "target_1": 310,
+  "target_2": 325,
+  "target_3": 340,
+  "risk_reward_ratio": null,
+  "decision_reason": "The technical indicators show a bullish golden cross pattern with price above the 30-day SMA, supporting a short-term buy signal. However, this is tempered by deteriorating net margins and mixed earnings stability. The recent 5-day price decline suggests some short-term volatility, but the positive 20-day price change and strong revenue growth provide fundamental support. The weakest part of the evidence is the lack of recent company news and the mixed price pattern success rates.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps not point-in-time verified",
+   "No implied volatility data available for PSX",
+   "Historical backtesting not allowed with current data"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "BUY",
+ "finalSignalReason": "The technical indicators show a bullish golden cross pattern with price above the 30-day SMA, supporting a short-term buy signal. However, this is tempered by deteriorating net margins and mixed earnings stability. The recent 5-day price decline suggests some short-term volatility, but the positive 20-day price change and strong revenue growth provide fundamental support. The weakest part of the evidence is the lack of recent company news and the mixed price pattern success rates.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "ENGROH",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 294.85,
+  "atr14": 9.806428571428581,
+  "stopLoss": 280.14035714285717,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 304.6564285714286,
+   "tp2": 314.46285714285716,
+   "tp3": 324.2692857142858
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 67,
+  "positionNotional": 19754.95,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1045.1663615684283,
+  "rr_to_tp1": 0.4748658045448721,
+  "rr_to_tp2": 1.0082347560416247,
+  "rr_to_tp3": 1.5416037075383806,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19754.95,
+    "brokerage": 29.632425,
+    "psxFee": 0.069142325,
+    "nccplFee": 0.16001509500000002,
+    "cdcFee": 0.7111782000000001,
+    "slippage": 0,
+    "sideTotal": 30.57276062
+   },
+   "totalBrokerage": 61.23594214285715,
+   "totalPSX": 0.142883865,
+   "totalNCCPL": 0.3306740875714286,
+   "totalCDC": 1.4696626114285716,
+   "cgt": 197.10921428571422,
+   "slippage": 0,
+   "totalCost": 260.2883769925714,
+   "grossPnl": 1314.0614285714282,
+   "netPnl": 1053.773051578857,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": false,
+  "noTradeReasons": [],
+  "netGainAtTP1": 496.3137651694284,
+  "netGainAtTP2": 1053.773051578857,
+  "netGainAtTP3": 1611.2323379882887
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "ENGROH-2026-12-04T17:53:30-a1513ea5",
+ "provenance": "runner_append"
+}

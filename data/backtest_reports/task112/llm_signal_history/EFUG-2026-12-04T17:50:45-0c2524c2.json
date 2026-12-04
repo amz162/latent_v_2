@@ -1,0 +1,173 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "EFUG",
+ "decisionTimestamp": "2026-12-04T17:50:45.381Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "0c2524c2",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/EFUG_0c2524c2.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "EFUG",
+  "decision_timestamp": "2026-12-04T17:50:45.381Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "bullish",
+  "financial_pattern_view": "bullish",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "neutral",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Revenue trend improving (6.4% YoY growth)",
+   "Net margin trend improving (21.4%)",
+   "Price above SMA30 with golden cross 12 sessions ago",
+   "Positive 20-day price change (4.49%)"
+  ],
+  "bearish_evidence": [
+   "Sequential revenue decline (-4.45%)",
+   "Earnings stability mixed",
+   "60-day price change slightly negative (-0.48%)",
+   "High volatility (20-day annualized 25.3%)"
+  ],
+  "conflicting_evidence": [
+   "Strong revenue growth but sequential decline in latest quarter",
+   "Mixed earnings stability despite improving margins",
+   "Neutral company news despite positive fundamentals"
+  ],
+  "missing_evidence": [
+   "No information on sector-specific trends",
+   "No forward guidance or analyst estimates",
+   "No information on competitive position",
+   "No information on regulatory changes affecting insurance sector"
+  ],
+  "main_risks": [
+   "High volatility could lead to price swings",
+   "Sequential revenue decline may continue",
+   "Mixed earnings stability suggests inconsistent performance"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Revenue growth turns negative",
+   "Net margin declines below 20%"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Fundamentals and technicals are well-supported but missing sector context and forward-looking guidance",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 124.49,
+  "stop_loss": 123.19,
+  "target_1": 127.52,
+  "target_2": 130.55,
+  "target_3": 133.58,
+  "risk_reward_ratio": null,
+  "decision_reason": "EFUG shows improving fundamentals with revenue growth and expanding margins, supported by technical indicators showing a golden cross and price above key moving averages. The positive 20-day price change reinforces the bullish technical outlook. However, the sequential revenue decline and mixed earnings stability present near-term risks that warrant caution.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_company",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No historical backtesting allowed due to data quality flags",
+   "No sector-specific context available",
+   "No forward-looking guidance in evidence"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 85,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 12,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (best_net_rr_1.49_below_min_1.5); downgraded to NO_TRADE. EFUG shows improving fundamentals with revenue growth and expanding margins, supported by technical indicators showing a golden cross and price above key moving averages. The positive 20-day price change reinforces the bullish technical outlook. However, the sequential revenue decline and mixed earnings stability present near-term risks that warrant caution.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "EFUG",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 124.49,
+  "atr14": 3.0328571428571425,
+  "stopLoss": 119.94071428571428,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 127.52285714285713,
+   "tp2": 130.5557142857143,
+   "tp3": 133.5885714285714
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 160,
+  "positionNotional": 19918.399999999998,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -788.410670034286,
+  "rr_to_tp1": 0.4440149900293228,
+  "rr_to_tp2": 0.9662270847189883,
+  "rr_to_tp3": 1.488439179408649,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19918.399999999998,
+    "brokerage": 29.877599999999997,
+    "psxFee": 0.0697144,
+    "nccplFee": 0.16133904,
+    "cdcFee": 0.7170624,
+    "slippage": 0,
+    "sideTotal": 30.825715839999997
+   },
+   "totalBrokerage": 61.210971428571426,
+   "totalPSX": 0.1428256,
+   "totalNCCPL": 0.3305392457142857,
+   "totalCDC": 1.4690633142857144,
+   "cgt": 145.57714285714303,
+   "slippage": 0,
+   "totalCost": 208.73054244571446,
+   "grossPnl": 970.5142857142869,
+   "netPnl": 761.7837432685724,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.49_below_min_1.5"
+  ],
+  "netGainAtTP1": 350.06615579428524,
+  "netGainAtTP2": 761.7837432685724,
+  "netGainAtTP3": 1173.5013307428558
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "EFUG-2026-12-04T17:50:45-0c2524c2",
+ "provenance": "runner_append"
+}

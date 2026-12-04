@@ -1,0 +1,170 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "ELCM",
+ "decisionTimestamp": "2026-12-04T17:52:03.743Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "3c464589",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/ELCM_3c464589.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "ELCM",
+  "decision_timestamp": "2026-12-04T17:52:03.743Z",
+  "analysis_horizon": "5d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "bullish",
+  "bullish_evidence": [
+   "Price above SMA30 (227.50)",
+   "Golden cross occurred 1 session ago",
+   "Positive 5-day (1.02%) and 20-day (7.06%) price changes",
+   "Heavy-volume days with flat-to-rising price pattern confirmed historically",
+   "Unusually heavy volume days confirmed historically"
+  ],
+  "bearish_evidence": [
+   "High volatility: 20-day annualized vol 40.3%, 60-day 68.4%",
+   "No fundamental data available",
+   "No company news available",
+   "Gap-down openings pattern unconfirmed candidate"
+  ],
+  "conflicting_evidence": [
+   "High volatility suggests potential price swings despite technical indicators",
+   "No fundamental data to support technical signals",
+   "No company news to provide context for price movement"
+  ],
+  "missing_evidence": [
+   "Quarterly financial statements",
+   "Company-specific news",
+   "Fundamental metrics (P/E, EPS, etc.)",
+   "Historical financial patterns"
+  ],
+  "main_risks": [
+   "High volatility could lead to significant price swings",
+   "Lack of fundamental data makes valuation difficult",
+   "No company news to provide operational context"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Significant negative company news emerges",
+   "Technical indicators reverse (death cross)"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Technical evidence is complete but fundamental and company-specific evidence is missing",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 230.19,
+  "stop_loss": 227.5,
+  "target_1": 240,
+  "target_2": 250,
+  "target_3": 260,
+  "risk_reward_ratio": null,
+  "decision_reason": "Technical indicators show a golden cross and price above SMA30 with positive short-term momentum. However, the lack of fundamental data and high volatility present significant risks to the thesis. The strongest evidence is the confirmed historical patterns of heavy-volume days with rising prices.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental analysis possible due to unavailable data",
+   "High volatility makes price targets uncertain",
+   "No company news to provide operational context"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (fundamentals_not_point_in_time_safe_for_the_thesis); downgraded to NO_TRADE. Technical indicators show a golden cross and price above SMA30 with positive short-term momentum. However, the lack of fundamental data and high volatility present significant risks to the thesis. The strongest evidence is the confirmed historical patterns of heavy-volume days with rising prices.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "ELCM",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 230.19,
+  "atr14": 18.54071428571428,
+  "stopLoss": 202.3789285714286,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 248.73071428571427,
+   "tp2": 267.27142857142854,
+   "tp3": 285.8121428571428
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 86,
+  "positionNotional": 19796.34,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -2449.3242988088555,
+  "rr_to_tp1": 0.5273229571661759,
+  "rr_to_tp2": 1.0796624593434796,
+  "rr_to_tp3": 1.632001961520783,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19796.34,
+    "brokerage": 29.69451,
+    "psxFee": 0.06928719,
+    "nccplFee": 0.160350354,
+    "cdcFee": 0.7126682400000001,
+    "slippage": 0,
+    "sideTotal": 30.636815784
+   },
+   "totalBrokerage": 64.17252428571429,
+   "totalPSX": 0.14973588999999998,
+   "totalNCCPL": 0.3465316311428571,
+   "totalCDC": 1.540140582857143,
+   "cgt": 478.3504285714282,
+   "slippage": 0,
+   "totalCost": 544.5593609611425,
+   "grossPnl": 3189.0028571428547,
+   "netPnl": 2644.4434961817124,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 1291.584932306856,
+  "netGainAtTP2": 2644.4434961817124,
+  "netGainAtTP3": 3997.3020600565687
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "ELCM-2026-12-04T17:52:03-3c464589",
+ "provenance": "runner_append"
+}

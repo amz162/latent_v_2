@@ -1,0 +1,171 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "ECOP",
+ "decisionTimestamp": "2026-12-04T17:50:24.343Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "7563317d",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/ECOP_7563317d.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "ECOP",
+  "decision_timestamp": "2026-12-04T17:50:24.343Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "mixed",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (41.09) with golden cross 5 sessions ago",
+   "Revenue trend improving with net margin trend improving",
+   "Universe breadth shows 48% of symbols above their 30-session mean"
+  ],
+  "bearish_evidence": [
+   "Revenue down 10.8% YoY",
+   "Sequential revenue decline of 19.65%",
+   "60-day price decline of 30.6%",
+   "High volatility (60d ann. vol 46.1%)",
+   "No recent company news available",
+   "Earnings stability mixed"
+  ],
+  "conflicting_evidence": [
+   "Technical indicators show bullish signal (golden cross) but price has declined 4.8% in 5 days",
+   "Financial patterns show improving revenue and margin trends but actual revenue is declining YoY"
+  ],
+  "missing_evidence": [
+   "Company news unavailable",
+   "No information on sector-specific factors",
+   "No dividend history beyond latest quarter",
+   "No forward guidance or analyst estimates"
+  ],
+  "main_risks": [
+   "High volatility (60d ann. vol 46.1%)",
+   "Declining revenue trends despite improving patterns",
+   "No company news to assess recent developments"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Revenue decline accelerates further",
+   "Negative company news emerges"
+  ],
+  "llm_conviction_score": 45,
+  "evidence_quality_score_note": "Fundamental data partially verified but missing company news; technical data complete and verified",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 40.46,
+  "stop_loss": 39.5,
+  "target_1": 42,
+  "target_2": 43.5,
+  "target_3": 45,
+  "risk_reward_ratio": null,
+  "decision_reason": "The technical analysis shows a bullish golden cross pattern with price above the 30-day SMA, suggesting potential upward momentum. However, this is tempered by declining revenue fundamentals and high volatility. The improving revenue and margin trends in financial patterns provide some counterbalance to the YoY revenue decline. The lack of company news is a significant limitation in assessing current developments.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps not point-in-time verified",
+   "No historical as-of use allowed",
+   "Company news unavailable",
+   "No implied volatility data for PSX"
+  ]
+ },
+ "llmConvictionScore": 45,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "BUY",
+ "finalSignalReason": "The technical analysis shows a bullish golden cross pattern with price above the 30-day SMA, suggesting potential upward momentum. However, this is tempered by declining revenue fundamentals and high volatility. The improving revenue and margin trends in financial patterns provide some counterbalance to the YoY revenue decline. The lack of company news is a significant limitation in assessing current developments.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "ECOP",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 40.46,
+  "atr14": 1.3821428571428578,
+  "stopLoss": 38.386785714285715,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 41.84214285714286,
+   "tp2": 43.22428571428571,
+   "tp3": 44.60642857142857
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 494,
+  "positionNotional": 19987.24,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1084.4473602151431,
+  "rr_to_tp1": 0.4771468227341981,
+  "rr_to_tp2": 1.011340679301116,
+  "rr_to_tp3": 1.5455345358680368,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19987.24,
+    "brokerage": 29.980860000000003,
+    "psxFee": 0.06995534,
+    "nccplFee": 0.16189664400000003,
+    "cdcFee": 0.7195406400000001,
+    "slippage": 0,
+    "sideTotal": 30.932252624000004
+   },
+   "totalBrokerage": 62.01005571428571,
+   "totalPSX": 0.14469013,
+   "totalNCCPL": 0.3348543008571429,
+   "totalCDC": 1.4882413371428571,
+   "cgt": 204.8335714285713,
+   "slippage": 0,
+   "totalCost": 268.81141291085703,
+   "grossPnl": 1365.557142857142,
+   "netPnl": 1096.7457299462849,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": false,
+  "noTradeReasons": [],
+  "netGainAtTP1": 517.440612349144,
+  "netGainAtTP2": 1096.7457299462849,
+  "netGainAtTP3": 1676.050847543429
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "ECOP-2026-12-04T17:50:24-7563317d",
+ "provenance": "runner_append"
+}
