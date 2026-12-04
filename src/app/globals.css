@@ -196,12 +196,64 @@ body {
   overflow-x: clip;
   max-width: 100%;
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
+  /* Task 161: extended from 767px to the whole mobile-shell range
+     (<lg) so every wide table scrolls inside its own box on tablets
+     too, whether or not the view wrapped it in an overflow container. */
   table {
     display: block;
     max-width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Task 161 — real mobile pass (shell is mobile below lg / 1024px).
+   These are unlayered rules, so they win over Tailwind utilities in
+   the cascade layers without needing !important. */
+@media (max-width: 1023px) {
+  /* Form controls at 16px stop mobile browsers auto-zooming on focus. */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  /* Comfortable tap targets across the mobile shell. */
+  button {
+    min-height: 40px;
+  }
+}
+@media (max-width: 1023px) {
+  /* Media can never push the mobile layout wider than the screen. */
+  img,
+  video,
+  canvas {
+    max-width: 100%;
+    height: auto;
+  }
+  svg {
+    max-width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  /* Bare >=4-column grids (no responsive prefix) collapse to 2-up on
+     phones; prefixed grids (md:/lg:) already handle themselves. */
+  .grid-cols-4,
+  .grid-cols-5,
+  .grid-cols-6 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 420px) {
+  .grid-cols-4,
+  .grid-cols-5,
+  .grid-cols-6 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  /* Fixed 320px popovers (notifications, menus) must not spill past
+     small phone screens. */
+  .w-80 {
+    max-width: calc(100vw - 24px);
   }
 }
 body.font-urdu {

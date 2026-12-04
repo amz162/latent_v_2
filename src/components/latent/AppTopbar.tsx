@@ -38,6 +38,7 @@ const LANG_OPTIONS: { value: Language; label: string; native: string }[] = [
 
 export function AppTopbar() {
   const setView = useLatentStore((s) => s.setView);
+  const auth = useLatentStore((s) => s.auth);
   const userName = useLatentStore((s) => s.userName);
   const userEmail = useLatentStore((s) => s.userEmail);
   const reset = useLatentStore((s) => s.reset);
@@ -126,6 +127,14 @@ export function AppTopbar() {
           <span className="hidden sm:inline text-[10px] uppercase tracking-wider text-[#64748B] font-mono ml-1">
             Latent.pk
           </span>
+          {/* Task 161 — the plan chip lives in the sidebar footer on
+              desktop; on mobile the sidebar is off-canvas, so the chip
+              rides in the top bar instead (mobile only). */}
+          {auth.loaded && auth.authenticated && !auth.isAdmin && (
+            <span className="lg:hidden shrink-0 text-[10px] font-mono text-[#00E676] border border-[#00E676]/30 rounded px-1.5 py-0.5">
+              {auth.planLabel ?? auth.planKey ?? "user"}
+            </span>
+          )}
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">

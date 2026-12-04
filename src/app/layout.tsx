@@ -1,8 +1,15 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as SonnerToaster } from "sonner";
 import { LanguageDirSync } from "@/components/latent/LanguageDirSync";
+
+// Task 161 — explicit viewport: without it phones can fall back to a
+// ~980px desktop layout viewport and render the app shrunk.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
   title: "Latent.pk — AI-Driven Investment Intelligence for PSX",

@@ -1,6 +1,11 @@
 import * as React from "react"
 
-const MOBILE_BREAKPOINT = 768
+// Task 161 — the app shell treats everything below lg (1024px) as
+// mobile: the shadcn sidebar renders as an off-canvas Sheet there
+// instead of a fixed column squeezing the content on phones/tablets.
+// Only ui/sidebar consumes this hook, so the change is shell-scoped;
+// at >=1024px behaviour is identical to before.
+const MOBILE_BREAKPOINT = 1024
 
 export function useIsMobile() {
   const [isMobile, setIsMobile] = React.useState<boolean | undefined>(undefined)

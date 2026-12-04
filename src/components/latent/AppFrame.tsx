@@ -26,6 +26,7 @@ import { type ReactNode } from "react";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { AppSidebar } from "./AppSidebar";
 import { AppTopbar } from "./AppTopbar";
+import { AppBottomNav } from "./AppBottomNav";
 import { useLatentStore } from "@/lib/latent/store";
 
 export function AppFrame({ children }: { children: ReactNode }) {
@@ -41,8 +42,16 @@ export function AppFrame({ children }: { children: ReactNode }) {
       <AppSidebar />
       <SidebarInset className="flex flex-col min-h-screen bg-[#0A0E1A]">
         <AppTopbar />
-        <div className="flex-1 flex flex-col min-w-0 overflow-x-hidden">{children}</div>
+        {/* Task 161 — mobile shell: below lg the content runs full-width
+            with 16px side padding (several views ship no page padding of
+            their own) and enough bottom clearance that the fixed bottom
+            navigation never covers the end of a view. Desktop (>=lg) is
+            untouched: no frame padding, views keep their own. */}
+        <div className="flex-1 flex flex-col min-w-0 overflow-x-hidden px-4 pb-24 lg:px-0 lg:pb-0">
+          {children}
+        </div>
       </SidebarInset>
+      <AppBottomNav />
     </SidebarProvider>
   );
 }

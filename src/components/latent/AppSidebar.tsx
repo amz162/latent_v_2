@@ -45,7 +45,9 @@ import {
 // Sidebar items: Dashboard prepended at the top; research tabs (LLM Signals,
 // Model Performance) appended after Volatility Analytics. Order otherwise
 // matches the old top tab strip.
-const NAV_ITEMS: { view: LatentView; key: string; icon: React.ComponentType<{ className?: string }> }[] = [
+// Exported for reuse by the mobile bottom navigation (Task 161) so the
+// full nav list, labels and icons stay single-sourced.
+export const NAV_ITEMS: { view: LatentView; key: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { view: "dashboard", key: "nav.dashboard", icon: LayoutDashboard },
   { view: "fundamental_news", key: "nav.fundamental_news", icon: Newspaper },
   { view: "technical_analysis", key: "nav.technical_analysis", icon: BarChart3 },
@@ -73,7 +75,7 @@ const NAV_ITEMS: { view: LatentView; key: string; icon: React.ComponentType<{ cl
 ];
 
 // Small padlock glyph shown next to tabs the current plan locks.
-function LockGlyph({ className }: { className?: string }) {
+export function LockGlyph({ className }: { className?: string }) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
