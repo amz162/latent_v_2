@@ -1,0 +1,178 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "AMBL",
+ "decisionTimestamp": "2026-12-04T16:45:14.987Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "aea09cd0",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/AMBL_aea09cd0.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "AMBL",
+  "decision_timestamp": "2026-12-04T16:45:14.987Z",
+  "analysis_horizon": "5d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "bullish",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (35.67 vs 25.85)",
+   "Golden cross occurred 16 sessions ago",
+   "5-day price change of +15.55%",
+   "20-day price change of +93.96%",
+   "Gap-up openings have high success rate (72.6%)",
+   "Heavy-volume days with flat-to-rising price show buying pressure",
+   "Universe breadth shows 48% of PSX symbols above their 30-session mean"
+  ],
+  "bearish_evidence": [
+   "Extremely high 20-day annualized volatility (126.9%)",
+   "Extremely high 60-day annualized volatility (87.7%)",
+   "Very wide Bollinger Band width (88.22%)",
+   "No fundamental data available",
+   "No company news available",
+   "Heavy-volume days with flat-to-falling price show selling pressure"
+  ],
+  "conflicting_evidence": [
+   "National news shows bullish sentiment for Pakistani stocks, but technical indicators show extreme volatility",
+   "Price patterns show both bullish (gap-up success rate) and bearish (selling pressure on heavy volume) signals"
+  ],
+  "missing_evidence": [
+   "Quarterly financial statements",
+   "Company-specific news",
+   "Fundamental metrics (P/E, ROE, etc.)",
+   "Historical financial data",
+   "Dividend history",
+   "Analyst recommendations"
+  ],
+  "main_risks": [
+   "Extreme volatility could lead to sharp price reversals",
+   "Lack of fundamental data makes valuation difficult",
+   "No company news to assess operational developments",
+   "High volatility may indicate speculative trading rather than fundamental strength"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30 (25.85)",
+   "Price drops below 30.00 (recent support level)",
+   "20-day volatility decreases significantly",
+   "Negative company news emerges"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Technical evidence is complete but fundamental and company-specific data is missing",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 35.67,
+  "stop_loss": 30,
+  "target_1": 40,
+  "target_2": 45,
+  "target_3": 50,
+  "risk_reward_ratio": null,
+  "decision_reason": "The technical evidence strongly supports a bullish stance with price above key moving averages, a golden cross, and strong short-term momentum. However, the extreme volatility and complete absence of fundamental data represent significant risks. The decision is based primarily on the verified technical indicators and price patterns, acknowledging that the lack of fundamental data is a major limitation.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental analysis possible due to missing data",
+   "Extreme volatility may lead to unpredictable price movements",
+   "Company-specific news unavailable to assess operational developments",
+   "Historical financial data not available for deeper analysis"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (fundamentals_not_point_in_time_safe_for_the_thesis); downgraded to NO_TRADE. The technical evidence strongly supports a bullish stance with price above key moving averages, a golden cross, and strong short-term momentum. However, the extreme volatility and complete absence of fundamental data represent significant risks. The decision is based primarily on the verified technical indicators and price patterns, acknowledging that the lack of fundamental data is a major limitation.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "AMBL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 35.67,
+  "atr14": 3.7814285714285725,
+  "stopLoss": 29.997857142857143,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 39.45142857142857,
+   "tp2": 43.23285714285715,
+   "tp3": 47.01428571428572
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 560,
+  "positionNotional": 19975.2,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -3233.311442400001,
+  "rr_to_tp1": 0.5365568996694802,
+  "rr_to_tp2": 1.0922357553093107,
+  "rr_to_tp3": 1.6479146109491405,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19975.2,
+    "brokerage": 29.9628,
+    "psxFee": 0.0699132,
+    "nccplFee": 0.16179912000000002,
+    "cdcFee": 0.7191072000000001,
+    "slippage": 0,
+    "sideTotal": 30.91361952
+   },
+   "totalBrokerage": 66.2784,
+   "totalPSX": 0.1546496,
+   "totalNCCPL": 0.35790336000000006,
+   "totalCDC": 1.5906816000000004,
+   "cgt": 635.2800000000003,
+   "slippage": 0,
+   "totalCost": 703.6616345600003,
+   "grossPnl": 4235.200000000003,
+   "netPnl": 3531.538365440002,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 1734.8555631999996,
+  "netGainAtTP2": 3531.538365440002,
+  "netGainAtTP3": 5328.221167680002
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "AMBL-2026-12-04T16:45:14-aea09cd0",
+ "provenance": "runner_append"
+}

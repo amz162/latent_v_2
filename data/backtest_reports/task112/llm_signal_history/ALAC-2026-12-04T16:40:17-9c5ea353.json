@@ -1,0 +1,168 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "ALAC",
+ "decisionTimestamp": "2026-12-04T16:40:17.756Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "9c5ea353",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/ALAC_9c5ea353.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "ALAC",
+  "decision_timestamp": "2026-12-04T16:40:17.756Z",
+  "analysis_horizon": "5d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "5-day price change of +8.03% showing recent upward momentum",
+   "Heavy-volume days with flat-to-rising price pattern (buying pressure) candidate",
+   "Unusually heavy volume days candidate",
+   "Gap-up openings historically have 72.5% success rate of not being filled"
+  ],
+  "bearish_evidence": [
+   "Price below SMA30 (21.11) indicating medium-term bearish trend",
+   "Death cross occurred 27 sessions ago",
+   "60-day price change of -11.46% showing longer-term weakness",
+   "Heavy-volume days with flat-to-falling price pattern historically confirmed",
+   "Universe breadth shows only 48% of symbols above their 30-session mean"
+  ],
+  "conflicting_evidence": [
+   "Recent price surge (+8.03% in 5 days) conflicts with longer-term bearish trend (60-day decline of -11.46%)",
+   "Mixed price patterns with both bullish gap-up behavior and bearish heavy-volume selling pressure patterns"
+  ],
+  "missing_evidence": [
+   "No verified quarterly financial-result snapshot available",
+   "No recent company news retrieved",
+   "Insufficient historical financial data (0 verified quarters)"
+  ],
+  "main_risks": [
+   "Lack of fundamental data makes company-specific risk assessment impossible",
+   "High volatility (33.5% 20-day annualized) suggests price could reverse quickly",
+   "Death cross signal indicates potential continued downward pressure"
+  ],
+  "invalidation_conditions": [
+   "Price moves above SMA30 (21.11) and holds",
+   "Death cross signal is invalidated with price consistently above both SMAs",
+   "Fundamental data becomes available showing strong financial performance"
+  ],
+  "llm_conviction_score": 20,
+  "evidence_quality_score_note": "Evidence is incomplete with missing fundamentals and company news, technical data is verified but shows conflicting signals",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Despite recent 5-day price surge (+8.03%), the technical evidence shows a bearish trend with price below SMA30, a death cross 27 sessions ago, and 60-day decline of -11.46%. The lack of fundamental data and company news makes a thorough analysis impossible, and the conflicting technical signals (recent momentum vs. longer-term trend) create uncertainty. The high volatility (33.5% annualized) further increases risk.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental data available for company-specific analysis",
+   "No company news to assess recent developments",
+   "Insufficient historical financial data for pattern analysis"
+  ]
+ },
+ "llmConvictionScore": 20,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Despite recent 5-day price surge (+8.03%), the technical evidence shows a bearish trend with price below SMA30, a death cross 27 sessions ago, and 60-day decline of -11.46%. The lack of fundamental data and company news makes a thorough analysis impossible, and the conflicting technical signals (recent momentum vs. longer-term trend) create uncertainty. The high volatility (33.5% annualized) further increases risk.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "ALAC",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 22.32,
+  "atr14": 0.7392857142857144,
+  "stopLoss": 21.21107142857143,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 23.059285714285714,
+   "tp2": 23.798571428571428,
+   "tp3": 24.537857142857142
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 896,
+  "positionNotional": 19998.72,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1053.9623427839995,
+  "rr_to_tp1": 0.47450920333165447,
+  "rr_to_tp2": 1.0077491939327037,
+  "rr_to_tp3": 1.5409891845337529,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19998.72,
+    "brokerage": 29.99808,
+    "psxFee": 0.06999552,
+    "nccplFee": 0.16198963200000002,
+    "cdcFee": 0.71995392,
+    "slippage": 0,
+    "sideTotal": 30.950019072000003
+   },
+   "totalBrokerage": 61.983360000000005,
+   "totalPSX": 0.14462784,
+   "totalNCCPL": 0.33471014400000004,
+   "totalCDC": 1.4876006400000001,
+   "cgt": 198.71999999999989,
+   "slippage": 0,
+   "totalCost": 262.6702986239999,
+   "grossPnl": 1324.7999999999993,
+   "netPnl": 1062.1297013759995,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 500.1148316159997,
+  "netGainAtTP2": 1062.1297013759995,
+  "netGainAtTP3": 1624.144571135999
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "ALAC-2026-12-04T16:40:17-9c5ea353",
+ "provenance": "runner_append"
+}

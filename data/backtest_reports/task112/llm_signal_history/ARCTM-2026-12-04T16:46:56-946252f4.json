@@ -1,0 +1,174 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "ARCTM",
+ "decisionTimestamp": "2026-12-04T16:46:56.462Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "946252f4",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/ARCTM_946252f4.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "ARCTM",
+  "decision_timestamp": "2026-12-04T16:46:56.462Z",
+  "analysis_horizon": "5d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "neutral",
+  "bullish_evidence": [
+   "pattern:gap:confirmed_historical (71.5% success rate)",
+   "pattern:pressure:confirmed_historical (buying pressure)",
+   "pattern:volume_spike:confirmed_historical (62.9% success rate)",
+   "national news showing Pakistani stocks surge on IMF optimism"
+  ],
+  "bearish_evidence": [
+   "price below SMA30 (73.17)",
+   "DEATH cross 5 sessions ago",
+   "negative 5-day change (-0.58%), negative 20-day change (-4.79%)",
+   "high volatility (20d ann. vol 47.4%, 60d 78.5%)",
+   "no fundamental data available",
+   "no company news available"
+  ],
+  "conflicting_evidence": [
+   "national news shows both optimism (bullish) and concerns (neutral) for PSX",
+   "price patterns show both confirmed historical patterns and unconfirmed candidates"
+  ],
+  "missing_evidence": [
+   "verified quarterly financial statements",
+   "company news",
+   "sector information",
+   "longer-term financial trends"
+  ],
+  "main_risks": [
+   "extremely high volatility (78.5% annualized 60-day)",
+   "lack of fundamental data",
+   "death cross signal",
+   "price below key moving average"
+  ],
+  "invalidation_conditions": [
+   "price moves above SMA30",
+   "positive fundamental data becomes available",
+   "significant bullish company news"
+  ],
+  "llm_conviction_score": 0,
+  "evidence_quality_score_note": "Limited due to missing fundamental data and company news, with only technical and price pattern data available",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Insufficient evidence to make a trading decision. While there are some bullish patterns in the price history, the technical indicators show a bearish trend (death cross, price below SMA30) and extremely high volatility. Most critically, no fundamental data or company news is available, making it impossible to assess the company's actual financial health or prospects.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context",
+   "src:news_national",
+   "src:news_international"
+  ],
+  "limitations": [
+   "No fundamental data available",
+   "No company news available",
+   "Historical analysis not allowed",
+   "No implied volatility data for PSX"
+  ]
+ },
+ "llmConvictionScore": 0,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Insufficient evidence to make a trading decision. While there are some bullish patterns in the price history, the technical indicators show a bearish trend (death cross, price below SMA30) and extremely high volatility. Most critically, no fundamental data or company news is available, making it impossible to assess the company's actual financial health or prospects.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "ARCTM",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 70.19,
+  "atr14": 3.7014285714285697,
+  "stopLoss": 64.63785714285714,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 73.89142857142856,
+   "tp2": 77.59285714285714,
+   "tp3": 81.2942857142857
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 284,
+  "positionNotional": 19933.96,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1636.0678954754278,
+  "rr_to_tp1": 0.5074351868179519,
+  "rr_to_tp2": 1.0525824961967307,
+  "rr_to_tp3": 1.5977298055755074,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19933.96,
+    "brokerage": 29.90094,
+    "psxFee": 0.06976886,
+    "nccplFee": 0.161465076,
+    "cdcFee": 0.71762256,
+    "slippage": 0,
+    "sideTotal": 30.849796495999996
+   },
+   "totalBrokerage": 62.95549714285714,
+   "totalPSX": 0.14689616,
+   "totalNCCPL": 0.33995968457142856,
+   "totalCDC": 1.5109319314285714,
+   "cgt": 315.36171428571436,
+   "slippage": 0,
+   "totalCost": 380.3149992045715,
+   "grossPnl": 2102.411428571429,
+   "netPnl": 1722.0964293668576,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 830.198418187427,
+  "netGainAtTP2": 1722.0964293668576,
+  "netGainAtTP3": 2613.9944405462847
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "ARCTM-2026-12-04T16:46:56-946252f4",
+ "provenance": "runner_append"
+}

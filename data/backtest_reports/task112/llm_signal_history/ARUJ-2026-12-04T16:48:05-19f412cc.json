@@ -1,0 +1,176 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "ARUJ",
+ "decisionTimestamp": "2026-12-04T16:48:05.266Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "19f412cc",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/ARUJ_19f412cc.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "ARUJ",
+  "decision_timestamp": "2026-12-04T16:48:05.266Z",
+  "analysis_horizon": "21d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (12.78)",
+   "Golden cross occurred 24 sessions ago",
+   "20-day price change +38.15%",
+   "Heavy-volume days with flat-to-rising price show 44.1% success rate",
+   "Gap-up openings show 73.2% success rate when filled"
+  ],
+  "bearish_evidence": [
+   "5-day price change -0.57%",
+   "High volatility (20d ann. vol 88.2%)",
+   "No verified quarterly financial data available",
+   "No recent company news available",
+   "Heavy-volume days with flat-to-falling price show 50% success rate"
+  ],
+  "conflicting_evidence": [
+   "Strong recent performance (+38.15% over 20 days) but recent pullback (-0.57% over 5 days)",
+   "Technical indicators bullish but volatility extremely high",
+   "Price patterns show both positive and negative signals with varying success rates"
+  ],
+  "missing_evidence": [
+   "Verified quarterly financial statements",
+   "Company-specific news",
+   "Fundamental metrics (P/E, ROE, etc.)",
+   "Long-term technical indicators",
+   "Analyst recommendations"
+  ],
+  "main_risks": [
+   "Extremely high volatility (88.2% annualized)",
+   "No fundamental data to support valuation",
+   "Recent pullback after strong performance",
+   "Lack of company-specific news",
+   "No verified financial history"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30 (12.78)",
+   "Sustained move below 14.00",
+   "Negative company-specific news emerges",
+   "Technical indicators turn bearish"
+  ],
+  "llm_conviction_score": 30,
+  "evidence_quality_score_note": "Limited due to missing fundamental data and company news, though technical and price pattern data is verified",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Despite bullish technical signals (golden cross, price above SMA30) and strong recent performance, the lack of fundamental data and company-specific news makes this an unacceptable risk. Additionally, the extremely high volatility (88.2% annualized) and recent pullback further reduce the confidence in any directional bet. The evidence is insufficient to justify a trade recommendation.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental analysis possible due to missing data",
+   "No company-specific news to assess operational developments",
+   "High volatility makes price direction difficult to predict",
+   "Limited historical financial data for trend analysis"
+  ]
+ },
+ "llmConvictionScore": 30,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Despite bullish technical signals (golden cross, price above SMA30) and strong recent performance, the lack of fundamental data and company-specific news makes this an unacceptable risk. Additionally, the extremely high volatility (88.2% annualized) and recent pullback further reduce the confidence in any directional bet. The evidence is insufficient to justify a trade recommendation.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "ARUJ",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 15.57,
+  "atr14": 1.6935714285714287,
+  "stopLoss": 13.029642857142857,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 17.263571428571428,
+   "tp2": 18.95714285714286,
+   "tp3": 20.650714285714287
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 1284,
+  "positionNotional": 19991.88,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -3340.6065358405717,
+  "rr_to_tp1": 0.529639483970433,
+  "rr_to_tp2": 1.082910373234797,
+  "rr_to_tp3": 1.6358060983782616,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19991.88,
+    "brokerage": 38.519999999999996,
+    "psxFee": 0.06997158,
+    "nccplFee": 0.161934228,
+    "cdcFee": 0.7197076800000001,
+    "slippage": 0,
+    "sideTotal": 39.471613487999996
+   },
+   "totalBrokerage": 77.03999999999999,
+   "totalPSX": 0.15516498,
+   "totalNCCPL": 0.3590960965714286,
+   "totalCDC": 1.5959826514285718,
+   "cgt": 652.3637142857145,
+   "slippage": 0,
+   "totalCost": 731.5139580137145,
+   "grossPnl": 4349.091428571431,
+   "netPnl": 3617.577470557716,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 1769.3171217908562,
+  "netGainAtTP2": 3617.577470557716,
+  "netGainAtTP3": 5464.584543610286
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "ARUJ-2026-12-04T16:48:05-19f412cc",
+ "provenance": "runner_append"
+}

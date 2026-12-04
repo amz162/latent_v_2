@@ -1,0 +1,168 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "ALIFE",
+ "decisionTimestamp": "2026-12-04T16:40:27.256Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "b3c8f5a0",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/ALIFE_b3c8f5a0.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "ALIFE",
+  "decision_timestamp": "2026-12-04T16:40:27.256Z",
+  "analysis_horizon": "21d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "pattern:gap:unconfirmed_candidate (success_rate=75.1%, strength=high)",
+   "pattern:pressure:confirmed_historical (success_rate=54.9%, strength=high)"
+  ],
+  "bearish_evidence": [
+   "price below SMA30 (29.38)",
+   "DEATH cross 10 sessions ago",
+   "change20d_pct: -6.32%",
+   "change60d_pct: -11.49%",
+   "realized_vol_20d_ann_pct: 24.1%",
+   "realized_vol_60d_ann_pct: 26.0%"
+  ],
+  "conflicting_evidence": [
+   "National news shows optimism for Pakistani stocks, but technical indicators are bearish",
+   "Price patterns show some bullish patterns but overall technicals are bearish"
+  ],
+  "missing_evidence": [
+   "verified quarterly financial statements",
+   "company news",
+   "fundamental metrics",
+   "longer-term financial patterns"
+  ],
+  "main_risks": [
+   "No fundamental data available to assess company health",
+   "High volatility (24.1% 20-day annualized)",
+   "Bearish technical indicators (price below SMA30, death cross)"
+  ],
+  "invalidation_conditions": [
+   "Price moves above SMA30",
+   "Strong positive company news emerges",
+   "Fundamental data becomes available showing positive trends"
+  ],
+  "llm_conviction_score": 20,
+  "evidence_quality_score_note": "Limited due to missing fundamental data and company news, but technical indicators are verified",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Insufficient evidence to make a trade recommendation due to unavailable fundamental data and company news. Technical indicators are bearish with price below SMA30 and a death cross occurring 10 sessions ago, but some price patterns show potential bullish signals. The lack of fundamental data makes it impossible to assess the company's financial health, which is critical for investment decisions.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental data available",
+   "No company news available",
+   "Historical analysis not allowed"
+  ]
+ },
+ "llmConvictionScore": 20,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Insufficient evidence to make a trade recommendation due to unavailable fundamental data and company news. Technical indicators are bearish with price below SMA30 and a death cross occurring 10 sessions ago, but some price patterns show potential bullish signals. The lack of fundamental data makes it impossible to assess the company's financial health, which is critical for investment decisions.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "ALIFE",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 27.88,
+  "atr14": 1.5571428571428565,
+  "stopLoss": 25.544285714285714,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 29.437142857142856,
+   "tp2": 30.994285714285713,
+   "tp3": 32.551428571428566
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 717,
+  "positionNotional": 19989.96,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1733.9882902748568,
+  "rr_to_tp1": 0.5106147163026754,
+  "rr_to_tp2": 1.0569118674516624,
+  "rr_to_tp3": 1.6032090186006482,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19989.96,
+    "brokerage": 29.984939999999998,
+    "psxFee": 0.06996485999999999,
+    "nccplFee": 0.161918676,
+    "cdcFee": 0.71963856,
+    "slippage": 0,
+    "sideTotal": 30.936462095999996
+   },
+   "totalBrokerage": 63.31929428571428,
+   "totalPSX": 0.14774502,
+   "totalNCCPL": 0.34192418914285716,
+   "totalCDC": 1.519663062857143,
+   "cgt": 334.94142857142856,
+   "slippage": 0,
+   "totalCost": 400.27005512914286,
+   "grossPnl": 2232.942857142857,
+   "netPnl": 1832.6728020137143,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 885.3999389108571,
+  "netGainAtTP2": 1832.6728020137143,
+  "netGainAtTP3": 2779.945665116569
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "ALIFE-2026-12-04T16:40:27-b3c8f5a0",
+ "provenance": "runner_append"
+}

@@ -1,0 +1,174 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "AKDHL",
+ "decisionTimestamp": "2026-12-04T16:35:03.085Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "273666fd",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/AKDHL_273666fd.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "AKDHL",
+  "decision_timestamp": "2026-12-04T16:35:03.085Z",
+  "analysis_horizon": "5d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (151.18 > 150.18)",
+   "Golden cross occurred 13 sessions ago",
+   "Positive 20-day price change (5.5%)",
+   "National news showing Pakistani stocks surge on IMF optimism"
+  ],
+  "bearish_evidence": [
+   "No fundamental data available",
+   "No company news available",
+   "High volatility (20d ann. vol 47.4%)",
+   "Recent price action shows multiple days at same price (151.18)"
+  ],
+  "conflicting_evidence": [
+   "Technical indicators show bullish trend but price action shows stagnation",
+   "National news shows both optimism and concerns about PSX",
+   "Price patterns show both confirmed historical patterns and unconfirmed candidates"
+  ],
+  "missing_evidence": [
+   "Quarterly financial statements",
+   "Company-specific news",
+   "Sector information",
+   "Longer-term financial data"
+  ],
+  "main_risks": [
+   "High volatility (47.4% annualized)",
+   "Lack of fundamental data to support technical signals",
+   "No company news to provide context for price movements",
+   "Stagnant recent price action despite technical indicators"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Significant negative company news emerges",
+   "Technical indicators reverse (death cross)",
+   "Fundamental data reveals deteriorating financial position"
+  ],
+  "llm_conviction_score": 30,
+  "evidence_quality_score_note": "Limited due to missing fundamental data and company news, but technical indicators are verified",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Despite bullish technical indicators (golden cross, price above SMA30), the lack of fundamental data and company news makes it impossible to form a complete investment thesis. The high volatility and stagnant recent price action further weaken the case for a trade. Technical analysis alone is insufficient without fundamental context.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context",
+   "src:news_national",
+   "src:news_international"
+  ],
+  "limitations": [
+   "No fundamental data available",
+   "No company-specific news",
+   "Historical analysis not allowed",
+   "Sector information missing"
+  ]
+ },
+ "llmConvictionScore": 30,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Despite bullish technical indicators (golden cross, price above SMA30), the lack of fundamental data and company news makes it impossible to form a complete investment thesis. The high volatility and stagnant recent price action further weaken the case for a trade. Technical analysis alone is insufficient without fundamental context.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "AKDHL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 151.18,
+  "atr14": 9.113571428571428,
+  "stopLoss": 137.50964285714286,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 160.29357142857143,
+   "tp2": 169.40714285714287,
+   "tp3": 178.5207142857143
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 132,
+  "positionNotional": 19955.760000000002,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1863.461586906857,
+  "rr_to_tp1": 0.5145874232860085,
+  "rr_to_tp2": 1.0623212600993974,
+  "rr_to_tp3": 1.6100550969127847,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19955.760000000002,
+    "brokerage": 29.933640000000004,
+    "psxFee": 0.06984516,
+    "nccplFee": 0.16164165600000002,
+    "cdcFee": 0.71840736,
+    "slippage": 0,
+    "sideTotal": 30.883534176000005
+   },
+   "totalBrokerage": 63.4762542857143,
+   "totalPSX": 0.14811126000000002,
+   "totalNCCPL": 0.34277177314285723,
+   "totalCDC": 1.523430102857143,
+   "cgt": 360.89742857142875,
+   "slippage": 0,
+   "totalCost": 426.387995993143,
+   "grossPnl": 2405.9828571428584,
+   "netPnl": 1979.5948611497154,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 958.913896398856,
+  "netGainAtTP2": 1979.5948611497154,
+  "netGainAtTP3": 3000.2758259005714
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "AKDHL-2026-12-04T16:35:03-273666fd",
+ "provenance": "runner_append"
+}

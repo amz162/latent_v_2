@@ -1,0 +1,168 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "ASLCPS",
+ "decisionTimestamp": "2026-12-04T16:49:36.606Z",
+ "dataCutoff": "2026-12-02",
+ "evidenceHash": "a0ae42e8",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/ASLCPS_a0ae42e8.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "ASLCPS",
+  "decision_timestamp": "2026-12-04T16:49:36.606Z",
+  "analysis_horizon": "5d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Pakistani stocks surge sharply on IMF optimism, hopes of easing India-Pakistan standoff",
+   "Universe breadth shows 48% of PSX symbols above their 30-session mean price"
+  ],
+  "bearish_evidence": [
+   "Price below SMA30 (75.02 vs 73.03)",
+   "Death cross occurred 53 sessions ago",
+   "60-day price change: -42.98%",
+   "High volatility (20d ann. vol: 51.3%, 60d: 62.8%)"
+  ],
+  "conflicting_evidence": [
+   "Gap-up openings show 67.6% success rate but remain unconfirmed candidate",
+   "Heavy-volume days with buying pressure show only 36.4% success rate",
+   "Key zone patterns show mixed success rates (28.6-44.4%)"
+  ],
+  "missing_evidence": [
+   "No verified quarterly financial-result snapshot",
+   "No recent company news",
+   "No fundamental metrics available"
+  ],
+  "main_risks": [
+   "Extreme volatility with no fundamental support",
+   "Lack of financial data to assess company fundamentals",
+   "Death cross pattern suggests continued downward pressure"
+  ],
+  "invalidation_conditions": [
+   "Price moves above SMA30",
+   "Significant positive company news announcement",
+   "Improvement in financial fundamentals"
+  ],
+  "llm_conviction_score": 0,
+  "evidence_quality_score_note": "Evidence is incomplete with missing fundamentals and company news, though technical data is verified",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "NO_TRADE due to insufficient evidence and bearish technical indicators. The stock shows a death cross pattern, is trading below its 30-day SMA, and has experienced a significant 60-day decline of -42.98%. While there are some positive patterns (gap-up openings with high success rate), they remain unconfirmed. The lack of fundamental data and company news prevents a comprehensive assessment, making it impossible to justify a position at this time.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context",
+   "src:news_national",
+   "src:news_international"
+  ],
+  "limitations": [
+   "No fundamental data available to assess company health",
+   "No recent company news to evaluate potential catalysts",
+   "Extreme volatility makes price direction difficult to predict"
+  ]
+ },
+ "llmConvictionScore": 0,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "NO_TRADE due to insufficient evidence and bearish technical indicators. The stock shows a death cross pattern, is trading below its 30-day SMA, and has experienced a significant 60-day decline of -42.98%. While there are some positive patterns (gap-up openings with high success rate), they remain unconfirmed. The lack of fundamental data and company news prevents a comprehensive assessment, making it impossible to justify a position at this time.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "ASLCPS",
+  "cutoffDate": "2026-12-02",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 73.03,
+  "atr14": 3.75,
+  "stopLoss": 67.405,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 76.78,
+   "tp2": 80.53,
+   "tp3": 84.28
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 273,
+  "positionNotional": 19937.19,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1594.958057238,
+  "rr_to_tp1": 0.505902678976589,
+  "rr_to_tp2": 1.0504957737970047,
+  "rr_to_tp3": 1.59508886861742,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19937.19,
+    "brokerage": 29.905784999999998,
+    "psxFee": 0.06978016499999999,
+    "nccplFee": 0.161491239,
+    "cdcFee": 0.71773884,
+    "slippage": 0,
+    "sideTotal": 30.854795243999998
+   },
+   "totalBrokerage": 62.882819999999995,
+   "totalPSX": 0.14672658,
+   "totalNCCPL": 0.339567228,
+   "totalCDC": 1.50918768,
+   "cgt": 307.125,
+   "slippage": 0,
+   "totalCost": 372.003301488,
+   "grossPnl": 2047.5,
+   "netPnl": 1675.496698512,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 806.893554012,
+  "netGainAtTP2": 1675.496698512,
+  "netGainAtTP3": 2544.099843012
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "ASLCPS-2026-12-04T16:49:36-a0ae42e8",
+ "provenance": "runner_append"
+}

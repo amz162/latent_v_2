@@ -1,0 +1,177 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "AMTEX",
+ "decisionTimestamp": "2026-12-04T16:45:28.668Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "c9a2d68b",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/AMTEX_c9a2d68b.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "AMTEX",
+  "decision_timestamp": "2026-12-04T16:45:28.668Z",
+  "analysis_horizon": "5d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "bullish",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (4.66 > 4.35)",
+   "Golden cross occurred 22 sessions ago",
+   "5-day price change positive (5.91%)",
+   "20-day price change positive (10.95%)",
+   "60-day price change positive (17.68%)",
+   "National news shows bullish sentiment for Pakistani stocks",
+   "Universe breadth shows 48% of symbols above their 30-session mean"
+  ],
+  "bearish_evidence": [
+   "High volatility (20-day annualized vol 65.5%)",
+   "No fundamental data available",
+   "No company news available",
+   "Heavy-volume days with flat-to-falling price pattern confirmed historically",
+   "After heavy-volume day pattern confirmed historically"
+  ],
+  "conflicting_evidence": [
+   "Price pattern shows mixed signals with some confirmed historical patterns having low success rates (38.2-38.9%)",
+   "National news is bullish but PSX is described as range-bound in other news items"
+  ],
+  "missing_evidence": [
+   "Quarterly financial statements",
+   "Company-specific news",
+   "Fundamental metrics (P/E, ROE, etc.)",
+   "Dividend history",
+   "Analyst recommendations"
+  ],
+  "main_risks": [
+   "High volatility could lead to significant price swings",
+   "Lack of fundamental data makes valuation difficult",
+   "No company news to assess specific company developments",
+   "Heavy-volume patterns with selling pressure have been confirmed historically"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Significant negative company news emerges",
+   "Fundamental data reveals poor financial performance"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Technical evidence is complete but fundamental and company-specific data is missing",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 4.66,
+  "stop_loss": 4.35,
+  "target_1": 5,
+  "target_2": 5.3,
+  "target_3": 5.6,
+  "risk_reward_ratio": null,
+  "decision_reason": "Technical indicators show bullish momentum with price above SMA30 and golden cross confirmed 22 sessions ago. Recent price performance is positive across all timeframes (5d, 20d, 60d). National news sentiment is bullish for Pakistani stocks. However, the lack of fundamental data and company news represents a significant weakness in the analysis, and high volatility increases risk.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:news_national",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental analysis possible due to missing data",
+   "No company-specific news to assess recent developments",
+   "High volatility makes price prediction challenging",
+   "Analysis limited to technical indicators and market sentiment"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (fundamentals_not_point_in_time_safe_for_the_thesis; best_net_rr_1.36_below_min_1.5); downgraded to NO_TRADE. Technical indicators show bullish momentum with price above SMA30 and golden cross confirmed 22 sessions ago. Recent price performance is positive across all timeframes (5d, 20d, 60d). National news sentiment is bullish for Pakistani stocks. However, the lack of fundamental data and company news represents a significant weakness in the analysis, and high volatility increases risk.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "AMTEX",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 4.66,
+  "atr14": 0.28357142857142853,
+  "stopLoss": 4.234642857142857,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 4.9435714285714285,
+   "tp2": 5.227142857142857,
+   "tp3": 5.510714285714286
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 4291,
+  "positionNotional": 19996.06,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -2084.4842450350006,
+  "rr_to_tp1": 0.3717287415415263,
+  "rr_to_tp2": 0.867883285547031,
+  "rr_to_tp3": 1.3640378295525373,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19996.06,
+    "brokerage": 128.73,
+    "psxFee": 0.06998621000000001,
+    "nccplFee": 0.161968086,
+    "cdcFee": 0.71985816,
+    "slippage": 0,
+    "sideTotal": 129.681812456
+   },
+   "totalBrokerage": 257.46,
+   "totalPSX": 0.148490055,
+   "totalNCCPL": 0.34364841300000004,
+   "totalCDC": 1.52732628,
+   "cgt": 365.04149999999976,
+   "slippage": 0,
+   "totalCost": 624.5209647479998,
+   "grossPnl": 2433.6099999999983,
+   "netPnl": 1809.0890352519987,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis",
+   "best_net_rr_1.36_below_min_1.5"
+  ],
+  "netGainAtTP1": 774.8627051699993,
+  "netGainAtTP2": 1809.0890352519987,
+  "netGainAtTP3": 2843.3153653340014
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "AMTEX-2026-12-04T16:45:28-c9a2d68b",
+ "provenance": "runner_append"
+}

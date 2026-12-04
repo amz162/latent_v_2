@@ -1,0 +1,170 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "ANTM",
+ "decisionTimestamp": "2026-12-04T16:46:34.661Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "0a792d98",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/ANTM_0a792d98.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "ANTM",
+  "decision_timestamp": "2026-12-04T16:46:34.661Z",
+  "analysis_horizon": "5d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "neutral",
+  "bullish_evidence": [
+   "Pakistani stocks surge sharply on IMF optimism, hopes of easing India-Pakistan standoff (national news)"
+  ],
+  "bearish_evidence": [
+   "Price below SMA30 (56.30) vs last close of 48.33",
+   "Death cross occurred 38 sessions ago",
+   "Significant downward trend: -24.95% over 20 days, -40.04% over 60 days",
+   "High volatility: 20-day annualized realized vol at 55.7%"
+  ],
+  "conflicting_evidence": [
+   "Recent 5-day positive change of +1.81% vs longer-term bearish trend",
+   "Price patterns show historical success rates for various patterns but no clear directional signal"
+  ],
+  "missing_evidence": [
+   "Verified quarterly financial statements",
+   "Recent company news",
+   "Fundamental metrics and valuation data",
+   "Sector-specific information"
+  ],
+  "main_risks": [
+   "Extreme volatility (55.7% annualized 20-day vol)",
+   "Lack of fundamental data to assess company health",
+   "Death cross signal indicating potential continued downtrend",
+   "No company news to assess recent developments"
+  ],
+  "invalidation_conditions": [
+   "Price moves above SMA30 (56.33)",
+   "Sustained trading above 50.00 level",
+   "Positive fundamental data becomes available",
+   "Clear reversal pattern confirmed by technical indicators"
+  ],
+  "llm_conviction_score": 0,
+  "evidence_quality_score_note": "Limited due to missing fundamental data and company news, with only technical and market context available",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Insufficient evidence to support a trade decision due to unavailable fundamental data and company news. Technical indicators show a bearish trend with price below SMA30 and a death cross 38 sessions ago, despite a recent 5-day positive movement. The extreme volatility and lack of directional clarity in price patterns further support a no-trade decision.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context",
+   "src:news_national",
+   "src:news_international"
+  ],
+  "limitations": [
+   "No fundamental data available for company assessment",
+   "No recent company news to evaluate developments",
+   "Historical analysis not permitted per data quality flags",
+   "No options market data for implied volatility reference"
+  ]
+ },
+ "llmConvictionScore": 0,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Insufficient evidence to support a trade decision due to unavailable fundamental data and company news. Technical indicators show a bearish trend with price below SMA30 and a death cross 38 sessions ago, despite a recent 5-day positive movement. The extreme volatility and lack of directional clarity in price patterns further support a no-trade decision.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "ANTM",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 48.33,
+  "atr14": 2.7528571428571427,
+  "stopLoss": 44.200714285714284,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 51.082857142857144,
+   "tp2": 53.83571428571428,
+   "tp3": 56.58857142857143
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 413,
+  "positionNotional": 19960.29,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1764.536820306,
+  "rr_to_tp1": 0.5116639602722667,
+  "rr_to_tp2": 1.0583405589304433,
+  "rr_to_tp3": 1.6050171575886214,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19960.29,
+    "brokerage": 29.940435,
+    "psxFee": 0.069861015,
+    "nccplFee": 0.16167834900000003,
+    "cdcFee": 0.71857044,
+    "slippage": 0,
+    "sideTotal": 30.890544804
+   },
+   "totalBrokerage": 63.29166,
+   "totalPSX": 0.14768053999999997,
+   "totalNCCPL": 0.341774964,
+   "totalCDC": 1.51899984,
+   "cgt": 341.0789999999999,
+   "slippage": 0,
+   "totalCost": 406.3791153439999,
+   "grossPnl": 2273.859999999999,
+   "netPnl": 1867.4808846559993,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 902.8498975240009,
+  "netGainAtTP2": 1867.4808846559993,
+  "netGainAtTP3": 2832.111871788
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "ANTM-2026-12-04T16:46:34-0a792d98",
+ "provenance": "runner_append"
+}

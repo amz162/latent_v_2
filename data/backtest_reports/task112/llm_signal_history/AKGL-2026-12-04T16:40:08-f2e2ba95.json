@@ -1,0 +1,171 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "AKGL",
+ "decisionTimestamp": "2026-12-04T16:40:08.265Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "f2e2ba95",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/AKGL_f2e2ba95.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "AKGL",
+  "decision_timestamp": "2026-12-04T16:40:08.265Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "bullish",
+  "financial_pattern_view": "bullish",
+  "national_news_view": "bullish",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (57.24) with golden cross 12 sessions ago",
+   "Revenue trend improving with accelerating growth",
+   "National news showing Pakistani stocks surge on IMF optimism",
+   "Heavy-volume days with flat-to-rising price pattern confirmed historically",
+   "Universe breadth shows 48% of symbols above their 30-session mean"
+  ],
+  "bearish_evidence": [
+   "High volatility (20d ann. vol 70.5%)",
+   "No recent company news available",
+   "60-day price change negative (-5.59%)",
+   "Earnings stability mixed",
+   "Net margin trend stable but low at 1.8%"
+  ],
+  "conflicting_evidence": [
+   "Price pattern shows mixed signals with some confirmed patterns having low success rates",
+   "National news shows both bullish (stocks surge) and neutral (PSX range-bound) sentiment",
+   "Financial data has partially verified status with publication timestamps not point-in-time verified"
+  ],
+  "missing_evidence": [
+   "Company news completely unavailable",
+   "No information on sector-specific factors",
+   "No guidance or outlook from the company",
+   "No dividend information beyond latest quarter"
+  ],
+  "main_risks": [
+   "High volatility could lead to significant price swings",
+   "Low net margin (1.8%) leaves little buffer for unexpected expenses",
+   "No recent company news to assess current operational status"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30 level",
+   "Negative revenue growth in next quarter",
+   "Significant deterioration in national market sentiment"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Evidence is partially complete with missing company news and some partially verified financial data.",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 60.09,
+  "stop_loss": 57.24,
+  "target_1": 65.78,
+  "target_2": 70,
+  "target_3": 75,
+  "risk_reward_ratio": null,
+  "decision_reason": "The technical analysis shows a bullish golden cross pattern with price above key moving averages. Fundamentals indicate improving revenue trends with accelerating growth, supported by positive national market sentiment. However, the high volatility and lack of recent company news present risks. The weakest part of the evidence is the mixed price pattern success rates and the absence of current company-specific information.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial data publication timestamps are not point-in-time verified",
+   "No implied volatility data available for PSX",
+   "Historical backtesting not allowed due to data quality flags"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "BUY",
+ "finalSignalReason": "The technical analysis shows a bullish golden cross pattern with price above key moving averages. Fundamentals indicate improving revenue trends with accelerating growth, supported by positive national market sentiment. However, the high volatility and lack of recent company news present risks. The weakest part of the evidence is the mixed price pattern success rates and the absence of current company-specific information.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "AKGL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 60.09,
+  "atr14": 6.255,
+  "stopLoss": 50.7075,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 66.345,
+   "tp2": 72.60000000000001,
+   "tp3": 78.855
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 332,
+  "positionNotional": 19949.88,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -3171.9181100520004,
+  "rr_to_tp1": 0.5360158217893354,
+  "rr_to_tp2": 1.0914990025815146,
+  "rr_to_tp3": 1.6469821833736928,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19949.88,
+    "brokerage": 29.92482,
+    "psxFee": 0.06982458,
+    "nccplFee": 0.16159402800000003,
+    "cdcFee": 0.71819568,
+    "slippage": 0,
+    "sideTotal": 30.874434288
+   },
+   "totalBrokerage": 66.07962,
+   "totalPSX": 0.15418578,
+   "totalNCCPL": 0.35682994800000006,
+   "totalCDC": 1.5859108800000001,
+   "cgt": 622.9980000000002,
+   "slippage": 0,
+   "totalCost": 691.1745466080001,
+   "grossPnl": 4153.3200000000015,
+   "netPnl": 3462.1454533920014,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": false,
+  "noTradeReasons": [],
+  "netGainAtTP1": 1700.1982924079987,
+  "netGainAtTP2": 3462.1454533920014,
+  "netGainAtTP3": 5224.092614376001
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "AKGL-2026-12-04T16:40:08-f2e2ba95",
+ "provenance": "runner_append"
+}

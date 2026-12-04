@@ -1,0 +1,169 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "ASLPS",
+ "decisionTimestamp": "2026-12-04T16:49:45.272Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "7e7aaabf",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/ASLPS_7e7aaabf.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "ASLPS",
+  "decision_timestamp": "2026-12-04T16:49:45.272Z",
+  "analysis_horizon": "5d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "National news shows Pakistani stocks surge on IMF optimism",
+   "Universe breadth shows 48% of symbols above their 30-session mean"
+  ],
+  "bearish_evidence": [
+   "Price below SMA30 (18.23) vs current price (16.57)",
+   "Death cross occurred 32 sessions ago",
+   "Significant downward trend: -5.85% over 20 days, -34.82% over 60 days",
+   "High volatility: 20-day annualized vol at 75.4%, 60-day at 81.6%"
+  ],
+  "conflicting_evidence": [
+   "National news shows optimism but individual stock shows bearish technicals",
+   "Price patterns show some confirmed historical patterns but with mixed success rates"
+  ],
+  "missing_evidence": [
+   "Quarterly financial statements",
+   "Company-specific news",
+   "Fundamental metrics",
+   "Dividend history",
+   "Analyst recommendations"
+  ],
+  "main_risks": [
+   "High volatility with no fundamental data to support valuation",
+   "Death cross suggests continued downward momentum",
+   "No company news to provide context for price movement"
+  ],
+  "invalidation_conditions": [
+   "Price moves above SMA30 (18.23)",
+   "Positive company-specific news with material impact",
+   "Fundamental data showing improving financial position"
+  ],
+  "llm_conviction_score": 0,
+  "evidence_quality_score_note": "Limited due to unavailable fundamentals and company news, with only technical and market context available",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Insufficient evidence to make a trading decision. While there is some bullish market context with IMF optimism, the technical indicators for ASLPS are bearish with a death cross, price below key moving averages, and significant downward trends. The absence of fundamental data and company-specific news makes it impossible to assess the intrinsic value or company-specific factors that might drive a reversal.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context",
+   "src:news_national",
+   "src:news_international"
+  ],
+  "limitations": [
+   "No fundamental data available to assess intrinsic value",
+   "No company news to provide context for price movement",
+   "Historical analysis not permitted per data quality flags"
+  ]
+ },
+ "llmConvictionScore": 0,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Insufficient evidence to make a trading decision. While there is some bullish market context with IMF optimism, the technical indicators for ASLPS are bearish with a death cross, price below key moving averages, and significant downward trends. The absence of fundamental data and company-specific news makes it impossible to assess the intrinsic value or company-specific factors that might drive a reversal.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "ASLPS",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 16.57,
+  "atr14": 2.124285714285714,
+  "stopLoss": 13.383571428571429,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 18.694285714285716,
+   "tp2": 20.818571428571428,
+   "tp3": 22.942857142857143
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 1207,
+  "positionNotional": 19999.99,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -3920.1602142442857,
+  "rr_to_tp1": 0.5369588913388882,
+  "rr_to_tp2": 1.0924991598398344,
+  "rr_to_tp3": 1.647436392856238,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19999.99,
+    "brokerage": 36.21,
+    "psxFee": 0.06999996500000001,
+    "nccplFee": 0.16199991900000002,
+    "cdcFee": 0.71999964,
+    "slippage": 0,
+    "sideTotal": 37.161999524
+   },
+   "totalBrokerage": 73.90202357142857,
+   "totalPSX": 0.15794802000000002,
+   "totalNCCPL": 0.3655368462857143,
+   "totalCDC": 1.6246082057142859,
+   "cgt": 769.2038571428569,
+   "slippage": 0,
+   "totalCost": 845.2539737862855,
+   "grossPnl": 5128.025714285713,
+   "netPnl": 4282.771740499427,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 2104.96488251143,
+  "netGainAtTP2": 4282.771740499427,
+  "netGainAtTP3": 6458.214602773143
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "ASLPS-2026-12-04T16:49:45-7e7aaabf",
+ "provenance": "runner_append"
+}

@@ -1,0 +1,170 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "AKDSL",
+ "decisionTimestamp": "2026-12-04T16:35:11.049Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "6362b4eb",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/AKDSL_6362b4eb.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "AKDSL",
+  "decision_timestamp": "2026-12-04T16:35:11.049Z",
+  "analysis_horizon": "21d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "neutral",
+  "bullish_evidence": [
+   "National news shows Pakistani stocks surge on IMF optimism",
+   "Universe breadth shows 48% of symbols above their 30-session mean"
+  ],
+  "bearish_evidence": [
+   "Price below SMA30 (30.04)",
+   "Death cross occurred 61 sessions ago",
+   "60-day price change: -19.92%",
+   "No verified quarterly financial-result snapshot available",
+   "Insufficient financial history (0 verified quarters)"
+  ],
+  "conflicting_evidence": [
+   "National news shows optimism but individual stock is in technical downtrend",
+   "Price patterns show confirmed historical patterns but no clear direction for AKDSL"
+  ],
+  "missing_evidence": [
+   "Verified quarterly financial statements",
+   "Recent company news",
+   "Fundamental metrics",
+   "Financial pattern analysis (insufficient history)"
+  ],
+  "main_risks": [
+   "Lack of fundamental data makes valuation difficult",
+   "Technical downtrend with death cross 61 sessions ago",
+   "60-day price decline of nearly 20%"
+  ],
+  "invalidation_conditions": [
+   "Price moves above SMA30",
+   "Death cross is invalidated with price above both SMAs",
+   "Positive fundamental data becomes available"
+  ],
+  "llm_conviction_score": 0,
+  "evidence_quality_score_note": "Evidence is incomplete with missing fundamentals and company news, though technical data is verified",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "No trade due to insufficient evidence. While there's some positive national market sentiment, the technical picture for AKDSL is bearish with a death cross 61 sessions ago and price below the 30-day SMA. The complete absence of fundamental data and company news makes any investment decision speculative at best.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context",
+   "src:news_national",
+   "src:news_international"
+  ],
+  "limitations": [
+   "No fundamental data available for valuation",
+   "No company news to assess recent developments",
+   "Insufficient financial history for pattern analysis",
+   "Technical indicators show bearish trend"
+  ]
+ },
+ "llmConvictionScore": 0,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "No trade due to insufficient evidence. While there's some positive national market sentiment, the technical picture for AKDSL is bearish with a death cross 61 sessions ago and price below the 30-day SMA. The complete absence of fundamental data and company news makes any investment decision speculative at best.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "AKDSL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 29.11,
+  "atr14": 0.7607142857142853,
+  "stopLoss": 27.96892857142857,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 29.870714285714286,
+   "tp2": 30.63142857142857,
+   "tp3": 31.392142857142854
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 687,
+  "positionNotional": 19998.57,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -844.602456780429,
+  "rr_to_tp1": 0.45170451243029014,
+  "rr_to_tp2": 0.9766974380863211,
+  "rr_to_tp3": 1.5016903637423493,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19998.57,
+    "brokerage": 29.997855,
+    "psxFee": 0.069994995,
+    "nccplFee": 0.161988417,
+    "cdcFee": 0.71994852,
+    "slippage": 0,
+    "sideTotal": 30.949786932
+   },
+   "totalBrokerage": 61.563542142857145,
+   "totalPSX": 0.143648265,
+   "totalNCCPL": 0.3324431275714286,
+   "totalCDC": 1.4775250114285714,
+   "cgt": 156.78321428571437,
+   "slippage": 0,
+   "totalCost": 220.3003728325715,
+   "grossPnl": 1045.2214285714292,
+   "netPnl": 824.9210557388577,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 381.51074093742886,
+  "netGainAtTP2": 824.9210557388577,
+  "netGainAtTP3": 1268.3313705402843
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "AKDSL-2026-12-04T16:35:11-6362b4eb",
+ "provenance": "runner_append"
+}

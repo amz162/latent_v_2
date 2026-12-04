@@ -1,0 +1,168 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "AICL",
+ "decisionTimestamp": "2026-12-04T16:34:39.843Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "9cb758c4",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/AICL_9cb758c4.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "AICL",
+  "decision_timestamp": "2026-12-04T16:34:39.843Z",
+  "analysis_horizon": "10d",
+  "signal": "HOLD",
+  "signal_status": "research_only",
+  "fundamental_view": "mixed",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "bullish",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "neutral",
+  "bullish_evidence": [
+   "Pakistani stocks surge sharply on IMF optimism, hopes of easing India-Pakistan standoff",
+   "Revenue trend is improving",
+   "Revenue growth is accelerating"
+  ],
+  "bearish_evidence": [
+   "Price is below SMA30",
+   "Death cross occurred 40 sessions ago",
+   "Net margin trend is deteriorating",
+   "20-day price change is -11.6%"
+  ],
+  "conflicting_evidence": [
+   "Recent 5-day price increase (+3%) vs. longer-term downward trend",
+   "Improving revenue trends vs. deteriorating net margins"
+  ],
+  "missing_evidence": [
+   "Company news",
+   "Historical financial data for trend analysis",
+   "Dividend information beyond latest quarter",
+   "Forward guidance or analyst estimates"
+  ],
+  "main_risks": [
+   "Deteriorating net margins",
+   "Price below key moving average (SMA30)",
+   "High volatility (38.7% annualized 20-day)"
+  ],
+  "invalidation_conditions": [
+   "Price breaks below SMA30 with increased volume",
+   "Net margin continues to deteriorate",
+   "Death cross confirmed with sustained downward momentum"
+  ],
+  "llm_conviction_score": 40,
+  "evidence_quality_score_note": "Evidence is partially complete with missing company news and limited historical financial data.",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "The stock shows mixed signals with improving revenue trends but deteriorating net margins. Technically, it's below the 30-day SMA with a death cross 40 sessions ago, though it has shown a 5-day positive move. The bullish national news about IMF optimism provides some positive context, but the technical picture and margin deterioration suggest caution. The lack of company news is a significant limitation in assessing current developments.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No company news available",
+   "Financial publication timestamps not point-in-time verified",
+   "Historical as-of backtesting disabled",
+   "No implied volatility data available for PSX"
+  ]
+ },
+ "llmConvictionScore": 40,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "HOLD",
+ "finalSignalReason": "The stock shows mixed signals with improving revenue trends but deteriorating net margins. Technically, it's below the 30-day SMA with a death cross 40 sessions ago, though it has shown a 5-day positive move. The bullish national news about IMF optimism provides some positive context, but the technical picture and margin deterioration suggest caution. The lack of company news is a significant limitation in assessing current developments.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "AICL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 83.09,
+  "atr14": 3.342857142857144,
+  "stopLoss": 78.07571428571428,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 86.43285714285715,
+   "tp2": 89.77571428571429,
+   "tp3": 93.11857142857144
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 240,
+  "positionNotional": 19941.600000000002,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1263.2893856914297,
+  "rr_to_tp1": 0.489973244818048,
+  "rr_to_tp2": 1.0288056354653135,
+  "rr_to_tp3": 1.5676380261125809,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19941.600000000002,
+    "brokerage": 29.912400000000005,
+    "psxFee": 0.06979560000000001,
+    "nccplFee": 0.16152696000000002,
+    "cdcFee": 0.7178976000000001,
+    "slippage": 0,
+    "sideTotal": 30.861620160000005
+   },
+   "totalBrokerage": 62.23165714285715,
+   "totalPSX": 0.14520720000000004,
+   "totalNCCPL": 0.3360509485714286,
+   "totalCDC": 1.4935597714285715,
+   "cgt": 240.6857142857142,
+   "slippage": 0,
+   "totalCost": 304.8921893485714,
+   "grossPnl": 1604.571428571428,
+   "netPnl": 1299.6792392228567,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": false,
+  "noTradeReasons": [],
+  "netGainAtTP1": 618.9779994514283,
+  "netGainAtTP2": 1299.6792392228567,
+  "netGainAtTP3": 1980.3804789942878
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "AICL-2026-12-04T16:34:39-9cb758c4",
+ "provenance": "runner_append"
+}

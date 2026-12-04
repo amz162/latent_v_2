@@ -1,0 +1,173 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "ARPAK",
+ "decisionTimestamp": "2026-12-04T16:47:02.891Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "9081bfae",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/ARPAK_9081bfae.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "ARPAK",
+  "decision_timestamp": "2026-12-04T16:47:02.891Z",
+  "analysis_horizon": "10d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "neutral",
+  "bullish_evidence": [
+   "ARPAK is trading above its 7-day SMA (118.15)",
+   "20-day price change is positive (1.52%)",
+   "PSX shows some bullish sentiment with IMF optimism",
+   "Heavy volume days with flat-to-rising price have shown historical buying pressure (33.7% success rate)"
+  ],
+  "bearish_evidence": [
+   "Price is below 30-day SMA (120.49)",
+   "Death cross occurred 8 sessions ago",
+   "20-day annualized volatility is high (75.0%)",
+   "60-day price change is negative (-7.91%)",
+   "No verified quarterly financial data available",
+   "No recent company news retrieved"
+  ],
+  "conflicting_evidence": [
+   "Short-term technicals (SMA7) are bullish while medium-term (SMA30) is bearish",
+   "National news shows both bullish (IMF optimism) and neutral (range-bound trading) sentiment"
+  ],
+  "missing_evidence": [
+   "Verified quarterly financial statements",
+   "Recent company news",
+   "Long-term financial patterns",
+   "Implied volatility data (not available for PSX)"
+  ],
+  "main_risks": [
+   "High volatility (75% annualized)",
+   "Death cross signal suggests potential continued downward momentum",
+   "Lack of fundamental data makes valuation difficult",
+   "No company news to assess operational developments"
+  ],
+  "invalidation_conditions": [
+   "Price moves above 30-day SMA (120.49)",
+   "Death cross is reversed with a golden cross",
+   "Significant positive company news or financial results released"
+  ],
+  "llm_conviction_score": 20,
+  "evidence_quality_score_note": "Evidence is incomplete with missing fundamentals and company news, technical data is verified but shows conflicting signals",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Despite some short-term bullish technical signals (price above 7-day SMA), the lack of fundamental data, company news, and the death cross signal 8 sessions ago create insufficient evidence for a trade recommendation. The high volatility and conflicting technical signals further support a no-trade decision.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context",
+   "src:news_national",
+   "src:news_international"
+  ],
+  "limitations": [
+   "No historical financial data available for analysis",
+   "No company news to assess operational developments",
+   "PSX lacks options market for implied volatility data"
+  ]
+ },
+ "llmConvictionScore": 20,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Despite some short-term bullish technical signals (price above 7-day SMA), the lack of fundamental data, company news, and the death cross signal 8 sessions ago create insufficient evidence for a trade recommendation. The high volatility and conflicting technical signals further support a no-trade decision.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "ARPAK",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 116.85,
+  "atr14": 7.662142857142855,
+  "stopLoss": 105.3567857142857,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 124.51214285714285,
+   "tp2": 132.1742857142857,
+   "tp3": 139.83642857142857
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 171,
+  "positionNotional": 19981.35,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -2024.1443577458574,
+  "rr_to_tp1": 0.5186480298835817,
+  "rr_to_tp2": 1.0678503402873896,
+  "rr_to_tp3": 1.6170526506911984,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19981.35,
+    "brokerage": 29.972025,
+    "psxFee": 0.06993472499999999,
+    "nccplFee": 0.161848935,
+    "cdcFee": 0.7193286,
+    "slippage": 0,
+    "sideTotal": 30.923137259999997
+   },
+   "totalBrokerage": 63.87472928571428,
+   "totalPSX": 0.149041035,
+   "totalNCCPL": 0.34492353814285714,
+   "totalCDC": 1.5329935028571429,
+   "cgt": 393.06792857142835,
+   "slippage": 0,
+   "totalCost": 458.9696159331426,
+   "grossPnl": 2620.452857142856,
+   "netPnl": 2161.4832412097135,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 1049.8184833448568,
+  "netGainAtTP2": 2161.4832412097135,
+  "netGainAtTP3": 3273.147999074572
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "ARPAK-2026-12-04T16:47:02-9081bfae",
+ "provenance": "runner_append"
+}

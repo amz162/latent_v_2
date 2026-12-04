@@ -1,0 +1,182 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "AIRLINK",
+ "decisionTimestamp": "2026-12-04T16:34:50.745Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "f0ddc245",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/AIRLINK_f0ddc245.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "AIRLINK",
+  "decision_timestamp": "2026-12-04T16:34:50.745Z",
+  "analysis_horizon": "21d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "mixed",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "bullish",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "neutral",
+  "bullish_evidence": [
+   "revenue trend improving",
+   "net margin trend improving",
+   "gross margin expansion improving",
+   "Pakistani stocks surge on IMF optimism",
+   "Heavy-volume days with flat-to-rising price (buying pressure) confirmed historical",
+   "Heavy-volume days with flat-to-falling price (selling pressure) confirmed historical"
+  ],
+  "bearish_evidence": [
+   "revenue growth decelerating",
+   "price below SMA30",
+   "death cross 102 sessions ago",
+   "5-day price change negative (-1.42%)",
+   "20-day price change negative (-3.09%)",
+   "60-day price change negative (-14.74%)",
+   "earnings stability mixed",
+   "Unusually heavy volume days confirmed historical with negative drift"
+  ],
+  "conflicting_evidence": [
+   "Fundamental metrics show improving margins but decelerating revenue growth",
+   "Technical indicators show bearish price action but some price patterns show historical buying pressure",
+   "National news is bullish but no company-specific news available",
+   "Price patterns show both positive and negative historical outcomes"
+  ],
+  "missing_evidence": [
+   "Recent company-specific news",
+   "Sector analysis",
+   "Forward guidance or analyst estimates",
+   "Dividend policy information",
+   "Debt levels and interest coverage ratios",
+   "Market capitalization and P/E ratio"
+  ],
+  "main_risks": [
+   "Continued revenue growth deceleration",
+   "Bearish technical indicators (death cross, price below SMA30)",
+   "High 60-day volatility (26.1% annualized)",
+   "Lack of company-specific news creates uncertainty"
+  ],
+  "invalidation_conditions": [
+   "Price breaks above SMA30 (112.46)",
+   "Revenue growth accelerates above current trend",
+   "Material positive company-specific news announced"
+  ],
+  "llm_conviction_score": 25,
+  "evidence_quality_score_note": "Evidence is partially complete with missing company news and limited fundamental context",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "The evidence shows conflicting signals: improving margins but decelerating revenue growth, bearish technical indicators with some positive price patterns, and bullish national market sentiment without company-specific news. The technical picture is particularly concerning with a death cross 102 sessions ago and price below the 30-day SMA. Without clearer direction from company-specific news or stronger fundamental momentum, a trade recommendation is not warranted at this time.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No company-specific news available to assess recent developments",
+   "Financial publication timestamps not point-in-time verified, limiting historical analysis",
+   "No implied volatility data available for PSX",
+   "Limited fundamental metrics provided (no P/E, debt ratios, etc.)"
+  ]
+ },
+ "llmConvictionScore": 25,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "The evidence shows conflicting signals: improving margins but decelerating revenue growth, bearish technical indicators with some positive price patterns, and bullish national market sentiment without company-specific news. The technical picture is particularly concerning with a death cross 102 sessions ago and price below the 30-day SMA. Without clearer direction from company-specific news or stronger fundamental momentum, a trade recommendation is not warranted at this time.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "AIRLINK",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 109.41,
+  "atr14": 1.768571428571428,
+  "stopLoss": 106.75714285714285,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 111.17857142857143,
+   "tp2": 112.94714285714285,
+   "tp3": 114.71571428571428
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 182,
+  "positionNotional": 19912.62,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -543.7063291920001,
+  "rr_to_tp1": 0.3889348086167401,
+  "rr_to_tp2": 0.8912277631936185,
+  "rr_to_tp3": 1.393520717770501,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19912.62,
+    "brokerage": 29.86893,
+    "psxFee": 0.06969417,
+    "nccplFee": 0.161292222,
+    "cdcFee": 0.7168543199999999,
+    "slippage": 0,
+    "sideTotal": 30.816770711999997
+   },
+   "totalBrokerage": 60.70349999999999,
+   "totalPSX": 0.14164149999999998,
+   "totalNCCPL": 0.3277989,
+   "totalCDC": 1.4568839999999998,
+   "cgt": 96.56399999999991,
+   "slippage": 0,
+   "totalCost": 159.1938243999999,
+   "grossPnl": 643.7599999999994,
+   "netPnl": 484.5661755999995,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.39_below_min_1.5"
+  ],
+  "netGainAtTP1": 211.46631708800086,
+  "netGainAtTP2": 484.5661755999995,
+  "netGainAtTP3": 757.6660341120003
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "AIRLINK-2026-12-04T16:34:50-f0ddc245",
+ "provenance": "runner_append"
+}
