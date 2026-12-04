@@ -1,0 +1,173 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "KML",
+ "decisionTimestamp": "2026-12-04T18:57:46.460Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "1d5c378b",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/KML_1d5c378b.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "KML",
+  "decision_timestamp": "2026-12-04T18:57:46.460Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "mixed",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (8.83)",
+   "Golden cross occurred 18 sessions ago",
+   "Revenue trend improving (14.4% YoY growth)",
+   "Universe breadth shows 48% of stocks above their 30-session mean"
+  ],
+  "bearish_evidence": [
+   "Revenue growth decelerating",
+   "Net margin trend stable but low (0.8%)",
+   "Earnings stability mixed",
+   "Recent 5-day price decline (-1.73%)",
+   "High volatility (20d ann. vol 29.6%, 60d 47.7%)"
+  ],
+  "conflicting_evidence": [
+   "Price patterns show mixed signals - gap patterns confirmed but pressure patterns have varying success rates",
+   "Technical indicators bullish but recent price action shows short-term weakness"
+  ],
+  "missing_evidence": [
+   "Recent company news",
+   "Sector-specific information",
+   "Forward guidance or analyst estimates",
+   "Dividend policy details"
+  ],
+  "main_risks": [
+   "High volatility could lead to significant price swings",
+   "Low net margins (0.8%) provide little buffer against adverse conditions",
+   "Revenue growth deceleration could continue"
+  ],
+  "invalidation_conditions": [
+   "Price closes below SMA30",
+   "Revenue growth turns negative",
+   "Net margin deteriorates further"
+  ],
+  "llm_conviction_score": 60,
+  "evidence_quality_score_note": "Evidence is partially complete with missing company news and limited fundamental context",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 9.1,
+  "stop_loss": 8.83,
+  "target_1": 9.5,
+  "target_2": 10,
+  "target_3": 10.5,
+  "risk_reward_ratio": null,
+  "decision_reason": "The technical setup shows a bullish golden cross pattern with price above SMA30, supported by improving revenue trends. However, the low net margin and decelerating revenue growth create fundamental concerns. The mixed price patterns and high volatility add uncertainty to the short-term outlook.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps not point-in-time verified",
+   "No company news available",
+   "No implied volatility data for PSX",
+   "Historical backtesting not allowed"
+  ]
+ },
+ "llmConvictionScore": 60,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (best_net_rr_1.44_below_min_1.5); downgraded to NO_TRADE. The technical setup shows a bullish golden cross pattern with price above SMA30, supported by improving revenue trends. However, the low net margin and decelerating revenue growth create fundamental concerns. The mixed price patterns and high volatility add uncertainty to the short-term outlook.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "KML",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 9.1,
+  "atr14": 0.38785714285714284,
+  "stopLoss": 8.518214285714285,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 9.487857142857143,
+   "tp2": 9.875714285714285,
+   "tp3": 10.263571428571428
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 2197,
+  "positionNotional": 19992.7,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1411.845677804716,
+  "rr_to_tp1": 0.4182751448393461,
+  "rr_to_tp2": 0.9312655316787412,
+  "rr_to_tp3": 1.4442559185181385,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19992.7,
+    "brokerage": 65.91,
+    "psxFee": 0.06997445000000001,
+    "nccplFee": 0.16194087000000001,
+    "cdcFee": 0.7197372000000001,
+    "slippage": 0,
+    "sideTotal": 66.86165251999999
+   },
+   "totalBrokerage": 131.82,
+   "totalPSX": 0.14591375499999998,
+   "totalNCCPL": 0.3376861187142857,
+   "totalCDC": 1.5008271942857143,
+   "cgt": 255.6366428571426,
+   "slippage": 0,
+   "totalCost": 389.4410699251426,
+   "grossPnl": 1704.244285714284,
+   "netPnl": 1314.8032157891414,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.44_below_min_1.5"
+  ],
+  "netGainAtTP1": 590.5399553745723,
+  "netGainAtTP2": 1314.8032157891414,
+  "netGainAtTP3": 2039.0664762037138
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "KML-2026-12-04T18:57:46-1d5c378b",
+ "provenance": "runner_append"
+}

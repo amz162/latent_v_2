@@ -1,0 +1,168 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "JVDCPS",
+ "decisionTimestamp": "2026-12-04T18:55:18.373Z",
+ "dataCutoff": "2026-12-02",
+ "evidenceHash": "ae25e38c",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/JVDCPS_ae25e38c.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "JVDCPS",
+  "decision_timestamp": "2026-12-04T18:55:18.373Z",
+  "analysis_horizon": "5d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "neutral",
+  "price_pattern_view": "neutral",
+  "bullish_evidence": [
+   "Price above SMA30 (54.27 vs 54.21)",
+   "Golden cross occurred 22 sessions ago"
+  ],
+  "bearish_evidence": [
+   "No price movement in 20 days (0% change)",
+   "60-day decline of -3.31%",
+   "No verified quarterly financial data",
+   "No recent company news"
+  ],
+  "conflicting_evidence": [
+   "Price has been flat for 20 days despite having a golden cross 22 sessions ago",
+   "High volatility in 60-day period (32.1%) but zero volatility in 20-day period"
+  ],
+  "missing_evidence": [
+   "Verified quarterly financial statements",
+   "Company news",
+   "Fundamental metrics",
+   "Longer-term price history"
+  ],
+  "main_risks": [
+   "Complete lack of price movement despite technical indicators",
+   "Absence of fundamental data to support any investment thesis",
+   "No company news to provide catalysts",
+   "Extreme volatility contrast between 20-day and 60-day periods"
+  ],
+  "invalidation_conditions": [
+   "Price breaks below SMA30",
+   "Significant negative company news emerges",
+   "Fundamental data reveals deteriorating financial position"
+  ],
+  "llm_conviction_score": 0,
+  "evidence_quality_score_note": "Evidence is severely limited with no fundamentals, company news, or meaningful price movement",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Insufficient evidence to support a trade decision. The stock shows no price movement for 20 days despite having a golden cross, lacks fundamental data, and has no company news. The extreme contrast between 20-day (0%) and 60-day (32.1%) volatility raises concerns about data reliability. Without fundamentals or recent news, there's no catalyst to justify entering a position.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No historical analysis allowed",
+   "Fundamental data unavailable",
+   "Company news unavailable",
+   "Extreme volatility contrast between time periods"
+  ]
+ },
+ "llmConvictionScore": 0,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Insufficient evidence to support a trade decision. The stock shows no price movement for 20 days despite having a golden cross, lacks fundamental data, and has no company news. The extreme contrast between 20-day (0%) and 60-day (32.1%) volatility raises concerns about data reliability. Without fundamentals or recent news, there's no catalyst to justify entering a position.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "JVDCPS",
+  "cutoffDate": "2026-12-02",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 54.27,
+  "atr14": 6.065000000000002,
+  "stopLoss": 45.1725,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 60.33500000000001,
+   "tp2": 66.4,
+   "tp3": 72.465
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 368,
+  "positionNotional": 19971.36,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -3404.5141743840013,
+  "rr_to_tp1": 0.5380687032878784,
+  "rr_to_tp2": 1.094294286032187,
+  "rr_to_tp3": 1.6505198687764953,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19971.36,
+    "brokerage": 29.957040000000003,
+    "psxFee": 0.06989976,
+    "nccplFee": 0.16176801600000001,
+    "cdcFee": 0.71896896,
+    "slippage": 0,
+    "sideTotal": 30.907676736000003
+   },
+   "totalBrokerage": 66.60984,
+   "totalPSX": 0.15542296,
+   "totalNCCPL": 0.359693136,
+   "totalCDC": 1.59863616,
+   "cgt": 669.5760000000001,
+   "slippage": 0,
+   "totalCost": 738.2995922560001,
+   "grossPnl": 4463.840000000001,
+   "netPnl": 3725.5404077440007,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 1831.8625271360015,
+  "netGainAtTP2": 3725.5404077440007,
+  "netGainAtTP3": 5619.218288352
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "JVDCPS-2026-12-04T18:55:18-ae25e38c",
+ "provenance": "runner_append"
+}

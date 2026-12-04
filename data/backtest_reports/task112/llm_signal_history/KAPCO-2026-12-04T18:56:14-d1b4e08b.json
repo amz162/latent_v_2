@@ -1,0 +1,179 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "KAPCO",
+ "decisionTimestamp": "2026-12-04T18:56:14.454Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "d1b4e08b",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/KAPCO_d1b4e08b.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "KAPCO",
+  "decision_timestamp": "2026-12-04T18:56:14.454Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "mixed",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "neutral",
+  "bullish_evidence": [
+   "Price above SMA30 (27.15 vs 25.73)",
+   "Golden cross occurred 14 sessions ago",
+   "20-day price change positive at +10.68%",
+   "Net margin trend improving (4.3% net margin)",
+   "Revenue growth strong YoY at +182.1%"
+  ],
+  "bearish_evidence": [
+   "Revenue trend deteriorating",
+   "5-day price change negative at -0.59%",
+   "Earnings stability mixed",
+   "No recent company news available",
+   "Gross margin low at 30%"
+  ],
+  "conflicting_evidence": [
+   "Strong revenue growth YoY but deteriorating revenue trend",
+   "Improving net margins but deteriorating revenue trend",
+   "Technical bullish signal but mixed earnings stability"
+  ],
+  "missing_evidence": [
+   "Company-specific news",
+   "Dividend policy information",
+   "Forward guidance or outlook",
+   "Debt levels and interest coverage",
+   "Industry-specific factors affecting power sector"
+  ],
+  "main_risks": [
+   "Deteriorating revenue trend despite strong YoY growth",
+   "Low gross margins",
+   "Mixed earnings stability",
+   "No recent company news to assess operational changes",
+   "Potential impact of monetary policy on power sector"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Revenue trend continues deteriorating",
+   "Net margin improvement reverses",
+   "Negative company-specific news emerges"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Evidence is partially complete with missing company news and limited financial metrics",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 27.15,
+  "stop_loss": 25.73,
+  "target_1": 28.5,
+  "target_2": 30,
+  "target_3": 31.5,
+  "risk_reward_ratio": null,
+  "decision_reason": "The technical indicators show a bullish signal with price above SMA30 and a golden cross, while fundamentals show strong YoY revenue growth and improving net margins. However, the evidence is mixed with deteriorating revenue trend and low gross margins. The lack of recent company news is a significant limitation in assessing current operational status.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No company news available to assess recent developments",
+   "Financial publication timestamps not point-in-time verified",
+   "Limited financial metrics available for comprehensive analysis",
+   "No implied volatility data as options market doesn't exist for PSX"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (best_net_rr_1.46_below_min_1.5); downgraded to NO_TRADE. The technical indicators show a bullish signal with price above SMA30 and a golden cross, while fundamentals show strong YoY revenue growth and improving net margins. However, the evidence is mixed with deteriorating revenue trend and low gross margins. The lack of recent company news is a significant limitation in assessing current operational status.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "KAPCO",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 27.15,
+  "atr14": 0.584285714285714,
+  "stopLoss": 26.27357142857143,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 27.73428571428571,
+   "tp2": 28.318571428571428,
+   "tp3": 28.90285714285714
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 736,
+  "positionNotional": 19982.399999999998,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -705.9026714605698,
+  "rr_to_tp1": 0.42925761520297095,
+  "rr_to_tp2": 0.9461328680499963,
+  "rr_to_tp3": 1.4630081208970187,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19982.399999999998,
+    "brokerage": 29.973599999999998,
+    "psxFee": 0.0699384,
+    "nccplFee": 0.16185744,
+    "cdcFee": 0.7193664,
+    "slippage": 0,
+    "sideTotal": 30.924762239999996
+   },
+   "totalBrokerage": 61.23730285714285,
+   "totalPSX": 0.14288704,
+   "totalNCCPL": 0.3306814354285714,
+   "totalCDC": 1.4696952685714284,
+   "cgt": 129.01028571428577,
+   "slippage": 0,
+   "totalCost": 192.19085231542863,
+   "grossPnl": 860.0685714285718,
+   "netPnl": 667.8777191131431,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.46_below_min_1.5"
+  ],
+  "netGainAtTP1": 303.0140973165705,
+  "netGainAtTP2": 667.8777191131431,
+  "netGainAtTP3": 1032.7413409097137
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "KAPCO-2026-12-04T18:56:14-d1b4e08b",
+ "provenance": "runner_append"
+}

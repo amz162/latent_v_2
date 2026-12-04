@@ -1,0 +1,178 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "KEL",
+ "decisionTimestamp": "2026-12-04T18:56:31.643Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "813a9238",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/KEL_813a9238.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "KEL",
+  "decision_timestamp": "2026-12-04T18:56:31.643Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "bullish",
+  "financial_pattern_view": "bullish",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "neutral",
+  "technical_view": "neutral",
+  "price_pattern_view": "neutral",
+  "bullish_evidence": [
+   "Revenue trend improving (13.9% YoY growth)",
+   "Revenue growth accelerating",
+   "Net margin trend improving",
+   "Gross margin expansion",
+   "Price pattern shows gap-up openings with 78.9% success rate when filled"
+  ],
+  "bearish_evidence": [
+   "Price below SMA30 (5.99 vs 5.82)",
+   "Death cross occurred 0 sessions ago",
+   "60-day price decline of 17.21%",
+   "High 60-day volatility (38.5% annualized)",
+   "Earnings stability mixed pattern"
+  ],
+  "conflicting_evidence": [
+   "Fundamentals improving but technicals showing weakness (death cross)",
+   "Recent company news neutral despite improving fundamentals",
+   "High volatility conflicting with improving financial patterns"
+  ],
+  "missing_evidence": [
+   "No information on upcoming earnings dates",
+   "No analyst price targets available",
+   "No information on dividend policy changes",
+   "No data on debt levels or cash flow"
+  ],
+  "main_risks": [
+   "Continued technical weakness despite improving fundamentals",
+   "High volatility could lead to further downside",
+   "Neutral company news may not support price appreciation",
+   "No protection against broader market weakness"
+  ],
+  "invalidation_conditions": [
+   "Price breaks below 5.70 (support level)",
+   "SMA30 continues to decline and price remains below",
+   "Revenue growth decelerates in next quarter",
+   "Net margin trend reverses direction"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Evidence is partially complete with verified fundamentals and technicals but missing some key financial metrics and analyst coverage",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 5.82,
+  "stop_loss": 5.7,
+  "target_1": 6.05,
+  "target_2": 6.25,
+  "target_3": 6.5,
+  "risk_reward_ratio": null,
+  "decision_reason": "KEL shows improving fundamental metrics with revenue growth accelerating and margins expanding, which supports a bullish view. However, technical indicators are currently bearish with a recent death cross and price below the 30-day SMA. The conflicting evidence between improving fundamentals and weak technicals creates uncertainty, but the strength in financial patterns suggests potential for a reversal. The main risk is that technical weakness could persist despite fundamental improvements.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_company",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps not point-in-time verified",
+   "Historical backtesting not allowed due to data quality flags",
+   "No implied volatility data available for PSX",
+   "Missing key financial metrics like debt levels and cash flow"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 85,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 12,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (best_net_rr_1.00_below_min_1.5); downgraded to NO_TRADE. KEL shows improving fundamental metrics with revenue growth accelerating and margins expanding, which supports a bullish view. However, technical indicators are currently bearish with a recent death cross and price below the 30-day SMA. The conflicting evidence between improving fundamentals and weak technicals creates uncertainty, but the strength in financial patterns suggests potential for a reversal. The main risk is that technical weakness could persist despite fundamental improvements.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "KEL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 5.82,
+  "atr14": 0.11642857142857155,
+  "stopLoss": 5.645357142857143,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 5.936428571428571,
+   "tp2": 6.052857142857143,
+   "tp3": 6.169285714285715
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 3436,
+  "positionNotional": 19997.52,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -808.1080575788585,
+  "rr_to_tp1": 0.16329311193065008,
+  "rr_to_tp2": 0.58405644947367,
+  "rr_to_tp3": 1.0048197870166897,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19997.52,
+    "brokerage": 103.08,
+    "psxFee": 0.06999132,
+    "nccplFee": 0.161979912,
+    "cdcFee": 0.71991072,
+    "slippage": 0,
+    "sideTotal": 104.031881952
+   },
+   "totalBrokerage": 206.16,
+   "totalPSX": 0.14278298,
+   "totalNCCPL": 0.3304406108571429,
+   "totalCDC": 1.4686249371428572,
+   "cgt": 120.01457142857154,
+   "slippage": 0,
+   "totalCost": 328.1164199565716,
+   "grossPnl": 800.0971428571437,
+   "netPnl": 471.9807229005721,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.00_below_min_1.5"
+  ],
+  "netGainAtTP1": 131.95847949828476,
+  "netGainAtTP2": 471.9807229005721,
+  "netGainAtTP3": 812.0029663028595
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "KEL-2026-12-04T18:56:31-813a9238",
+ "provenance": "runner_append"
+}
