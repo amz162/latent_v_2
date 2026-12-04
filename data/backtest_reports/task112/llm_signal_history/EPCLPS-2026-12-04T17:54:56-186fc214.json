@@ -1,0 +1,170 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "EPCLPS",
+ "decisionTimestamp": "2026-12-04T17:54:56.253Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "186fc214",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/EPCLPS_186fc214.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "EPCLPS",
+  "decision_timestamp": "2026-12-04T17:54:56.253Z",
+  "analysis_horizon": "5d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "neutral",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (14.02)",
+   "Golden cross occurred 9 sessions ago",
+   "60-day price change positive at 5.98%",
+   "Universe breadth shows 48% of symbols above their 30-session mean"
+  ],
+  "bearish_evidence": [
+   "5-day price change negative at -0.71%",
+   "No verified quarterly financial-result snapshot available",
+   "No recent company news retrieved",
+   "Insufficient historical financial pattern data (0 verified quarters)"
+  ],
+  "conflicting_evidence": [
+   "Price patterns show mixed signals with both confirmed historical and unconfirmed candidate patterns",
+   "20-day volatility at 10.03% is moderate but 60-day volatility at 24.55% is high"
+  ],
+  "missing_evidence": [
+   "Verified quarterly financial statements",
+   "Company news",
+   "Fundamental metrics",
+   "Sector information"
+  ],
+  "main_risks": [
+   "High 60-day volatility (24.55%)",
+   "No fundamental data available for company assessment",
+   "No company news to assess recent developments"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Negative price pattern confirmation",
+   "Significant negative company news announcement"
+  ],
+  "llm_conviction_score": 0,
+  "evidence_quality_score_note": "Evidence is incomplete with missing fundamentals and company news, though technical data is verified",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Insufficient evidence to make a trading decision. While technical indicators show a golden cross and price above SMA30, the complete absence of fundamental data and company news makes any investment recommendation speculative. The high 60-day volatility further increases uncertainty without fundamental context to assess the company's financial health.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental data available for company assessment",
+   "No company news to assess recent developments",
+   "Historical financial pattern data insufficient",
+   "Sector information unavailable"
+  ]
+ },
+ "llmConvictionScore": 0,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Insufficient evidence to make a trading decision. While technical indicators show a golden cross and price above SMA30, the complete absence of fundamental data and company news makes any investment recommendation speculative. The high 60-day volatility further increases uncertainty without fundamental context to assess the company's financial health.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "EPCLPS",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 14,
+  "atr14": 0.38714285714285673,
+  "stopLoss": 13.419285714285715,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 14.387142857142857,
+   "tp2": 14.774285714285714,
+   "tp3": 15.16142857142857
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 1428,
+  "positionNotional": 19992,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -916.8037656239984,
+  "rr_to_tp1": 0.4169970289724916,
+  "rr_to_tp2": 0.9295251210622781,
+  "rr_to_tp3": 1.4420532131520625,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19992,
+    "brokerage": 42.839999999999996,
+    "psxFee": 0.06997199999999999,
+    "nccplFee": 0.1619352,
+    "cdcFee": 0.719712,
+    "slippage": 0,
+    "sideTotal": 43.7916192
+   },
+   "totalBrokerage": 85.67999999999999,
+   "totalPSX": 0.14381388,
+   "totalNCCPL": 0.332826408,
+   "totalCDC": 1.4792284800000002,
+   "cgt": 165.85199999999995,
+   "slippage": 0,
+   "totalCost": 253.48786876799994,
+   "grossPnl": 1105.6799999999996,
+   "netPnl": 852.1921312319996,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis",
+   "best_net_rr_1.44_below_min_1.5"
+  ],
+  "netGainAtTP1": 382.30444641599985,
+  "netGainAtTP2": 852.1921312319996,
+  "netGainAtTP3": 1322.0798160479974
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "EPCLPS-2026-12-04T17:54:56-186fc214",
+ "provenance": "runner_append"
+}

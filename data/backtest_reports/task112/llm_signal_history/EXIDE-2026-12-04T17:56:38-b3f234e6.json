@@ -1,0 +1,173 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "EXIDE",
+ "decisionTimestamp": "2026-12-04T17:56:38.586Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "b3f234e6",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/EXIDE_b3f234e6.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "EXIDE",
+  "decision_timestamp": "2026-12-04T17:56:38.586Z",
+  "analysis_horizon": "10d",
+  "signal": "HOLD",
+  "signal_status": "research_only",
+  "fundamental_view": "bearish",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "neutral",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (418.64)",
+   "Positive 20-day change (2.79%)",
+   "Universe breadth shows 48% of stocks above their 30-session mean"
+  ],
+  "bearish_evidence": [
+   "Negative PAT (-133) and EPS (-17.17) in latest quarter",
+   "Negative net margin (-3.4%)",
+   "Revenue growth decelerating",
+   "Negative 5-day change (-7.36%)",
+   "Negative 60-day change (-9.66%)"
+  ],
+  "conflicting_evidence": [
+   "Revenue trend improving but growth decelerating",
+   "Mixed earnings stability but current profitability negative",
+   "Price patterns show both buying and selling pressure confirmation"
+  ],
+  "missing_evidence": [
+   "Recent company-specific news",
+   "Long-term financial projections",
+   "Industry-specific factors affecting EXIDE",
+   "Dividend history and policy",
+   "Analyst recommendations and price targets"
+  ],
+  "main_risks": [
+   "Continued unprofitability",
+   "Revenue growth deceleration",
+   "Negative earnings trend",
+   "High volatility (20-day annualized 30.8%)"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Further decline in revenue or worsening margins",
+   "Negative earnings report in next quarter"
+  ],
+  "llm_conviction_score": 40,
+  "evidence_quality_score_note": "Evidence is partially complete with missing company news and limited financial context",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "The company shows mixed technical signals with price above SMA30 but recent negative performance. Fundamentals are weak with negative PAT, EPS, and net margins. While revenue trend is improving, growth is decelerating. The absence of company news limits current assessment. Given the conflicting evidence between improving revenue trends but deteriorating profitability, a HOLD signal is appropriate until clearer directional evidence emerges.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps not point-in-time verified",
+   "Historical backtesting not allowed",
+   "No implied volatility data available for PSX",
+   "Missing company-specific news"
+  ]
+ },
+ "llmConvictionScore": 40,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "HOLD",
+ "finalSignalReason": "The company shows mixed technical signals with price above SMA30 but recent negative performance. Fundamentals are weak with negative PAT, EPS, and net margins. While revenue trend is improving, growth is decelerating. The absence of company news limits current assessment. Given the conflicting evidence between improving revenue trends but deteriorating profitability, a HOLD signal is appropriate until clearer directional evidence emerges.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "EXIDE",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 411.48,
+  "atr14": 12.763571428571424,
+  "stopLoss": 392.33464285714285,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 424.24357142857144,
+   "tp2": 437.00714285714287,
+   "tp3": 449.7707142857143
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 48,
+  "positionNotional": 19751.04,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -978.6883528388582,
+  "rr_to_tp1": 0.4686600740638196,
+  "rr_to_tp2": 0.9997847915768759,
+  "rr_to_tp3": 1.5309095090899323,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19751.04,
+    "brokerage": 29.62656,
+    "psxFee": 0.06912864,
+    "nccplFee": 0.159983424,
+    "cdcFee": 0.71103744,
+    "slippage": 0,
+    "sideTotal": 30.566709504
+   },
+   "totalBrokerage": 61.09107428571429,
+   "totalPSX": 0.14254584,
+   "totalNCCPL": 0.3298918011428572,
+   "totalCDC": 1.466185782857143,
+   "cgt": 183.79542857142852,
+   "slippage": 0,
+   "totalCost": 246.82512628114281,
+   "grossPnl": 1225.3028571428567,
+   "netPnl": 978.4777308617139,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": false,
+  "noTradeReasons": [],
+  "netGainAtTP1": 458.67215592685693,
+  "netGainAtTP2": 978.4777308617139,
+  "netGainAtTP3": 1498.2833057965709
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "EXIDE-2026-12-04T17:56:38-b3f234e6",
+ "provenance": "runner_append"
+}

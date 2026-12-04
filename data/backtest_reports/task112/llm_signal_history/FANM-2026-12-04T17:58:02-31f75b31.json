@@ -1,0 +1,169 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "FANM",
+ "decisionTimestamp": "2026-12-04T17:58:02.848Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "31f75b31",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/FANM_31f75b31.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "FANM",
+  "decision_timestamp": "2026-12-04T17:58:02.848Z",
+  "analysis_horizon": "21d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (11.93)",
+   "Golden cross occurred 18 sessions ago",
+   "Strong 20-day and 60-day price performance (22.1% and 32.1% respectively)",
+   "Universe breadth shows 48% of symbols above their 30-session mean"
+  ],
+  "bearish_evidence": [
+   "High realized volatility (20d: 99.6%, 60d: 70.8%)",
+   "No fundamental data available",
+   "No company news available",
+   "Recent price pullback from 13.69 to 12.97"
+  ],
+  "conflicting_evidence": [
+   "Technical indicators show bullish trend but high volatility suggests uncertainty",
+   "Strong price performance but lack of fundamental and company news makes full assessment difficult"
+  ],
+  "missing_evidence": [
+   "Quarterly financial statements",
+   "Company-specific news",
+   "Fundamental metrics (P/E, ROE, etc.)",
+   "Dividend history",
+   "Analyst recommendations"
+  ],
+  "main_risks": [
+   "High volatility could lead to significant price swings",
+   "Lack of fundamental data makes valuation difficult",
+   "No company news to assess recent developments or future prospects"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30 (11.93)",
+   "Sustained move below 12.00 level",
+   "Negative company news if it becomes available"
+  ],
+  "llm_conviction_score": 30,
+  "evidence_quality_score_note": "Limited due to missing fundamental data and company news, though technical data is complete",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Despite bullish technical indicators including a golden cross and price above SMA30, the lack of fundamental data and company news makes a confident investment decision impossible. The high volatility (20d: 99.6%) further increases uncertainty. Without verified financial results or company-specific information, any trade would be speculative rather than research-based.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental analysis possible due to unavailable financial data",
+   "No company news to assess recent developments or future prospects",
+   "High volatility makes price direction uncertain"
+  ]
+ },
+ "llmConvictionScore": 30,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Despite bullish technical indicators including a golden cross and price above SMA30, the lack of fundamental data and company news makes a confident investment decision impossible. The high volatility (20d: 99.6%) further increases uncertainty. Without verified financial results or company-specific information, any trade would be speculative rather than research-based.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "FANM",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 12.97,
+  "atr14": 0.8485714285714284,
+  "stopLoss": 11.697142857142858,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 13.81857142857143,
+   "tp2": 14.667142857142858,
+   "tp3": 15.515714285714285
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 1542,
+  "positionNotional": 19999.74,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -2057.0762628377147,
+  "rr_to_tp1": 0.49474894543414516,
+  "rr_to_tp2": 1.0353999203427557,
+  "rr_to_tp3": 1.576050895251365,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19999.74,
+    "brokerage": 46.26,
+    "psxFee": 0.06999909,
+    "nccplFee": 0.16199789400000003,
+    "cdcFee": 0.7199906400000001,
+    "slippage": 0,
+    "sideTotal": 47.211987624
+   },
+   "totalBrokerage": 92.52,
+   "totalPSX": 0.14915766,
+   "totalNCCPL": 0.3451934417142858,
+   "totalCDC": 1.5341930742857146,
+   "cgt": 392.54914285714295,
+   "slippage": 0,
+   "totalCost": 487.09768703314296,
+   "grossPnl": 2616.9942857142864,
+   "netPnl": 2129.8965986811436,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 1017.7363117165718,
+  "netGainAtTP2": 2129.8965986811436,
+  "netGainAtTP3": 3242.0568856457126
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "FANM-2026-12-04T17:58:02-31f75b31",
+ "provenance": "runner_append"
+}

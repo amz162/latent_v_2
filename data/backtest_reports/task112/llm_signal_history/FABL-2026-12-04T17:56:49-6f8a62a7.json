@@ -1,0 +1,175 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "FABL",
+ "decisionTimestamp": "2026-12-04T17:56:49.037Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "6f8a62a7",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/FABL_6f8a62a7.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "FABL",
+  "decision_timestamp": "2026-12-04T17:56:49.037Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "bullish",
+  "financial_pattern_view": "bullish",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "bullish",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Revenue trend improving (0.15)",
+   "Revenue growth accelerating (0.02)",
+   "Net margin stable (0.05)",
+   "Company launched digital lending (bullish/medium)",
+   "Price above SMA30",
+   "Golden cross occurred 19 sessions ago",
+   "Heavy-volume days with flat-to-rising price confirmed historical (success rate 50%)"
+  ],
+  "bearish_evidence": [
+   "Earnings stability mixed (0.40)",
+   "Recent 5-day price decline (-0.33%)",
+   "Gap-down openings unconfirmed candidate (success rate 66.7%)",
+   "Heavy-volume days with flat-to-falling price confirmed historical (success rate 47.4%)"
+  ],
+  "conflicting_evidence": [
+   "Price patterns show mixed signals with both buying and selling pressure confirmed historically",
+   "Earnings stability is mixed despite improving revenue trends"
+  ],
+  "missing_evidence": [
+   "No information on P/E ratio or valuation metrics",
+   "No information on loan growth or NPL ratios",
+   "No information on capital adequacy ratios",
+   "No information on dividend yield or payout ratio",
+   "No information on management outlook or guidance"
+  ],
+  "main_risks": [
+   "Earnings stability remains mixed despite improving revenue",
+   "Recent 5-day price decline could indicate short-term weakness",
+   "Gap-down openings have a 66.7% success rate which could lead to further downside",
+   "High volatility (20d ann. vol 17.3%) could lead to price swings"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Revenue growth decelerates significantly",
+   "Net margin deteriorates",
+   "Negative news regarding digital lending adoption"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Evidence is partially complete with verified financials and technicals but missing key banking metrics",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 93.29,
+  "stop_loss": 92.75,
+  "target_1": 95,
+  "target_2": 97,
+  "target_3": 99,
+  "risk_reward_ratio": null,
+  "decision_reason": "Faysal Bank shows improving revenue trends and accelerating growth with stable margins, supported by a bullish technical setup with price above SMA30 and a golden cross. The recent launch of digital lending adds a positive catalyst. However, earnings stability remains mixed and recent price weakness creates some uncertainty. The evidence suggests a short-term bullish opportunity with defined risk parameters.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_company"
+  ],
+  "limitations": [
+   "Financial publication timestamps are not point-in-time verified, limiting historical analysis",
+   "No information on key banking metrics like loan growth, NPL ratios, or capital adequacy",
+   "No implied volatility data available for PSX as options market doesn't exist"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 85,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 12,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (best_net_rr_1.33_below_min_1.5); downgraded to NO_TRADE. Faysal Bank shows improving revenue trends and accelerating growth with stable margins, supported by a bullish technical setup with price above SMA30 and a golden cross. The recent launch of digital lending adds a positive catalyst. However, earnings stability remains mixed and recent price weakness creates some uncertainty. The evidence suggests a short-term bullish opportunity with defined risk parameters.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "FABL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 93.29,
+  "atr14": 1.2242857142857144,
+  "stopLoss": 91.45357142857144,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 94.51428571428572,
+   "tp2": 95.73857142857143,
+   "tp3": 96.96285714285715
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 214,
+  "positionNotional": 19964.06,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -454.1802726302854,
+  "rr_to_tp1": 0.35338246905526915,
+  "rr_to_tp2": 0.8428183121466689,
+  "rr_to_tp3": 1.3322541552380687,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19964.06,
+    "brokerage": 29.94609,
+    "psxFee": 0.06987421,
+    "nccplFee": 0.16170888600000002,
+    "cdcFee": 0.7187061600000001,
+    "slippage": 0,
+    "sideTotal": 30.896379256
+   },
+   "totalBrokerage": 60.67817142857143,
+   "totalPSX": 0.1415824,
+   "totalNCCPL": 0.32766212571428577,
+   "totalCDC": 1.4562761142857146,
+   "cgt": 78.5991428571428,
+   "slippage": 0,
+   "totalCost": 141.20283492571423,
+   "grossPnl": 523.9942857142853,
+   "netPnl": 382.79145078857107,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.33_below_min_1.5"
+  ],
+  "netGainAtTP1": 160.49934613828555,
+  "netGainAtTP2": 382.79145078857107,
+  "netGainAtTP3": 605.0835554388566
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "FABL-2026-12-04T17:56:49-6f8a62a7",
+ "provenance": "runner_append"
+}

@@ -1,0 +1,175 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "FATIMA",
+ "decisionTimestamp": "2026-12-04T17:58:20.919Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "3747df1c",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/FATIMA_3747df1c.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "FATIMA",
+  "decision_timestamp": "2026-12-04T17:58:20.919Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "mixed",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "bullish",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (154.65 vs 144.06)",
+   "Golden cross occurred 19 sessions ago",
+   "Recent price increase of 5.5% over 5 days",
+   "MoU with ZTBL to enhance financial access for smallholder farmers",
+   "Revenue trend is improving according to financial patterns"
+  ],
+  "bearish_evidence": [
+   "Net margin trend is deteriorating",
+   "Gross margin is contracting",
+   "Sequential revenue change is -23.67%",
+   "Earnings stability is mixed",
+   "High volatility (20d annualized vol at 30.3%)"
+  ],
+  "conflicting_evidence": [
+   "Improving revenue trend vs deteriorating margins",
+   "Mixed earnings stability vs recent price strength",
+   "Neutral national news vs bullish company news"
+  ],
+  "missing_evidence": [
+   "No dividend information beyond latest quarter",
+   "No long-term debt or cash flow data",
+   "No P/E ratio or valuation metrics",
+   "No guidance from company on future performance"
+  ],
+  "main_risks": [
+   "Deteriorating net margins could pressure profitability",
+   "High volatility may lead to price swings",
+   "Sequential revenue decline of 23.67% raises concerns about sustainability",
+   "No dividend history provided for income assessment"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30 (144.06)",
+   "Net margin continues to deteriorate for next quarter",
+   "Revenue growth turns negative year-over-year",
+   "Technical indicators show reversal pattern"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Evidence is partially complete with verified technicals and fundamentals but missing key valuation metrics and long-term financial health indicators.",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 154.65,
+  "stop_loss": 144.06,
+  "target_1": 160,
+  "target_2": 165,
+  "target_3": 170,
+  "risk_reward_ratio": null,
+  "decision_reason": "The technical indicators show a bullish golden cross pattern with price above SMA30, and recent price strength of 5.5% over 5 days. The company news about the MoU with ZTBL provides a positive catalyst. However, the deteriorating net margins and gross margin contraction are concerning, and the sequential revenue decline of 23.67% is a significant weakness that could limit upside potential.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_company"
+  ],
+  "limitations": [
+   "Financial publication timestamps are not point-in-time verified, limiting historical analysis",
+   "No implied volatility data available for PSX",
+   "Missing key valuation metrics like P/E ratio",
+   "No long-term debt or cash flow data available"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 85,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 12,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (best_net_rr_1.48_below_min_1.5); downgraded to NO_TRADE. The technical indicators show a bullish golden cross pattern with price above SMA30, and recent price strength of 5.5% over 5 days. The company news about the MoU with ZTBL provides a positive catalyst. However, the deteriorating net margins and gross margin contraction are concerning, and the sequential revenue decline of 23.67% is a significant weakness that could limit upside potential.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "FATIMA",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 154.65,
+  "atr14": 3.654285714285714,
+  "stopLoss": 149.16857142857143,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 158.30428571428573,
+   "tp2": 161.95857142857145,
+   "tp3": 165.61285714285714
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 129,
+  "positionNotional": 19949.850000000002,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -767.7587468417154,
+  "rr_to_tp1": 0.4405213371791682,
+  "rr_to_tp2": 0.96146999084807,
+  "rr_to_tp3": 1.482418644516968,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19949.850000000002,
+    "brokerage": 29.924775000000004,
+    "psxFee": 0.06982447500000001,
+    "nccplFee": 0.16159378500000002,
+    "cdcFee": 0.7181946000000001,
+    "slippage": 0,
+    "sideTotal": 30.874387860000006
+   },
+   "totalBrokerage": 61.26375857142858,
+   "totalPSX": 0.14294877,
+   "totalNCCPL": 0.3308242962857143,
+   "totalCDC": 1.470330205714286,
+   "cgt": 141.42085714285736,
+   "slippage": 0,
+   "totalCost": 204.62871898628595,
+   "grossPnl": 942.8057142857158,
+   "netPnl": 738.1769952994298,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.48_below_min_1.5"
+  ],
+  "netGainAtTP1": 338.21410978971494,
+  "netGainAtTP2": 738.1769952994298,
+  "netGainAtTP3": 1138.1398808091417
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "FATIMA-2026-12-04T17:58:20-3747df1c",
+ "provenance": "runner_append"
+}
