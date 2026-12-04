@@ -1,0 +1,170 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "FLYNG",
+ "decisionTimestamp": "2026-12-04T18:08:12.653Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "98e57754",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/FLYNG_98e57754.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "FLYNG",
+  "decision_timestamp": "2026-12-04T18:08:12.653Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "bullish",
+  "financial_pattern_view": "bullish",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "neutral",
+  "bullish_evidence": [
+   "Revenue improving (39% YoY growth)",
+   "Net margin trend improving (7.4%)",
+   "Gross margin expansion improving (15.8%)",
+   "Price above SMA30 (golden cross 22 sessions ago)",
+   "Positive 20-day price change (13.04%)"
+  ],
+  "bearish_evidence": [
+   "5-day price decline (-0.67%)",
+   "Earnings stability mixed",
+   "No recent company news available",
+   "High 60-day volatility (45.6%)"
+  ],
+  "conflicting_evidence": [
+   "Mixed earnings stability despite improving margins",
+   "Price pattern evidence neutral despite technical bullishness"
+  ],
+  "missing_evidence": [
+   "Recent company-specific news",
+   "Sector-specific analysis",
+   "Forward guidance or analyst estimates",
+   "Dividend policy information"
+  ],
+  "main_risks": [
+   "High volatility (45.6% annualized 60-day)",
+   "No recent company news to assess operational changes",
+   "Potential impact of monetary policy decisions on cement sector"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Negative earnings report in next quarter",
+   "Significant deterioration in margins"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Fundamentals and technicals verified but missing company news and forward-looking guidance",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 44.2,
+  "stop_loss": 40.72,
+  "target_1": 47.5,
+  "target_2": 50.3,
+  "target_3": 53.1,
+  "risk_reward_ratio": null,
+  "decision_reason": "The stock shows strong fundamental improvement with revenue growth, margin expansion, and positive technical indicators including a golden cross. However, the lack of recent company news and high volatility present risks. The mixed earnings stability is a concern but is outweighed by the improving revenue and margin trends.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No company news available for recent developments",
+   "Financial publication timestamps not point-in-time verified",
+   "Historical analysis not allowed due to data quality flags"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "BUY",
+ "finalSignalReason": "The stock shows strong fundamental improvement with revenue growth, margin expansion, and positive technical indicators including a golden cross. However, the lack of recent company news and high volatility present risks. The mixed earnings stability is a concern but is outweighed by the improving revenue and margin trends.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "FLYNG",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 44.2,
+  "atr14": 1.4771428571428575,
+  "stopLoss": 41.98428571428572,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 45.67714285714286,
+   "tp2": 47.15428571428572,
+   "tp3": 48.63142857142857
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 452,
+  "positionNotional": 19978.4,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1061.7900750011422,
+  "rr_to_tp1": 0.475280255518117,
+  "rr_to_tp2": 1.0087990886382456,
+  "rr_to_tp3": 1.542317921758372,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19978.4,
+    "brokerage": 29.967600000000004,
+    "psxFee": 0.0699244,
+    "nccplFee": 0.16182504000000003,
+    "cdcFee": 0.7192224,
+    "slippage": 0,
+    "sideTotal": 30.918571840000006
+   },
+   "totalBrokerage": 61.93820571428573,
+   "totalPSX": 0.14452248,
+   "totalNCCPL": 0.33446631085714296,
+   "totalCDC": 1.4865169371428573,
+   "cgt": 200.30057142857163,
+   "slippage": 0,
+   "totalCost": 264.20428287085736,
+   "grossPnl": 1335.3371428571443,
+   "netPnl": 1071.1328599862868,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": false,
+  "noTradeReasons": [],
+  "netGainAtTP1": 504.6478581531435,
+  "netGainAtTP2": 1071.1328599862868,
+  "netGainAtTP3": 1637.6178618194276
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "FLYNG-2026-12-04T18:08:12-98e57754",
+ "provenance": "runner_append"
+}

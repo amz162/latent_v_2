@@ -1,0 +1,168 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "FIL",
+ "decisionTimestamp": "2026-12-04T18:07:03.739Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "7d431791",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/FIL_7d431791.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "FIL",
+  "decision_timestamp": "2026-12-04T18:07:03.739Z",
+  "analysis_horizon": "5d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "pattern:gap:unconfirmed_candidate (6.%, success_rate=73.3%, strength=high)",
+   "pattern:pressure:confirmed_historical (8.36%, success_rate=49.2%, strength=high)"
+  ],
+  "bearish_evidence": [
+   "price below SMA30 (312.45), SMA7 (297.85) below SMA30, death cross 22 sessions ago",
+   "20d change (-6.39%), 60d change (-10.52%)",
+   "realized_vol_20d_ann_pct (28.8%), realized_vol_60d_ann_pct (97.0%)"
+  ],
+  "conflicting_evidence": [
+   "price pattern engine shows both confirmed historical patterns with mixed success rates and unconfirmed candidates with high success rates",
+   "technical indicators show bearish trend but price pattern engine shows some bullish patterns"
+  ],
+  "missing_evidence": [
+   "verified quarterly financial statements",
+   "company news",
+   "fundamental metrics",
+   "sector information",
+   "company-specific news events"
+  ],
+  "main_risks": [
+   "High volatility (97% annualized over 60d)",
+   "No fundamental data available for company assessment",
+   "No company news to assess recent developments",
+   "Death cross signal suggests continued downward momentum"
+  ],
+  "invalidation_conditions": [
+   "Price moves above SMA30 (312.45)",
+   "SMA7 crosses above SMA30 (golden cross)",
+   "Significant positive company news announcement"
+  ],
+  "llm_conviction_score": 0,
+  "evidence_quality_score_note": "Evidence is incomplete with missing fundamentals and company news, technical data is verified but shows bearish signals",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "NO_TRADE due to insufficient evidence and bearish technical indicators. The stock shows a death cross pattern, is below its 30-day moving average, and has experienced significant declines over 20d (-6.39%) and 60d (-10.52%). While some price patterns suggest potential bullish reversals, the lack of fundamental data and company news makes any investment decision highly speculative and unsupported by comprehensive analysis.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental data available for company assessment",
+   "No company news to assess recent developments",
+   "High volatility makes price prediction difficult",
+   "Historical analysis not allowed per data quality flags"
+  ]
+ },
+ "llmConvictionScore": 0,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "NO_TRADE due to insufficient evidence and bearish technical indicators. The stock shows a death cross pattern, is below its 30-day moving average, and has experienced significant declines over 20d (-6.39%) and 60d (-10.52%). While some price patterns suggest potential bullish reversals, the lack of fundamental data and company news makes any investment decision highly speculative and unsupported by comprehensive analysis.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "FIL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 295.45,
+  "atr14": 15.662857142857153,
+  "stopLoss": 271.95571428571424,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 311.11285714285714,
+   "tp2": 326.7757142857143,
+   "tp3": 342.43857142857144
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 67,
+  "positionNotional": 19795.149999999998,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1632.9509874468597,
+  "rr_to_tp1": 0.5077345880265367,
+  "rr_to_tp2": 1.0529901725502164,
+  "rr_to_tp3": 1.5982457570738964,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19795.149999999998,
+    "brokerage": 29.692724999999996,
+    "psxFee": 0.069283025,
+    "nccplFee": 0.160340715,
+    "cdcFee": 0.7126254,
+    "slippage": 0,
+    "sideTotal": 30.634974139999997
+   },
+   "totalBrokerage": 62.53368428571428,
+   "totalPSX": 0.14591193,
+   "totalNCCPL": 0.3376818951428572,
+   "totalCDC": 1.5008084228571428,
+   "cgt": 314.8234285714287,
+   "slippage": 0,
+   "totalCost": 379.34151510514295,
+   "grossPnl": 2098.822857142858,
+   "netPnl": 1719.4813420377152,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 829.1056968788575,
+  "netGainAtTP2": 1719.4813420377152,
+  "netGainAtTP3": 2609.856987196573
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "FIL-2026-12-04T18:07:03-7d431791",
+ "provenance": "runner_append"
+}

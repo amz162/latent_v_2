@@ -1,0 +1,173 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "FIMM",
+ "decisionTimestamp": "2026-12-04T18:07:16.560Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "df97cf65",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/FIMM_df97cf65.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "FIMM",
+  "decision_timestamp": "2026-12-04T18:07:16.560Z",
+  "analysis_horizon": "5d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "neutral",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (206.55)",
+   "Golden cross occurred 1 session ago",
+   "Gap-up openings have high success rate (68.6%)",
+   "Heavy-volume days with flat-to-rising price confirmed historically",
+   "Unusually heavy volume days confirmed historically"
+  ],
+  "bearish_evidence": [
+   "No verified quarterly financial-result snapshot",
+   "Insufficient financial history (0 quarters available)",
+   "Recent price decline (-3.59% over 5 days)",
+   "High realized volatility (20d ann. vol 51.9%, 60d 61.3%)",
+   "Heavy-volume days with flat-to-falling price confirmed historically"
+  ],
+  "conflicting_evidence": [
+   "Price above SMA30 but recent decline (-3.59% over 5 days)",
+   "Golden cross occurred recently but price has been flat since November 26",
+   "Gap patterns show both high success rates for gap-down (71.5%) and gap-up (68.6%)"
+  ],
+  "missing_evidence": [
+   "Verified quarterly financial statements",
+   "Company news",
+   "Fundamental metrics",
+   "Long-term financial trends"
+  ],
+  "main_risks": [
+   "High volatility (51.9% annualized 20-day)",
+   "No fundamental data available to assess company health",
+   "No recent company news to assess operational developments",
+   "High uncertainty due to lack of financial history"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Significant negative company news emerges",
+   "Fundamental data reveals deteriorating financial position"
+  ],
+  "llm_conviction_score": 20,
+  "evidence_quality_score_note": "Limited due to unavailable fundamentals and company news, with only technical and price pattern data available",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Insufficient evidence to make a trading decision due to unavailable fundamentals and company news. While technical indicators show a golden cross and price above SMA30, the lack of financial data and recent price decline creates too much uncertainty. The high volatility and absence of company-specific information further weaken the case for a trade.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental data available",
+   "No company news available",
+   "Historical financial data not accessible",
+   "No implied volatility data for PSX"
+  ]
+ },
+ "llmConvictionScore": 20,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Insufficient evidence to make a trading decision due to unavailable fundamentals and company news. While technical indicators show a golden cross and price above SMA30, the lack of financial data and recent price decline creates too much uncertainty. The high volatility and absence of company-specific information further weaken the case for a trade.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "FIMM",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 201.83,
+  "atr14": 14.44857142857143,
+  "stopLoss": 180.15714285714287,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 216.27857142857144,
+   "tp2": 230.72714285714287,
+   "tp3": 245.17571428571432
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 99,
+  "positionNotional": 19981.170000000002,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -2204.1380240691424,
+  "rr_to_tp1": 0.5225570519847862,
+  "rr_to_tp2": 1.0731730171177716,
+  "rr_to_tp3": 1.6237889822507585,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19981.170000000002,
+    "brokerage": 29.971755,
+    "psxFee": 0.069934095,
+    "nccplFee": 0.16184747700000002,
+    "cdcFee": 0.7193221200000001,
+    "slippage": 0,
+    "sideTotal": 30.922858692000002
+   },
+   "totalBrokerage": 64.23473571428572,
+   "totalPSX": 0.14988105000000002,
+   "totalNCCPL": 0.34686757285714287,
+   "totalCDC": 1.541633657142857,
+   "cgt": 429.12257142857135,
+   "slippage": 0,
+   "totalCost": 495.39568942285706,
+   "grossPnl": 2860.8171428571422,
+   "netPnl": 2365.421453434285,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 1151.7878680251426,
+  "netGainAtTP2": 2365.421453434285,
+  "netGainAtTP3": 3579.0550388434303
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "FIMM-2026-12-04T18:07:16-df97cf65",
+ "provenance": "runner_append"
+}

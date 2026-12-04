@@ -1,0 +1,173 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "FFL",
+ "decisionTimestamp": "2026-12-04T18:05:13.737Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "00a44d95",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/FFL_00a44d95.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "FFL",
+  "decision_timestamp": "2026-12-04T18:05:13.737Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "mixed",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "neutral",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (14.06) with golden cross 15 sessions ago",
+   "20-day price change of +13.27% showing upward momentum",
+   "Heavy volume spike with rising price pattern showing 81.6% success rate",
+   "Universe breadth shows 48% of PSX symbols above their 30-session mean"
+  ],
+  "bearish_evidence": [
+   "Net margin trend is deteriorating (1.8% net margin)",
+   "Sequential revenue decreased by -13.06%",
+   "Recent price pullback from 15.24 to 15.11",
+   "High volatility (20-day annualized vol at 33.5%)"
+  ],
+  "conflicting_evidence": [
+   "Revenue trend is improving but net margin is deteriorating",
+   "Heavy volume days with selling pressure pattern is unconfirmed",
+   "Earnings stability is mixed with no clear direction"
+  ],
+  "missing_evidence": [
+   "No P/E ratio or valuation multiples provided",
+   "No information on debt levels or cash flow",
+   "No guidance on future earnings or revenue growth",
+   "No information on competitive position or industry outlook"
+  ],
+  "main_risks": [
+   "Deteriorating net margins could pressure profitability",
+   "High volatility may lead to significant price swings",
+   "Sequential revenue decline could indicate temporary weakness",
+   "No confirmation on heavy volume selling pressure pattern"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30 level",
+   "Net margin continues to deteriorate",
+   "Revenue growth decelerates further",
+   "Volatility spikes significantly higher"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Evidence is partially complete with verified technicals but limited fundamental data",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 15.11,
+  "stop_loss": 14.06,
+  "target_1": 16,
+  "target_2": 17,
+  "target_3": 18,
+  "risk_reward_ratio": null,
+  "decision_reason": "The technical indicators show a bullish golden cross pattern with price above key moving averages and positive momentum. However, the fundamental picture is mixed with improving revenue but deteriorating margins. The recent pullback from highs presents a potential entry point with support at the 30-day SMA. The conviction is moderate due to conflicting fundamental signals and high volatility.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps are not point-in-time verified",
+   "Historical backtesting is not allowed with current data",
+   "No implied volatility data available for PSX",
+   "Limited fundamental metrics provided for comprehensive analysis"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 85,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 12,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (best_net_rr_1.49_below_min_1.5); downgraded to NO_TRADE. The technical indicators show a bullish golden cross pattern with price above key moving averages and positive momentum. However, the fundamental picture is mixed with improving revenue but deteriorating margins. The recent pullback from highs presents a potential entry point with support at the 30-day SMA. The conviction is moderate due to conflicting fundamental signals and high volatility.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "FFL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 15.11,
+  "atr14": 0.49214285714285744,
+  "stopLoss": 14.371785714285714,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 15.602142857142857,
+   "tp2": 16.094285714285714,
+   "tp3": 16.58642857142857
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 1323,
+  "positionNotional": 19990.53,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1057.8941095589994,
+  "rr_to_tp1": 0.44628772830847263,
+  "rr_to_tp2": 0.9694102718612463,
+  "rr_to_tp3": 1.4925328154140183,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19990.53,
+    "brokerage": 39.69,
+    "psxFee": 0.069966855,
+    "nccplFee": 0.161923293,
+    "cdcFee": 0.71965908,
+    "slippage": 0,
+    "sideTotal": 40.641549227999995
+   },
+   "totalBrokerage": 79.38,
+   "totalPSX": 0.144491445,
+   "totalNCCPL": 0.334394487,
+   "totalCDC": 1.48619772,
+   "cgt": 195.3315000000001,
+   "slippage": 0,
+   "totalCost": 276.6765836520001,
+   "grossPnl": 1302.2100000000007,
+   "netPnl": 1025.5334163480006,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.49_below_min_1.5"
+  ],
+  "netGainAtTP1": 472.1251589460003,
+  "netGainAtTP2": 1025.5334163480006,
+  "netGainAtTP3": 1578.9416737499992
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "FFL-2026-12-04T18:05:13-00a44d95",
+ "provenance": "runner_append"
+}

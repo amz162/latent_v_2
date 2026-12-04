@@ -1,0 +1,172 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "FIBLM",
+ "decisionTimestamp": "2026-12-04T18:06:52.496Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "b7fe4f36",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/FIBLM_b7fe4f36.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "FIBLM",
+  "decision_timestamp": "2026-12-04T18:06:52.496Z",
+  "analysis_horizon": "5d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "mixed",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (15.55), golden cross occurred 12 sessions ago",
+   "20-day price change positive at +13.75%",
+   "Heavy-volume days with flat-to-rising price pattern confirmed historically",
+   "Unusually heavy volume days confirmed historically with 54.6% success rate"
+  ],
+  "bearish_evidence": [
+   "5-day price decline of -9.17%",
+   "Recent price pullback from 18.22 to 16.55",
+   "High volatility with 20-day annualized realized vol at 51.3%",
+   "BB width at 29.09% indicating high uncertainty"
+  ],
+  "conflicting_evidence": [
+   "Technical golden cross suggests upward momentum but recent price action shows decline",
+   "Price patterns show both confirmed historical patterns for buying pressure and selling pressure",
+   "No company news available to confirm fundamental direction",
+   "No financial data available to assess company health"
+  ],
+  "missing_evidence": [
+   "Verified quarterly financial statements",
+   "Company-specific news",
+   "Fundamental metrics (P/E, ROE, debt ratios, etc.)",
+   "Dividend history",
+   "Analyst recommendations"
+  ],
+  "main_risks": [
+   "High volatility environment with no fundamental support",
+   "Lack of company news creates information vacuum",
+   "No financial data to assess company fundamentals",
+   "Recent price decline despite technical golden cross"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30 (15.55)",
+   "Sustained decline below 16.00 level",
+   "Negative company news if it becomes available"
+  ],
+  "llm_conviction_score": 20,
+  "evidence_quality_score_note": "Limited evidence with missing financials and company news, technical data available but conflicting signals",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Insufficient evidence to make a trading decision due to unavailable financials and company news. Technical indicators show mixed signals with a golden cross suggesting potential upside but recent price action showing decline. The lack of fundamental data creates too much uncertainty for a confident recommendation.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental data available to assess company health",
+   "No company news to provide context for price movements",
+   "High volatility environment makes price direction uncertain"
+  ]
+ },
+ "llmConvictionScore": 20,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Insufficient evidence to make a trading decision due to unavailable financials and company news. Technical indicators show mixed signals with a golden cross suggesting potential upside but recent price action showing decline. The lack of fundamental data creates too much uncertainty for a confident recommendation.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "FIBLM",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 16.55,
+  "atr14": 1.2657142857142856,
+  "stopLoss": 14.651428571428573,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 17.815714285714286,
+   "tp2": 19.08142857142857,
+   "tp3": 20.347142857142856
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 1208,
+  "positionNotional": 19992.4,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -2367.7483928182846,
+  "rr_to_tp1": 0.5174449178061191,
+  "rr_to_tp2": 1.0663050301935606,
+  "rr_to_tp3": 1.6148994797010061,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19992.4,
+    "brokerage": 36.24,
+    "psxFee": 0.0699734,
+    "nccplFee": 0.16193844000000002,
+    "cdcFee": 0.7197264000000001,
+    "slippage": 0,
+    "sideTotal": 37.19163824
+   },
+   "totalBrokerage": 72.48,
+   "totalPSX": 0.15064968,
+   "totalNCCPL": 0.3486464022857143,
+   "totalCDC": 1.5495395657142859,
+   "cgt": 458.6948571428569,
+   "slippage": 0,
+   "totalCost": 533.223692790857,
+   "grossPnl": 3057.9657142857127,
+   "netPnl": 2524.7420214948556,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 1225.1793725074278,
+  "netGainAtTP2": 2524.7420214948556,
+  "netGainAtTP3": 3823.675647625141
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "FIBLM-2026-12-04T18:06:52-b7fe4f36",
+ "provenance": "runner_append"
+}
