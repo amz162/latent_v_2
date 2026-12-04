@@ -1,0 +1,166 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "IGIL",
+ "decisionTimestamp": "2026-12-04T18:39:16.536Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "14746f42",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/IGIL_14746f42.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "IGIL",
+  "decision_timestamp": "2026-12-04T18:39:16.536Z",
+  "analysis_horizon": "5d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "neutral",
+  "price_pattern_view": "neutral",
+  "bullish_evidence": [
+   "Price above SMA30 (19.088) with golden cross 7 sessions ago",
+   "20-day positive change (1.97%)"
+  ],
+  "bearish_evidence": [
+   "5-day negative change (-3.04%)",
+   "No fundamental or company news data available",
+   "High volatility (20-day annualized 39.0%)"
+  ],
+  "conflicting_evidence": [
+   "Technical golden cross suggests upward momentum but recent price decline contradicts this",
+   "Price patterns show mixed signals with both positive and negative historical outcomes"
+  ],
+  "missing_evidence": [
+   "Quarterly financial statements",
+   "Company-specific news",
+   "Fundamental metrics (P/E, ROE, etc.)",
+   "Dividend history",
+   "Analyst recommendations"
+  ],
+  "main_risks": [
+   "High volatility (20-day annualized 39.0%)",
+   "Lack of fundamental data for proper valuation",
+   "No company news to assess recent developments"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Sustained decline below 18.50",
+   "Negative fundamental data when available"
+  ],
+  "llm_conviction_score": 20,
+  "evidence_quality_score_note": "Limited due to missing fundamental and company news data",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Insufficient evidence to make a trade recommendation due to unavailable fundamental data and company news. While technical indicators show a golden cross and price above SMA30, the lack of financial information and recent price decline creates too much uncertainty for a confident recommendation.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental analysis possible",
+   "No company-specific news to assess recent developments",
+   "High volatility makes price prediction difficult"
+  ]
+ },
+ "llmConvictionScore": 20,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Insufficient evidence to make a trade recommendation due to unavailable fundamental data and company news. While technical indicators show a golden cross and price above SMA30, the lack of financial information and recent price decline creates too much uncertainty for a confident recommendation.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "IGIL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 19.15,
+  "atr14": 1.0049999999999992,
+  "stopLoss": 17.6425,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 20.154999999999998,
+   "tp2": 21.159999999999997,
+   "tp3": 22.164999999999996
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 1044,
+  "positionNotional": 19992.6,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1638.2983812120003,
+  "rr_to_tp1": 0.504792680681397,
+  "rr_to_tp2": 1.0481694167735285,
+  "rr_to_tp3": 1.5915461528656598,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19992.6,
+    "brokerage": 31.32,
+    "psxFee": 0.0699741,
+    "nccplFee": 0.16194006,
+    "cdcFee": 0.7197336,
+    "slippage": 0,
+    "sideTotal": 32.27164776
+   },
+   "totalBrokerage": 64.45656,
+   "totalPSX": 0.14729273999999998,
+   "totalNCCPL": 0.34087748399999995,
+   "totalCDC": 1.5150110399999999,
+   "cgt": 314.7659999999997,
+   "slippage": 0,
+   "totalCost": 381.2257412639997,
+   "grossPnl": 2098.439999999998,
+   "netPnl": 1717.214258735998,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 827.001031607999,
+  "netGainAtTP2": 1717.214258735998,
+  "netGainAtTP3": 2607.4274858639974
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "IGIL-2026-12-04T18:39:16-14746f42",
+ "provenance": "runner_append"
+}

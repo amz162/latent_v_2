@@ -1,0 +1,177 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "INDU",
+ "decisionTimestamp": "2026-12-04T18:41:34.167Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "18bff9a4",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/INDU_18bff9a4.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "INDU",
+  "decision_timestamp": "2026-12-04T18:41:34.167Z",
+  "analysis_horizon": "10d",
+  "signal": "HOLD",
+  "signal_status": "research_only",
+  "fundamental_view": "bullish",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "neutral",
+  "technical_view": "bearish",
+  "price_pattern_view": "neutral",
+  "bullish_evidence": [
+   "Revenue growth of 19.9% YoY in Q1 FY27",
+   "Sequential revenue growth of 10.8%",
+   "Improving revenue trend and revenue growth acceleration",
+   "Repeated profitability pattern improving",
+   "Dividend payment of PKR 56 per share"
+  ],
+  "bearish_evidence": [
+   "Price below 30-day SMA (1829.65)",
+   "Death cross occurred 0 sessions ago",
+   "5-day price decline of 2.05%",
+   "20-day price decline of 3.3%",
+   "Earnings stability rated as mixed"
+  ],
+  "conflicting_evidence": [
+   "Strong fundamental performance vs. recent technical weakness",
+   "Company temporarily shut operations but also investing in additional localization and beginning exports"
+  ],
+  "missing_evidence": [
+   "Forward earnings estimates",
+   "P/E ratio comparison to sector",
+   "Debt levels and interest coverage",
+   "Analyst price targets",
+   "Insider trading activity"
+  ],
+  "main_risks": [
+   "Technical weakness with death cross",
+   "Recent price decline despite strong fundamentals",
+   "Temporary shutdown of operations",
+   "Earnings stability rated as mixed"
+  ],
+  "invalidation_conditions": [
+   "Price breaks below 30-day SMA with increased volume",
+   "Further decline in revenue growth",
+   "Deterioration in net margins",
+   "Negative news regarding export operations"
+  ],
+  "llm_conviction_score": 60,
+  "evidence_quality_score_note": "Fundamentals and technicals are well-supported but recent news is limited and publication timestamps not verified for historical use",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "The company shows strong fundamental performance with improving revenue trends and profitability, but recent technical indicators show a death cross and price decline. The conflicting signals between strong fundamentals and weak technicals suggest a HOLD position is appropriate until the technical picture clarifies.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_company",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps not verified for historical use",
+   "No implied volatility data available for PSX",
+   "Limited recent company news with no high-materiality items"
+  ]
+ },
+ "llmConvictionScore": 60,
+ "evidenceQualityScore": 85,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 12,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "HOLD",
+ "finalSignalReason": "The company shows strong fundamental performance with improving revenue trends and profitability, but recent technical indicators show a death cross and price decline. The conflicting signals between strong fundamentals and weak technicals suggest a HOLD position is appropriate until the technical picture clarifies.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "INDU",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 1808.54,
+  "atr14": 17.133571428571454,
+  "stopLoss": 1782.8396428571427,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 1825.6735714285714,
+   "tp2": 1842.807142857143,
+   "tp3": 1859.9407142857144
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 11,
+  "positionNotional": 19893.94,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -343.8421390595724,
+  "rr_to_tp1": 0.28597860335418496,
+  "rr_to_tp2": 0.7510385818313059,
+  "rr_to_tp3": 1.216098560308427,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19893.94,
+    "brokerage": 29.840909999999997,
+    "psxFee": 0.06962879,
+    "nccplFee": 0.161140914,
+    "cdcFee": 0.71618184,
+    "slippage": 0,
+    "sideTotal": 30.787861544
+   },
+   "totalBrokerage": 60.24722785714286,
+   "totalPSX": 0.140576865,
+   "totalNCCPL": 0.3253350304285715,
+   "totalCDC": 1.4459334685714285,
+   "cgt": 56.5407857142859,
+   "slippage": 0,
+   "totalCost": 118.69985893542875,
+   "grossPnl": 376.9385714285727,
+   "netPnl": 258.2387124931439,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.22_below_min_1.5"
+  ],
+  "netGainAtTP1": 98.33149470257196,
+  "netGainAtTP2": 258.2387124931439,
+  "netGainAtTP3": 418.14593028371587
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "INDU-2026-12-04T18:41:34-18bff9a4",
+ "provenance": "runner_append"
+}

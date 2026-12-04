@@ -1,0 +1,165 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "IDEAL",
+ "decisionTimestamp": "2026-12-04T18:37:55.962Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "f0a180ea",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/IDEAL_f0a180ea.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "IDEAL",
+  "decision_timestamp": "2026-12-04T18:37:55.962Z",
+  "analysis_horizon": "5d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "5-day price change positive at 12.07%",
+   "Confirmed historical pattern of gap-up openings with 70.8% success rate",
+   "Heavy-volume days with flat-to-rising price confirmed historically with 55.4% success rate"
+  ],
+  "bearish_evidence": [
+   "Price below SMA30 (55.07) while SMA7 (52.95) is below SMA30 (death cross 10 sessions ago)",
+   "20-day price change negative at -6.84%",
+   "High volatility with 20-day annualized realized vol at 99.37%"
+  ],
+  "conflicting_evidence": [
+   "Recent price action shows volatility with a 5-day gain but 20-day loss",
+   "Price patterns show both confirmed bullish and unconfirmed bearish patterns"
+  ],
+  "missing_evidence": [
+   "Quarterly financial statements",
+   "Company-specific news",
+   "Fundamental metrics",
+   "Longer-term financial patterns"
+  ],
+  "main_risks": [
+   "High volatility with 20-day annualized realized vol at 99.37%",
+   "Death cross pattern (SMA7 below SMA30) suggests potential continued weakness",
+   "No fundamental data available to assess company health"
+  ],
+  "invalidation_conditions": [
+   "Price moves above SMA30 (55.07) with confirmation",
+   "Sustained trading above SMA7 (52.95) with increasing volume"
+  ],
+  "llm_conviction_score": 20,
+  "evidence_quality_score_note": "Limited due to missing fundamentals and company news, with only technical and price pattern data available",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Insufficient evidence to make a trading decision due to unavailable fundamentals and company news. Technical indicators show a bearish trend with a death cross pattern, but price patterns show some historically confirmed bullish behaviors. The high volatility (99.37% annualized) further complicates any directional bet.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental data available to assess company financial health",
+   "No company-specific news to evaluate recent developments",
+   "High volatility makes price direction difficult to determine"
+  ]
+ },
+ "llmConvictionScore": 20,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Insufficient evidence to make a trading decision due to unavailable fundamentals and company news. Technical indicators show a bearish trend with a death cross pattern, but price patterns show some historically confirmed bullish behaviors. The high volatility (99.37% annualized) further complicates any directional bet.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "IDEAL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 52.17,
+  "atr14": 4.893571428571429,
+  "stopLoss": 44.82964285714286,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 57.06357142857143,
+   "tp2": 61.957142857142856,
+   "tp3": 66.85071428571429
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 383,
+  "positionNotional": 19981.11,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -2868.851461624715,
+  "rr_to_tp1": 0.5327414461277687,
+  "rr_to_tp2": 1.0870404850759672,
+  "rr_to_tp3": 1.6413395240241666,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19981.11,
+    "brokerage": 29.971665,
+    "psxFee": 0.069933885,
+    "nccplFee": 0.16184699100000002,
+    "cdcFee": 0.7193199600000001,
+    "slippage": 0,
+    "sideTotal": 30.922765836000004
+   },
+   "totalBrokerage": 65.56604357142857,
+   "totalPSX": 0.152987435,
+   "totalNCCPL": 0.3540566352857143,
+   "totalCDC": 1.5735850457142857,
+   "cgt": 562.2713571428569,
+   "slippage": 0,
+   "totalCost": 629.9180298302855,
+   "grossPnl": 3748.475714285713,
+   "netPnl": 3118.5576844554275,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 1528.3560763917137,
+  "netGainAtTP2": 3118.5576844554275,
+  "netGainAtTP3": 4708.759292519144
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "IDEAL-2026-12-04T18:37:55-f0a180ea",
+ "provenance": "runner_append"
+}

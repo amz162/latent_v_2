@@ -1,0 +1,177 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "IGIHL",
+ "decisionTimestamp": "2026-12-04T18:39:10.574Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "89140565",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/IGIHL_89140565.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "IGIHL",
+  "decision_timestamp": "2026-12-04T18:39:10.574Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "mixed",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (235.25)",
+   "Golden cross occurred 12 sessions ago",
+   "Positive 5-day change (0.64%)",
+   "Positive 20-day change (2.60%)",
+   "Confirmed historical pattern of gap-down openings with 62.1% success rate",
+   "Confirmed historical pattern of gap-up openings with 68.9% success rate",
+   "Heavy-volume days with flat-to-rising price show 53.4% success rate",
+   "Heavy-volume days with volume spikes show 67.7% success rate"
+  ],
+  "bearish_evidence": [
+   "Revenue of 0 in latest quarter",
+   "Net margin of 0% in latest quarter",
+   "Deteriorating net margin trend",
+   "Negative 60-day change (-6.13%)",
+   "Unconfirmed candidate pattern of heavy-volume days with flat-to-falling price (45.9% success rate)"
+  ],
+  "conflicting_evidence": [
+   "Improving revenue trend but with 0 revenue reported",
+   "Mixed earnings stability despite positive short-term price movement",
+   "Technical indicators bullish but fundamental metrics weak"
+  ],
+  "missing_evidence": [
+   "Company-specific news",
+   "Sector analysis",
+   "Forward guidance or analyst ratings",
+   "Dividend history beyond latest quarter",
+   "Revenue breakdown by segment"
+  ],
+  "main_risks": [
+   "Zero revenue reported in latest quarter",
+   "Deteriorating net margin trend",
+   "High volatility (20-day annualized vol 25.1%)",
+   "No company news available to assess recent developments"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30 (235.25)",
+   "Negative 5-day change continues",
+   "Revenue remains at zero in next quarterly report"
+  ],
+  "llm_conviction_score": 45,
+  "evidence_quality_score_note": "Evidence is partially complete with missing company news and limited fundamental context",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 236.6,
+  "stop_loss": 235.25,
+  "target_1": 245,
+  "target_2": 250,
+  "target_3": 255,
+  "risk_reward_ratio": null,
+  "decision_reason": "The technical indicators show a bullish picture with a golden cross 12 sessions ago and price above SMA30, supported by positive short-term price changes. However, the fundamental evidence is concerning with zero revenue and net margin reported in the latest quarter, despite an improving revenue trend. The conflicting signals between technical strength and fundamental weakness limit conviction, warranting a cautious buy approach with tight stop-loss at the SMA30 level.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot"
+  ],
+  "limitations": [
+   "Financial publication timestamps not point-in-time verified",
+   "Historical use of data not allowed",
+   "No implied volatility data available for PSX",
+   "Missing company news limits full picture"
+  ]
+ },
+ "llmConvictionScore": 45,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (best_net_rr_1.45_below_min_1.5); downgraded to NO_TRADE. The technical indicators show a bullish picture with a golden cross 12 sessions ago and price above SMA30, supported by positive short-term price changes. However, the fundamental evidence is concerning with zero revenue and net margin reported in the latest quarter, despite an improving revenue trend. The conflicting signals between technical strength and fundamental weakness limit conviction, warranting a cautious buy approach with tight stop-loss at the SMA30 level.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "IGIHL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 236.6,
+  "atr14": 4.797142857142857,
+  "stopLoss": 229.40428571428572,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 241.39714285714285,
+   "tp2": 246.1942857142857,
+   "tp3": 250.99142857142857
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 84,
+  "positionNotional": 19874.399999999998,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -665.019811535999,
+  "rr_to_tp1": 0.4216071932900945,
+  "rr_to_tp2": 0.9357157554310176,
+  "rr_to_tp3": 1.449824317571941,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19874.399999999998,
+    "brokerage": 29.8116,
+    "psxFee": 0.0695604,
+    "nccplFee": 0.16098263999999998,
+    "cdcFee": 0.7154784,
+    "slippage": 0,
+    "sideTotal": 30.757621439999998
+   },
+   "totalBrokerage": 60.83208,
+   "totalPSX": 0.14194152,
+   "totalNCCPL": 0.328493232,
+   "totalCDC": 1.4599699199999998,
+   "cgt": 120.88800000000003,
+   "slippage": 0,
+   "totalCost": 183.65048467200003,
+   "grossPnl": 805.9200000000003,
+   "netPnl": 622.2695153280002,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.45_below_min_1.5"
+  ],
+  "netGainAtTP1": 280.37713622400014,
+  "netGainAtTP2": 622.2695153280002,
+  "netGainAtTP3": 964.1618944320005
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "IGIHL-2026-12-04T18:39:10-89140565",
+ "provenance": "runner_append"
+}

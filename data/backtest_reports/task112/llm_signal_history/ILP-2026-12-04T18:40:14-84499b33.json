@@ -1,0 +1,174 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "ILP",
+ "decisionTimestamp": "2026-12-04T18:40:14.249Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "84499b33",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/ILP_84499b33.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "ILP",
+  "decision_timestamp": "2026-12-04T18:40:14.249Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "mixed",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "bullish",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (99.46) with golden cross 20 sessions ago",
+   "Company news: Interloop to invest USD 92m in expansions (bullish/medium)",
+   "Q1 FY27 revenue growth of 13.6% YoY",
+   "Universe breadth: 48% of symbols above their 30-session mean price"
+  ],
+  "bearish_evidence": [
+   "Net margin trend deteriorating (0.07)",
+   "Gross margin contraction (0.08)",
+   "Revenue growth decelerating (0.09)",
+   "5-day price change of -2.81%",
+   "Sequential revenue change of -10.52%"
+  ],
+  "conflicting_evidence": [
+   "Revenue trend improving (0.22) vs. revenue growth decelerating (0.09)",
+   "Earnings stability mixed (0.35) vs. deteriorating margins",
+   "Heavy volume days with mixed success rates (46-58%)"
+  ],
+  "missing_evidence": [
+   "No information on debt levels or cash flow",
+   "No analyst price targets or consensus estimates",
+   "No information on competitive position or industry outlook",
+   "No information on valuation multiples (P/E, P/B, etc.)"
+  ],
+  "main_risks": [
+   "Deteriorating net and gross margins",
+   "Decelerating revenue growth",
+   "High volatility (20-day annualized at 38.5%)",
+   "Sequential revenue decline of -10.52%"
+  ],
+  "invalidation_conditions": [
+   "Price closes below SMA30 (99.46)",
+   "Negative news regarding the USD 92m investment plan",
+   "Further deterioration in margins or revenue growth"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Evidence is partially complete with verified technicals and fundamentals but missing valuation and competitive context",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 101.92,
+  "stop_loss": 99.46,
+  "target_1": 105,
+  "target_2": 108,
+  "target_3": 110,
+  "risk_reward_ratio": null,
+  "decision_reason": "The bullish case is supported by the golden cross signal, positive YoY revenue growth, and significant expansion investment. However, the deteriorating margins and decelerating revenue growth create significant counter-arguments. The technical setup is positive but the fundamental picture is mixed at best.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_company",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps not point-in-time verified",
+   "No historical as-of use allowed for financials",
+   "Missing valuation metrics and competitive analysis",
+   "No implied volatility data available for PSX"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 85,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 12,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (best_net_rr_1.48_below_min_1.5); downgraded to NO_TRADE. The bullish case is supported by the golden cross signal, positive YoY revenue growth, and significant expansion investment. However, the deteriorating margins and decelerating revenue growth create significant counter-arguments. The technical setup is positive but the fundamental picture is mixed at best.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "ILP",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 101.92,
+  "atr14": 2.3778571428571444,
+  "stopLoss": 98.35321428571429,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 104.29785714285714,
+   "tp2": 106.67571428571429,
+   "tp3": 109.05357142857143
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 196,
+  "positionNotional": 19976.32,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -759.83879398,
+  "rr_to_tp1": 0.4390392047931946,
+  "rr_to_tp2": 0.9594518616315737,
+  "rr_to_tp3": 1.4798645184699497,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19976.32,
+    "brokerage": 29.964480000000002,
+    "psxFee": 0.06991712,
+    "nccplFee": 0.16180819200000002,
+    "cdcFee": 0.71914752,
+    "slippage": 0,
+    "sideTotal": 30.915352832
+   },
+   "totalBrokerage": 61.32714000000001,
+   "totalPSX": 0.14309666,
+   "totalNCCPL": 0.33116655600000006,
+   "totalCDC": 1.47185136,
+   "cgt": 139.81800000000015,
+   "slippage": 0,
+   "totalCost": 203.09125457600015,
+   "grossPnl": 932.120000000001,
+   "netPnl": 729.0287454240008,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.48_below_min_1.5"
+  ],
+  "netGainAtTP1": 333.5990198799992,
+  "netGainAtTP2": 729.0287454240008,
+  "netGainAtTP3": 1124.458470968
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "ILP-2026-12-04T18:40:14-84499b33",
+ "provenance": "runner_append"
+}
