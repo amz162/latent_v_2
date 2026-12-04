@@ -1,0 +1,172 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "BFAGRO",
+ "decisionTimestamp": "2026-12-04T17:16:29.340Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "ab9bf2e3",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/BFAGRO_ab9bf2e3.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "BFAGRO",
+  "decision_timestamp": "2026-12-04T17:16:29.340Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "bullish",
+  "financial_pattern_view": "bullish",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Strong revenue growth of 21.1% YoY",
+   "Improving net margin trend at 9.7%",
+   "Gross margin expansion improving",
+   "Price above SMA30 with golden cross 14 sessions ago",
+   "Universe breadth shows 48% of stocks above their 30-session mean"
+  ],
+  "bearish_evidence": [
+   "Negative 5-day price change of -0.89%",
+   "High 60-day volatility at 37.2%",
+   "No recent company news available",
+   "Earnings stability mixed according to financial patterns"
+  ],
+  "conflicting_evidence": [
+   "Price patterns show mixed signals with some high success rate patterns but also low success rate patterns like heavy-volume days with falling price (40% success rate)"
+  ],
+  "missing_evidence": [
+   "Company-specific news",
+   "Forward guidance or analyst estimates",
+   "Dividend policy information",
+   "Sector-specific trends",
+   "PE ratio or valuation metrics"
+  ],
+  "main_risks": [
+   "High short-term volatility (20.2% annualized)",
+   "No company news to assess recent developments",
+   "Mixed earnings stability pattern",
+   "Potential impact of monetary policy decisions"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Negative earnings report in next quarter",
+   "Significant deterioration in margins",
+   "Breakdown of golden cross pattern"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Fundamentals and technicals are well-supported but missing company news and valuation metrics",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 27.98,
+  "stop_loss": 27.5,
+  "target_1": 29.5,
+  "target_2": 30.5,
+  "target_3": 31.5,
+  "risk_reward_ratio": null,
+  "decision_reason": "The company shows strong fundamental performance with improving margins and revenue growth, while technical indicators suggest a bullish trend with price above SMA30 and a recent golden cross. However, the lack of company news and high volatility present risks. The mixed price patterns and earnings stability are the weakest parts of the evidence.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No historical backtesting allowed due to data quality flags",
+   "Missing company-specific news and forward-looking estimates",
+   "No implied volatility data available for PSX"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "BUY",
+ "finalSignalReason": "The company shows strong fundamental performance with improving margins and revenue growth, while technical indicators suggest a bullish trend with price above SMA30 and a recent golden cross. However, the lack of company news and high volatility present risks. The mixed price patterns and earnings stability are the weakest parts of the evidence.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "BFAGRO",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 27.98,
+  "atr14": 0.7785714285714282,
+  "stopLoss": 26.81214285714286,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 28.75857142857143,
+   "tp2": 29.537142857142857,
+   "tp3": 30.315714285714286
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 714,
+  "positionNotional": 19977.72,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -894.3945726839987,
+  "rr_to_tp1": 0.4582090083419979,
+  "rr_to_tp2": 0.9855542132045522,
+  "rr_to_tp3": 1.5128994180671063,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19977.72,
+    "brokerage": 29.966580000000004,
+    "psxFee": 0.06992202,
+    "nccplFee": 0.16181953200000002,
+    "cdcFee": 0.71919792,
+    "slippage": 0,
+    "sideTotal": 30.917519472000002
+   },
+   "totalBrokerage": 61.600860000000004,
+   "totalPSX": 0.14373534,
+   "totalNCCPL": 0.33264464400000004,
+   "totalCDC": 1.47842064,
+   "cgt": 166.76999999999998,
+   "slippage": 0,
+   "totalCost": 230.325660624,
+   "grossPnl": 1111.8,
+   "netPnl": 881.474339376,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": false,
+  "noTradeReasons": [],
+  "netGainAtTP1": 409.819650216,
+  "netGainAtTP2": 881.474339376,
+  "netGainAtTP3": 1353.1290285359999
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "BFAGRO-2026-12-04T17:16:29-ab9bf2e3",
+ "provenance": "runner_append"
+}

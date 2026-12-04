@@ -1,0 +1,173 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "BNWM",
+ "decisionTimestamp": "2026-12-04T17:18:43.121Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "303a1d64",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/BNWM_303a1d64.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "BNWM",
+  "decision_timestamp": "2026-12-04T17:18:43.121Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "bearish",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (62.02)",
+   "Golden cross occurred 13 sessions ago",
+   "20-day price change positive at 10.4%",
+   "Universe breadth shows 48% of stocks above their 30-session mean"
+  ],
+  "bearish_evidence": [
+   "Q1 FY27 PAT negative at -72",
+   "EPS negative at -7.55",
+   "Net margin severely negative at -69.2%",
+   "Revenue down 55.7% YoY",
+   "Gross margin negative at -9.6%",
+   "Financial patterns show deteriorating net margins and gross margins"
+  ],
+  "conflicting_evidence": [
+   "Technical indicators show bullish momentum while fundamentals show significant financial deterioration",
+   "Sequential revenue change shows 420% improvement but YoY revenue shows 55.7% decline"
+  ],
+  "missing_evidence": [
+   "Recent company news",
+   "Sector-specific analysis",
+   "Long-term debt and cash flow information",
+   "Future earnings guidance"
+  ],
+  "main_risks": [
+   "Continued negative profitability",
+   "Potential further deterioration in margins",
+   "High volatility (34.5% annualized 20-day vol)",
+   "No dividend payment despite negative earnings"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Negative earnings trend continues for next quarter",
+   "Revenue growth reverses current improving trend"
+  ],
+  "llm_conviction_score": 40,
+  "evidence_quality_score_note": "Fundamental data is partially verified but lacks company news and long-term financial context",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 64.95,
+  "stop_loss": 62.02,
+  "target_1": 67.5,
+  "target_2": 70,
+  "target_3": 72.5,
+  "risk_reward_ratio": null,
+  "decision_reason": "The technical indicators show a golden cross and price above SMA30, suggesting short-term bullish momentum. However, the fundamental evidence is strongly bearish with significant losses, negative margins, and declining YoY revenue. The conflicting signals between improving sequential revenue but deteriorating YoY revenue create uncertainty. The bullish technical signal is supported by recent price performance but is overshadowed by poor fundamentals.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps not point-in-time verified",
+   "No historical as-of use allowed",
+   "Company news unavailable",
+   "No implied volatility data for PSX"
+  ]
+ },
+ "llmConvictionScore": 40,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "BUY",
+ "finalSignalReason": "The technical indicators show a golden cross and price above SMA30, suggesting short-term bullish momentum. However, the fundamental evidence is strongly bearish with significant losses, negative margins, and declining YoY revenue. The conflicting signals between improving sequential revenue but deteriorating YoY revenue create uncertainty. The bullish technical signal is supported by recent price performance but is overshadowed by poor fundamentals.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "BNWM",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 64.95,
+  "atr14": 2.7750000000000012,
+  "stopLoss": 60.7875,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 67.72500000000001,
+   "tp2": 70.5,
+   "tp3": 73.275
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 307,
+  "positionNotional": 19939.65,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1337.6270459850004,
+  "rr_to_tp1": 0.4942338809418891,
+  "rr_to_tp2": 1.034607083651565,
+  "rr_to_tp3": 1.574980286361244,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19939.65,
+    "brokerage": 29.909475000000004,
+    "psxFee": 0.069788775,
+    "nccplFee": 0.161511165,
+    "cdcFee": 0.7178274000000001,
+    "slippage": 0,
+    "sideTotal": 30.858602340000004
+   },
+   "totalBrokerage": 62.374725,
+   "totalPSX": 0.145541025,
+   "totalNCCPL": 0.336823515,
+   "totalCDC": 1.4969934,
+   "cgt": 255.57749999999987,
+   "slippage": 0,
+   "totalCost": 319.9315829399999,
+   "grossPnl": 1703.8499999999992,
+   "netPnl": 1383.9184170599992,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": false,
+  "noTradeReasons": [],
+  "netGainAtTP1": 661.1006061900015,
+  "netGainAtTP2": 1383.9184170599992,
+  "netGainAtTP3": 2106.736227930001
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "BNWM-2026-12-04T17:18:43-303a1d64",
+ "provenance": "runner_append"
+}
