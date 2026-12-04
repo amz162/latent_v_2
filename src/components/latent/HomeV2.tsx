@@ -1,345 +1,515 @@
 "use client";
 
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { BrandMark } from "./BrandMark";
-import { useLatentStore } from "@/lib/latent/store";
-import { useI18n } from "@/lib/latent/i18n";
-import {
-  ArrowRight,
-  Newspaper,
-  BarChart3,
-  Zap,
-  Briefcase,
-  Target,
-  Coins,
-  Activity,
-  Bell,
-  Languages,
-  ShieldCheck,
-  Brain,
-  Calculator,
-  Search,
-  Database,
-} from "lucide-react";
+// Task 156 — HomeV2 rebuilt: this is the REAL in-app landing view the
+// AppShell renders for view "landing" (and as the default). Design and
+// sections are ported from the Task-155 Landing.tsx rebuild (dark
+// premium fintech look: #0B1220, white/5 panels, sky + emerald
+// accents), adapted for in-app use: every CTA navigates with
+// useLatentStore setView() instead of hrefs, and the header keeps
+// HomeV2's own BrandMark + LIVE chip + a WORKING language switcher
+// (en → roman_urdu → urdu). EVERY visible string comes from the i18n
+// dict (land.* reused from Task 155, nav.* for the tabs strip, hv2.*
+// for header/strip-only strings) so the page follows the app's
+// language selection — English by default.
+// Positioning stays honest: no accuracy or profit claims anywhere —
+// verdicts with a public paper-trading record. The hero demo card
+// pulls the real OGDC consensus from /api/stock-verdicts and falls
+// back to a labelled sample snapshot when the fetch fails.
 
-const TABS = [
-  {
-    view: "fundamental_news" as const,
-    icon: Newspaper,
-    title: "Fundamental News",
-    desc: "International + national news, company announcements & results — each interpreted in layman terms with stock impact analysis.",
-    bullets: ["News link interpreter", "Sector categorization", "Auto-redirect to signals"],
-  },
-  {
-    view: "technical_analysis" as const,
-    icon: BarChart3,
-    title: "Technical Analysis",
-    desc: "Index analysis with support/resistance, chart patterns, and AI predictions. Each indicator explained in plain language.",
-    bullets: ["Index support/resistance", "Indicator matrix (Up/Down/Accumulate)", "AI price prediction"],
-  },
-  {
-    view: "signals_v2" as const,
-    icon: Zap,
-    title: "Signal Section",
-    desc: "Per-stock BUY/SELL signals with confidence scores and layman reasoning. Fundamentals + technicals + AI model combined.",
-    bullets: ["Buy/Sell/Hold/Accumulate", "Confidence score per signal", "Deep-dive view per stock"],
-  },
-  {
-    view: "ai_model_signals" as const,
-    icon: Brain,
-    title: "AI Models",
-    desc: "69 unique AI models (58 canonical + 11 supplemental) across 10 tiers with backtesting per model. Search any of 908 PSX stocks.",
-    bullets: ["Per-tier model cards", "Triple-barrier backtesting", "Final ensemble consensus signal"],
-  },
-  {
-    view: "calculators" as const,
-    icon: Calculator,
-    title: "Tax Calculators",
-    desc: "CGT, dividend tax, SIP compounding, and position sizing — built for PSX investors with Pakistan Finance Act 2024 rates.",
-    bullets: ["CGT: 15% / 12.5% / 0% tiers", "Dividend tax: 15% filer / 20% non-filer / 39% company", "SIP + Position Size with R:R ratio"],
-  },
-  {
-    view: "pattern_finder" as const,
-    icon: Search,
-    title: "Pattern Finder",
-    desc: "Detects fundamental patterns from quarterly results — EPS growth, margin trends, dividend consistency, CAGRs. Search any of 361 stocks.",
-    bullets: ["15-rule pattern engine", "Multi-line chart + quarterly summary", "Real financial data (22 years)"],
-  },
-  {
-    view: "portfolio" as const,
-    icon: Briefcase,
-    title: "Portfolio & Watchlist",
-    desc: "Add/remove/reorder stocks. Optional buy price triggers profit/loss tracking with hold/sell/buy-more suggestions.",
-    bullets: ["Drag-to-reorder list", "P&L color coding", "Avg-down suggestions"],
-  },
-  {
-    view: "strategy" as const,
-    icon: Target,
-    title: "Investment Strategy",
-    desc: "Goal-based strategy selector — dividend, yield, swing, or intraday. Builds portfolio or routes to signals section.",
-    bullets: ["Goal questionnaire", "Strategy auto-selection", "Portfolio builder for income goals"],
-  },
-  {
-    view: "dividends" as const,
-    icon: Coins,
-    title: "Dividends",
-    desc: "Top-to-bottom list of dividend announcements by PSX-listed companies — sorted by yield, ex-date, and amount.",
-    bullets: ["Latest dividend declarations", "Yield rankings", "Ex-date alerts"],
-  },
-  {
-    view: "tracker" as const,
-    icon: Activity,
-    title: "Tracker",
-    desc: "Two-track accuracy dashboard: signal tracker (our win rate + ROI) and portfolio tracker (your P&L + success ratio).",
-    bullets: ["Signal hit-rate + ROI %", "Portfolio P&L breakdown", "Per-trade detail"],
-  },
+import { useEffect, useState } from "react";
+import { BrandMark } from "./BrandMark";
+import { useLatentStore, type LatentView } from "@/lib/latent/store";
+import { useI18n, type Language } from "@/lib/latent/i18n";
+
+type DemoState = {
+  verdict: string;
+  counts: { BUY: number; HOLD: number; NO_TRADE: number };
+  models: number;
+  live: boolean;
+};
+
+const FALLBACK_DEMO: DemoState = {
+  verdict: "HOLD",
+  counts: { BUY: 3, HOLD: 20, NO_TRADE: 0 },
+  models: 23,
+  live: false,
+};
+
+function Icon({ d, className = "w-6 h-6" }: { d: string; className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d={d} />
+    </svg>
+  );
+}
+
+const ICONS = {
+  chart: "M4 20V10M10 20V4M16 20v-7M21 20H3",
+  pie: "M12 3a9 9 0 1 0 9 9H12V3zM15 2.8A9 9 0 0 1 21.2 9H15V2.8z",
+  trophy: "M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a1 1 0 0 0-1 1c0 2 1.5 3.5 4 3.5M17 6h3a1 1 0 0 1 1 1c0 2-1.5 3.5-4 3.5",
+  users: "M16 19a4 4 0 0 0-8 0M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM19.5 19a3.5 3.5 0 0 0-2.4-3.2M15.5 4.3a3.5 3.5 0 0 1 0 6.4",
+  bell: "M6 9.5a6 6 0 0 1 12 0c0 4 1.5 5.5 1.5 5.5h-15S6 13.5 6 9.5M10 19a2.2 2.2 0 0 0 4 0",
+  book: "M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5",
+  check: "M4.5 12.5l5 5 10-11",
+  cross: "M6 6l12 12M18 6L6 18",
+  shield: "M12 3l7 2.5V11c0 4.8-3 8.1-7 10-4-1.9-7-5.2-7-10V5.5L12 3z",
+  globe: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3z",
+  arrow: "M5 12h14M13 6l6 6-6 6",
+};
+
+function verdictBadge(verdict: string) {
+  if (verdict === "BUY") return "bg-emerald-400/15 text-emerald-300 border border-emerald-400/30";
+  if (verdict === "SELL") return "bg-red-400/15 text-red-300 border border-red-400/30";
+  return "bg-amber-400/15 text-amber-300 border border-amber-400/30";
+}
+
+// Compact "explore the tabs" strip — labels reuse the sidebar nav.*
+// keys so the strip follows the language switcher for free.
+const TAB_STRIP: { view: LatentView; labelKey: string }[] = [
+  { view: "dashboard", labelKey: "nav.dashboard" },
+  { view: "stock_verdicts", labelKey: "nav.stock_verdicts" },
+  { view: "fundamental_news", labelKey: "nav.fundamental_news" },
+  { view: "technical_analysis", labelKey: "nav.technical_analysis" },
+  { view: "signals_v2", labelKey: "nav.signals" },
+  { view: "ai_model_signals", labelKey: "nav.ai_model_signals" },
+  { view: "paper_monitor", labelKey: "nav.paper_monitor" },
+  { view: "portfolio", labelKey: "nav.portfolio" },
+  { view: "my_portfolio", labelKey: "nav.my_portfolio" },
+  { view: "strategy", labelKey: "nav.strategy" },
+  { view: "dividends", labelKey: "nav.dividends" },
+  { view: "tracker", labelKey: "nav.tracker" },
+  { view: "calculators", labelKey: "nav.calculators" },
+  { view: "pattern_finder", labelKey: "nav.pattern_finder" },
+  { view: "volatility_analytics", labelKey: "nav.volatility_analytics" },
+  { view: "ai_analysis", labelKey: "nav.ai_analysis" },
+  { view: "llm_signals", labelKey: "nav.llm_signals" },
+  { view: "model_report", labelKey: "nav.model_report" },
+  { view: "community", labelKey: "nav.community" },
+  { view: "league", labelKey: "nav.league" },
+  { view: "calendar", labelKey: "nav.calendar" },
+  { view: "alerts", labelKey: "nav.alerts" },
+  { view: "learn", labelKey: "nav.learn" },
+  { view: "pricing", labelKey: "nav.pricing" },
 ];
+
+const NEXT_LANG: Record<Language, Language> = {
+  en: "roman_urdu",
+  roman_urdu: "urdu",
+  urdu: "en",
+};
 
 export function HomeV2() {
   const setView = useLatentStore((s) => s.setView);
   const t = useI18n((s) => s.t);
+  const lang = useI18n((s) => s.lang);
+  const setLang = useI18n((s) => s.setLang);
+  const [demo, setDemo] = useState<DemoState>(FALLBACK_DEMO);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  // Live demo: one real verdict summary (public in open mode).
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/stock-verdicts?symbol=OGDC&horizon=21")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (!alive || !j?.consensus) return;
+        const counts = j.counts ?? {};
+        setDemo({
+          verdict: j.consensus.verdict ?? "HOLD",
+          counts: {
+            BUY: counts.BUY ?? 0,
+            HOLD: counts.HOLD ?? 0,
+            NO_TRADE: counts.NO_TRADE ?? 0,
+          },
+          models: j.models?.length ?? FALLBACK_DEMO.models,
+          live: true,
+        });
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const langLabel =
+    lang === "en" ? t("hv2.lang.en") : lang === "roman_urdu" ? t("hv2.lang.roman") : t("hv2.lang.urdu");
+
+  const demoTotal = Math.max(1, demo.counts.BUY + demo.counts.HOLD + demo.counts.NO_TRADE);
+  const demoRows: { label: string; n: number; bar: string; text: string }[] = [
+    { label: "BUY", n: demo.counts.BUY, bar: "bg-emerald-400", text: "text-emerald-300" },
+    { label: "HOLD", n: demo.counts.HOLD, bar: "bg-amber-400", text: "text-amber-300" },
+    { label: "NO TRADE", n: demo.counts.NO_TRADE, bar: "bg-slate-400", text: "text-slate-300" },
+  ];
+
+  const features: { icon: string; view: LatentView; title: string; desc: string }[] = [
+    { icon: ICONS.chart, view: "stock_verdicts", title: t("land.feat.verdicts.title"), desc: t("land.feat.verdicts.desc") },
+    { icon: ICONS.pie, view: "my_portfolio", title: t("land.feat.portfolio.title"), desc: t("land.feat.portfolio.desc") },
+    { icon: ICONS.trophy, view: "league", title: t("land.feat.league.title"), desc: t("land.feat.league.desc") },
+    { icon: ICONS.users, view: "community", title: t("land.feat.community.title"), desc: t("land.feat.community.desc") },
+    { icon: ICONS.bell, view: "alerts", title: t("land.feat.alerts.title"), desc: t("land.feat.alerts.desc") },
+    { icon: ICONS.book, view: "learn", title: t("land.feat.learn.title"), desc: t("land.feat.learn.desc") },
+  ];
+
+  const cmpRows: { label: string; tips: string; latent: string }[] = [1, 2, 3, 4, 5].map((i) => ({
+    label: t(`land.cmp.row${i}.label`),
+    tips: t(`land.cmp.row${i}.tips`),
+    latent: t(`land.cmp.row${i}.latent`),
+  }));
+
+  const plans: { name: string; tag: string; price: string; perMonth: boolean; hot: boolean; feats: string[] }[] = [
+    {
+      name: t("land.plan.free.name"),
+      tag: t("land.plan.free.tag"),
+      price: "Rs 0",
+      perMonth: false,
+      hot: false,
+      feats: [1, 2, 3, 4].map((i) => t(`land.plan.free.f${i}`)),
+    },
+    {
+      name: t("land.plan.pro.name"),
+      tag: t("land.plan.pro.tag"),
+      price: "Rs 499",
+      perMonth: true,
+      hot: true,
+      feats: [1, 2, 3, 4, 5].map((i) => t(`land.plan.pro.f${i}`)),
+    },
+    {
+      name: t("land.plan.plus.name"),
+      tag: t("land.plan.plus.tag"),
+      price: "Rs 999",
+      perMonth: true,
+      hot: false,
+      feats: [1, 2, 3, 4, 5].map((i) => t(`land.plan.plus.f${i}`)),
+    },
+  ];
+
+  const faqs: { q: string; a: string }[] = [1, 2, 3, 4, 5].map((i) => ({
+    q: t(`land.faq.q${i}`),
+    a: t(`land.faq.a${i}`),
+  }));
+
+  const stats: { value: string; label: string }[] = [
+    { value: t("land.stat1.value"), label: t("land.stat1.label") },
+    { value: t("hv2.stat.companies"), label: t("land.stat2.label") },
+    { value: t("land.stat3.value"), label: t("land.stat3.label") },
+    { value: t("land.stat4.value"), label: t("land.stat4.label") },
+  ];
 
   return (
-    <div className="min-h-screen latent-grid-bg relative overflow-hidden">
-      {/* Decorative glow orbs */}
-      <div
-        aria-hidden
-        className="absolute -top-40 -right-40 w-[520px] h-[520px] rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(0,230,118,0.35) 0%, rgba(0,230,118,0) 70%)", filter: "blur(60px)" }}
-      />
-      <div
-        aria-hidden
-        className="absolute -bottom-32 -left-32 w-[400px] h-[400px] rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(50,90,200,0.3) 0%, rgba(50,90,200,0) 70%)", filter: "blur(60px)" }}
-      />
-
-      {/* Header */}
-      <header className="relative z-10 flex items-center justify-between px-6 md:px-10 py-5 border-b border-white/[0.06]">
-        <BrandMark size="md" />
-        <div className="flex items-center gap-2">
-          <Badge variant="outline" className="border-[#00E676]/40 text-[#00E676] font-mono text-xs">
-            <Bell className="h-3 w-3 mr-1" />
-            LIVE · PSX
-          </Badge>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => setView("dashboard")}
-            className="text-[#94A3B8] hover:text-[#F4F7FB] hover:bg-white/[0.05]"
-          >
-            <Languages className="h-3.5 w-3.5 mr-1" />
-            EN
-          </Button>
-          <Button
-            size="sm"
-            onClick={() => setView("dashboard")}
-            className="bg-[#00E676] text-[#0A0E1A] hover:bg-[#22E881] font-semibold"
-          >
-            Enter platform
-            <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
-          </Button>
+    <div className="min-h-screen bg-[#0B1220] text-slate-100 antialiased">
+      {/* Header — BrandMark + LIVE chip + language switcher + Enter */}
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0B1220]/85 backdrop-blur">
+        <div className="max-w-6xl mx-auto flex items-center justify-between gap-3 px-5 py-3.5">
+          <BrandMark size="md" />
+          <div className="flex items-center gap-2">
+            <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-300">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              {t("hv2.nav.live")}
+            </span>
+            <button
+              onClick={() => setLang(NEXT_LANG[lang])}
+              title={t("hv2.nav.lang_switch")}
+              aria-label={t("hv2.nav.lang_switch")}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-300 hover:bg-white/10 hover:text-white transition-colors"
+            >
+              <Icon d={ICONS.globe} className="w-4 h-4" />
+              {langLabel}
+            </button>
+            <button
+              onClick={() => setView("dashboard")}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-sky-500 text-white text-sm font-semibold hover:bg-sky-400 transition-colors"
+            >
+              {t("hv2.nav.enter")}
+              <Icon d={ICONS.arrow} className="w-4 h-4" />
+            </button>
+          </div>
         </div>
       </header>
 
       {/* Hero */}
-      <section className="relative z-10 px-6 md:px-10 py-14 md:py-20 max-w-6xl">
-        <Badge variant="outline" className="border-[#00E676]/30 bg-[#00E676]/10 text-[#00E676] uppercase tracking-wider text-xs mb-6">
-          AI-Driven PSX Intelligence · 10-Tab Platform
-        </Badge>
-        <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-[#F4F7FB] leading-[1.05] mb-6">
-          The plan-first PSX investment platform for{" "}
-          <span className="text-[#00E676]">salaried Pakistanis</span>.
-        </h1>
-        <p className="text-base md:text-lg text-[#94A3B8] max-w-3xl mb-8 leading-relaxed">
-          Latent.pk cuts through market noise using predictive algorithms trained on PSX data.
-          We translate every signal — news, results, technicals, fundamentals — into a clear,
-          personalized action plan in your language. No WhatsApp rumors, no TradingView overwhelm.
-          Just <span className="text-[#F4F7FB] font-medium">here&apos;s the plan to reach your goal</span>.
-        </p>
-
-        <div className="flex flex-wrap items-center gap-3 mb-16">
-          <Button
-            size="lg"
-            onClick={() => setView("dashboard")}
-            className="bg-[#00E676] text-[#0A0E1A] hover:bg-[#22E881] font-semibold px-6"
-          >
-            {t("landing.cta.explore")}
-            <ArrowRight className="ml-2 h-4 w-4" />
-          </Button>
-          <Button
-            size="lg"
-            variant="outline"
-            onClick={() => setView("onboarding")}
-            className="border-white/[0.12] text-[#F4F7FB] hover:bg-white/[0.05]"
-          >
-            {t("landing.cta.build_plan")}
-          </Button>
-        </div>
-
-        {/* Trust strip */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-16">
-          {[
-            { label: "PSX-listed stocks covered", value: "530+", icon: Database },
-            { label: "Real-time data sources", value: "12", icon: Activity },
-            { label: "Signal accuracy (backtested)", value: "62%", icon: Zap },
-            { label: "Avg. time-to-profit", value: "12 days", icon: Target },
-          ].map((s) => {
-            const Icon = s.icon;
-            return (
-              <Card key={s.label} className="bg-[#131829] border-white/[0.08]">
-                <CardContent className="p-4">
-                  <Icon className="h-4 w-4 text-[#00E676] mb-2" />
-                  <div className="text-2xl font-bold text-[#F4F7FB] font-mono">{s.value}</div>
-                  <div className="text-[10px] uppercase tracking-wider text-[#64748B] mt-1">
-                    {s.label}
-                  </div>
-                </CardContent>
-              </Card>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* 7-tab preview */}
-      <section className="relative z-10 px-6 md:px-10 pb-16">
-        <div className="flex items-end justify-between mb-6">
+      <section className="relative overflow-hidden">
+        <div className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[720px] h-[420px] rounded-full bg-sky-500/15 blur-3xl" />
+        <div className="pointer-events-none absolute top-40 -left-40 w-[380px] h-[380px] rounded-full bg-emerald-500/10 blur-3xl" />
+        <div className="relative max-w-6xl mx-auto px-5 pt-16 pb-16 grid lg:grid-cols-2 gap-12 items-center">
           <div>
-            <h2 className="text-2xl md:text-3xl font-bold text-[#F4F7FB]">
-              Eleven tabs. One platform.
-            </h2>
-            <p className="text-sm text-[#94A3B8] mt-1">
-              Each tab is a complete workflow — built for the salaried investor who wants depth without the jargon.
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-300">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+              {t("land.hero.badge")}
+            </span>
+            <h1 className="mt-6 text-4xl md:text-[3.4rem] font-extrabold leading-[1.08] tracking-tight">
+              {t("land.hero.title1")}
+              <br />
+              <span className="text-sky-400">{t("land.hero.title2")}</span>
+              <br />
+              <span className="text-emerald-400">{t("land.hero.title3")}</span>
+            </h1>
+            <p className="mt-5 text-slate-300/90 text-base md:text-lg leading-relaxed max-w-xl">
+              {t("land.hero.sub")}
             </p>
-          </div>
-          <Badge variant="outline" className="border-white/[0.12] text-[#94A3B8] hidden md:flex">
-            10 / 10 live in this build
-          </Badge>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {TABS.map((tab, i) => {
-            const Icon = tab.icon;
-            return (
+            <div className="mt-8 flex items-center gap-3 flex-wrap">
               <button
-                key={tab.view}
-                onClick={() => setView(tab.view)}
-                className="text-left group"
+                onClick={() => setView("dashboard")}
+                className="px-7 py-3.5 rounded-xl bg-sky-500 text-white font-semibold shadow-lg shadow-sky-500/25 hover:bg-sky-400 transition-colors"
               >
-                <Card className="bg-[#131829] border-white/[0.08] hover:border-[#00E676]/30 transition-all hover:-translate-y-0.5 h-full">
-                  <CardContent className="p-5">
-                    <div className="flex items-start justify-between mb-3">
-                      <div className="h-10 w-10 rounded-lg bg-[#00E676]/10 flex items-center justify-center group-hover:bg-[#00E676]/20 transition-colors">
-                        <Icon className="h-5 w-5 text-[#00E676]" />
-                      </div>
-                      <span className="font-mono text-xs text-[#64748B]">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                    </div>
-                    <h3 className="font-semibold text-[#F4F7FB] mb-2">{tab.title}</h3>
-                    <p className="text-xs text-[#94A3B8] leading-relaxed mb-3">{tab.desc}</p>
-                    <ul className="space-y-1">
-                      {tab.bullets.map((b) => (
-                        <li key={b} className="text-[11px] text-[#64748B] flex items-start gap-1.5">
-                          <span className="text-[#00E676] mt-0.5">▸</span>
-                          <span>{b}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                </Card>
+                {t("land.hero.cta_explore")}
               </button>
-            );
-          })}
+              <button
+                onClick={() => setView("pricing")}
+                className="px-7 py-3.5 rounded-xl border border-white/15 bg-white/5 font-semibold hover:bg-white/10 transition-colors"
+              >
+                {t("land.hero.cta_plans")}
+              </button>
+            </div>
+            <div className="mt-7 flex flex-wrap gap-2">
+              {[t("land.hero.chip1"), t("land.hero.chip2"), t("land.hero.chip3")].map((chip) => (
+                <span key={chip} className="inline-flex items-center gap-1.5 rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-slate-300">
+                  <Icon d={ICONS.check} className="w-3.5 h-3.5 text-emerald-400" />
+                  {chip}
+                </span>
+              ))}
+            </div>
+          </div>
 
-          {/* Architecture card */}
-          <Card className="bg-gradient-to-br from-[#00E676]/[0.07] to-[#131829] border-[#00E676]/20">
-            <CardContent className="p-5">
-              <div className="flex items-start justify-between mb-3">
-                <div className="h-10 w-10 rounded-lg bg-[#00E676]/20 flex items-center justify-center">
-                  <Brain className="h-5 w-5 text-[#00E676]" />
-                </div>
-                <ShieldCheck className="h-4 w-4 text-[#00E676]" />
+          {/* Live verdict demo card */}
+          <div className="relative">
+            <div className="pointer-events-none absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-sky-500/25 via-transparent to-emerald-500/20 blur-2xl" />
+            <div className="relative rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6 shadow-2xl">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold uppercase tracking-widest text-slate-400">
+                  {t("land.demo.title")}
+                </span>
+                <span
+                  className={`inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full ${
+                    demo.live ? "bg-emerald-400/15 text-emerald-300" : "bg-white/10 text-slate-300"
+                  }`}
+                >
+                  <span className={`w-1.5 h-1.5 rounded-full ${demo.live ? "bg-emerald-400 animate-pulse" : "bg-slate-400"}`} />
+                  {demo.live ? t("land.demo.live") : t("land.demo.sample")}
+                </span>
               </div>
-              <h3 className="font-semibold text-[#F4F7FB] mb-2">3-layer AI architecture</h3>
-              <p className="text-xs text-[#94A3B8] leading-relaxed mb-3">
-                XGBoost signal model + RAG-grounded LLM layman explanations + rule-based plan
-                synthesis. Three compounding moats: signal quality, comprehension, and goal-matching.
+              <div className="mt-5 flex items-end justify-between gap-4 flex-wrap">
+                <div>
+                  <div className="font-mono text-4xl font-extrabold tracking-tight">OGDC</div>
+                  <div className="mt-1 text-sm text-slate-400">
+                    {t("land.demo.consensus")} · {demo.models} {t("land.demo.models")}
+                  </div>
+                </div>
+                <span className={`text-lg font-extrabold px-4 py-2 rounded-xl ${verdictBadge(demo.verdict)}`}>
+                  {demo.verdict}
+                </span>
+              </div>
+              <div className="mt-6 space-y-3">
+                {demoRows.map((row) => (
+                  <div key={row.label}>
+                    <div className="flex items-center justify-between text-xs font-semibold">
+                      <span className={row.text}>{row.label}</span>
+                      <span className="text-slate-300">{row.n}</span>
+                    </div>
+                    <div className="mt-1.5 h-2 rounded-full bg-white/10 overflow-hidden">
+                      <div
+                        className={`h-full rounded-full ${row.bar} transition-all duration-700`}
+                        style={{ width: `${Math.round((row.n / demoTotal) * 100)}%` }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-6 flex gap-2 text-xs leading-relaxed text-slate-400 border-t border-white/10 pt-4">
+                <Icon d={ICONS.shield} className="w-4 h-4 shrink-0 text-sky-400" />
+                {t("land.demo.note")}
               </p>
-              <ul className="space-y-1">
-                <li className="text-[11px] text-[#64748B] flex items-start gap-1.5">
-                  <span className="text-[#00E676] mt-0.5">▸</span>
-                  <span>Real APIs from askanalyst.com.pk</span>
-                </li>
-                <li className="text-[11px] text-[#64748B] flex items-start gap-1.5">
-                  <span className="text-[#00E676] mt-0.5">▸</span>
-                  <span>Investify.pk news + announcements scraper</span>
-                </li>
-                <li className="text-[11px] text-[#64748B] flex items-start gap-1.5">
-                  <span className="text-[#00E676] mt-0.5">▸</span>
-                  <span>Live notifications: signal fire, TP/SL hit</span>
-                </li>
-              </ul>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Schedule / scraper rule strip */}
-      <section className="relative z-10 px-6 md:px-10 pb-16">
-        <Card className="bg-[#131829] border-white/[0.08]">
-          <CardContent className="p-6">
-            <div className="flex items-center gap-2 mb-3">
-              <Activity className="h-4 w-4 text-[#00E676]" />
-              <h3 className="font-semibold text-[#F4F7FB]">Scraper & alert schedule</h3>
+      {/* Stats band — honest numbers only */}
+      <section className="border-y border-white/10 bg-white/[0.03]">
+        <div className="max-w-6xl mx-auto px-5 py-10 grid grid-cols-2 lg:grid-cols-4 gap-8">
+          {stats.map((s) => (
+            <div key={s.label} className="text-center lg:text-left">
+              <div className="text-3xl md:text-4xl font-extrabold text-sky-400">{s.value}</div>
+              <div className="mt-1 text-sm text-slate-400">{s.label}</div>
             </div>
-            <p className="text-sm text-[#94A3B8] mb-4">
-              News + announcements are scraped Mon–Fri, 9:00 AM – 5:00 PM PKT. Pre-session
-              scrape captures overnight news; continuous scrape during session catches live updates.
-              Signal notifications fire when the XGBoost model emits a new BUY/SELL; TP/SL alerts
-              fire the moment a tracked position hits its target or stop-loss.
-            </p>
-            <div className="grid md:grid-cols-3 gap-3 text-xs">
-              <div className="rounded-lg bg-[#0A0E1A] border border-white/[0.06] p-3">
-                <div className="text-[10px] uppercase text-[#64748B] mb-1">Pre-session</div>
-                <div className="text-[#F4F7FB] font-mono">08:55 PKT · daily</div>
-                <div className="text-[11px] text-[#94A3B8] mt-1">Overnight news + announcements</div>
+          ))}
+        </div>
+      </section>
+
+      {/* Explore the tabs strip */}
+      <section className="max-w-6xl mx-auto px-5 py-16">
+        <h2 className="text-2xl md:text-3xl font-bold text-center tracking-tight">{t("hv2.tabs.title")}</h2>
+        <p className="mt-2 text-center text-slate-400">{t("hv2.tabs.sub")}</p>
+        <div className="mt-8 flex flex-wrap justify-center gap-2">
+          {TAB_STRIP.map((tab) => (
+            <button
+              key={tab.view}
+              onClick={() => setView(tab.view)}
+              className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-slate-200 hover:border-sky-400/40 hover:bg-white/[0.08] transition-colors"
+            >
+              {t(tab.labelKey)}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* Features */}
+      <section className="max-w-6xl mx-auto px-5 pb-20">
+        <h2 className="text-3xl md:text-4xl font-bold text-center tracking-tight">{t("land.features.title")}</h2>
+        <p className="mt-3 text-center text-slate-400 max-w-2xl mx-auto">{t("land.features.sub")}</p>
+        <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {features.map((f) => (
+            <button
+              key={f.title}
+              onClick={() => setView(f.view)}
+              className="text-left rounded-2xl border border-white/10 bg-white/5 p-6 hover:border-sky-400/40 hover:bg-white/[0.07] transition-colors"
+            >
+              <div className="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center">
+                <Icon d={f.icon} />
               </div>
-              <div className="rounded-lg bg-[#0A0E1A] border border-white/[0.06] p-3">
-                <div className="text-[10px] uppercase text-[#64748B] mb-1">During session</div>
-                <div className="text-[#F4F7FB] font-mono">09:00 – 17:00 PKT</div>
-                <div className="text-[11px] text-[#94A3B8] mt-1">Poll every 5 min for new items</div>
+              <h3 className="mt-4 font-semibold text-lg">{f.title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-400">{f.desc}</p>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* Comparison */}
+      <section className="max-w-6xl mx-auto px-5 pb-20">
+        <h2 className="text-3xl md:text-4xl font-bold text-center tracking-tight">{t("land.cmp.title")}</h2>
+        <p className="mt-3 text-center text-slate-400">{t("land.cmp.sub")}</p>
+        <div className="mt-10 rounded-2xl border border-white/10 overflow-hidden">
+          <div className="hidden md:grid grid-cols-[0.8fr_1.1fr_1.1fr] bg-white/[0.07] text-sm font-bold">
+            <div className="px-5 py-4" />
+            <div className="px-5 py-4 text-red-300">{t("land.cmp.col.tips")}</div>
+            <div className="px-5 py-4 text-emerald-300">{t("land.cmp.col.latent")}</div>
+          </div>
+          {cmpRows.map((row, i) => (
+            <div
+              key={row.label}
+              className={`grid md:grid-cols-[0.8fr_1.1fr_1.1fr] gap-3 md:gap-0 px-5 py-4 ${i % 2 ? "bg-white/[0.02]" : "bg-transparent"} border-t border-white/5`}
+            >
+              <div className="font-semibold text-slate-200">{row.label}</div>
+              <div className="flex gap-2 text-sm text-slate-400 md:pr-6">
+                <Icon d={ICONS.cross} className="w-4 h-4 mt-0.5 shrink-0 text-red-400" />
+                <span><span className="md:hidden font-semibold text-red-300">{t("land.cmp.col.tips")}: </span>{row.tips}</span>
               </div>
-              <div className="rounded-lg bg-[#0A0E1A] border border-white/[0.06] p-3">
-                <div className="text-[10px] uppercase text-[#64748B] mb-1">Post-session</div>
-                <div className="text-[#F4F7FB] font-mono">17:00 PKT</div>
-                <div className="text-[11px] text-[#94A3B8] mt-1">Signal track-record update</div>
+              <div className="flex gap-2 text-sm text-slate-200">
+                <Icon d={ICONS.check} className="w-4 h-4 mt-0.5 shrink-0 text-emerald-400" />
+                <span><span className="md:hidden font-semibold text-emerald-300">{t("land.cmp.col.latent")}: </span>{row.latent}</span>
               </div>
             </div>
-          </CardContent>
-        </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="border-y border-white/10 bg-white/[0.03]">
+        <div className="max-w-6xl mx-auto px-5 py-20">
+          <h2 className="text-3xl md:text-4xl font-bold text-center tracking-tight">{t("land.how.title")}</h2>
+          <p className="mt-3 text-center text-slate-400">{t("land.how.sub")}</p>
+          <div className="mt-10 grid md:grid-cols-3 gap-4">
+            {[1, 2, 3].map((n) => (
+              <div key={n} className="rounded-2xl border border-white/10 bg-[#0B1220] p-6 text-center">
+                <div className="mx-auto w-11 h-11 rounded-full bg-sky-500 text-white text-lg font-extrabold flex items-center justify-center shadow-lg shadow-sky-500/30">
+                  {n}
+                </div>
+                <h3 className="mt-4 font-semibold text-lg">{t(`land.how.s${n}.title`)}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-400">{t(`land.how.s${n}.desc`)}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing teaser */}
+      <section className="max-w-6xl mx-auto px-5 py-20">
+        <h2 className="text-3xl md:text-4xl font-bold text-center tracking-tight">{t("land.price.title")}</h2>
+        <p className="mt-3 text-center text-slate-400">{t("land.price.sub")}</p>
+        <div className="mt-10 grid md:grid-cols-3 gap-4 items-stretch">
+          {plans.map((p) => (
+            <div
+              key={p.name}
+              className={`relative rounded-2xl border p-6 flex flex-col ${
+                p.hot
+                  ? "border-sky-400/60 bg-sky-500/[0.07] shadow-xl shadow-sky-500/10 md:-my-2 md:py-8"
+                  : "border-white/10 bg-white/5"
+              }`}
+            >
+              {p.hot && (
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 text-[11px] font-extrabold uppercase tracking-wider bg-sky-500 text-white px-3 py-1 rounded-full">
+                  {t("land.price.popular")}
+                </span>
+              )}
+              <h3 className="font-bold text-lg">{p.name}</h3>
+              <p className="text-sm text-slate-400">{p.tag}</p>
+              <div className="mt-4 text-4xl font-extrabold tracking-tight">
+                {p.price}
+                {p.perMonth && <span className="text-base font-medium text-slate-400"> {t("land.price.per_month")}</span>}
+              </div>
+              <ul className="mt-5 space-y-2.5 text-sm text-slate-300 flex-1">
+                {p.feats.map((x) => (
+                  <li key={x} className="flex gap-2">
+                    <Icon d={ICONS.check} className="w-4 h-4 mt-0.5 shrink-0 text-emerald-400" />
+                    {x}
+                  </li>
+                ))}
+              </ul>
+              <button
+                onClick={() => setView("pricing")}
+                className={`mt-6 text-center px-5 py-3 rounded-xl font-semibold transition-colors ${
+                  p.hot ? "bg-sky-500 text-white hover:bg-sky-400" : "border border-white/15 bg-white/5 hover:bg-white/10"
+                }`}
+              >
+                {t("land.price.cta")}
+              </button>
+            </div>
+          ))}
+        </div>
+        <p className="mt-6 text-center text-sm text-slate-500">{t("land.price.note")}</p>
+      </section>
+
+      {/* FAQ */}
+      <section className="max-w-3xl mx-auto px-5 pb-20">
+        <h2 className="text-3xl md:text-4xl font-bold text-center tracking-tight">{t("land.faq.title")}</h2>
+        <div className="mt-8 space-y-3">
+          {faqs.map((f, i) => (
+            <div key={f.q} className="rounded-2xl border border-white/10 bg-white/5 overflow-hidden">
+              <button
+                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                className="w-full flex items-center justify-between gap-4 text-left px-5 py-4 font-medium hover:bg-white/[0.04] transition-colors"
+              >
+                {f.q}
+                <span className={`text-sky-400 text-xl leading-none transition-transform ${openFaq === i ? "rotate-45" : ""}`}>+</span>
+              </button>
+              {openFaq === i && <p className="px-5 pb-5 text-sm leading-relaxed text-slate-300">{f.a}</p>}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="max-w-6xl mx-auto px-5 pb-20">
+        <div className="relative overflow-hidden rounded-3xl border border-sky-400/30 bg-gradient-to-br from-sky-500/15 via-white/[0.04] to-emerald-500/10 px-6 py-14 text-center">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">{t("land.final.title")}</h2>
+          <p className="mt-3 text-slate-300 max-w-xl mx-auto">{t("land.final.sub")}</p>
+          <button
+            onClick={() => setView("dashboard")}
+            className="mt-8 px-8 py-3.5 rounded-xl bg-sky-500 text-white font-semibold shadow-lg shadow-sky-500/30 hover:bg-sky-400 transition-colors"
+          >
+            {t("land.final.cta")}
+          </button>
+        </div>
       </section>
 
       {/* Footer */}
-      <footer className="relative z-10 px-6 md:px-10 py-8 border-t border-white/[0.06]">
-        <div className="flex items-center justify-between flex-wrap gap-4 text-xs text-[#64748B]">
-          <div className="flex items-center gap-3">
+      <footer className="border-t border-white/10">
+        <div className="max-w-6xl mx-auto px-5 py-10">
+          <div className="flex items-center justify-between gap-4 flex-wrap">
             <BrandMark size="sm" />
-            <span>·</span>
-            <span>AI-driven investment intelligence for the Pakistan Stock Exchange</span>
+            <p className="text-sm text-slate-400">{t("land.footer.tag")}</p>
           </div>
-          <div className="flex items-center gap-4">
-            <span className="font-mono">v0.2 · MVP</span>
-            <span className="font-mono">DEMO MODE</span>
-          </div>
-        </div>
-        <div className="mt-4 text-[10px] text-[#64748B] leading-relaxed max-w-3xl">
-          <span className="text-[#94A3B8] font-semibold">Disclaimer:</span> Latent.pk is in
-          pre-launch demo. Signal outputs are generated by a stub model pending XGBoost training
-          on historical PSX data. Track-record figures shown are synthetic. The platform is not
-          yet licensed by SECP as a Registered Investment Advisor — do not execute real trades
-          based on demo signals.
+          <p className="mt-6 text-[11px] leading-relaxed text-slate-500 max-w-3xl">{t("land.footer.disclaimer")}</p>
+          <p className="mt-4 text-[11px] text-slate-600">© 2026 Latent.pk</p>
         </div>
       </footer>
     </div>

@@ -611,6 +611,17 @@ const dict: Dict = {
   "league.th_picks": { en: "Picks", roman_urdu: "Picks", urdu: "پکس" },
   "league.th_score": { en: "Score", roman_urdu: "Score", urdu: "اسکور" },
   "league.footer_note": { en: "New picks every month — the Bara Khiladi (top player) is decided at the end of the month", roman_urdu: "Har month naye picks — mahine ke aakhir mein Bara Khiladi decide hoga", urdu: "ہر مہینے نئے پکس — مہینے کے آخر میں بڑا کھلاڑی طے ہوگا" },
+
+  // Task 156 — HomeV2 (in-app landing) header + tabs strip
+  "hv2.nav.live": { en: "LIVE · PSX", roman_urdu: "LIVE · PSX", urdu: "لائیو · PSX" },
+  "hv2.nav.enter": { en: "Enter platform", roman_urdu: "Platform mein jayein", urdu: "پلیٹ فارم میں جائیں" },
+  "hv2.nav.lang_switch": { en: "Switch language", roman_urdu: "Zuban badlein", urdu: "زبان بدلیں" },
+  "hv2.lang.en": { en: "EN", roman_urdu: "EN", urdu: "EN" },
+  "hv2.lang.roman": { en: "Roman Urdu", roman_urdu: "Roman Urdu", urdu: "Roman Urdu" },
+  "hv2.lang.urdu": { en: "اردو", roman_urdu: "اردو", urdu: "اردو" },
+  "hv2.stat.companies": { en: "1,076", roman_urdu: "1,076", urdu: "1,076" },
+  "hv2.tabs.title": { en: "Every tool inside the platform", roman_urdu: "Platform ke andar har tool", urdu: "پلیٹ فارم کے اندر ہر ٹول" },
+  "hv2.tabs.sub": { en: "Jump straight into any tab — no signup, no setup.", roman_urdu: "Seedha kisi bhi tab mein jayein — na signup, na setup.", urdu: "سیدھا کسی بھی ٹیب میں جائیں — نہ سائن اپ، نہ سیٹ اپ۔" },
 };
 
 interface I18nState {
