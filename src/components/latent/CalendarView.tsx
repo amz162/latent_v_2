@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useI18n } from "@/lib/latent/i18n";
 
 /**
  * Task 152 — Calendar tab: aanay wale aur haal ke company RESULTS
@@ -44,6 +45,7 @@ const dayLabel = (iso: string) => {
 };
 
 export function CalendarView() {
+  const t = useI18n((s) => s.t);
   const [data, setData] = useState<CalendarData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -69,23 +71,23 @@ export function CalendarView() {
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-xl font-semibold text-[#F4F7FB]">Calendar</h2>
+        <h2 className="text-xl font-semibold text-[#F4F7FB]">{t("cal.title")}</h2>
         <p className="text-sm text-[#94A3B8] mt-0.5">
-          Kis company ka result kab aa raha hai aur dividend kab announce hua — sab aik nazar mein.
+          {t("cal.subtitle")}
         </p>
       </div>
 
-      {loading && <div className="text-sm text-[#94A3B8] py-8 text-center">Load ho raha hai…</div>}
+      {loading && <div className="text-sm text-[#94A3B8] py-8 text-center">{t("cal.loading")}</div>}
       {error && <div className="rounded-xl border border-[#FF5252]/30 bg-[#FF5252]/10 text-[#FF5252] text-sm p-4">{error}</div>}
 
       {data && (
         <div className="grid gap-4 lg:grid-cols-2 items-start">
           {/* Results */}
           <div className="rounded-xl border border-white/10 bg-[#111726] p-4">
-            <div className="text-sm font-semibold text-[#F4F7FB] mb-1">Results</div>
-            <p className="text-[11px] text-[#64748B] mb-3">Haal ke aur aanay wale financial results (pichle 7 din se agle 30 din tak)</p>
+            <div className="text-sm font-semibold text-[#F4F7FB] mb-1">{t("cal.results")}</div>
+            <p className="text-[11px] text-[#64748B] mb-3">{t("cal.results_desc")}</p>
             {data.results.length === 0 ? (
-              <p className="text-sm text-[#94A3B8]">Is period mein koi result record nahi hai.</p>
+              <p className="text-sm text-[#94A3B8]">{t("cal.no_results")}</p>
             ) : (
               <div className="space-y-4">
                 {resultGroups.map(([day, rows]) => (
@@ -118,10 +120,10 @@ export function CalendarView() {
 
           {/* Dividends */}
           <div className="rounded-xl border border-white/10 bg-[#111726] p-4">
-            <div className="text-sm font-semibold text-[#F4F7FB] mb-1">Dividends</div>
-            <p className="text-[11px] text-[#64748B] mb-3">Dividend announcements aur book closure dates (pichle 30 din se agle 60 din tak)</p>
+            <div className="text-sm font-semibold text-[#F4F7FB] mb-1">{t("cal.dividends")}</div>
+            <p className="text-[11px] text-[#64748B] mb-3">{t("cal.dividends_desc")}</p>
             {data.dividends.length === 0 ? (
-              <p className="text-sm text-[#94A3B8]">Is period mein koi dividend announcement record nahi hai.</p>
+              <p className="text-sm text-[#94A3B8]">{t("cal.no_dividends")}</p>
             ) : (
               <div className="space-y-4">
                 {dividendGroups.map(([day, rows]) => (
@@ -135,7 +137,7 @@ export function CalendarView() {
                           </span>
                           <span className="text-[#C6D2E3]">{d.announcement}</span>
                           {d.bookClosure && (
-                            <span className="text-[11px] text-[#64748B]">Book closure: {d.bookClosure}</span>
+                            <span className="text-[11px] text-[#64748B]">{t("cal.book_closure")}: {d.bookClosure}</span>
                           )}
                         </li>
                       ))}

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { actorHeaders } from "@/lib/latent/actor-client";
+import { useI18n } from "@/lib/latent/i18n";
 import { StockSearch } from "./StockSearch";
 
 /**
@@ -56,6 +57,7 @@ function consensusStyle(v: string | null): string {
 }
 
 export function MyPortfolioView() {
+  const t = useI18n((s) => s.t);
   const [data, setData] = useState<PortfolioData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -85,9 +87,9 @@ export function MyPortfolioView() {
   const addHolding = async () => {
     setFormError(null);
     const q = Number(qty), p = Number(avgPrice);
-    if (!symbol) { setFormError("Pehle stock chunein."); return; }
-    if (!Number.isFinite(q) || q <= 0) { setFormError("Quantity sahi likhein (0 se zyada)."); return; }
-    if (!Number.isFinite(p) || p <= 0) { setFormError("Khareed qeemat sahi likhein (0 se zyada)."); return; }
+    if (!symbol) { setFormError(t("port.err_pick")); return; }
+    if (!Number.isFinite(q) || q <= 0) { setFormError(t("port.err_qty")); return; }
+    if (!Number.isFinite(p) || p <= 0) { setFormError(t("port.err_price")); return; }
     setSaving(true);
     try {
       const r = await fetch("/api/my-portfolio", {
@@ -123,13 +125,13 @@ export function MyPortfolioView() {
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-xl font-semibold text-[#F4F7FB]">Mera Portfolio Check</h2>
+        <h2 className="text-xl font-semibold text-[#F4F7FB]">{t("port.title")}</h2>
         <p className="text-sm text-[#94A3B8] mt-0.5">
-          Apni holdings likhein — kul value, munafa/nuqsan, dividend yield aur har stock par tamam models ka majmoi rujhan aik jagah.
+          {t("port.subtitle")}
         </p>
       </div>
 
-      {loading && <div className="text-sm text-[#94A3B8] py-8 text-center">Load ho raha hai…</div>}
+      {loading && <div className="text-sm text-[#94A3B8] py-8 text-center">{t("port.loading")}</div>}
       {error && <div className="rounded-xl border border-[#FF5252]/30 bg-[#FF5252]/10 text-[#FF5252] text-sm p-4">{error}</div>}
 
       {data && (
@@ -137,14 +139,14 @@ export function MyPortfolioView() {
           {/* Summary cards */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             {[
-              ["Kul Value", `Rs ${fmtInt(s?.totalValue)}`, "text-[#F4F7FB]"],
-              ["Kul Laagat (Cost)", `Rs ${fmtInt(s?.totalCost)}`, "text-[#F4F7FB]"],
+              [t("port.total_value"), `Rs ${fmtInt(s?.totalValue)}`, "text-[#F4F7FB]"],
+              [t("port.total_cost"), `Rs ${fmtInt(s?.totalCost)}`, "text-[#F4F7FB]"],
               [
-                "Munafa / Nuqsan",
+                t("port.pnl"),
                 `${(s?.totalPnl ?? 0) >= 0 ? "+" : "−"} Rs ${fmtInt(Math.abs(s?.totalPnl ?? 0))} (${fmt(s?.totalPnlPct)}%)`,
                 (s?.totalPnl ?? 0) >= 0 ? "text-[#00E676]" : "text-[#FF5252]",
               ],
-              ["Sab se bari position", s?.topSymbol ? `${s.topSymbol} · ${fmt(s?.topWeightPct, 1)}%` : "—", "text-[#F4F7FB]"],
+              [t("port.top_position"), s?.topSymbol ? `${s.topSymbol} · ${fmt(s?.topWeightPct, 1)}%` : "—", "text-[#F4F7FB]"],
             ].map(([k, v, cls]) => (
               <div key={k} className="rounded-xl border border-white/10 bg-[#111726] p-4">
                 <div className="text-[11px] text-[#94A3B8]">{k}</div>
@@ -156,8 +158,7 @@ export function MyPortfolioView() {
           {/* Concentration warning */}
           {concentrated && (
             <div className="rounded-xl border border-[#FFC107]/40 bg-[#FFC107]/10 p-4 text-sm text-[#FFC107]">
-              ⚠ Aik hi stock mein {fmt(s!.topWeightPct, 1)}% paisa hai ({s!.topSymbol}) — risk zyada hai.
-              Aam usool ye hai ke aik stock kul portfolio ke 25% se zyada na ho.
+              {t("port.conc_1")} {fmt(s!.topWeightPct, 1)}{t("port.conc_2")} ({s!.topSymbol}){t("port.conc_3")}
             </div>
           )}
 
@@ -165,8 +166,7 @@ export function MyPortfolioView() {
           {data.holdings.length === 0 ? (
             <div className="rounded-xl border border-white/10 bg-[#111726] p-6 text-center">
               <p className="text-sm text-[#C6D2E3]">
-                Abhi koi holding nahi likhi. Neeche apna pehla stock add karein — platform us ki mojooda qeemat,
-                aap ka munafa/nuqsan aur models ka rujhan foran dikha dega.
+                {t("port.empty_holdings")}
               </p>
             </div>
           ) : (
@@ -174,15 +174,15 @@ export function MyPortfolioView() {
               <table className="w-full text-sm min-w-[880px]">
                 <thead>
                   <tr className="text-left text-[11px] uppercase tracking-wide text-[#64748B] border-b border-white/10">
-                    <th className="px-4 py-3 font-medium">Stock</th>
-                    <th className="px-3 py-3 font-medium text-right">Qty</th>
-                    <th className="px-3 py-3 font-medium text-right">Khareed (Avg)</th>
-                    <th className="px-3 py-3 font-medium text-right">Mojooda Qeemat</th>
-                    <th className="px-3 py-3 font-medium text-right">Value</th>
-                    <th className="px-3 py-3 font-medium text-right">Munafa / Nuqsan</th>
-                    <th className="px-3 py-3 font-medium text-right">Wazan</th>
-                    <th className="px-3 py-3 font-medium text-right">Dividend Yield</th>
-                    <th className="px-3 py-3 font-medium">Models ka Rujhan</th>
+                    <th className="px-4 py-3 font-medium">{t("port.th_stock")}</th>
+                    <th className="px-3 py-3 font-medium text-right">{t("port.th_qty")}</th>
+                    <th className="px-3 py-3 font-medium text-right">{t("port.th_buy_avg")}</th>
+                    <th className="px-3 py-3 font-medium text-right">{t("port.th_price")}</th>
+                    <th className="px-3 py-3 font-medium text-right">{t("port.th_value")}</th>
+                    <th className="px-3 py-3 font-medium text-right">{t("port.pnl")}</th>
+                    <th className="px-3 py-3 font-medium text-right">{t("port.th_weight")}</th>
+                    <th className="px-3 py-3 font-medium text-right">{t("port.th_div_yield")}</th>
+                    <th className="px-3 py-3 font-medium">{t("port.th_consensus")}</th>
                     <th className="px-3 py-3" />
                   </tr>
                 </thead>
@@ -213,9 +213,9 @@ export function MyPortfolioView() {
                         <button
                           onClick={() => removeHolding(h.symbol)}
                           className="text-xs text-[#FF5252] hover:underline"
-                          aria-label={`${h.symbol} hataein`}
+                          aria-label={`${h.symbol} ${t("port.remove")}`}
                         >
-                          Hataein
+                          {t("port.remove")}
                         </button>
                       </td>
                     </tr>
@@ -224,7 +224,7 @@ export function MyPortfolioView() {
               </table>
               {data.cutoff && (
                 <p className="px-4 py-2 text-[11px] text-[#64748B] border-t border-white/5">
-                  Models ka rujhan {data.cutoff} ke data par hai (21 din horizon).
+                  {t("port.cutoff_1")} {data.cutoff} {t("port.cutoff_2")}
                 </p>
               )}
             </div>
@@ -232,29 +232,29 @@ export function MyPortfolioView() {
 
           {/* Add holding form */}
           <div className="rounded-xl border border-white/10 bg-[#111726] p-4">
-            <div className="text-sm font-semibold text-[#F4F7FB] mb-3">Holding add karein</div>
+            <div className="text-sm font-semibold text-[#F4F7FB] mb-3">{t("port.add_title")}</div>
             <div className="flex flex-wrap items-end gap-2">
               <div className="min-w-0 flex-1 sm:flex-none sm:w-72">
-                <label className="block text-[11px] text-[#94A3B8] mb-1">Stock</label>
-                <StockSearch value={symbol} onChange={(v) => setSymbol(v)} placeholder="Stock chunein…" />
+                <label className="block text-[11px] text-[#94A3B8] mb-1">{t("port.th_stock")}</label>
+                <StockSearch value={symbol} onChange={(v) => setSymbol(v)} placeholder={t("port.ph_stock")} />
               </div>
               <div>
-                <label className="block text-[11px] text-[#94A3B8] mb-1">Quantity</label>
+                <label className="block text-[11px] text-[#94A3B8] mb-1">{t("port.f_qty")}</label>
                 <input
                   value={qty}
                   onChange={(e) => setQty(e.target.value)}
                   inputMode="decimal"
-                  placeholder="Misal 500"
+                  placeholder={t("port.ph_qty")}
                   className="w-32 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-[#F4F7FB] placeholder:text-[#64748B] focus:outline-none focus:border-[#00E676]/50"
                 />
               </div>
               <div>
-                <label className="block text-[11px] text-[#94A3B8] mb-1">Khareed qeemat (Avg, Rs)</label>
+                <label className="block text-[11px] text-[#94A3B8] mb-1">{t("port.f_avg")}</label>
                 <input
                   value={avgPrice}
                   onChange={(e) => setAvgPrice(e.target.value)}
                   inputMode="decimal"
-                  placeholder="Misal 250.50"
+                  placeholder={t("port.ph_avg")}
                   className="w-36 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-[#F4F7FB] placeholder:text-[#64748B] focus:outline-none focus:border-[#00E676]/50"
                 />
               </div>
@@ -263,12 +263,12 @@ export function MyPortfolioView() {
                 disabled={saving}
                 className="px-4 py-2 rounded-lg bg-[#00E676] text-[#0A0E1A] text-sm font-semibold hover:opacity-90 disabled:opacity-50"
               >
-                {saving ? "Add ho raha hai…" : "Add karein"}
+                {saving ? t("port.adding") : t("port.add")}
               </button>
             </div>
             {formError && <p className="mt-2 text-xs text-[#FF5252]">{formError}</p>}
             <p className="mt-3 text-[11px] text-[#64748B]">
-              Wazehat: ye sirf aap ke apne numbers ka hisaab hai — ye khareed/farokht ka mashwara nahi hai.
+              {t("port.disclaimer")}
             </p>
           </div>
         </>

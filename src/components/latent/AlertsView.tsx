@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { actorHeaders } from "@/lib/latent/actor-client";
+import { useI18n } from "@/lib/latent/i18n";
 import { StockSearch } from "./StockSearch";
 
 /**
@@ -45,6 +46,7 @@ const fmtDate = (s: string | null) =>
   s ? new Date(s).toLocaleString("en-PK", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
 
 export function AlertsView() {
+  const t = useI18n((s) => s.t);
   const [data, setData] = useState<AlertsData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -99,10 +101,10 @@ export function AlertsView() {
 
   const createPriceAlert = () => {
     const tp = Number(targetPrice);
-    if (!priceSymbol) return setError("Pehle stock chunein.");
-    if (!Number.isFinite(tp) || tp <= 0) return setError("Sahi target qeemat likhein (0 se zyada).");
+    if (!priceSymbol) return setError(t("alerts.err_pick_stock"));
+    if (!Number.isFinite(tp) || tp <= 0) return setError(t("alerts.err_target_price"));
     setError(null);
-    post({ kind: "price", symbol: priceSymbol, direction, targetPrice: tp }, `${priceSymbol} ka price alert lag gaya.`);
+    post({ kind: "price", symbol: priceSymbol, direction, targetPrice: tp }, `${priceSymbol}${t("alerts.price_alert_set_suffix")}`);
   };
 
   const active = data?.priceAlerts.filter((a) => a.status === "ACTIVE") ?? [];
@@ -111,44 +113,43 @@ export function AlertsView() {
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-xl font-semibold text-[#F4F7FB]">Alerts</h2>
+        <h2 className="text-xl font-semibold text-[#F4F7FB]">{t("alerts.title")}</h2>
         <p className="text-sm text-[#94A3B8] mt-0.5">
-          Apne stocks par nazar rakhein — qeemat aap ki had tak jaye ya company ki announcement aye, to khabar yahin milegi.
+          {t("alerts.subtitle")}
         </p>
       </div>
 
       <div className="rounded-xl border border-white/10 bg-[#111726] p-4 text-sm text-[#94A3B8]">
-        WhatsApp alerts jald aa rahe hain — <span className="text-[#F4F7FB]">filhal alerts yahin app mein milenge</span>,
-        neeche Notifications mein.
+        {t("alerts.whatsapp_soon")} <span className="text-[#F4F7FB]">{t("alerts.whatsapp_here")}</span>{t("alerts.whatsapp_below")}
       </div>
 
       {error && <div className="rounded-xl border border-[#FF5252]/30 bg-[#FF5252]/10 text-[#FF5252] text-sm p-4">{error}</div>}
       {msg && <div className="rounded-xl border border-[#00E676]/30 bg-[#00E676]/10 text-[#00E676] text-sm p-4">{msg}</div>}
-      {loading && <div className="text-sm text-[#94A3B8] py-8 text-center">Loading…</div>}
+      {loading && <div className="text-sm text-[#94A3B8] py-8 text-center">{t("alerts.loading")}</div>}
 
       {data && (
         <>
           {/* Notifications */}
           <div className="rounded-xl border border-white/10 bg-[#111726] p-4">
             <div className="flex flex-wrap items-center gap-2 mb-3">
-              <span className="text-sm font-semibold text-[#F4F7FB]">Notifications</span>
+              <span className="text-sm font-semibold text-[#F4F7FB]">{t("alerts.notifications")}</span>
               {data.unreadCount > 0 && (
                 <span className="rounded-full bg-[#00E676] px-2 py-0.5 text-[11px] font-bold text-[#0A0E1A]">
-                  {data.unreadCount} nayi
+                  {data.unreadCount} {t("alerts.new_count")}
                 </span>
               )}
               {data.notifications.length > 0 && (
                 <button
-                  onClick={() => post({ kind: "read" }, "Tamam notifications parha hua mark kar di gayein.")}
+                  onClick={() => post({ kind: "read" }, t("alerts.marked_read"))}
                   disabled={busy}
                   className="ms-auto rounded-md border border-white/10 bg-white/5 px-2.5 py-1.5 text-xs font-medium text-[#94A3B8] hover:text-[#F4F7FB] disabled:opacity-50"
                 >
-                  Sab parha hua mark karein
+                  {t("alerts.mark_all_read")}
                 </button>
               )}
             </div>
             {data.notifications.length === 0 ? (
-              <p className="text-sm text-[#94A3B8]">Abhi koi notification nahi. Jab koi alert trigger hoga, wo yahan ayega.</p>
+              <p className="text-sm text-[#94A3B8]">{t("alerts.no_notifications")}</p>
             ) : (
               <ul className="space-y-2">
                 {data.notifications.map((n) => (
@@ -173,12 +174,12 @@ export function AlertsView() {
           {/* Create alerts */}
           <div className="grid gap-4 md:grid-cols-2">
             <div className="rounded-xl border border-white/10 bg-[#111726] p-4">
-              <div className="text-sm font-semibold text-[#F4F7FB] mb-1">Price Alert lagayein</div>
-              <p className="text-xs text-[#94A3B8] mb-3">Stock ki qeemat aap ki di hui had se oopar ya neeche jaye to khabar milegi.</p>
+              <div className="text-sm font-semibold text-[#F4F7FB] mb-1">{t("alerts.price_alert_title")}</div>
+              <p className="text-xs text-[#94A3B8] mb-3">{t("alerts.price_alert_desc")}</p>
               <StockSearch
                 value={priceSymbol}
                 onChange={(s) => { if (s) setPriceSymbol(s); }}
-                placeholder="Stock chunein…"
+                placeholder={t("alerts.pick_stock")}
                 className="w-full"
               />
               <div className="mt-3 flex items-center gap-2">
@@ -187,13 +188,13 @@ export function AlertsView() {
                     onClick={() => setDirection("ABOVE")}
                     className={`px-2.5 py-1.5 rounded-md text-xs font-medium border ${direction === "ABOVE" ? "bg-[#00E676]/15 text-[#00E676] border-[#00E676]/30" : "bg-white/5 text-[#94A3B8] border-white/10"}`}
                   >
-                    Oopar jaye
+                    {t("alerts.above_btn")}
                   </button>
                   <button
                     onClick={() => setDirection("BELOW")}
                     className={`px-2.5 py-1.5 rounded-md text-xs font-medium border ${direction === "BELOW" ? "bg-[#FF5252]/15 text-[#FF5252] border-[#FF5252]/30" : "bg-white/5 text-[#94A3B8] border-white/10"}`}
                   >
-                    Neeche aye
+                    {t("alerts.below_btn")}
                   </button>
                 </div>
                 <div className="relative flex-1">
@@ -204,7 +205,7 @@ export function AlertsView() {
                     step="any"
                     value={targetPrice}
                     onChange={(e) => setTargetPrice(e.target.value)}
-                    placeholder="Target qeemat"
+                    placeholder={t("alerts.target_price_ph")}
                     className="w-full rounded-md border border-white/[0.12] bg-[#0A0E1A] py-2 pl-8 pr-2 text-sm text-[#F4F7FB] placeholder:text-[#64748B]"
                   />
                 </div>
@@ -214,33 +215,33 @@ export function AlertsView() {
                 disabled={busy}
                 className="mt-3 w-full rounded-lg bg-[#00E676] px-4 py-2.5 text-sm font-semibold text-[#0A0E1A] hover:opacity-90 disabled:opacity-50"
               >
-                Alert lagayein
+                {t("alerts.create_alert")}
               </button>
             </div>
 
             <div className="rounded-xl border border-white/10 bg-[#111726] p-4">
-              <div className="text-sm font-semibold text-[#F4F7FB] mb-1">Announcement Alert lagayein</div>
-              <p className="text-xs text-[#94A3B8] mb-3">Company ki koi bhi PSX announcement (result, dividend, board meeting) aye to khabar milegi.</p>
+              <div className="text-sm font-semibold text-[#F4F7FB] mb-1">{t("alerts.ann_alert_title")}</div>
+              <p className="text-xs text-[#94A3B8] mb-3">{t("alerts.ann_alert_desc")}</p>
               <StockSearch
                 value={annSymbol}
                 onChange={(s) => { if (s) setAnnSymbol(s); }}
-                placeholder="Stock chunein…"
+                placeholder={t("alerts.pick_stock")}
                 className="w-full"
               />
               <button
                 onClick={() => {
-                  if (!annSymbol) return setError("Pehle stock chunein.");
+                  if (!annSymbol) return setError(t("alerts.err_pick_stock"));
                   setError(null);
-                  post({ kind: "announcement", symbol: annSymbol }, `${annSymbol} ka announcement alert lag gaya.`);
+                  post({ kind: "announcement", symbol: annSymbol }, `${annSymbol}${t("alerts.ann_alert_set_suffix")}`);
                 }}
                 disabled={busy}
                 className="mt-3 w-full rounded-lg border border-[#00E676]/40 bg-[#00E676]/10 px-4 py-2.5 text-sm font-semibold text-[#00E676] hover:bg-[#00E676]/15 disabled:opacity-50"
               >
-                Announcement alert lagayein
+                {t("alerts.create_ann_alert")}
               </button>
               {data.announcementAlerts.length > 0 && (
                 <div className="mt-4">
-                  <div className="text-xs text-[#94A3B8] mb-2">Aap ke announcement alerts:</div>
+                  <div className="text-xs text-[#94A3B8] mb-2">{t("alerts.your_ann_alerts")}</div>
                   <div className="flex flex-wrap gap-1.5">
                     {data.announcementAlerts.map((a) => (
                       <span key={a.id} className="rounded-md border border-white/10 bg-white/5 px-2 py-1 font-mono text-xs text-[#F4F7FB]">
@@ -255,24 +256,24 @@ export function AlertsView() {
 
           {/* My price alerts */}
           <div className="rounded-xl border border-white/10 bg-[#111726] p-4">
-            <div className="text-sm font-semibold text-[#F4F7FB] mb-3">Mere Price Alerts</div>
+            <div className="text-sm font-semibold text-[#F4F7FB] mb-3">{t("alerts.my_price_alerts")}</div>
             {active.length === 0 ? (
-              <p className="text-sm text-[#94A3B8]">Abhi koi active price alert nahi.</p>
+              <p className="text-sm text-[#94A3B8]">{t("alerts.no_active_alerts")}</p>
             ) : (
               <ul className="space-y-2">
                 {active.map((a) => (
                   <li key={a.id} className="flex flex-wrap items-center gap-2 rounded-lg bg-white/[0.03] px-3 py-2.5">
                     <span className="font-mono text-sm font-semibold text-[#F4F7FB]">{a.symbol}</span>
                     <span className={`rounded-md border px-2 py-0.5 text-xs font-medium ${a.direction === "ABOVE" ? "bg-[#00E676]/15 text-[#00E676] border-[#00E676]/30" : "bg-[#FF5252]/15 text-[#FF5252] border-[#FF5252]/30"}`}>
-                      {a.direction === "ABOVE" ? "Oopar" : "Neeche"} · Rs {fmt(a.targetPrice)}
+                      {a.direction === "ABOVE" ? t("alerts.dir_above") : t("alerts.dir_below")} · Rs {fmt(a.targetPrice)}
                     </span>
-                    <span className="text-[11px] text-[#64748B]">{fmtDate(a.createdAt)} ko lagaya</span>
+                    <span className="text-[11px] text-[#64748B]">{fmtDate(a.createdAt)}{t("alerts.set_suffix")}</span>
                     <button
-                      onClick={() => post({ kind: "cancel", id: a.id }, `${a.symbol} ka alert band kar dia gaya.`)}
+                      onClick={() => post({ kind: "cancel", id: a.id }, `${a.symbol}${t("alerts.alert_cancelled_suffix")}`)}
                       disabled={busy}
                       className="ms-auto rounded-md border border-white/10 bg-white/5 px-2.5 py-1.5 text-xs font-medium text-[#94A3B8] hover:text-[#FF5252] disabled:opacity-50"
                     >
-                      Band karein
+                      {t("alerts.cancel")}
                     </button>
                   </li>
                 ))}
@@ -281,14 +282,14 @@ export function AlertsView() {
 
             {history.length > 0 && (
               <div className="mt-4">
-                <div className="text-xs text-[#94A3B8] mb-2">Purani history (trigger / band shuda):</div>
+                <div className="text-xs text-[#94A3B8] mb-2">{t("alerts.history_title")}</div>
                 <ul className="space-y-1.5">
                   {history.map((a) => (
                     <li key={a.id} className="flex flex-wrap items-center gap-2 text-sm text-[#94A3B8]">
                       <span className="font-mono text-[#C6D2E3]">{a.symbol}</span>
-                      <span>{a.direction === "ABOVE" ? "oopar" : "neeche"} Rs {fmt(a.targetPrice)}</span>
+                      <span>{a.direction === "ABOVE" ? t("alerts.dir_above_lower") : t("alerts.dir_below_lower")} Rs {fmt(a.targetPrice)}</span>
                       <span className={a.status === "TRIGGERED" ? "text-[#00E676]" : "text-[#64748B]"}>
-                        {a.status === "TRIGGERED" ? `· trigger hua ${fmtDate(a.triggeredAt)}` : "· band kar dia gaya"}
+                        {a.status === "TRIGGERED" ? `· ${t("alerts.triggered_on")} ${fmtDate(a.triggeredAt)}` : t("alerts.history_cancelled")}
                       </span>
                     </li>
                   ))}

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { actorHeaders } from "@/lib/latent/actor-client";
+import { useI18n } from "@/lib/latent/i18n";
 import { StockSearch } from "./StockSearch";
 
 /**
@@ -63,6 +64,7 @@ function LevelChip({ level }: { level: Level | null }) {
 }
 
 export function CommunityView() {
+  const t = useI18n((s) => s.t);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [myCalls, setMyCalls] = useState<MyCall[]>([]);
   const [referralCount, setReferralCount] = useState(0);
@@ -135,25 +137,25 @@ export function CommunityView() {
       });
       const j = await r.json();
       if (r.status === 409 || j.error === "handle_taken") {
-        setHandleMsg("Ye handle pehle se kisi ke paas hai — koi aur chun lein.");
+        setHandleMsg(t("comm.handle_taken"));
         return;
       }
       if (!r.ok) {
-        setHandleMsg(j.message || "Handle nahi ban saka — 3–20 characters, sirf letters, numbers aur _ rakhein.");
+        setHandleMsg(j.message || t("comm.handle_invalid"));
         return;
       }
       setProfile(j.profile);
       setHandleMsg(null);
       await loadFeed();
     } catch {
-      setHandleMsg("Network ka masla hai, dobara koshish karein.");
+      setHandleMsg(t("comm.network_error"));
     } finally {
       setHandleBusy(false);
     }
   };
 
   const submitPost = async () => {
-    if (!body.trim()) { setPostMsg("Kuch likhna zaroori hai."); return; }
+    if (!body.trim()) { setPostMsg(t("comm.body_required")); return; }
     setPosting(true);
     setPostMsg(null);
     try {
@@ -168,21 +170,21 @@ export function CommunityView() {
       });
       const j = await r.json();
       if (r.status === 409 && j.needsHandle) {
-        setPostMsg("Pehle upar apna handle banayein, phir post karein.");
+        setPostMsg(t("comm.needs_handle"));
         return;
       }
       if (!r.ok) {
         setPostMsg(j.error === "price_not_found"
-          ? "Is stock ki price nahi mili — view record nahi ho saka."
-          : "Post nahi ho saka, dobara koshish karein.");
+          ? t("comm.price_not_found")
+          : t("comm.post_failed"));
         return;
       }
       setBody("");
       setStance(null);
-      setPostMsg(symbol && stance ? "Post ho gaya — aap ka view record ho gaya hai." : "Post ho gaya.");
+      setPostMsg(symbol && stance ? t("comm.posted_with_view") : t("comm.posted"));
       await Promise.all([loadFeed(), loadProfile()]);
     } catch {
-      setPostMsg("Network ka masla hai, dobara koshish karein.");
+      setPostMsg(t("comm.network_error"));
     } finally {
       setPosting(false);
     }
@@ -197,26 +199,26 @@ export function CommunityView() {
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-xl font-semibold text-[#F4F7FB]">Community</h2>
+        <h2 className="text-xl font-semibold text-[#F4F7FB]">{t("comm.title")}</h2>
         <p className="text-sm text-[#94A3B8] mt-0.5">
-          Stocks par apna view dein aur dusron ke views parhein — har view record hota hai aur score milta hai, is liye yahan sab ka asal record sab ke samne hai.
+          {t("comm.subtitle")}
         </p>
       </div>
 
-      {loading && <div className="text-sm text-[#94A3B8] py-8 text-center">Loading…</div>}
+      {loading && <div className="text-sm text-[#94A3B8] py-8 text-center">{t("comm.loading")}</div>}
       {error && <div className="rounded-xl border border-[#FF5252]/30 bg-[#FF5252]/10 text-[#FF5252] text-sm p-4">{error}</div>}
 
       {!loading && !profile && (
         <div className="rounded-xl border border-[#00E676]/30 bg-[#00E676]/5 p-4">
-          <div className="text-sm font-semibold text-[#F4F7FB] mb-1">Pehle apna handle banayein</div>
+          <div className="text-sm font-semibold text-[#F4F7FB] mb-1">{t("comm.create_handle_title")}</div>
           <p className="text-sm text-[#94A3B8] mb-3">
-            Handle aap ki pehchan hai — isi naam se aap ke views record honge aur points milenge. Baghair handle ke aap sirf parh sakte hain.
+            {t("comm.create_handle_desc")}
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <input
               value={handleInput}
               onChange={(e) => setHandleInput(e.target.value)}
-              placeholder="masalan: karachi_bull"
+              placeholder={t("comm.handle_placeholder")}
               maxLength={20}
               className="min-w-0 flex-1 sm:flex-none sm:w-72 rounded-md bg-[#0A0E1A] border border-white/[0.12] text-[#F4F7FB] text-sm px-3 py-2 outline-none focus:border-[#00E676]/50"
             />
@@ -225,10 +227,10 @@ export function CommunityView() {
               disabled={handleBusy || handleInput.trim().length < 3}
               className="px-4 py-2 rounded-lg bg-[#00E676] text-[#0A0E1A] text-sm font-semibold hover:opacity-90 disabled:opacity-40"
             >
-              {handleBusy ? "Ban raha hai…" : "Handle banayein"}
+              {handleBusy ? t("comm.creating") : t("comm.create_handle")}
             </button>
           </div>
-          <p className="text-xs text-[#64748B] mt-2">3–20 characters — sirf letters, numbers aur underscore (_).</p>
+          <p className="text-xs text-[#64748B] mt-2">{t("comm.handle_rules")}</p>
           {handleMsg && <p className="text-sm text-[#FFC107] mt-2">{handleMsg}</p>}
         </div>
       )}
@@ -237,29 +239,29 @@ export function CommunityView() {
         <div className="rounded-xl border border-white/10 bg-[#111726] p-4">
           <div className="flex flex-wrap items-center gap-3">
             <div>
-              <div className="text-xs text-[#94A3B8]">Aap ka handle</div>
+              <div className="text-xs text-[#94A3B8]">{t("comm.your_handle")}</div>
               <div className="text-lg font-semibold text-[#F4F7FB]">@{profile.handle}</div>
             </div>
             <LevelChip level={profile.level} />
             <div className="ms-auto flex flex-wrap gap-4 text-center">
               <div>
-                <div className="text-[11px] text-[#94A3B8]">Points</div>
+                <div className="text-[11px] text-[#94A3B8]">{t("comm.points")}</div>
                 <div className="text-sm font-semibold text-[#F4F7FB]">{profile.points}</div>
               </div>
               <div>
-                <div className="text-[11px] text-[#94A3B8]">Hit rate</div>
+                <div className="text-[11px] text-[#94A3B8]">{t("comm.hit_rate")}</div>
                 <div className="text-sm font-semibold text-[#F4F7FB]">
                   {profile.hitRate == null ? "—" : `${profile.hitRate}%`}
                 </div>
               </div>
               <div>
-                <div className="text-[11px] text-[#94A3B8]">Views scored</div>
+                <div className="text-[11px] text-[#94A3B8]">{t("comm.views_scored")}</div>
                 <div className="text-sm font-semibold text-[#F4F7FB]">
                   {profile.callsScored} / {profile.callsTotal}
                 </div>
               </div>
               <div>
-                <div className="text-[11px] text-[#94A3B8]">Referrals</div>
+                <div className="text-[11px] text-[#94A3B8]">{t("comm.referrals")}</div>
                 <div className="text-sm font-semibold text-[#F4F7FB]">{referralCount}</div>
               </div>
             </div>
@@ -267,26 +269,26 @@ export function CommunityView() {
           <div className="mt-3">
             <div className="flex justify-between text-[11px] text-[#94A3B8] mb-1">
               <span>{profile.level.label}</span>
-              <span>{profile.level.nextAt == null ? "Sab se bara level — mubarak!" : `Agla level ${profile.level.nextAt} points par`}</span>
+              <span>{profile.level.nextAt == null ? t("comm.max_level") : t("comm.next_level_prefix") + profile.level.nextAt + t("comm.next_level_suffix")}</span>
             </div>
             <div className="h-2 rounded-full bg-white/5 overflow-hidden">
               <div className="h-full bg-[#00E676] rounded-full" style={{ width: `${progress}%` }} />
             </div>
           </div>
           <p className="text-xs text-[#64748B] mt-3">
-            Aap ka referral code: <span className="text-[#C6D2E3] font-mono">{profile.referralCode}</span> — doston ko bhejein, un ke handle banne par aap ka referral ginna jayega.
+            {t("comm.referral_prefix")}<span className="text-[#C6D2E3] font-mono">{profile.referralCode}</span>{t("comm.referral_suffix")}
           </p>
           {myCalls.length > 0 && (
             <div className="mt-3 border-t border-white/5 pt-3">
-              <div className="text-xs font-medium text-[#94A3B8] mb-2">Meray recorded views</div>
+              <div className="text-xs font-medium text-[#94A3B8] mb-2">{t("comm.my_views")}</div>
               <div className="flex flex-wrap gap-1.5">
                 {myCalls.map((c) => (
                   <span key={c.id} className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs ${stanceChip(c.stance)}`}>
                     <span className="font-semibold text-[#F4F7FB]">{c.symbol}</span>
-                    {c.stance === "BULLISH" ? "Tezi" : "Mandi"} · Rs {fmt(c.priceAtCall)}
+                    {c.stance === "BULLISH" ? t("comm.bullish") : t("comm.bearish")} · Rs {fmt(c.priceAtCall)}
                     {c.status === "SCORED"
-                      ? <span className="text-[#C6D2E3]">· {pct(c.outcomePct)} · {c.points != null && c.points > 0 ? `+${c.points}` : c.points} pts</span>
-                      : <span className="text-[#94A3B8]">· score baqi</span>}
+                      ? <span className="text-[#C6D2E3]">· {pct(c.outcomePct)} · {c.points != null && c.points > 0 ? `+${c.points}` : c.points}{t("comm.pts_suffix")}</span>
+                      : <span className="text-[#94A3B8]">{t("comm.score_pending")}</span>}
                   </span>
                 ))}
               </div>
@@ -297,12 +299,12 @@ export function CommunityView() {
 
       {/* Composer */}
       <div className="rounded-xl border border-white/10 bg-[#111726] p-4">
-        <div className="text-sm font-semibold text-[#F4F7FB] mb-2">Apna view dein</div>
+        <div className="text-sm font-semibold text-[#F4F7FB] mb-2">{t("comm.give_view")}</div>
         <div className="flex flex-wrap items-center gap-2 mb-2">
           <StockSearch
             value={symbol}
             onChange={(s) => setSymbol(s || "")}
-            placeholder="Stock chunein (ikhtiyari)"
+            placeholder={t("comm.stock_optional")}
             className="min-w-0 flex-1 sm:flex-none sm:w-80"
           />
           <div className="flex items-center gap-1.5">
@@ -311,14 +313,14 @@ export function CommunityView() {
               disabled={!symbol}
               className={`px-3 py-1.5 rounded-md text-xs font-semibold border disabled:opacity-40 ${stance === "BULLISH" ? "bg-[#00E676]/15 text-[#00E676] border-[#00E676]/30" : "bg-white/5 text-[#94A3B8] border-white/10"}`}
             >
-              Tezi (Bullish)
+              {t("comm.bullish_btn")}
             </button>
             <button
               onClick={() => setStance(stance === "BEARISH" ? null : "BEARISH")}
               disabled={!symbol}
               className={`px-3 py-1.5 rounded-md text-xs font-semibold border disabled:opacity-40 ${stance === "BEARISH" ? "bg-[#FF5252]/15 text-[#FF5252] border-[#FF5252]/30" : "bg-white/5 text-[#94A3B8] border-white/10"}`}
             >
-              Mandi (Bearish)
+              {t("comm.bearish_btn")}
             </button>
           </div>
         </div>
@@ -327,7 +329,7 @@ export function CommunityView() {
           onChange={(e) => setBody(e.target.value)}
           maxLength={500}
           rows={3}
-          placeholder="Apni rai likhein — wajah ke saath likhein ge to dusron ko zyada faida hoga…"
+          placeholder={t("comm.body_placeholder")}
           className="w-full rounded-md bg-[#0A0E1A] border border-white/[0.12] text-[#F4F7FB] text-sm px-3 py-2 outline-none focus:border-[#00E676]/50 resize-y"
         />
         <div className="flex flex-wrap items-center gap-3 mt-2">
@@ -336,20 +338,20 @@ export function CommunityView() {
             disabled={posting || !body.trim()}
             className="px-4 py-2 rounded-lg bg-[#00E676] text-[#0A0E1A] text-sm font-semibold hover:opacity-90 disabled:opacity-40"
           >
-            {posting ? "Post ho raha hai…" : "Post karein"}
+            {posting ? t("comm.posting") : t("comm.post_btn")}
           </button>
           <span className="text-xs text-[#64748B]">{body.length}/500</span>
           {postMsg && <span className="text-sm text-[#FFC107]">{postMsg}</span>}
         </div>
-        <p className="text-xs text-[#64748B] mt-2">View record ho jata hai — 30 din baad score milega</p>
+        <p className="text-xs text-[#64748B] mt-2">{t("comm.view_record_note")}</p>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-3">
         {/* Feed */}
         <div className="lg:col-span-2 space-y-3">
-          <div className="text-sm font-semibold text-[#F4F7FB]">Taaza posts</div>
+          <div className="text-sm font-semibold text-[#F4F7FB]">{t("comm.latest_posts")}</div>
           {!loading && posts.length === 0 && (
-            <p className="text-sm text-[#94A3B8] py-4 text-center">Abhi koi post nahi — pehli post aap karein.</p>
+            <p className="text-sm text-[#94A3B8] py-4 text-center">{t("comm.no_posts")}</p>
           )}
           {posts.map((p) => (
             <div key={p.id} className="rounded-xl border border-white/10 bg-[#111726] p-4">
@@ -363,7 +365,7 @@ export function CommunityView() {
                 )}
                 {p.call && (
                   <span className={`inline-block rounded-md border px-2 py-0.5 text-xs font-semibold ${stanceChip(p.call.stance)}`}>
-                    {p.call.stance === "BULLISH" ? "Tezi" : "Mandi"} · Rs {fmt(p.call.priceAtCall)}
+                    {p.call.stance === "BULLISH" ? t("comm.bullish") : t("comm.bearish")} · Rs {fmt(p.call.priceAtCall)}
                   </span>
                 )}
                 <span className="ms-auto text-xs text-[#64748B]">{timeStr(p.createdAt)}</span>
@@ -371,7 +373,7 @@ export function CommunityView() {
               <p className="mt-2 text-sm text-[#C6D2E3] leading-relaxed whitespace-pre-wrap">{p.body}</p>
               {p.call && p.call.status === "SCORED" && (
                 <p className="mt-2 text-xs text-[#94A3B8]">
-                  Result: {pct(p.call.outcomePct)} · {p.call.points != null && p.call.points > 0 ? `+${p.call.points}` : p.call.points} points mile
+                  {t("comm.result_prefix")}{pct(p.call.outcomePct)} · {p.call.points != null && p.call.points > 0 ? `+${p.call.points}` : p.call.points}{t("comm.points_earned_suffix")}
                 </p>
               )}
             </div>
@@ -380,9 +382,9 @@ export function CommunityView() {
 
         {/* Leaderboard */}
         <div className="rounded-xl border border-white/10 bg-[#111726] p-4 h-fit">
-          <div className="text-sm font-semibold text-[#F4F7FB] mb-1">Leaderboard</div>
-          <p className="text-xs text-[#64748B] mb-3">Points scored views se milte hain — sahi view par +10/+20, ghalat par −5.</p>
-          {leaderboard.length === 0 && <p className="text-sm text-[#94A3B8]">Abhi koi khiladi nahi.</p>}
+          <div className="text-sm font-semibold text-[#F4F7FB] mb-1">{t("comm.leaderboard")}</div>
+          <p className="text-xs text-[#64748B] mb-3">{t("comm.leaderboard_note")}</p>
+          {leaderboard.length === 0 && <p className="text-sm text-[#94A3B8]">{t("comm.no_players")}</p>}
           <ul className="space-y-2">
             {leaderboard.map((r, i) => (
               <li key={r.actorId} className="flex items-center gap-2 text-sm">
@@ -391,9 +393,9 @@ export function CommunityView() {
                 <LevelChip level={r.level} />
                 <span className="ms-auto text-right">
                   <span className="text-[#F4F7FB] font-semibold">{r.points}</span>
-                  <span className="text-[#64748B] text-xs"> pts</span>
+                  <span className="text-[#64748B] text-xs">{t("comm.pts_suffix")}</span>
                   <span className="block text-[11px] text-[#64748B]">
-                    hit {r.hitRate == null ? "—" : `${r.hitRate}%`}
+                    {t("comm.hit_prefix")}{r.hitRate == null ? "—" : `${r.hitRate}%`}
                   </span>
                 </span>
               </li>
