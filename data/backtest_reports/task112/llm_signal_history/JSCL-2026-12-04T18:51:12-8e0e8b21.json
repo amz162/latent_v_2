@@ -1,0 +1,168 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "JSCL",
+ "decisionTimestamp": "2026-12-04T18:51:12.524Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "8e0e8b21",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/JSCL_8e0e8b21.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "JSCL",
+  "decision_timestamp": "2026-12-04T18:51:12.524Z",
+  "analysis_horizon": "5d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "neutral",
+  "bullish_evidence": [
+   "20-day price change positive at 2.06%",
+   "Price pattern shows historical success rates for gap-ups (72%) and heavy-volume days with rising price (47.5-51.2%)"
+  ],
+  "bearish_evidence": [
+   "Price below SMA30 (19.98)",
+   "Death cross occurred 24 sessions ago",
+   "5-day price change negative at -1.1%",
+   "60-day price change negative at -6.21%",
+   "High volatility with 60-day annualized realized vol at 43.24%"
+  ],
+  "conflicting_evidence": [
+   "Short-term bearish technicals (death cross, below SMA30) vs. some positive price patterns with historical success rates"
+  ],
+  "missing_evidence": [
+   "Quarterly financial statements",
+   "Company-specific news",
+   "Fundamental metrics",
+   "Dividend history",
+   "Analyst recommendations"
+  ],
+  "main_risks": [
+   "High volatility (60-day annualized at 43.24%)",
+   "Lack of fundamental data for company assessment",
+   "No company news available for recent developments"
+  ],
+  "invalidation_conditions": [
+   "Price moves above SMA30",
+   "Death cross is reversed with a golden cross",
+   "Significant positive company news or fundamental developments"
+  ],
+  "llm_conviction_score": 20,
+  "evidence_quality_score_note": "Limited due to unavailable fundamentals and company news, with only technical and price pattern data available",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Insufficient evidence to make a trading decision due to unavailable fundamentals and company news. While some price patterns show historical success rates, the technical indicators are bearish with a death cross 24 sessions ago and price below SMA30. The lack of fundamental data prevents proper company assessment.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental data available for company valuation",
+   "No company-specific news to assess recent developments",
+   "Historical analysis not allowed per data quality flags"
+  ]
+ },
+ "llmConvictionScore": 20,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Insufficient evidence to make a trading decision due to unavailable fundamentals and company news. While some price patterns show historical success rates, the technical indicators are bearish with a death cross 24 sessions ago and price below SMA30. The lack of fundamental data prevents proper company assessment.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "JSCL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 19.78,
+  "atr14": 0.4585714285714292,
+  "stopLoss": 19.092142857142857,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 20.23857142857143,
+   "tp2": 20.69714285714286,
+   "tp3": 21.15571428571429
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 1011,
+  "positionNotional": 19997.58,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -757.9542388825726,
+  "rr_to_tp1": 0.4368677010575153,
+  "rr_to_tp2": 0.9558381682500243,
+  "rr_to_tp3": 1.4748086354425292,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19997.58,
+    "brokerage": 30.33,
+    "psxFee": 0.06999153000000001,
+    "nccplFee": 0.16198039800000003,
+    "cdcFee": 0.7199128800000001,
+    "slippage": 0,
+    "sideTotal": 31.281884807999997
+   },
+   "totalBrokerage": 61.71721714285715,
+   "totalPSX": 0.14322837000000002,
+   "totalNCCPL": 0.3314713705714286,
+   "totalCDC": 1.4732060914285716,
+   "cgt": 139.0847142857147,
+   "slippage": 0,
+   "totalCost": 202.74983726057187,
+   "grossPnl": 927.2314285714314,
+   "netPnl": 724.4815913108595,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis",
+   "best_net_rr_1.47_below_min_1.5"
+  ],
+  "netGainAtTP1": 331.12572584742827,
+  "netGainAtTP2": 724.4815913108595,
+  "netGainAtTP3": 1117.8374567742876
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "JSCL-2026-12-04T18:51:12-8e0e8b21",
+ "provenance": "runner_append"
+}

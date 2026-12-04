@@ -1,0 +1,167 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "JSGBETF",
+ "decisionTimestamp": "2026-12-04T18:51:22.417Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "9692777c",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/JSGBETF_9692777c.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "JSGBETF",
+  "decision_timestamp": "2026-12-04T18:51:22.417Z",
+  "analysis_horizon": "5d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "neutral",
+  "price_pattern_view": "neutral",
+  "bullish_evidence": [
+   "Price above SMA30 (39.27 vs 39.98)",
+   "Golden cross occurred 20 sessions ago",
+   "Heavy-volume days with flat-to-rising price pattern confirmed historically with 63.6% success rate"
+  ],
+  "bearish_evidence": [
+   "5-day price decline of -4.48%",
+   "No verified quarterly financial-result snapshot available",
+   "No recent company news retrieved"
+  ],
+  "conflicting_evidence": [
+   "Technical indicators show mixed signals: price above SMA30 but recent downward trend",
+   "Price patterns show both confirmed historical patterns and unconfirmed candidates"
+  ],
+  "missing_evidence": [
+   "Verified quarterly financial statements",
+   "Company-specific news",
+   "Fundamental metrics and valuation data",
+   "Sector-specific information"
+  ],
+  "main_risks": [
+   "Lack of fundamental data makes company-specific risk assessment impossible",
+   "No company news available to assess recent developments",
+   "High volatility (20-day annualized at 23%) increases price uncertainty"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Significant negative company news emerges",
+   "Fundamental data reveals deteriorating financial position"
+  ],
+  "llm_conviction_score": 0,
+  "evidence_quality_score_note": "Evidence is incomplete with missing fundamentals and company news, though technical and price pattern data is verified",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Insufficient evidence to make a trading decision. While technical indicators show a golden cross and price above SMA30, the lack of fundamental data and company-specific news creates an incomplete picture. The recent 5-day price decline of -4.48% also raises concerns. Without verified financial statements or company news, any trading decision would be speculative rather than evidence-based.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No historical analysis allowed due to data quality flags",
+   "Fundamental data unavailable prevents comprehensive analysis",
+   "Company news unavailable limits understanding of recent developments"
+  ]
+ },
+ "llmConvictionScore": 0,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Insufficient evidence to make a trading decision. While technical indicators show a golden cross and price above SMA30, the lack of fundamental data and company-specific news creates an incomplete picture. The recent 5-day price decline of -4.48% also raises concerns. Without verified financial statements or company news, any trading decision would be speculative rather than evidence-based.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "JSGBETF",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 39.27,
+  "atr14": 0.37071428571428655,
+  "stopLoss": 38.713928571428575,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 39.64071428571429,
+   "tp2": 40.011428571428574,
+   "tp3": 40.38214285714286
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 509,
+  "positionNotional": 19988.43,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -344.47051242214275,
+  "rr_to_tp1": 0.2851603300277976,
+  "rr_to_tp2": 0.7499243889814012,
+  "rr_to_tp3": 1.2146884479350049,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19988.43,
+    "brokerage": 29.982645,
+    "psxFee": 0.069959505,
+    "nccplFee": 0.161906283,
+    "cdcFee": 0.71958348,
+    "slippage": 0,
+    "sideTotal": 30.934094268000003
+   },
+   "totalBrokerage": 60.531370714285714,
+   "totalPSX": 0.14123986500000002,
+   "totalNCCPL": 0.32686940185714286,
+   "totalCDC": 1.4527528971428572,
+   "cgt": 56.6080714285714,
+   "slippage": 0,
+   "totalCost": 119.06030430685712,
+   "grossPnl": 377.3871428571427,
+   "netPnl": 258.3268385502856,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis",
+   "best_net_rr_1.21_below_min_1.5"
+  ],
+  "netGainAtTP1": 98.22932500714279,
+  "netGainAtTP2": 258.3268385502856,
+  "netGainAtTP3": 418.4243520934284
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "JSGBETF-2026-12-04T18:51:22-9692777c",
+ "provenance": "runner_append"
+}

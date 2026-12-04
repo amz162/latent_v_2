@@ -1,0 +1,172 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "JSMFETF",
+ "decisionTimestamp": "2026-12-04T18:52:40.276Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "d078da8d",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/JSMFETF_d078da8d.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "JSMFETF",
+  "decision_timestamp": "2026-12-04T18:52:40.276Z",
+  "analysis_horizon": "5d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "pattern:gap:confirmed_historical (56.7% success rate)",
+   "pattern:drift:confirmed_historical (64.8% success rate on 2024-08-02)",
+   "pattern:key_zone:confirmed_historical (79.2% success rate)"
+  ],
+  "bearish_evidence": [
+   "price below SMA30",
+   "DEATH cross 28 sessions ago",
+   "negative 5d (-2.49%), 20d (-2.78%), and 60d (-8.43%) price changes",
+   "pattern:gap:unconfirmed_candidate (-2.22%)",
+   "pattern:pressure:confirmed_historical (-0.9% and -0.12%)",
+   "pattern:volume_spike:confirmed_historical (-0.21%)",
+   "pattern:drift:confirmed_historical (-0.44%)"
+  ],
+  "conflicting_evidence": [
+   "Some price patterns show positive historical success rates while others show negative outcomes",
+   "ETF price action may be influenced by factors not captured in technical analysis alone"
+  ],
+  "missing_evidence": [
+   "fundamental data",
+   "company news",
+   "verified quarterly financial statements",
+   "implied volatility data (not available for PSX)"
+  ],
+  "main_risks": [
+   "Lack of fundamental data to assess underlying ETF holdings",
+   "No company news to assess potential ETF-specific developments",
+   "Technical indicators showing bearish momentum",
+   "Negative price trends across multiple timeframes"
+  ],
+  "invalidation_conditions": [
+   "Price moves above SMA30",
+   "Death cross is reversed with a golden cross",
+   "Significant positive price movement above recent resistance levels"
+  ],
+  "llm_conviction_score": 20,
+  "evidence_quality_score_note": "Limited due to unavailable fundamentals and company news, with only technical and price pattern data available",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Insufficient evidence to make a trading decision due to unavailable fundamental data and company news. Technical indicators show bearish momentum with price below SMA30 and a death cross 28 sessions ago, while some price patterns show positive historical success rates. The lack of fundamental data is a significant limitation for analyzing an ETF.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental data available for analysis",
+   "No company news to assess ETF-specific developments",
+   "Historical analysis not allowed per data quality flags"
+  ]
+ },
+ "llmConvictionScore": 20,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Insufficient evidence to make a trading decision due to unavailable fundamental data and company news. Technical indicators show bearish momentum with price below SMA30 and a death cross 28 sessions ago, while some price patterns show positive historical success rates. The lack of fundamental data is a significant limitation for analyzing an ETF.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "JSMFETF",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 9.78,
+  "atr14": 0.13999999999999993,
+  "stopLoss": 9.57,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 9.92,
+   "tp2": 10.059999999999999,
+   "tp3": 10.2
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 2044,
+  "positionNotional": 19990.32,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -553.7626466399981,
+  "rr_to_tp1": 0.21431438368062147,
+  "rr_to_tp2": 0.653532124818942,
+  "rr_to_tp3": 1.092749865957268,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19990.32,
+    "brokerage": 61.32,
+    "psxFee": 0.06996611999999999,
+    "nccplFee": 0.161921592,
+    "cdcFee": 0.71965152,
+    "slippage": 0,
+    "sideTotal": 62.271539231999995
+   },
+   "totalBrokerage": 122.64,
+   "totalPSX": 0.14193535999999998,
+   "totalNCCPL": 0.328478976,
+   "totalCDC": 1.4599065599999999,
+   "cgt": 85.8479999999998,
+   "slippage": 0,
+   "totalCost": 210.41832089599978,
+   "grossPnl": 572.3199999999987,
+   "netPnl": 361.9016791039989,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis",
+   "best_net_rr_1.09_below_min_1.5"
+  ],
+  "netGainAtTP1": 118.67930032000098,
+  "netGainAtTP2": 361.9016791039989,
+  "netGainAtTP3": 605.1240578879999
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "JSMFETF-2026-12-04T18:52:40-d078da8d",
+ "provenance": "runner_append"
+}

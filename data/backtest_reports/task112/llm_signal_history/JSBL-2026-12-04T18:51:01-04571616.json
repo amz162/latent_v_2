@@ -1,0 +1,173 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "JSBL",
+ "decisionTimestamp": "2026-12-04T18:51:01.703Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "04571616",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/JSBL_04571616.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "JSBL",
+  "decision_timestamp": "2026-12-04T18:51:01.703Z",
+  "analysis_horizon": "10d",
+  "signal": "HOLD",
+  "signal_status": "research_only",
+  "fundamental_view": "mixed",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "bullish",
+  "technical_view": "bearish",
+  "price_pattern_view": "neutral",
+  "bullish_evidence": [
+   "PACRA upgrades JS Bank rating to 'AA' over financial performance",
+   "Revenue trend is improving",
+   "Revenue growth year-over-year at 11.7%",
+   "Price pattern shows gap-up openings get filled with 76% success rate",
+   "Heavy-volume days with flat-to-rising price show 45.9% success rate"
+  ],
+  "bearish_evidence": [
+   "Price below SMA30 (11.37 vs 11.74)",
+   "Death cross occurred 7 sessions ago",
+   "Revenue growth is decelerating",
+   "Earnings stability is mixed",
+   "5-day price change is -1.98%",
+   "60-day price change is -9.76%"
+  ],
+  "conflicting_evidence": [
+   "Improving revenue trend vs decelerating revenue growth",
+   "Mixed earnings stability vs improving financial performance leading to rating upgrade"
+  ],
+  "missing_evidence": [
+   "No information on dividend policy",
+   "No information on P/E ratio or valuation metrics",
+   "No information on loan portfolio quality",
+   "No information on capital adequacy ratios"
+  ],
+  "main_risks": [
+   "Continued deceleration in revenue growth",
+   "Potential negative impact of monetary policy decisions",
+   "High volatility (20-day annualized at 28.3%)",
+   "Death cross suggests short-term bearish momentum"
+  ],
+  "invalidation_conditions": [
+   "Price breaks below SMA30 with increasing volume",
+   "Negative earnings report in next quarter",
+   "Further downgrade of credit rating"
+  ],
+  "llm_conviction_score": 40,
+  "evidence_quality_score_note": "Evidence is partially complete with verified technicals and fundamentals but missing key financial metrics and valuation data",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "JS Bank shows mixed signals with positive fundamental news (rating upgrade) but bearish technical indicators (death cross, price below SMA30). The improving revenue trend is offset by decelerating growth and mixed earnings stability. Given the conflicting evidence and recent price weakness, a HOLD position is appropriate until technicals improve or fundamentals strengthen further.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_company"
+  ],
+  "limitations": [
+   "Financial publication timestamps not point-in-time verified",
+   "No historical as-of use allowed for financials",
+   "No implied volatility data available for PSX"
+  ]
+ },
+ "llmConvictionScore": 40,
+ "evidenceQualityScore": 85,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 12,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "HOLD",
+ "finalSignalReason": "JS Bank shows mixed signals with positive fundamental news (rating upgrade) but bearish technical indicators (death cross, price below SMA30). The improving revenue trend is offset by decelerating growth and mixed earnings stability. Given the conflicting evidence and recent price weakness, a HOLD position is appropriate until technicals improve or fundamentals strengthen further.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "JSBL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 11.37,
+  "atr14": 0.3371428571428572,
+  "stopLoss": 10.864285714285714,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 11.707142857142856,
+   "tp2": 12.044285714285714,
+   "tp3": 12.381428571428572
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 1759,
+  "positionNotional": 19999.829999999998,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -996.9530697394279,
+  "rr_to_tp1": 0.39781905753377356,
+  "rr_to_tp2": 0.9034104737444556,
+  "rr_to_tp3": 1.4090018899551378,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19999.829999999998,
+    "brokerage": 52.769999999999996,
+    "psxFee": 0.06999940499999999,
+    "nccplFee": 0.16199862299999998,
+    "cdcFee": 0.71999388,
+    "slippage": 0,
+    "sideTotal": 53.72199190799999
+   },
+   "totalBrokerage": 105.53999999999999,
+   "totalPSX": 0.14415004999999997,
+   "totalNCCPL": 0.3336044014285714,
+   "totalCDC": 1.4826862285714286,
+   "cgt": 177.91028571428575,
+   "slippage": 0,
+   "totalCost": 285.41072639428575,
+   "grossPnl": 1186.0685714285717,
+   "netPnl": 900.6578450342859,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.41_below_min_1.5"
+  ],
+  "netGainAtTP1": 396.6069306091416,
+  "netGainAtTP2": 900.6578450342859,
+  "netGainAtTP3": 1404.7087594594302
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "JSBL-2026-12-04T18:51:01-04571616",
+ "provenance": "runner_append"
+}

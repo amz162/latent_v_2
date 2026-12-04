@@ -1,0 +1,168 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "JLICL",
+ "decisionTimestamp": "2026-12-04T18:49:52.369Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "ad2a28a9",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/JLICL_ad2a28a9.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "JLICL",
+  "decision_timestamp": "2026-12-04T18:49:52.369Z",
+  "analysis_horizon": "10d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (103.31)",
+   "Golden cross occurred 16 sessions ago",
+   "20-day positive change (2.95%)",
+   "Heavy-volume days with flat-to-rising price pattern confirmed historically"
+  ],
+  "bearish_evidence": [
+   "No verified quarterly financial-result snapshot",
+   "Insufficient financial history (0 quarters available)",
+   "60-day negative change (-5.31%)",
+   "Gap-down openings pattern unconfirmed candidate",
+   "Heavy-volume days with flat-to-falling price pattern unconfirmed candidate"
+  ],
+  "conflicting_evidence": [
+   "Technical indicators show bullish signals but lack fundamental support",
+   "Price patterns show both confirmed and unconfirmed signals with varying success rates"
+  ],
+  "missing_evidence": [
+   "Verified quarterly financial statements",
+   "Recent company news",
+   "Longer-term financial history for pattern analysis"
+  ],
+  "main_risks": [
+   "No fundamental data to support technical signals",
+   "High volatility (20-day annualized vol 22.3%)",
+   "Unconfirmed price patterns could lead to false signals"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Negative technical confirmation on golden cross pattern"
+  ],
+  "llm_conviction_score": 30,
+  "evidence_quality_score_note": "Limited due to unavailable fundamentals and company news",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Despite bullish technical signals (golden cross, price above SMA30), the absence of fundamental data and company news makes this an unacceptable trade recommendation. The technical evidence is insufficient to overcome the lack of fundamental support and historical financial data.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental analysis possible due to unavailable data",
+   "Historical financial patterns cannot be verified",
+   "Company-specific news unavailable for context"
+  ]
+ },
+ "llmConvictionScore": 30,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Despite bullish technical signals (golden cross, price above SMA30), the absence of fundamental data and company news makes this an unacceptable trade recommendation. The technical evidence is insufficient to overcome the lack of fundamental support and historical financial data.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "JLICL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 104.5,
+  "atr14": 2.429285714285714,
+  "stopLoss": 100.85607142857143,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 106.92928571428571,
+   "tp2": 109.35857142857142,
+   "tp3": 111.78785714285715
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 191,
+  "positionNotional": 19959.5,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -756.6918868661435,
+  "rr_to_tp1": 0.43861685399813755,
+  "rr_to_tp2": 0.9588767723297089,
+  "rr_to_tp3": 1.4791366906612833,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19959.5,
+    "brokerage": 29.93925,
+    "psxFee": 0.06985825,
+    "nccplFee": 0.16167195,
+    "cdcFee": 0.718542,
+    "slippage": 0,
+    "sideTotal": 30.8893222
+   },
+   "totalBrokerage": 61.27048071428571,
+   "totalPSX": 0.142964455,
+   "totalNCCPL": 0.3308605958571429,
+   "totalCDC": 1.4704915371428573,
+   "cgt": 139.19807142857127,
+   "slippage": 0,
+   "totalCost": 202.41286873085699,
+   "grossPnl": 927.9871428571419,
+   "netPnl": 725.5742741262849,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis",
+   "best_net_rr_1.48_below_min_1.5"
+  ],
+  "netGainAtTP1": 331.89781486314246,
+  "netGainAtTP2": 725.5742741262849,
+  "netGainAtTP3": 1119.2507333894296
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "JLICL-2026-12-04T18:49:52-ad2a28a9",
+ "provenance": "runner_append"
+}
