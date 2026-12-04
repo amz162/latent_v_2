@@ -1,0 +1,171 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "FFC",
+ "decisionTimestamp": "2026-12-04T18:04:08.196Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "c07fae9b",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/FFC_c07fae9b.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "FFC",
+  "decision_timestamp": "2026-12-04T18:04:08.196Z",
+  "analysis_horizon": "21d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "bullish",
+  "financial_pattern_view": "bullish",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "bullish",
+  "technical_view": "bullish",
+  "price_pattern_view": "neutral",
+  "bullish_evidence": [
+   "Strong Q1 FY27 results with revenue of 143,111 and PAT of 28,600",
+   "Improving revenue trend and revenue growth acceleration",
+   "Improving net margin trend",
+   "Golden cross occurred 24 sessions ago (price above SMA30)",
+   "Recent partnership with Farmdar for AI and space technology in agriculture"
+  ],
+  "bearish_evidence": [
+   "20-day price performance slightly negative (-0.74%)",
+   "Earnings stability rated as mixed",
+   "No high-materiality company news events",
+   "Neutral national news regarding monetary policy and inflation risks"
+  ],
+  "conflicting_evidence": [
+   "Mixed earnings stability rating despite improving profitability metrics",
+   "Neutral national news context despite strong company fundamentals"
+  ],
+  "missing_evidence": [
+   "Long-term debt and interest coverage metrics",
+   "Future earnings guidance or analyst consensus",
+   "Dividend yield compared to sector average",
+   "P/E ratio valuation relative to historical averages and peers"
+  ],
+  "main_risks": [
+   "Potential inflation risks affecting monetary policy",
+   "Market volatility could impact short-term performance",
+   "No information on competitive pressures in the fertilizer sector"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30 (currently 565.91)",
+   "Negative earnings surprise in next quarterly report",
+   "Significant deterioration in net margins",
+   "Major negative regulatory changes affecting the fertilizer industry"
+  ],
+  "llm_conviction_score": 75,
+  "evidence_quality_score_note": "Evidence is partially complete with strong financials and technicals but missing some valuation metrics and long-term debt information",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 576.73,
+  "stop_loss": 565.91,
+  "target_1": 590,
+  "target_2": 605,
+  "target_3": 620,
+  "risk_reward_ratio": null,
+  "decision_reason": "FFC shows strong fundamentals with improving revenue trends, accelerating growth, and expanding net margins. The technical picture is bullish with a golden cross 24 sessions ago and price above key moving averages. The recent partnership with Farmdar adds positive innovation momentum. While there are some concerns about mixed earnings stability and neutral market context, the overall evidence supports a bullish outlook for the medium term.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_company"
+  ],
+  "limitations": [
+   "Financial publication timestamps are not point-in-time verified, limiting historical analysis",
+   "No implied volatility data available for PSX",
+   "Missing valuation metrics like P/E ratio and dividend yield for comprehensive assessment"
+  ]
+ },
+ "llmConvictionScore": 75,
+ "evidenceQualityScore": 85,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 12,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (best_net_rr_1.28_below_min_1.5); downgraded to NO_TRADE. FFC shows strong fundamentals with improving revenue trends, accelerating growth, and expanding net margins. The technical picture is bullish with a golden cross 24 sessions ago and price above key moving averages. The recent partnership with Farmdar adds positive innovation momentum. While there are some concerns about mixed earnings stability and neutral market context, the overall evidence supports a bullish outlook for the medium term.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "FFC",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 576.73,
+  "atr14": 6.464999999999983,
+  "stopLoss": 567.0325,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 583.195,
+   "tp2": 589.66,
+   "tp3": 596.125
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 34,
+  "positionNotional": 19608.82,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -389.8979527299997,
+  "rr_to_tp1": 0.32266161311988123,
+  "rr_to_tp2": 0.8009875974913503,
+  "rr_to_tp3": 1.2793135818628278,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19608.82,
+    "brokerage": 29.41323,
+    "psxFee": 0.06863087,
+    "nccplFee": 0.15883144200000002,
+    "cdcFee": 0.70591752,
+    "slippage": 0,
+    "sideTotal": 30.346609832
+   },
+   "totalBrokerage": 59.48589,
+   "totalPSX": 0.13880040999999999,
+   "totalNCCPL": 0.321223806,
+   "totalCDC": 1.42766136,
+   "cgt": 65.94299999999974,
+   "slippage": 0,
+   "totalCost": 127.31657557599974,
+   "grossPnl": 439.6199999999983,
+   "netPnl": 312.30342442399854,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.28_below_min_1.5"
+  ],
+  "netGainAtTP1": 125.8051023800009,
+  "netGainAtTP2": 312.30342442399854,
+  "netGainAtTP3": 498.80174646799946
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "FFC-2026-12-04T18:04:08-c07fae9b",
+ "provenance": "runner_append"
+}

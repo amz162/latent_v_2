@@ -1,0 +1,168 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "FDPL",
+ "decisionTimestamp": "2026-12-04T18:02:25.638Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "2999fa0e",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/FDPL_2999fa0e.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "FDPL",
+  "decision_timestamp": "2026-12-04T18:02:25.638Z",
+  "analysis_horizon": "5d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "bullish",
+  "bullish_evidence": [
+   "Price above SMA30 (5.46)",
+   "Golden cross occurred 20 sessions ago",
+   "Positive 5-day (1.69%) and 20-day (19.64%) price changes",
+   "Heavy-volume days with flat-to-rising price show buying pressure",
+   "Gap-up openings have 79.2% success rate historically"
+  ],
+  "bearish_evidence": [
+   "High volatility (20d ann. vol 99.3%)",
+   "No fundamental data available",
+   "No company news available",
+   "Bollinger Band width at 43.36% indicates high uncertainty"
+  ],
+  "conflicting_evidence": [
+   "High volatility suggests potential price swings despite technical indicators",
+   "Market breadth shows only 48% of PSX symbols above their 30-session mean"
+  ],
+  "missing_evidence": [
+   "Quarterly financial statements",
+   "Company-specific news",
+   "Fundamental metrics like P/E, EPS, etc."
+  ],
+  "main_risks": [
+   "Extreme volatility could lead to significant price swings",
+   "Lack of fundamental data makes valuation difficult",
+   "No company news to assess recent developments"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30 (5.46)",
+   "Significant negative company news emerges",
+   "Fundamental data reveals deteriorating financial position"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Technical and price pattern evidence is strong but fundamental data is completely missing",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 6.03,
+  "stop_loss": 5.46,
+  "target_1": 6.6,
+  "target_2": 7.2,
+  "target_3": 7.8,
+  "risk_reward_ratio": null,
+  "decision_reason": "Technical indicators show a bullish golden cross pattern with price above key moving averages and positive short-term momentum. Price patterns also support buying pressure with gap-up openings showing high historical success rates. However, the lack of fundamental data and extreme volatility present significant risks to this thesis.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental analysis possible due to missing data",
+   "Extreme volatility makes price targets less reliable",
+   "No company-specific news to assess recent developments"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (fundamentals_not_point_in_time_safe_for_the_thesis); downgraded to NO_TRADE. Technical indicators show a bullish golden cross pattern with price above key moving averages and positive short-term momentum. Price patterns also support buying pressure with gap-up openings showing high historical success rates. However, the lack of fundamental data and extreme volatility present significant risks to this thesis.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "FDPL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 6.03,
+  "atr14": 0.5678571428571428,
+  "stopLoss": 5.178214285714286,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 6.597857142857143,
+   "tp2": 7.1657142857142855,
+   "tp3": 7.7335714285714285
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 3316,
+  "positionNotional": 19995.48,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -3025.25055104743,
+  "rr_to_tp1": 0.4626423226983822,
+  "rr_to_tp2": 0.9916803261202841,
+  "rr_to_tp3": 1.520718329542187,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19995.48,
+    "brokerage": 99.47999999999999,
+    "psxFee": 0.06998417999999999,
+    "nccplFee": 0.161963388,
+    "cdcFee": 0.71983728,
+    "slippage": 0,
+    "sideTotal": 100.43178484799999
+   },
+   "totalBrokerage": 198.95999999999998,
+   "totalPSX": 0.15314946,
+   "totalNCCPL": 0.35443160742857144,
+   "totalCDC": 1.5752515885714287,
+   "cgt": 564.9042857142854,
+   "slippage": 0,
+   "totalCost": 765.9471183702854,
+   "grossPnl": 3766.0285714285696,
+   "netPnl": 3000.0814530582843,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 1399.6089416811435,
+  "netGainAtTP2": 3000.0814530582843,
+  "netGainAtTP3": 4600.5539644354285
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "FDPL-2026-12-04T18:02:25-2999fa0e",
+ "provenance": "runner_append"
+}

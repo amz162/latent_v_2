@@ -1,0 +1,171 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "FCEPL",
+ "decisionTimestamp": "2026-12-04T18:00:03.463Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "71edbb28",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/FCEPL_71edbb28.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "FCEPL",
+  "decision_timestamp": "2026-12-04T18:00:03.463Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "bullish",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "bullish",
+  "technical_view": "bullish",
+  "price_pattern_view": "bullish",
+  "bullish_evidence": [
+   "Price above SMA30 with golden cross 22 sessions ago",
+   "Revenue trend improving with YoY growth of 6.3%",
+   "Recent agreement with Reon Energy (bullish/medium)",
+   "5-day price change of +4.4%",
+   "Heavy volume spike with buying pressure pattern (success rate 52.9%)"
+  ],
+  "bearish_evidence": [
+   "Gross margin contraction (deteriorating)",
+   "Sequential revenue decline of -2.1%",
+   "Earnings stability mixed",
+   "Recent volatility (20d ann. vol 24.9%)"
+  ],
+  "conflicting_evidence": [
+   "Improving revenue trend vs. sequential revenue decline",
+   "Gross margin contraction vs. net margin stability",
+   "Mixed earnings stability despite improving revenue trend"
+  ],
+  "missing_evidence": [
+   "No dividend information beyond latest quarter",
+   "No long-term debt or ROE data",
+   "No P/E ratio or valuation metrics",
+   "No specific details on Reon Energy agreement impact"
+  ],
+  "main_risks": [
+   "Gross margin contraction could pressure profitability",
+   "High volatility in the stock price",
+   "Potential impact of inflationary environment on margins"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Revenue growth decelerates further",
+   "Gross margin continues to contract",
+   "Technical indicators turn bearish"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Evidence is partially complete with verified technicals and fundamentals but lacks comprehensive financial metrics and details on company news impact.",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 159.28,
+  "stop_loss": 143.06,
+  "target_1": 168,
+  "target_2": 175,
+  "target_3": 185,
+  "risk_reward_ratio": null,
+  "decision_reason": "The technical setup shows a bullish golden cross pattern with price above key moving averages. Fundamentals reveal improving revenue trends and YoY growth, though gross margin contraction is a concern. The recent company news suggests potential positive developments with Reon Energy. The combination of technical strength and fundamental improvement supports a bullish view, though the sequential revenue decline and margin pressure present risks.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_company"
+  ],
+  "limitations": [
+   "Financial publication timestamps not point-in-time verified",
+   "Limited financial metrics available",
+   "No historical as-of analysis allowed",
+   "No implied volatility data available for PSX"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 85,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 12,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "BUY",
+ "finalSignalReason": "The technical setup shows a bullish golden cross pattern with price above key moving averages. Fundamentals reveal improving revenue trends and YoY growth, though gross margin contraction is a concern. The recent company news suggests potential positive developments with Reon Energy. The combination of technical strength and fundamental improvement supports a bullish view, though the sequential revenue decline and margin pressure present risks.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "FCEPL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 159.28,
+  "atr14": 4.692142857142853,
+  "stopLoss": 152.24178571428573,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 163.97214285714284,
+   "tp2": 168.6642857142857,
+   "tp3": 173.35642857142855
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 125,
+  "positionNotional": 19910,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -940.040675160713,
+  "rr_to_tp1": 0.46381721882531424,
+  "rr_to_tp2": 0.993190571154604,
+  "rr_to_tp3": 1.5225639234838904,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19910,
+    "brokerage": 29.865000000000002,
+    "psxFee": 0.069685,
+    "nccplFee": 0.161271,
+    "cdcFee": 0.7167600000000001,
+    "slippage": 0,
+    "sideTotal": 30.812716
+   },
+   "totalBrokerage": 61.48955357142857,
+   "totalPSX": 0.143475625,
+   "totalNCCPL": 0.3320435892857143,
+   "totalCDC": 1.4757492857142858,
+   "cgt": 175.95535714285705,
+   "slippage": 0,
+   "totalCost": 239.39617921428564,
+   "grossPnl": 1173.0357142857138,
+   "netPnl": 933.6395350714281,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": false,
+  "noTradeReasons": [],
+  "netGainAtTP1": 436.00705153571255,
+  "netGainAtTP2": 933.6395350714281,
+  "netGainAtTP3": 1431.2720186071406
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "FCEPL-2026-12-04T18:00:03-71edbb28",
+ "provenance": "runner_append"
+}

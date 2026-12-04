@@ -1,0 +1,171 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "FCEL",
+ "decisionTimestamp": "2026-12-04T17:59:52.957Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "0d547308",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/FCEL_0d547308.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "FCEL",
+  "decision_timestamp": "2026-12-04T17:59:52.957Z",
+  "analysis_horizon": "5d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (5.16 > 4.86)",
+   "Golden cross occurred 14 sessions ago",
+   "20-day price change positive at 12.17%",
+   "Gap-up openings have high success rate of 78.7%"
+  ],
+  "bearish_evidence": [
+   "High volatility (20d ann. vol 42.1%, 60d 48.9%)",
+   "No verified quarterly financial data available",
+   "No recent company news retrieved",
+   "Heavy-volume days with falling price show success rate of only 36.4%"
+  ],
+  "conflicting_evidence": [
+   "Technical indicators show bullish trend but lack fundamental support",
+   "Price patterns show both positive (gap-up success rate) and negative (heavy-volume days with falling price) signals",
+   "High volatility could indicate uncertainty despite technical strength"
+  ],
+  "missing_evidence": [
+   "Verified quarterly financial statements",
+   "Recent company news",
+   "Sector-specific information",
+   "Company-specific fundamentals"
+  ],
+  "main_risks": [
+   "High volatility without fundamental support",
+   "Lack of financial data for fundamental analysis",
+   "No recent company news to assess operational developments",
+   "Market breadth shows only 48% of symbols above their 30-session mean"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30 level",
+   "Significant negative company news emerges",
+   "Technical reversal confirmed by deterministic indicators"
+  ],
+  "llm_conviction_score": 30,
+  "evidence_quality_score_note": "Limited due to missing financial data and company news, with only technical and price pattern evidence available",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Despite technical indicators showing a bullish trend with price above SMA30 and a golden cross, the lack of fundamental data and company news makes this an insufficient basis for a trade recommendation. The high volatility and mixed price pattern signals further support a cautious approach.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental analysis possible due to missing financial data",
+   "No company-specific news to assess recent developments",
+   "Historical analysis not permitted per data quality flags"
+  ]
+ },
+ "llmConvictionScore": 30,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Despite technical indicators showing a bullish trend with price above SMA30 and a golden cross, the lack of fundamental data and company news makes this an insufficient basis for a trade recommendation. The high volatility and mixed price pattern signals further support a cautious approach.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "FCEL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 5.16,
+  "atr14": 0.4171428571428573,
+  "stopLoss": 4.534285714285714,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 5.577142857142857,
+   "tp2": 5.994285714285715,
+   "tp3": 6.411428571428572
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 3875,
+  "positionNotional": 19995,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -2658.9309681428595,
+  "rr_to_tp1": 0.42854960635182,
+  "rr_to_tp2": 0.9452562678541616,
+  "rr_to_tp3": 1.4619629293565033,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19995,
+    "brokerage": 116.25,
+    "psxFee": 0.0699825,
+    "nccplFee": 0.1619595,
+    "cdcFee": 0.71982,
+    "slippage": 0,
+    "sideTotal": 117.20176199999999
+   },
+   "totalBrokerage": 232.5,
+   "totalPSX": 0.15128000000000003,
+   "totalNCCPL": 0.3501051428571429,
+   "totalCDC": 1.5560228571428572,
+   "cgt": 484.9285714285715,
+   "slippage": 0,
+   "totalCost": 719.4859794285715,
+   "grossPnl": 3232.8571428571436,
+   "netPnl": 2513.371163428572,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis",
+   "best_net_rr_1.46_below_min_1.5"
+  ],
+  "netGainAtTP1": 1139.483819714286,
+  "netGainAtTP2": 2513.371163428572,
+  "netGainAtTP3": 3887.2585071428584
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "FCEL-2026-12-04T17:59:52-0d547308",
+ "provenance": "runner_append"
+}

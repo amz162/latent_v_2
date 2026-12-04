@@ -1,0 +1,176 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "FECTC",
+ "decisionTimestamp": "2026-12-04T18:02:47.342Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "e68ab8f9",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/FECTC_e68ab8f9.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "FECTC",
+  "decision_timestamp": "2026-12-04T18:02:47.342Z",
+  "analysis_horizon": "10d",
+  "signal": "HOLD",
+  "signal_status": "research_only",
+  "fundamental_view": "mixed",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "neutral",
+  "price_pattern_view": "neutral",
+  "bullish_evidence": [
+   "Revenue trend improving (0.0786)",
+   "Revenue growth accelerating (0.0242)",
+   "Price above SMA30 (90.21)",
+   "Golden cross occurred 17 sessions ago"
+  ],
+  "bearish_evidence": [
+   "Price down 3.91% in 5 days and 5.64% in 20 days",
+   "Down 14.23% in 60 days",
+   "Gross margin deteriorating (0.1236)",
+   "Earnings stability mixed (0)"
+  ],
+  "conflicting_evidence": [
+   "Revenue improving but gross margin deteriorating",
+   "Technical golden cross occurred but price continues to decline",
+   "Mixed earnings stability despite improving revenue trends"
+  ],
+  "missing_evidence": [
+   "Recent company news",
+   "Long-term financial projections",
+   "Industry-specific news affecting cement sector",
+   "Dividend history beyond latest quarter",
+   "Analyst price targets"
+  ],
+  "main_risks": [
+   "Continued gross margin deterioration",
+   "Potential further price decline despite golden cross",
+   "Lack of recent company news to assess current operational status",
+   "High volatility (20-day annualized at 24.0%)"
+  ],
+  "invalidation_conditions": [
+   "Price breaks below SMA30",
+   "Gross margin continues to contract",
+   "Revenue growth decelerates further",
+   "Significant negative company news emerges"
+  ],
+  "llm_conviction_score": 40,
+  "evidence_quality_score_note": "Partially complete with missing company news and limited long-term financial data",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "The technical indicator shows a golden cross occurred 17 sessions ago, suggesting potential upward momentum, but the price has continued to decline since then. Fundamentally, revenue is improving but gross margins are deteriorating, creating a mixed picture. The lack of recent company news makes it difficult to assess current operational status. Given these conflicting signals and the recent price decline, a HOLD position is appropriate until clearer directional evidence emerges.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps not point-in-time verified",
+   "No historical as-of use allowed",
+   "Missing company news data",
+   "No implied volatility data available for PSX"
+  ]
+ },
+ "llmConvictionScore": 40,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "HOLD",
+ "finalSignalReason": "The technical indicator shows a golden cross occurred 17 sessions ago, suggesting potential upward momentum, but the price has continued to decline since then. Fundamentally, revenue is improving but gross margins are deteriorating, creating a mixed picture. The lack of recent company news makes it difficult to assess current operational status. Given these conflicting signals and the recent price decline, a HOLD position is appropriate until clearer directional evidence emerges.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "FECTC",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 88.11,
+  "atr14": 1.634285714285714,
+  "stopLoss": 85.65857142857143,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 89.74428571428571,
+   "tp2": 91.37857142857143,
+   "tp3": 93.01285714285714
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 226,
+  "positionNotional": 19912.86,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -614.7997356411413,
+  "rr_to_tp1": 0.40946731593925556,
+  "rr_to_tp2": 0.9191856253304321,
+  "rr_to_tp3": 1.4289039347216037,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19912.86,
+    "brokerage": 29.869290000000003,
+    "psxFee": 0.06969501,
+    "nccplFee": 0.16129416600000002,
+    "cdcFee": 0.71686296,
+    "slippage": 0,
+    "sideTotal": 30.817142136000005
+   },
+   "totalBrokerage": 60.84662571428572,
+   "totalPSX": 0.14197546,
+   "totalNCCPL": 0.3285717788571429,
+   "totalCDC": 1.4603190171428573,
+   "cgt": 110.8045714285716,
+   "slippage": 0,
+   "totalCost": 173.58206339885731,
+   "grossPnl": 738.6971428571441,
+   "netPnl": 565.1150794582868,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.43_below_min_1.5"
+  ],
+  "netGainAtTP1": 251.740397593142,
+  "netGainAtTP2": 565.1150794582868,
+  "netGainAtTP3": 878.4897613234286
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "FECTC-2026-12-04T18:02:47-e68ab8f9",
+ "provenance": "runner_append"
+}

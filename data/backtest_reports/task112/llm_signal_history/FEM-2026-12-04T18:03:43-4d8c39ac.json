@@ -1,0 +1,170 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "FEM",
+ "decisionTimestamp": "2026-12-04T18:03:43.928Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "4d8c39ac",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/FEM_4d8c39ac.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "FEM",
+  "decision_timestamp": "2026-12-04T18:03:43.928Z",
+  "analysis_horizon": "5d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (14.22 > 12.17)",
+   "Golden cross occurred 10 sessions ago",
+   "Strong 5-day (10.06%) and 20-day (29.39%) price performance",
+   "Heavy volume with rising price pattern showing buying pressure",
+   "Gap-up openings have historically high success rate (72.5%)"
+  ],
+  "bearish_evidence": [
+   "Extremely high 20-day realized volatility (77.2%)",
+   "BBW of 43.10% indicates high price dispersion",
+   "Heavy volume with falling price pattern showing selling pressure (40.9% success rate)",
+   "No fundamental data available for company assessment"
+  ],
+  "conflicting_evidence": [
+   "Technical indicators show bullish momentum but volatility is extremely high",
+   "Price patterns show both buying and selling pressure indicators",
+   "Strong recent price performance but no fundamental data to support valuation"
+  ],
+  "missing_evidence": [
+   "Quarterly financial statements",
+   "Company-specific news",
+   "Fundamental metrics (P/E, ROE, etc.)",
+   "Longer-term financial performance data"
+  ],
+  "main_risks": [
+   "Extreme volatility could lead to significant price swings",
+   "Absence of fundamental data makes valuation difficult",
+   "No company news to assess recent developments or outlook"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30 level (12.17)",
+   "Significant negative company news emerges",
+   "Volatility increases further without price appreciation"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Technical evidence is complete but fundamental and company-specific data is missing",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 14.22,
+  "stop_loss": 12.17,
+  "target_1": 15.73,
+  "target_2": 16.5,
+  "target_3": 17,
+  "risk_reward_ratio": null,
+  "decision_reason": "The technical evidence shows a bullish golden cross pattern with strong recent price performance, though accompanied by extremely high volatility. The absence of fundamental data and company news creates uncertainty, but the technical momentum and historical pattern success rates support a short-term bullish view. The main weakness is the lack of fundamental context to assess the sustainability of the price movement.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental data available for valuation",
+   "Extreme volatility may lead to unpredictable price movements",
+   "Analysis limited to technical patterns without company-specific context"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (fundamentals_not_point_in_time_safe_for_the_thesis); downgraded to NO_TRADE. The technical evidence shows a bullish golden cross pattern with strong recent price performance, though accompanied by extremely high volatility. The absence of fundamental data and company news creates uncertainty, but the technical momentum and historical pattern success rates support a short-term bullish view. The main weakness is the lack of fundamental context to assess the sustainability of the price movement.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "FEM",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 14.22,
+  "atr14": 1.040714285714286,
+  "stopLoss": 12.658928571428572,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 15.260714285714286,
+   "tp2": 16.301428571428573,
+   "tp3": 17.342142857142857
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 1406,
+  "positionNotional": 19993.32,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -2281.0253169934294,
+  "rr_to_tp1": 0.5074141964766613,
+  "rr_to_tp2": 1.0526461950712334,
+  "rr_to_tp3": 1.5978781936658035,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19993.32,
+    "brokerage": 42.18,
+    "psxFee": 0.06997662,
+    "nccplFee": 0.161945892,
+    "cdcFee": 0.71975952,
+    "slippage": 0,
+    "sideTotal": 43.13168203199999
+   },
+   "totalBrokerage": 84.36,
+   "totalPSX": 0.15019595000000002,
+   "totalNCCPL": 0.34759634142857143,
+   "totalCDC": 1.5448726285714287,
+   "cgt": 438.97328571428596,
+   "slippage": 0,
+   "totalCost": 525.3759506342859,
+   "grossPnl": 2926.4885714285733,
+   "netPnl": 2401.1126207942875,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 1157.4246283651426,
+  "netGainAtTP2": 2401.1126207942875,
+  "netGainAtTP3": 3644.8006132234277
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "FEM-2026-12-04T18:03:43-4d8c39ac",
+ "provenance": "runner_append"
+}

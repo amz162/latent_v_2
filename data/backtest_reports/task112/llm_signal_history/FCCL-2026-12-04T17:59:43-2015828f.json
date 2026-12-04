@@ -1,0 +1,182 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "FCCL",
+ "decisionTimestamp": "2026-12-04T17:59:43.130Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "2015828f",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/FCCL_2015828f.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "FCCL",
+  "decision_timestamp": "2026-12-04T17:59:43.130Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "bullish",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (61.65 vs 57.84)",
+   "Golden cross occurred 22 sessions ago",
+   "Q1 FY27 revenue growth of 11.2% YoY",
+   "Positive 5-day price change of 1.85%",
+   "Positive 20-day price change of 8.58%",
+   "Positive 60-day price change of 17.14%",
+   "Confirmed historical pattern of gap-up openings with 75.1% success rate",
+   "Heavy-volume days with rising price showing buying pressure"
+  ],
+  "bearish_evidence": [
+   "Revenue growth decelerating",
+   "Earnings stability mixed",
+   "High realized volatility (20d ann. vol 39.9%)",
+   "Gap-down openings have only 67.5% success rate",
+   "Heavy-volume days with falling price showing selling pressure",
+   "No recent company news available"
+  ],
+  "conflicting_evidence": [
+   "Fundamentals show improving revenue trend but decelerating growth",
+   "Technical indicators show bullish momentum but high volatility",
+   "Price patterns show both buying and selling pressure confirmation"
+  ],
+  "missing_evidence": [
+   "Recent company-specific news",
+   "Dividend information beyond latest quarter",
+   "Forward guidance or analyst estimates",
+   "Industry-specific news affecting cement sector",
+   "Debt levels and interest coverage ratios"
+  ],
+  "main_risks": [
+   "High volatility in stock price",
+   "Decelerating revenue growth potential",
+   "No company news to assess recent developments",
+   "Potential impact of monetary policy decisions on cement sector"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Negative earnings announcement",
+   "Significant deterioration in revenue growth",
+   "Material negative company news emerges"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Evidence is partially complete with missing company news and limited financial metrics",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 61.65,
+  "stop_loss": 57.84,
+  "target_1": 65,
+  "target_2": 70,
+  "target_3": 75,
+  "risk_reward_ratio": null,
+  "decision_reason": "The technical analysis shows a bullish golden cross pattern with price above key moving averages, supported by positive price momentum across multiple time frames. Fundamentals show solid revenue growth and profitability, though with some mixed signals on growth sustainability. The main weakness is the high volatility and lack of recent company-specific news to confirm business momentum.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps not point-in-time verified",
+   "No historical as-of use allowed",
+   "Missing company news data",
+   "No implied volatility data available for PSX"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (best_net_rr_1.49_below_min_1.5); downgraded to NO_TRADE. The technical analysis shows a bullish golden cross pattern with price above key moving averages, supported by positive price momentum across multiple time frames. Fundamentals show solid revenue growth and profitability, though with some mixed signals on growth sustainability. The main weakness is the high volatility and lack of recent company-specific news to confirm business momentum.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "FCCL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 61.65,
+  "atr14": 1.5199999999999991,
+  "stopLoss": 59.37,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 63.169999999999995,
+   "tp2": 64.69,
+   "tp3": 66.21
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 324,
+  "positionNotional": 19974.6,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -799.4021388480004,
+  "rr_to_tp1": 0.4453583981462092,
+  "rr_to_tp2": 0.9680563215645135,
+  "rr_to_tp3": 1.4907542449828155,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19974.6,
+    "brokerage": 29.9619,
+    "psxFee": 0.06991109999999999,
+    "nccplFee": 0.16179426,
+    "cdcFee": 0.7190856,
+    "slippage": 0,
+    "sideTotal": 30.91269096
+   },
+   "totalBrokerage": 61.40124,
+   "totalPSX": 0.14326955999999996,
+   "totalNCCPL": 0.331566696,
+   "totalCDC": 1.47362976,
+   "cgt": 147.74399999999994,
+   "slippage": 0,
+   "totalCost": 211.09370601599994,
+   "grossPnl": 984.9599999999997,
+   "netPnl": 773.8662939839998,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.49_below_min_1.5"
+  ],
+  "netGainAtTP1": 356.02045603199895,
+  "netGainAtTP2": 773.8662939839998,
+  "netGainAtTP3": 1191.7121319359987
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "FCCL-2026-12-04T17:59:43-2015828f",
+ "provenance": "runner_append"
+}

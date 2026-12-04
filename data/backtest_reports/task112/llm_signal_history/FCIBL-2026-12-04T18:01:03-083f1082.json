@@ -1,0 +1,179 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "FCIBL",
+ "decisionTimestamp": "2026-12-04T18:01:03.223Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "083f1082",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/FCIBL_083f1082.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "FCIBL",
+  "decision_timestamp": "2026-12-04T18:01:03.223Z",
+  "analysis_horizon": "5d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "pattern:gap:confirmed_historical (68.3% success rate)",
+   "pattern:pressure:confirmed_historical (51.1% success rate)",
+   "pattern:drift:confirmed_historical (64.3% success rate)",
+   "pattern:key_zone:confirmed_historical (65.5% success rate)",
+   "change60dPct: +139.54% (strong longer-term performance)"
+  ],
+  "bearish_evidence": [
+   "price below SMA30 (157.50)",
+   "DEATH cross 4 sessions ago",
+   "change5dPct: -40.95% (sharp recent decline)",
+   "change20dPct: -58.20% (significant medium-term decline)",
+   "high volatility (20d ann. vol: 148.5%)",
+   "BBW: 145.56% (extreme price dispersion)"
+  ],
+  "conflicting_evidence": [
+   "Strong 60-day performance (+139.54%) contradicts recent sharp decline",
+   "Some price patterns show historical success but current status is unconfirmed",
+   "Universe breadth is neutral (48% above MA30)"
+  ],
+  "missing_evidence": [
+   "quarterly financial statements",
+   "company news",
+   "sector information",
+   "fundamental metrics",
+   "P/E ratio",
+   "dividend history",
+   "debt levels",
+   "management updates"
+  ],
+  "main_risks": [
+   "Extreme volatility with no fundamental support",
+   "No verified financial data to assess company health",
+   "Sharp recent price decline with no clear reversal signal",
+   "Death cross indicates potential continued downtrend"
+  ],
+  "invalidation_conditions": [
+   "Price moves above SMA30 (157.50)",
+   "Sustained trading above recent high (178.60)",
+   "Confirmation of positive company-specific news",
+   "Improvement in financial fundamentals"
+  ],
+  "llm_conviction_score": 20,
+  "evidence_quality_score_note": "Limited to technical data with no fundamental or company-specific information",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Despite some historically successful price patterns and strong 60-day performance, the technical evidence shows a clear bearish trend with a death cross, extreme volatility, and significant recent price declines. The absence of fundamental data and company news makes any investment decision highly speculative. The extreme volatility (148.5% annualized) and lack of verified financial information create unacceptable risk for a position recommendation.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental data available to assess company health",
+   "No company news to understand recent developments",
+   "Extreme volatility makes price direction highly uncertain",
+   "Historical patterns may not predict future behavior in current market conditions"
+  ]
+ },
+ "llmConvictionScore": 20,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Despite some historically successful price patterns and strong 60-day performance, the technical evidence shows a clear bearish trend with a death cross, extreme volatility, and significant recent price declines. The absence of fundamental data and company news makes any investment decision highly speculative. The extreme volatility (148.5% annualized) and lack of verified financial information create unacceptable risk for a position recommendation.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "FCIBL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 71.36,
+  "atr14": 21.109285714285715,
+  "stopLoss": 39.69607142857143,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 92.46928571428572,
+   "tp2": 113.57857142857142,
+   "tp3": 134.68785714285713
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 280,
+  "positionNotional": 19980.8,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -8914.02370532,
+  "rr_to_tp1": 0.5556433712784472,
+  "rr_to_tp2": 1.118224638865504,
+  "rr_to_tp3": 1.680805906452561,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19980.8,
+    "brokerage": 29.9712,
+    "psxFee": 0.0699328,
+    "nccplFee": 0.16184448,
+    "cdcFee": 0.7193088,
+    "slippage": 0,
+    "sideTotal": 30.92228608
+   },
+   "totalBrokerage": 77.6742,
+   "totalPSX": 0.1812398,
+   "totalNCCPL": 0.41944068,
+   "totalCDC": 1.8641808000000002,
+   "cgt": 1773.1799999999998,
+   "slippage": 0,
+   "totalCost": 1853.31906128,
+   "grossPnl": 11821.199999999999,
+   "netPnl": 9967.880938719998,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 4953.018183280001,
+  "netGainAtTP2": 9967.880938719998,
+  "netGainAtTP3": 14982.743694159997
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "FCIBL-2026-12-04T18:01:03-083f1082",
+ "provenance": "runner_append"
+}

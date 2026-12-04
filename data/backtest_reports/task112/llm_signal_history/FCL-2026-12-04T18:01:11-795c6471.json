@@ -1,0 +1,179 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "FCL",
+ "decisionTimestamp": "2026-12-04T18:01:11.361Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "795c6471",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/FCL_795c6471.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "FCL",
+  "decision_timestamp": "2026-12-04T18:01:11.361Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "bullish",
+  "financial_pattern_view": "bullish",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "neutral",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Revenue trend improving (0.05)",
+   "Revenue growth accelerating (0.43)",
+   "Repeated profitability improving (0.6)",
+   "Price above SMA30",
+   "Golden cross occurred 5 sessions ago",
+   "Heavy-volume days with flat-to-rising price show buying pressure (52.2% success rate)"
+  ],
+  "bearish_evidence": [
+   "Sequential revenue change -27.36%",
+   "Net margin trend stable but low at 3.4%",
+   "5-day price change -1.53%",
+   "60-day price change -15.71%",
+   "Heavy-volume days with flat-to-falling price show selling pressure (50% success rate)"
+  ],
+  "conflicting_evidence": [
+   "Fundamentals show improving trends but recent sequential revenue decline is significant",
+   "Technical indicators show golden cross but recent price performance is weak",
+   "Price patterns show both buying and selling pressure indicators with mixed success rates"
+  ],
+  "missing_evidence": [
+   "No information on future earnings guidance",
+   "No analyst price targets available",
+   "No information on major contracts or orders",
+   "No information on competitive positioning",
+   "No information on management changes or strategic initiatives"
+  ],
+  "main_risks": [
+   "Significant sequential revenue decline (-27.36%)",
+   "Low net margin (3.4%) limiting profit growth",
+   "Recent price weakness (-1.53% 5d, -15.71% 60d)",
+   "Potential selling pressure on heavy volume days"
+  ],
+  "invalidation_conditions": [
+   "Price closes below SMA30",
+   "Revenue growth decelerates further",
+   "Net margin declines below 3%",
+   "Sustained selling pressure on heavy volume days"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Evidence is partially complete with verified financials and technicals but missing forward-looking guidance and analyst coverage",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 23.18,
+  "stop_loss": 22.8,
+  "target_1": 24.5,
+  "target_2": 25,
+  "target_3": 26,
+  "risk_reward_ratio": null,
+  "decision_reason": "The technical indicators show a golden cross formation with price above SMA30, suggesting potential upward momentum. Fundamentals show improving revenue trends and repeated profitability, though recent sequential revenue decline is concerning. The mixed price patterns indicate both buying and selling pressure, but the golden cross and improving fundamentals support a bullish stance. The main weakness is the significant sequential revenue decline which needs monitoring.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_company",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps are not point-in-time verified, limiting historical analysis",
+   "No implied volatility data available for PSX",
+   "Missing forward-looking guidance and analyst coverage"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 85,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 12,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (best_net_rr_1.41_below_min_1.5); downgraded to NO_TRADE. The technical indicators show a golden cross formation with price above SMA30, suggesting potential upward momentum. Fundamentals show improving revenue trends and repeated profitability, though recent sequential revenue decline is concerning. The mixed price patterns indicate both buying and selling pressure, but the golden cross and improving fundamentals support a bullish stance. The main weakness is the significant sequential revenue decline which needs monitoring.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "FCL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 23.18,
+  "atr14": 0.3992857142857145,
+  "stopLoss": 22.581071428571427,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 23.579285714285714,
+   "tp2": 23.978571428571428,
+   "tp3": 24.377857142857142
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 862,
+  "positionNotional": 19981.16,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -577.3231256025726,
+  "rr_to_tp1": 0.39869924937499424,
+  "rr_to_tp2": 0.9045234062572869,
+  "rr_to_tp3": 1.4103475631395797,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19981.16,
+    "brokerage": 29.97174,
+    "psxFee": 0.06993405999999999,
+    "nccplFee": 0.161847396,
+    "cdcFee": 0.71932176,
+    "slippage": 0,
+    "sideTotal": 30.922843216
+   },
+   "totalBrokerage": 60.976032857142854,
+   "totalPSX": 0.14227741,
+   "totalNCCPL": 0.32927057742857146,
+   "totalCDC": 1.4634247885714287,
+   "cgt": 103.25528571428563,
+   "slippage": 0,
+   "totalCost": 166.16629134742848,
+   "grossPnl": 688.3685714285709,
+   "netPnl": 522.2022800811425,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.41_below_min_1.5"
+  ],
+  "netGainAtTP1": 230.17829682457122,
+  "netGainAtTP2": 522.2022800811425,
+  "netGainAtTP3": 814.2262633377138
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "FCL-2026-12-04T18:01:11-795c6471",
+ "provenance": "runner_append"
+}

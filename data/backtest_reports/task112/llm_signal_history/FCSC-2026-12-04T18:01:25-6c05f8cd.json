@@ -1,0 +1,172 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "FCSC",
+ "decisionTimestamp": "2026-12-04T18:01:25.314Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "6c05f8cd",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/FCSC_6c05f8cd.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "FCSC",
+  "decision_timestamp": "2026-12-04T18:01:25.314Z",
+  "analysis_horizon": "5d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "60-day price performance shows positive change of 10.06%",
+   "Gap-up openings have shown 80% success rate historically",
+   "Heavy-volume days with flat-to-rising price have shown buying pressure patterns"
+  ],
+  "bearish_evidence": [
+   "Price is below 30-day SMA (5.69 vs 5.58)",
+   "Recent death cross occurred 0 sessions ago",
+   "5-day price performance shows negative change of -3.46%",
+   "20-day price performance shows negative change of -2.28%",
+   "High volatility with 20-day annualized realized vol at 38.4%"
+  ],
+  "conflicting_evidence": [
+   "Short-term technical indicators bearish while longer-term price performance positive",
+   "Gap patterns show both bullish (gap-up) and bearish (gap-down) tendencies"
+  ],
+  "missing_evidence": [
+   "Quarterly financial statements and metrics",
+   "Recent company news",
+   "Sector classification",
+   "Fundamental valuation metrics",
+   "Analyst recommendations"
+  ],
+  "main_risks": [
+   "High volatility (38.4% 20-day annualized)",
+   "Lack of fundamental data for valuation",
+   "Recent death cross signal",
+   "Price trading below key moving average"
+  ],
+  "invalidation_conditions": [
+   "Price moves above 30-day SMA (5.69)",
+   "Death cross is invalidated by price rising above both SMAs",
+   "Strong positive company news emerges"
+  ],
+  "llm_conviction_score": 0,
+  "evidence_quality_score_note": "Limited due to missing fundamental data and company news, technical data is complete",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Insufficient evidence to make a trading decision. While there is some positive price performance over 60 days, recent technical indicators show a death cross and price below the 30-day SMA. The lack of fundamental data and company news creates too much uncertainty for a confident recommendation.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental data available for valuation",
+   "No recent company news to assess operational developments",
+   "High volatility makes price prediction challenging",
+   "Limited historical financial data for pattern analysis"
+  ]
+ },
+ "llmConvictionScore": 0,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Insufficient evidence to make a trading decision. While there is some positive price performance over 60 days, recent technical indicators show a death cross and price below the 30-day SMA. The lack of fundamental data and company news creates too much uncertainty for a confident recommendation.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "FCSC",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 5.58,
+  "atr14": 0.2642857142857143,
+  "stopLoss": 5.183571428571429,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 5.844285714285714,
+   "tp2": 6.1085714285714285,
+   "tp3": 6.372857142857143
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 3584,
+  "positionNotional": 19998.72,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1637.6762480639998,
+  "rr_to_tp1": 0.35912533739880914,
+  "rr_to_tp2": 0.8507212277536517,
+  "rr_to_tp3": 1.3423171181084943,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19998.72,
+    "brokerage": 107.52,
+    "psxFee": 0.06999552,
+    "nccplFee": 0.16198963200000002,
+    "cdcFee": 0.71995392,
+    "slippage": 0,
+    "sideTotal": 108.471939072
+   },
+   "totalBrokerage": 215.04,
+   "totalPSX": 0.14662144,
+   "totalNCCPL": 0.339323904,
+   "totalCDC": 1.50810624,
+   "cgt": 284.1599999999999,
+   "slippage": 0,
+   "totalCost": 501.1940515839999,
+   "grossPnl": 1894.3999999999996,
+   "netPnl": 1393.2059484159997,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis",
+   "best_net_rr_1.34_below_min_1.5"
+  ],
+  "netGainAtTP1": 588.1310351359998,
+  "netGainAtTP2": 1393.2059484159997,
+  "netGainAtTP3": 2198.2808616959996
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "FCSC-2026-12-04T18:01:25-6c05f8cd",
+ "provenance": "runner_append"
+}
