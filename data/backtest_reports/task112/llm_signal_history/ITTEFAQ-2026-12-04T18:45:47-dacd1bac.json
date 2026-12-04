@@ -1,0 +1,178 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "ITTEFAQ",
+ "decisionTimestamp": "2026-12-04T18:45:47.014Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "dacd1bac",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/ITTEFAQ_dacd1bac.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "ITTEFAQ",
+  "decision_timestamp": "2026-12-04T18:45:47.014Z",
+  "analysis_horizon": "10d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "bearish",
+  "financial_pattern_view": "bearish",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "neutral",
+  "price_pattern_view": "neutral",
+  "bullish_evidence": [
+   "Price above SMA30 (8.1 vs 7.81)",
+   "Golden cross occurred 15 sessions ago",
+   "5-day price change positive (3.05%)",
+   "20-day price change positive (7.14%)"
+  ],
+  "bearish_evidence": [
+   "Latest quarter shows negative PAT (-65)",
+   "Negative EPS (-0.45)",
+   "Negative net margin (-13.7%)",
+   "Negative gross margin (-5.3%)",
+   "Revenue trend deteriorating",
+   "Revenue growth decelerating",
+   "Net margin trend deteriorating",
+   "Gross margin contraction",
+   "Sequential revenue decline (-38.7%)"
+  ],
+  "conflicting_evidence": [
+   "Technical indicators show positive momentum (golden cross, price above SMA30) but fundamental metrics show deteriorating financial performance"
+  ],
+  "missing_evidence": [
+   "Company news unavailable",
+   "No information on sector-specific factors",
+   "No long-term financial trends beyond current quarter",
+   "No information about management changes or strategic direction"
+  ],
+  "main_risks": [
+   "Continuing negative profitability",
+   "Deteriorating revenue and margin trends",
+   "High volatility (20-day annualized vol 23.6%)",
+   "No company news to assess recent developments"
+  ],
+  "invalidation_conditions": [
+   "If price falls below SMA30",
+   "If fundamental deterioration continues in next quarter",
+   "If negative PAT persists",
+   "If technical momentum reverses"
+  ],
+  "llm_conviction_score": 20,
+  "evidence_quality_score_note": "Evidence is partially complete with missing company news and limited fundamental context beyond current quarter",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Despite some positive technical indicators (golden cross, price above SMA30), the fundamental evidence shows significant deterioration with negative profitability, declining revenues, and contracting margins. The conflicting signals between technicals and fundamentals make this a high-risk trade with insufficient evidence to support a bullish position.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps not point-in-time verified",
+   "Historical use of data not allowed",
+   "Company news unavailable",
+   "No sector-specific context available"
+  ]
+ },
+ "llmConvictionScore": 20,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Despite some positive technical indicators (golden cross, price above SMA30), the fundamental evidence shows significant deterioration with negative profitability, declining revenues, and contracting margins. The conflicting signals between technicals and fundamentals make this a high-risk trade with insufficient evidence to support a bullish position.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "ITTEFAQ",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 8.1,
+  "atr14": 0.3157142857142855,
+  "stopLoss": 7.626428571428572,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 8.415714285714285,
+   "tp2": 8.731428571428571,
+   "tp3": 9.047142857142855
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 2469,
+  "positionNotional": 19998.899999999998,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1319.2360962248554,
+  "rr_to_tp1": 0.38847692825328434,
+  "rr_to_tp2": 0.890689294544815,
+  "rr_to_tp3": 1.3929016608363425,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19998.899999999998,
+    "brokerage": 74.07,
+    "psxFee": 0.06999615,
+    "nccplFee": 0.16199108999999998,
+    "cdcFee": 0.7199604,
+    "slippage": 0,
+    "sideTotal": 75.02194764
+   },
+   "totalBrokerage": 148.14,
+   "totalPSX": 0.14544879,
+   "totalNCCPL": 0.33661005685714285,
+   "totalCDC": 1.4960446971428571,
+   "cgt": 233.8495714285715,
+   "slippage": 0,
+   "totalCost": 383.96767497257144,
+   "grossPnl": 1558.9971428571434,
+   "netPnl": 1175.0294678845721,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.39_below_min_1.5"
+  ],
+  "netGainAtTP1": 512.492786302286,
+  "netGainAtTP2": 1175.0294678845721,
+  "netGainAtTP3": 1837.566149466854
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "ITTEFAQ-2026-12-04T18:45:47-dacd1bac",
+ "provenance": "runner_append"
+}

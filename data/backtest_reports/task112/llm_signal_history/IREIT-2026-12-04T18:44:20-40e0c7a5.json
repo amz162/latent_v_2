@@ -1,0 +1,176 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "IREIT",
+ "decisionTimestamp": "2026-12-04T18:44:20.775Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "40e0c7a5",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/IREIT_40e0c7a5.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "IREIT",
+  "decision_timestamp": "2026-12-04T18:44:20.775Z",
+  "analysis_horizon": "10d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (7.79)",
+   "Golden cross occurred 16 sessions ago",
+   "Positive 5-day (1.14%) and 20-day (3.76%) price changes",
+   "Heavy-volume days with flat-to-rising price pattern confirmed historically",
+   "Gap-up openings with high success rate (80.9%) confirmed historically"
+  ],
+  "bearish_evidence": [
+   "No verified quarterly financial-result snapshot available",
+   "Insufficient financial history (0 verified quarters)",
+   "No recent company news retrieved",
+   "60-day price change is negative (-2.91%)",
+   "Heavy-volume days with flat-to-falling price pattern confirmed historically with low success rate (17.9%)"
+  ],
+  "conflicting_evidence": [
+   "Technical indicators show bullish signals but lack fundamental support",
+   "Price patterns show both buying pressure (37.5% success rate) and selling pressure (17.9% success rate) on heavy volume days",
+   "Market breadth is neutral (48% of symbols above their 30-session mean)"
+  ],
+  "missing_evidence": [
+   "Verified quarterly financial statements",
+   "Company-specific news",
+   "Fundamental metrics (P/E, P/B, etc.)",
+   "Dividend history",
+   "Sector-specific performance data"
+  ],
+  "main_risks": [
+   "No fundamental data to assess company's financial health",
+   "No company news to assess recent developments or changes",
+   "High volatility (12.7% 20-day annualized) could lead to significant price swings",
+   "Lack of historical financial data makes long-term assessment impossible"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30 (7.79)",
+   "Negative price change continues beyond 10 days",
+   "Significant negative company news emerges",
+   "Technical indicators reverse (death cross)"
+  ],
+  "llm_conviction_score": 30,
+  "evidence_quality_score_note": "Limited to technical and price pattern data with no fundamental or company-specific information",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Despite bullish technical signals (golden cross, price above SMA30, positive short-term price changes), the lack of fundamental data and company-specific news makes it impossible to justify a trade recommendation. The absence of verified financial statements and company news creates too much uncertainty for a position in IREIT.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental analysis possible due to unavailable data",
+   "No company news to assess recent developments",
+   "Historical financial data not available for analysis",
+   "No sector-specific context available"
+  ]
+ },
+ "llmConvictionScore": 30,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Despite bullish technical signals (golden cross, price above SMA30, positive short-term price changes), the lack of fundamental data and company-specific news makes it impossible to justify a trade recommendation. The absence of verified financial statements and company news creates too much uncertainty for a position in IREIT.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "IREIT",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 8,
+  "atr14": 0.1671428571428572,
+  "stopLoss": 7.7492857142857146,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 8.167142857142856,
+   "tp2": 8.334285714285715,
+   "tp3": 8.501428571428571
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 2500,
+  "positionNotional": 20000,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -778.6598792857137,
+  "rr_to_tp1": 0.26103140387176615,
+  "rr_to_tp2": 0.7171467000064154,
+  "rr_to_tp3": 1.17326199614106,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 20000,
+    "brokerage": 75,
+    "psxFee": 0.06999999999999999,
+    "nccplFee": 0.162,
+    "cdcFee": 0.72,
+    "slippage": 0,
+    "sideTotal": 75.952
+   },
+   "totalBrokerage": 150,
+   "totalPSX": 0.142925,
+   "totalNCCPL": 0.33076928571428577,
+   "totalCDC": 1.4700857142857142,
+   "cgt": 125.35714285714295,
+   "slippage": 0,
+   "totalCost": 277.30092285714295,
+   "grossPnl": 835.7142857142863,
+   "netPnl": 558.4133628571434,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis",
+   "best_net_rr_1.17_below_min_1.5"
+  ],
+  "netGainAtTP1": 203.25468142856982,
+  "netGainAtTP2": 558.4133628571434,
+  "netGainAtTP3": 913.5720442857132
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "IREIT-2026-12-04T18:44:20-40e0c7a5",
+ "provenance": "runner_append"
+}

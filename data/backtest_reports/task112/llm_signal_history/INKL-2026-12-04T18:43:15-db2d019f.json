@@ -1,0 +1,174 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "INKL",
+ "decisionTimestamp": "2026-12-04T18:43:15.338Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "db2d019f",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/INKL_db2d019f.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "INKL",
+  "decision_timestamp": "2026-12-04T18:43:15.338Z",
+  "analysis_horizon": "21d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "mixed",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (177.58)",
+   "Strong 60-day performance (+107.26%)",
+   "Golden cross occurred 26 sessions ago",
+   "Universe breadth shows 48% of symbols above their 30-session mean"
+  ],
+  "bearish_evidence": [
+   "Recent 5-day decline (-5.76%)",
+   "High volatility (20-day annualized vol: 74.6%)",
+   "No fundamental data available",
+   "No company news available",
+   "Bollinger Band width of 40.13% indicates high uncertainty"
+  ],
+  "conflicting_evidence": [
+   "Strong 60-day performance vs. recent 5-day decline",
+   "Confirmed historical patterns show mixed success rates",
+   "High volatility could indicate either opportunity or risk"
+  ],
+  "missing_evidence": [
+   "Quarterly financial statements",
+   "Company-specific news",
+   "Fundamental metrics (P/E, ROE, etc.)",
+   "Sector analysis",
+   "Analyst recommendations"
+  ],
+  "main_risks": [
+   "Extreme volatility without fundamental support",
+   "Lack of company-specific information",
+   "No verified quarterly financial data",
+   "High uncertainty indicated by wide Bollinger Bands"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Sustained decline below 200 level",
+   "Negative company news emerges",
+   "Fundamental data reveals significant deterioration"
+  ],
+  "llm_conviction_score": 20,
+  "evidence_quality_score_note": "Limited due to unavailable fundamentals and company news, with only technical and price pattern data available",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Insufficient evidence to support a trade decision due to unavailable fundamental data and company news. While technical indicators show some positive signals (price above SMA30, golden cross), the lack of financial information and extreme volatility (74.6% annualized) creates too much uncertainty. The 5-day decline also suggests recent momentum has weakened.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental analysis possible",
+   "No company-specific news to assess",
+   "Historical data use not permitted",
+   "No options market for volatility assessment"
+  ]
+ },
+ "llmConvictionScore": 20,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Insufficient evidence to support a trade decision due to unavailable fundamental data and company news. While technical indicators show some positive signals (price above SMA30, golden cross), the lack of financial information and extreme volatility (74.6% annualized) creates too much uncertainty. The 5-day decline also suggests recent momentum has weakened.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "INKL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 206.16,
+  "atr14": 19.359999999999996,
+  "stopLoss": 177.12,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 225.51999999999998,
+   "tp2": 244.88,
+   "tp3": 264.24
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 97,
+  "positionNotional": 19997.52,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -2874.4169204159994,
+  "rr_to_tp1": 0.5327791512173408,
+  "rr_to_tp2": 1.0870918257953235,
+  "rr_to_tp3": 1.6414045003733062,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19997.52,
+    "brokerage": 29.996280000000002,
+    "psxFee": 0.06999132,
+    "nccplFee": 0.161979912,
+    "cdcFee": 0.71991072,
+    "slippage": 0,
+    "sideTotal": 30.948161952000003
+   },
+   "totalBrokerage": 65.62632,
+   "totalPSX": 0.15312808,
+   "totalNCCPL": 0.354382128,
+   "totalCDC": 1.57503168,
+   "cgt": 563.376,
+   "slippage": 0,
+   "totalCost": 631.084861888,
+   "grossPnl": 3755.8399999999997,
+   "netPnl": 3124.7551381119997,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 1531.4294071039988,
+  "netGainAtTP2": 3124.7551381119997,
+  "netGainAtTP3": 4718.080869120001
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "INKL-2026-12-04T18:43:15-db2d019f",
+ "provenance": "runner_append"
+}

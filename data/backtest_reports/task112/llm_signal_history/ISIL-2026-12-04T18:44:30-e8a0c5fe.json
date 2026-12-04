@@ -1,0 +1,174 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "ISIL",
+ "decisionTimestamp": "2026-12-04T18:44:30.389Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "e8a0c5fe",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/ISIL_e8a0c5fe.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "ISIL",
+  "decision_timestamp": "2026-12-04T18:44:30.389Z",
+  "analysis_horizon": "10d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "bullish",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "neutral",
+  "technical_view": "bearish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Revenue growth of 18.4% YoY (Q1 FY27)",
+   "Sequential revenue growth of 25.4%",
+   "Revenue trend improving",
+   "Revenue growth accelerating",
+   "Company planning Dubai unit (potential expansion)"
+  ],
+  "bearish_evidence": [
+   "Price below SMA30 (1788.29)",
+   "Death cross occurred 21 sessions ago",
+   "Net margin trend stable but low at 2.5%",
+   "Earnings stability mixed",
+   "Recent price decline: -2.79% (5d), -3.68% (20d), -6.99% (60d)"
+  ],
+  "conflicting_evidence": [
+   "Fundamentals improving (revenue growth) but technicals weak (death cross)",
+   "Price patterns show mixed signals with both confirmed historical and unconfirmed patterns"
+  ],
+  "missing_evidence": [
+   "No P/E ratio provided",
+   "No debt metrics available",
+   "No dividend history beyond latest quarter",
+   "No analyst price targets",
+   "No information on sector comparisons"
+  ],
+  "main_risks": [
+   "Technical weakness (death cross)",
+   "Low net margins (2.5%)",
+   "Earnings stability mixed",
+   "Recent price decline despite improving fundamentals"
+  ],
+  "invalidation_conditions": [
+   "Price breaks below 1700",
+   "SMA30 continues to decline and price remains below it",
+   "Revenue growth decelerates in next quarter",
+   "Net margins deteriorate further"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Fundamentals and technicals are complete but missing key valuation metrics and peer comparisons",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 1728.84,
+  "stop_loss": 1700,
+  "target_1": 1788,
+  "target_2": 1850,
+  "target_3": 1920,
+  "risk_reward_ratio": null,
+  "decision_reason": "Despite recent technical weakness (death cross 21 sessions ago) and price declines, the company shows strong fundamental improvement with 18.4% YoY revenue growth and accelerating revenue trends. The planned Dubai unit could provide additional growth catalyst. The technical weakness may present a buying opportunity for fundamentally sound stock, though the low net margins (2.5%) and mixed earnings stability remain concerns.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_company"
+  ],
+  "limitations": [
+   "No historical as-of analysis allowed due to data quality flags",
+   "No implied volatility data available for PSX",
+   "Limited news coverage with only one company-specific item"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 85,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 12,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (best_net_rr_1.41_below_min_1.5); downgraded to NO_TRADE. Despite recent technical weakness (death cross 21 sessions ago) and price declines, the company shows strong fundamental improvement with 18.4% YoY revenue growth and accelerating revenue trends. The planned Dubai unit could provide additional growth catalyst. The technical weakness may present a buying opportunity for fundamentally sound stock, though the low net margins (2.5%) and mixed earnings stability remain concerns.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "ISIL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 1728.84,
+  "atr14": 30.075000000000014,
+  "stopLoss": 1683.7275,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 1758.915,
+   "tp2": 1788.99,
+   "tp3": 1819.065
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 11,
+  "positionNotional": 19017.239999999998,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -554.3316840929995,
+  "rr_to_tp1": 0.4001703498961189,
+  "rr_to_tp2": 0.9065265140566896,
+  "rr_to_tp3": 1.41288267821726,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19017.239999999998,
+    "brokerage": 28.525859999999998,
+    "psxFee": 0.06656034,
+    "nccplFee": 0.154039644,
+    "cdcFee": 0.6846206399999999,
+    "slippage": 0,
+    "sideTotal": 29.431080623999996
+   },
+   "totalBrokerage": 58.044195,
+   "totalPSX": 0.135436455,
+   "totalNCCPL": 0.313438653,
+   "totalCDC": 1.39306068,
+   "cgt": 99.24750000000014,
+   "slippage": 0,
+   "totalCost": 159.13363078800015,
+   "grossPnl": 661.650000000001,
+   "netPnl": 502.5163692120009,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.41_below_min_1.5"
+  ],
+  "netGainAtTP1": 221.82710398200044,
+  "netGainAtTP2": 502.5163692120009,
+  "netGainAtTP3": 783.2056344420013
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "ISIL-2026-12-04T18:44:30-e8a0c5fe",
+ "provenance": "runner_append"
+}

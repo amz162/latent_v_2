@@ -1,0 +1,167 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "ITANZ",
+ "decisionTimestamp": "2026-12-04T18:45:35.834Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "b5ad1e0f",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/ITANZ_b5ad1e0f.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "ITANZ",
+  "decision_timestamp": "2026-12-04T18:45:35.834Z",
+  "analysis_horizon": "5d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "pattern:gap:confirmed_historical (success_rate=64.4%)",
+   "pattern:pressure:confirmed_historical (success_rate=45%)",
+   "pattern:volume_spike:confirmed_historical (success_rate=80%)"
+  ],
+  "bearish_evidence": [
+   "price below SMA30",
+   "DEATH cross 1 session ago",
+   "5d change: -5.87%",
+   "20d change: -6.78%",
+   "60d change: -9.13%"
+  ],
+  "conflicting_evidence": [
+   "Some price patterns show historical success rates above 60%, but current technical indicators show a death cross and price below SMA30"
+  ],
+  "missing_evidence": [
+   "verified quarterly financial statements",
+   "company news",
+   "sector information",
+   "dividend history",
+   "earnings history"
+  ],
+  "main_risks": [
+   "No fundamental data available to assess company health",
+   "High volatility (60d ann. vol 49.9%)",
+   "Price below key moving averages"
+  ],
+  "invalidation_conditions": [
+   "Price moves above SMA30",
+   "Death cross is invalidated by price moving above both SMAs"
+  ],
+  "llm_conviction_score": 0,
+  "evidence_quality_score_note": "Limited due to missing fundamental data and company news, but technical and price pattern data is verified",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Insufficient evidence to make a trade recommendation due to unavailable fundamental data and company news. Technical indicators show bearish momentum with a death cross and price below SMA30, despite some positive price patterns with historical success rates.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental data available to assess company health or valuation",
+   "No company news to assess recent developments or future prospects",
+   "Historical analysis only, no forward-looking financial projections"
+  ]
+ },
+ "llmConvictionScore": 0,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Insufficient evidence to make a trade recommendation due to unavailable fundamental data and company news. Technical indicators show bearish momentum with a death cross and price below SMA30, despite some positive price patterns with historical success rates.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "ITANZ",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 33.53,
+  "atr14": 1.1328571428571432,
+  "stopLoss": 31.830714285714286,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 34.66285714285714,
+   "tp2": 35.79571428571429,
+   "tp3": 36.92857142857143
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 596,
+  "positionNotional": 19983.88,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1073.0610216057146,
+  "rr_to_tp1": 0.47621374732356775,
+  "rr_to_tp2": 1.0100701674593915,
+  "rr_to_tp3": 1.5439265875952122,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19983.88,
+    "brokerage": 29.975820000000002,
+    "psxFee": 0.06994358,
+    "nccplFee": 0.161869428,
+    "cdcFee": 0.71941968,
+    "slippage": 0,
+    "sideTotal": 30.927052688000003
+   },
+   "totalBrokerage": 61.977188571428584,
+   "totalPSX": 0.14461344,
+   "totalNCCPL": 0.33467681828571433,
+   "totalCDC": 1.4874525257142857,
+   "cgt": 202.5548571428574,
+   "slippage": 0,
+   "totalCost": 266.498788498286,
+   "grossPnl": 1350.365714285716,
+   "netPnl": 1083.8669257874299,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 511.0064102057132,
+  "netGainAtTP2": 1083.8669257874299,
+  "netGainAtTP3": 1656.7274413691432
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "ITANZ-2026-12-04T18:45:35-b5ad1e0f",
+ "provenance": "runner_append"
+}
