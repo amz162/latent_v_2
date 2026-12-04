@@ -1,0 +1,178 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "HASCOL",
+ "decisionTimestamp": "2026-12-04T18:25:49.363Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "00bc061c",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/HASCOL_00bc061c.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "HASCOL",
+  "decision_timestamp": "2026-12-04T18:25:49.363Z",
+  "analysis_horizon": "10d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "bearish",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "revenue_yoy_pct: 15.1% growth (as of 2026-09-30)",
+   "pattern:pressure:confirmed_historical with success_rate 42.3% (buying pressure)"
+  ],
+  "bearish_evidence": [
+   "profit_after_tax_latest: -1,153 (loss) as of 2026-09-30",
+   "eps_latest: -1.15 (loss) as of 2026-09-30",
+   "net_margin_pct: -2.3% as of 2026-09-30",
+   "fp:net_margin_trend: deteriorating",
+   "fp:revenue_growth_decelerating: deteriorating",
+   "price below SMA30 (16.19 vs 16.74)",
+   "death cross occurred 9 sessions ago",
+   "change_60d_pct: -23.49%"
+  ],
+  "conflicting_evidence": [
+   "revenue_trend: improving vs fp:revenue_growth_decelerating: deteriorating",
+   "price_pattern shows both buying and selling pressure patterns with varying success rates"
+  ],
+  "missing_evidence": [
+   "company news",
+   "sector information",
+   "dividend history",
+   "long-term debt information",
+   "P/E ratio",
+   "forward guidance"
+  ],
+  "main_risks": [
+   "Continuing net losses",
+   "Deteriorating net margins",
+   "Decelerating revenue growth",
+   "Technical death cross indicating downward momentum",
+   "High volatility (31.8% 20-day annualized)"
+  ],
+  "invalidation_conditions": [
+   "Price moves above SMA30",
+   "Positive quarterly profit reported",
+   "Improvement in net margins",
+   "Positive company-specific news materiality"
+  ],
+  "llm_conviction_score": 20,
+  "evidence_quality_score_note": "Evidence is partially complete with missing company news and sector information, but financial data and technical indicators are verified",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "The evidence shows a fundamentally weak company with consistent losses, deteriorating margins, and decelerating revenue growth. Technical indicators confirm bearish momentum with a death cross and price below key moving averages. While there's some revenue growth YoY, the overall financial picture is negative with no positive company news to counterbalance the fundamental and technical weaknesses.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No company news available to assess recent developments",
+   "Financial publication timestamps not point-in-time verified",
+   "Historical backtesting not allowed due to data quality flags"
+  ]
+ },
+ "llmConvictionScore": 20,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "The evidence shows a fundamentally weak company with consistent losses, deteriorating margins, and decelerating revenue growth. Technical indicators confirm bearish momentum with a death cross and price below key moving averages. While there's some revenue growth YoY, the overall financial picture is negative with no positive company news to counterbalance the fundamental and technical weaknesses.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "HASCOL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 16.19,
+  "atr14": 0.3771428571428577,
+  "stopLoss": 15.624285714285715,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 16.56714285714286,
+   "tp2": 16.944285714285716,
+   "tp3": 17.321428571428573
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 1235,
+  "positionNotional": 19994.65,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -774.627377457143,
+  "rr_to_tp1": 0.4129470016097024,
+  "rr_to_tp2": 0.9240101980400622,
+  "rr_to_tp3": 1.4350733944704221,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19994.65,
+    "brokerage": 37.05,
+    "psxFee": 0.06998127500000001,
+    "nccplFee": 0.16195666500000003,
+    "cdcFee": 0.7198074000000001,
+    "slippage": 0,
+    "sideTotal": 38.00174534
+   },
+   "totalBrokerage": 74.1,
+   "totalPSX": 0.14322295000000002,
+   "totalNCCPL": 0.3314588271428572,
+   "totalCDC": 1.473150342857143,
+   "cgt": 139.73142857142858,
+   "slippage": 0,
+   "totalCost": 215.77926069142856,
+   "grossPnl": 931.5428571428573,
+   "netPnl": 715.7635964514287,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.44_below_min_1.5"
+  ],
+  "netGainAtTP1": 319.88005288571435,
+  "netGainAtTP2": 715.7635964514287,
+  "netGainAtTP3": 1111.647140017143
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "HASCOL-2026-12-04T18:25:49-00bc061c",
+ "provenance": "runner_append"
+}

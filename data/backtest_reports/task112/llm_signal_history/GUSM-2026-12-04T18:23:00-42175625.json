@@ -1,0 +1,166 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "GUSM",
+ "decisionTimestamp": "2026-12-04T18:23:00.728Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "42175625",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/GUSM_42175625.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "GUSM",
+  "decision_timestamp": "2026-12-04T18:23:00.728Z",
+  "analysis_horizon": "5d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "mixed",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (8.67), golden cross occurred 18 sessions ago",
+   "Heavy-volume days with flat-to-rising price pattern historically confirmed with 40.7% success rate",
+   "Gap-up openings have high success rate (76.4%)"
+  ],
+  "bearish_evidence": [
+   "5-day price decline of -11.91%",
+   "High volatility (20d ann. vol 58.1%)",
+   "No confirmed fundamental data available",
+   "No recent company news to assess operational status"
+  ],
+  "conflicting_evidence": [
+   "Mixed price patterns: gap-up openings show high success rate but gap-down openings also show historical confirmation",
+   "20-day price change is positive (+2.44%) but 5-day change is negative (-11.91%)"
+  ],
+  "missing_evidence": [
+   "Verified quarterly financial statements",
+   "Recent company news",
+   "Fundamental metrics (P/E, ROE, debt levels, etc.)"
+  ],
+  "main_risks": [
+   "High volatility without fundamental backing",
+   "Lack of company news and financial data makes fundamental assessment impossible",
+   "Recent sharp price decline without clear catalyst"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Further significant decline without recovery pattern",
+   "Negative company news emerges"
+  ],
+  "llm_conviction_score": 0,
+  "evidence_quality_score_note": "Limited due to missing fundamental data and company news, though technical and price pattern data is verified",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Insufficient evidence to make a trading decision due to unavailable fundamental data and lack of company news. While technical indicators show a golden cross and some positive price patterns, the absence of financial information and recent company developments makes any investment recommendation speculative. The high volatility and recent price decline further caution against entering a position without more complete information.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental data available",
+   "No recent company news",
+   "Historical analysis not permitted"
+  ]
+ },
+ "llmConvictionScore": 0,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Insufficient evidence to make a trading decision due to unavailable fundamental data and lack of company news. While technical indicators show a golden cross and some positive price patterns, the absence of financial information and recent company developments makes any investment recommendation speculative. The high volatility and recent price decline further caution against entering a position without more complete information.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "GUSM",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 8.8,
+  "atr14": 0.6728571428571428,
+  "stopLoss": 7.790714285714286,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 9.472857142857144,
+   "tp2": 10.145714285714286,
+   "tp3": 10.81857142857143
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 2272,
+  "positionNotional": 19993.600000000002,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -2431.211382153143,
+  "rr_to_tp1": 0.47759136226213006,
+  "rr_to_tp2": 1.0120364361079819,
+  "rr_to_tp3": 1.5464815099538352,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19993.600000000002,
+    "brokerage": 68.16,
+    "psxFee": 0.0699776,
+    "nccplFee": 0.16194816000000004,
+    "cdcFee": 0.7197696000000001,
+    "slippage": 0,
+    "sideTotal": 69.11169536
+   },
+   "totalBrokerage": 136.32,
+   "totalPSX": 0.15065632,
+   "totalNCCPL": 0.3486617691428572,
+   "totalCDC": 1.549607862857143,
+   "cgt": 458.6194285714284,
+   "slippage": 0,
+   "totalCost": 596.9883545234284,
+   "grossPnl": 3057.462857142856,
+   "netPnl": 2460.4745026194278,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 1161.1255559497156,
+  "netGainAtTP2": 2460.4745026194278,
+  "netGainAtTP3": 3759.823449289143
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "GUSM-2026-12-04T18:23:00-42175625",
+ "provenance": "runner_append"
+}

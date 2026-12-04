@@ -1,0 +1,170 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "GVGL",
+ "decisionTimestamp": "2026-12-04T18:23:11.186Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "d5a5adfd",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/GVGL_d5a5adfd.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "GVGL",
+  "decision_timestamp": "2026-12-04T18:23:11.186Z",
+  "analysis_horizon": "10d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "bullish",
+  "financial_pattern_view": "bullish",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "neutral",
+  "bullish_evidence": [
+   "Revenue trend improving (Q1 FY27)",
+   "Revenue growth accelerating (Q1 FY27)",
+   "Net margin trend improving (Q1 FY27)",
+   "Gross margin expansion (Q1 FY27)",
+   "YoY revenue growth of 14.4% (Q1 FY27)"
+  ],
+  "bearish_evidence": [
+   "Price below SMA30 (46.79 vs 49.25)",
+   "Death cross occurred 48 sessions ago",
+   "Sequential revenue decline of -17.5% (Q1 FY27)",
+   "5-day price decline of -2.01%",
+   "20-day price decline of -6.38%",
+   "60-day price decline of -13.80%"
+  ],
+  "conflicting_evidence": [
+   "Fundamentals improving (revenue, margins) while technicals show downward trend (price below SMA30, death cross)"
+  ],
+  "missing_evidence": [
+   "Company news unavailable",
+   "No information on future earnings guidance",
+   "No information on dividend policy",
+   "No information on debt levels or balance sheet strength"
+  ],
+  "main_risks": [
+   "Technical downtrend continues despite improving fundamentals",
+   "Sequential revenue decline could indicate temporary peak",
+   "No company news to provide operational insights"
+  ],
+  "invalidation_conditions": [
+   "Price breaks above SMA30",
+   "Death cross is reversed with golden cross",
+   "Sequential revenue growth resumes",
+   "Fundamental deterioration (declining margins or revenue)"
+  ],
+  "llm_conviction_score": 30,
+  "evidence_quality_score_note": "Fundamentals and technicals partially verified but company news missing and financial publication timestamps not point-in-time verified",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Despite improving fundamentals (revenue growth, margin expansion), the technical picture is bearish with price below SMA30 and a death cross 48 sessions ago. The sequential revenue decline of -17.5% raises questions about sustainability of the growth trend. The lack of company news limits operational insights. The conflicting signals between improving fundamentals and weakening technicals warrant a wait-and-see approach.",
+  "source_references": [
+   "src:financials_snapshot",
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps not point-in-time verified",
+   "Historical backtesting not allowed",
+   "Company news unavailable"
+  ]
+ },
+ "llmConvictionScore": 30,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Despite improving fundamentals (revenue growth, margin expansion), the technical picture is bearish with price below SMA30 and a death cross 48 sessions ago. The sequential revenue decline of -17.5% raises questions about sustainability of the growth trend. The lack of company news limits operational insights. The conflicting signals between improving fundamentals and weakening technicals warrant a wait-and-see approach.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "GVGL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 46.79,
+  "atr14": 1.3407142857142864,
+  "stopLoss": 44.77892857142857,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 48.130714285714284,
+   "tp2": 49.471428571428575,
+   "tp3": 50.81214285714286
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 427,
+  "positionNotional": 19979.329999999998,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -919.2385555369991,
+  "rr_to_tp1": 0.461127579391374,
+  "rr_to_tp2": 0.9895282532841823,
+  "rr_to_tp3": 1.517928927176988,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19979.329999999998,
+    "brokerage": 29.968994999999996,
+    "psxFee": 0.06992765499999999,
+    "nccplFee": 0.16183257299999998,
+    "cdcFee": 0.71925588,
+    "slippage": 0,
+    "sideTotal": 30.920011107999997
+   },
+   "totalBrokerage": 61.655445,
+   "totalPSX": 0.14386270499999998,
+   "totalNCCPL": 0.332939403,
+   "totalCDC": 1.47973068,
+   "cgt": 171.74550000000028,
+   "slippage": 0,
+   "totalCost": 235.35747778800027,
+   "grossPnl": 1144.9700000000018,
+   "netPnl": 909.6125222120015,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": false,
+  "noTradeReasons": [],
+  "netGainAtTP1": 423.8862499979995,
+  "netGainAtTP2": 909.6125222120015,
+  "netGainAtTP3": 1395.3387944260012
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "GVGL-2026-12-04T18:23:11-d5a5adfd",
+ "provenance": "runner_append"
+}

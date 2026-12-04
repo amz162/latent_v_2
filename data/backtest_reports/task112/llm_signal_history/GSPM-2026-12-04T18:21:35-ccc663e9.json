@@ -1,0 +1,169 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "GSPM",
+ "decisionTimestamp": "2026-12-04T18:21:35.556Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "ccc663e9",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/GSPM_ccc663e9.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "GSPM",
+  "decision_timestamp": "2026-12-04T18:21:35.556Z",
+  "analysis_horizon": "10d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "60-day price performance shows significant gain of 34.95%",
+   "Gap-up openings have high historical success rate of 78.2%",
+   "Heavy-volume days with flat-to-rising price show buying pressure",
+   "Unusually heavy volume days have confirmed historical patterns"
+  ],
+  "bearish_evidence": [
+   "Price below SMA30 (8.85) with SMA7 (8.79) below SMA30 indicating death cross 7 sessions ago",
+   "5-day price decline of -7.49%",
+   "20-day price decline of -8.08%",
+   "High volatility with 20-day annualized realized vol at 62.2%",
+   "Heavy-volume days with flat-to-falling price show selling pressure"
+  ],
+  "conflicting_evidence": [
+   "60-day positive performance vs recent 5-day and 20-day declines",
+   "Gap-up patterns bullish vs death cross bearish signal",
+   "Buying pressure patterns vs selling pressure patterns"
+  ],
+  "missing_evidence": [
+   "No verified quarterly financial-result snapshot available",
+   "No recent company news retrieved",
+   "Insufficient financial history (0 verified quarters)"
+  ],
+  "main_risks": [
+   "High volatility (62.2% 20-day annualized)",
+   "Death cross signal indicating potential downtrend",
+   "Recent price declines (5-day: -7.49%, 20-day: -8.08%)"
+  ],
+  "invalidation_conditions": [
+   "Price moves above SMA30 (8.85) with confirmation",
+   "Sustained trading above SMA7 (8.79) with increasing volume"
+  ],
+  "llm_conviction_score": 20,
+  "evidence_quality_score_note": "Evidence is incomplete with missing fundamentals and company news, technical data is verified but shows conflicting signals",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Despite some positive long-term patterns (60-day gain, gap-up success rates), the technical evidence shows a clear death cross with price below both SMA7 and SMA30, coupled with recent price declines and high volatility. The absence of fundamental data and company news creates significant information gaps that prevent a confident trading decision. The conflicting technical signals further weaken the case for establishing a position at this time.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental analysis possible due to unavailable financial data",
+   "No company news to assess recent developments",
+   "Insufficient financial history for pattern analysis",
+   "High volatility creates unpredictable price movements"
+  ]
+ },
+ "llmConvictionScore": 20,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Despite some positive long-term patterns (60-day gain, gap-up success rates), the technical evidence shows a clear death cross with price below both SMA7 and SMA30, coupled with recent price declines and high volatility. The absence of fundamental data and company news creates significant information gaps that prevent a confident trading decision. The conflicting technical signals further weaken the case for establishing a position at this time.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "GSPM",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 8.65,
+  "atr14": 0.8700000000000002,
+  "stopLoss": 7.345,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 9.520000000000001,
+   "tp2": 10.39,
+   "tp3": 11.260000000000002
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 2312,
+  "positionNotional": 19998.8,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -3157.640268944001,
+  "rr_to_tp1": 0.4968914239938797,
+  "rr_to_tp2": 1.0383173338008076,
+  "rr_to_tp3": 1.5797432436077368,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19998.8,
+    "brokerage": 69.36,
+    "psxFee": 0.0699958,
+    "nccplFee": 0.16199028000000001,
+    "cdcFee": 0.7199568,
+    "slippage": 0,
+    "sideTotal": 70.31194288
+   },
+   "totalBrokerage": 138.72,
+   "totalPSX": 0.15407168,
+   "totalNCCPL": 0.356565888,
+   "totalCDC": 1.5847372800000001,
+   "cgt": 603.432,
+   "slippage": 0,
+   "totalCost": 744.247374848,
+   "grossPnl": 4022.8800000000006,
+   "netPnl": 3278.6326251520004,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 1569.004369696002,
+  "netGainAtTP2": 3278.6326251520004,
+  "netGainAtTP3": 4988.2608806080025
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "GSPM-2026-12-04T18:21:35-ccc663e9",
+ "provenance": "runner_append"
+}

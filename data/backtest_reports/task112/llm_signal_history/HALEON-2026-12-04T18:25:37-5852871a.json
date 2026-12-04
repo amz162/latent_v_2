@@ -1,0 +1,177 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "HALEON",
+ "decisionTimestamp": "2026-12-04T18:25:37.053Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "5852871a",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/HALEON_5852871a.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "HALEON",
+  "decision_timestamp": "2026-12-04T18:25:37.053Z",
+  "analysis_horizon": "10d",
+  "signal": "HOLD",
+  "signal_status": "research_only",
+  "fundamental_view": "mixed",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bearish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Revenue trend improving (fp:revenue_trend=0.15)",
+   "Net margin trend improving (fp:net_margin_trend=0.09)",
+   "Heavy-volume days with flat-to-rising price pattern confirmed historical (success_rate=50.4%)",
+   "Unusually heavy volume days pattern confirmed historical (success_rate=76.3%)"
+  ],
+  "bearish_evidence": [
+   "Price below SMA30 (675.49)",
+   "Death cross occurred 2 sessions ago",
+   "Revenue growth decelerating (fp:revenue_growth_decelerating=0.15)",
+   "YOY revenue decline (-5.4%)",
+   "5-day price decline (-0.53%)",
+   "60-day price decline (-4.48%)"
+  ],
+  "conflicting_evidence": [
+   "Improving revenue trend but decelerating growth",
+   "Improving net margins but declining revenue",
+   "Mixed earnings stability with improving margins",
+   "Technical death cross but some positive price patterns"
+  ],
+  "missing_evidence": [
+   "Recent company-specific news",
+   "Sector-specific analysis",
+   "Forward guidance or analyst estimates",
+   "Dividend policy information beyond latest quarter"
+  ],
+  "main_risks": [
+   "Continued revenue deceleration",
+   "Potential further downside if death cross pattern persists",
+   "Lack of recent company news for catalyst assessment",
+   "Broader market sentiment (only 48% of PSX above MA30)"
+  ],
+  "invalidation_conditions": [
+   "Price breaks above SMA30 with confirmation",
+   "Significant positive company news announcement",
+   "Revenue acceleration in next quarter report"
+  ],
+  "llm_conviction_score": 40,
+  "evidence_quality_score_note": "Fundamentals partially verified but missing company news; technicals verified but mixed signals; price patterns confirmed but mixed success rates",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "The technical picture shows a death cross with price below SMA30, suggesting short-term bearish momentum. While fundamentals show improving margins and revenue trends, the decelerating growth and YoY revenue decline are concerning. The mixed price patterns and lack of recent company news further complicate the decision. Given the conflicting evidence, a HOLD position is appropriate until clearer directional signals emerge.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps not point-in-time verified",
+   "No historical as-of use allowed",
+   "Missing company news source",
+   "No implied volatility data available for PSX"
+  ]
+ },
+ "llmConvictionScore": 40,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "HOLD",
+ "finalSignalReason": "The technical picture shows a death cross with price below SMA30, suggesting short-term bearish momentum. While fundamentals show improving margins and revenue trends, the decelerating growth and YoY revenue decline are concerning. The mixed price patterns and lack of recent company news further complicate the decision. Given the conflicting evidence, a HOLD position is appropriate until clearer directional signals emerge.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "HALEON",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 667.62,
+  "atr14": 10.056428571428585,
+  "stopLoss": 652.5353571428572,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 677.6764285714286,
+   "tp2": 687.7328571428571,
+   "tp3": 697.7892857142857
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 29,
+  "positionNotional": 19360.98,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -496.703743347857,
+  "rr_to_tp1": 0.3775158229913632,
+  "rr_to_tp2": 0.8756792273600865,
+  "rr_to_tp3": 1.37384263172881,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19360.98,
+    "brokerage": 29.04147,
+    "psxFee": 0.06776343,
+    "nccplFee": 0.156823938,
+    "cdcFee": 0.69699528,
+    "slippage": 0,
+    "sideTotal": 29.963052647999998
+   },
+   "totalBrokerage": 58.95784928571429,
+   "totalPSX": 0.137568315,
+   "totalNCCPL": 0.3183723861428571,
+   "totalCDC": 1.4149883828571428,
+   "cgt": 87.49092857142854,
+   "slippage": 0,
+   "totalCost": 148.31970694114284,
+   "grossPnl": 583.272857142857,
+   "netPnl": 434.95315020171415,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.37_below_min_1.5"
+  ],
+  "netGainAtTP1": 187.5135224528571,
+  "netGainAtTP2": 434.95315020171415,
+  "netGainAtTP3": 682.3927779505713
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "HALEON-2026-12-04T18:25:37-5852871a",
+ "provenance": "runner_append"
+}

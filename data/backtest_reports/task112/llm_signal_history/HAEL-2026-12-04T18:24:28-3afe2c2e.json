@@ -1,0 +1,173 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "HAEL",
+ "decisionTimestamp": "2026-12-04T18:24:28.197Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "3afe2c2e",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/HAEL_3afe2c2e.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "HAEL",
+  "decision_timestamp": "2026-12-04T18:24:28.197Z",
+  "analysis_horizon": "5d",
+  "signal": "NO_TRADE",
+  "signal_status": "research_only",
+  "fundamental_view": "unavailable",
+  "financial_pattern_view": "insufficient_data",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (26.29), golden cross occurred 21 sessions ago",
+   "Positive 20-day price change (3.38%) and 60-day change (11.07%)",
+   "Heavy-volume days with flat-to-rising price pattern confirmed historically",
+   "Unusually heavy volume days confirmed historically",
+   "After a heavy-volume day pattern confirmed historically"
+  ],
+  "bearish_evidence": [
+   "Negative 5-day price change (-2.01%)",
+   "Gap-down openings pattern unconfirmed candidate with 66% success rate",
+   "High volatility (20d ann. vol 34.9%, 60d 54.8%)",
+   "No fundamental data available",
+   "No company news available"
+  ],
+  "conflicting_evidence": [
+   "Technical indicators show bullish trend (golden cross, price above SMA30) but recent price action shows short-term weakness (-2.01% 5d change)",
+   "Price patterns show both confirmed bullish patterns (heavy-volume buying pressure) and unconfirmed bearish patterns (gap-down openings)"
+  ],
+  "missing_evidence": [
+   "Verified quarterly financial statements",
+   "Recent company news",
+   "Fundamental metrics (P/E, ROE, debt ratios, etc.)",
+   "Longer-term technical indicators (RSI, MACD)"
+  ],
+  "main_risks": [
+   "High volatility (20d ann. vol 34.9%, 60d 54.8%)",
+   "No fundamental data to support valuation",
+   "Lack of company news to assess operational developments",
+   "Short-term price weakness despite longer-term bullish technicals"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30 (26.29)",
+   "Golden cross is invalidated (price falls below both SMAs)",
+   "Significant negative company news emerges",
+   "Fundamental data reveals deteriorating financials"
+  ],
+  "llm_conviction_score": 20,
+  "evidence_quality_score_note": "Evidence is incomplete with missing fundamentals and company news, though technical data is verified",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": null,
+  "stop_loss": null,
+  "target_1": null,
+  "target_2": null,
+  "target_3": null,
+  "risk_reward_ratio": null,
+  "decision_reason": "Despite bullish technical indicators (golden cross 21 sessions ago, price above SMA30), the lack of fundamental data and company news makes it impossible to assess the company's financial health and recent developments. The high volatility and recent short-term price weakness further reduce confidence. Without these critical pieces of information, a trade recommendation cannot be supported.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:market_context"
+  ],
+  "limitations": [
+   "No fundamental data available to assess company valuation",
+   "No company news to assess recent developments",
+   "High volatility increases risk",
+   "Short-term price action contradicts longer-term technical trend"
+  ]
+ },
+ "llmConvictionScore": 20,
+ "evidenceQualityScore": 73,
+ "evidenceQualityParts": {
+  "source_verification": 17.77777777777778,
+  "pit_availability": 8,
+  "data_completeness": 6,
+  "data_freshness": 15,
+  "financial_history_coverage": 2,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "Despite bullish technical indicators (golden cross 21 sessions ago, price above SMA30), the lack of fundamental data and company news makes it impossible to assess the company's financial health and recent developments. The high volatility and recent short-term price weakness further reduce confidence. Without these critical pieces of information, a trade recommendation cannot be supported.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "HAEL",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 26.88,
+  "atr14": 1.653571428571428,
+  "stopLoss": 24.399642857142858,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 28.533571428571427,
+   "tp2": 30.187142857142856,
+   "tp3": 31.840714285714284
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 744,
+  "positionNotional": 19998.719999999998,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -1904.429833498284,
+  "rr_to_tp1": 0.5155950458550567,
+  "rr_to_tp2": 1.063693278257183,
+  "rr_to_tp3": 1.6117915106593097,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19998.719999999998,
+    "brokerage": 29.998079999999998,
+    "psxFee": 0.06999551999999999,
+    "nccplFee": 0.161989632,
+    "cdcFee": 0.7199539199999999,
+    "slippage": 0,
+    "sideTotal": 30.950019071999996
+   },
+   "totalBrokerage": 63.68693142857143,
+   "totalPSX": 0.14860283999999999,
+   "totalNCCPL": 0.34390942971428573,
+   "totalCDC": 1.528486354285714,
+   "cgt": 369.0771428571428,
+   "slippage": 0,
+   "totalCost": 434.78507290971424,
+   "grossPnl": 2460.5142857142855,
+   "netPnl": 2025.7292128045713,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "fundamentals_not_point_in_time_safe_for_the_thesis"
+  ],
+  "netGainAtTP1": 981.9145873302857,
+  "netGainAtTP2": 2025.7292128045713,
+  "netGainAtTP3": 3069.543838278857
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "HAEL-2026-12-04T18:24:28-3afe2c2e",
+ "provenance": "runner_append"
+}

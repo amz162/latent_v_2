@@ -1,0 +1,180 @@
+{
+ "generationId": "task111-llm-multisource-gen1",
+ "symbol": "HABSM",
+ "decisionTimestamp": "2026-12-04T18:24:17.474Z",
+ "dataCutoff": "2026-12-03",
+ "evidenceHash": "585e6f49",
+ "evidenceRef": "data/backtest_reports/task112/llm_evidence_packages/HABSM_585e6f49.evidence.json",
+ "evidenceSchemaVersion": "latent_psx_llm_evidence_v1",
+ "outputSchemaVersion": "task111_llm_signal_v1",
+ "promptVersion": "task111-prompt-v1",
+ "provider": "zai",
+ "model": "glm-4.6",
+ "llmState": "ok",
+ "llmFailureReason": null,
+ "parseErrors": [],
+ "llmOutput": {
+  "symbol": "HABSM",
+  "decision_timestamp": "2026-12-04T18:24:17.474Z",
+  "analysis_horizon": "21d",
+  "signal": "BUY",
+  "signal_status": "research_only",
+  "fundamental_view": "mixed",
+  "financial_pattern_view": "mixed",
+  "national_news_view": "neutral",
+  "international_news_view": "neutral",
+  "company_news_view": "unavailable",
+  "technical_view": "bullish",
+  "price_pattern_view": "mixed",
+  "bullish_evidence": [
+   "Price above SMA30 (84.51 vs 82.02)",
+   "Golden cross occurred 28 sessions ago",
+   "Revenue trend improving",
+   "Revenue growth accelerating",
+   "Universe breadth shows 48% of stocks above their 30-session mean"
+  ],
+  "bearish_evidence": [
+   "Revenue YoY decline of 12%",
+   "No recent company news available",
+   "Earnings stability mixed",
+   "Heavy-volume days with flat-to-falling price confirmed historically",
+   "After heavy-volume day pattern shows only 51.2% success rate"
+  ],
+  "conflicting_evidence": [
+   "Revenue improving YoY but still showing 12% decline",
+   "Technical indicators bullish but some price patterns show mixed signals",
+   "Universe breadth at 48% (neutral) but individual technicals bullish"
+  ],
+  "missing_evidence": [
+   "Recent company-specific news",
+   "Dividend policy information",
+   "Future earnings guidance",
+   "Industry-specific news affecting sugar sector",
+   "Debt levels and interest coverage ratios"
+  ],
+  "main_risks": [
+   "Revenue decline YoY despite recent improvement",
+   "Earnings stability mixed",
+   "No company news to assess recent developments",
+   "Heavy-volume days with falling price confirmed historically",
+   "Potential impact of monetary policy on sugar industry"
+  ],
+  "invalidation_conditions": [
+   "Price falls below SMA30",
+   "Revenue growth decelerates further",
+   "Significant negative company news emerges",
+   "Earnings stability deteriorates",
+   "Technical indicators turn bearish"
+  ],
+  "llm_conviction_score": 65,
+  "evidence_quality_score_note": "Evidence is partially complete with verified technicals and fundamentals but missing company news and some financial metrics",
+  "calibrated_net_positive_probability": null,
+  "entry_reference": 84.51,
+  "stop_loss": 82.02,
+  "target_1": 87,
+  "target_2": 90,
+  "target_3": 93,
+  "risk_reward_ratio": null,
+  "decision_reason": "The technical evidence shows a bullish picture with price above SMA30 and a golden cross, while financial patterns indicate improving revenue trends. However, the fundamental view is mixed with a 12% YoY revenue decline and mixed earnings stability. The lack of company news is a significant gap in the evidence. The bullish technicals and improving revenue patterns suggest potential upside, but the revenue decline and earnings instability present risks.",
+  "source_references": [
+   "src:ohlcv_db",
+   "src:technical_local",
+   "src:price_patterns",
+   "src:volatility_local",
+   "src:financials_snapshot",
+   "src:news_national",
+   "src:news_international",
+   "src:market_context"
+  ],
+  "limitations": [
+   "Financial publication timestamps not point-in-time verified",
+   "No historical as-of use allowed",
+   "Missing company news data",
+   "No implied volatility data available for PSX"
+  ]
+ },
+ "llmConvictionScore": 65,
+ "evidenceQualityScore": 82,
+ "evidenceQualityParts": {
+  "source_verification": 20,
+  "pit_availability": 8,
+  "data_completeness": 9,
+  "data_freshness": 15,
+  "financial_history_coverage": 6,
+  "news_corroboration": 4.2,
+  "technical_quality": 10,
+  "pattern_confirmation": 5,
+  "cross_source_consistency": 5
+ },
+ "calibratedNetPositiveProbability": null,
+ "finalSignal": "NO_TRADE",
+ "finalSignalReason": "LLM proposed BUY but the deterministic gate rejected executability (best_net_rr_1.46_below_min_1.5); downgraded to NO_TRADE. The technical evidence shows a bullish picture with price above SMA30 and a golden cross, while financial patterns indicate improving revenue trends. However, the fundamental view is mixed with a 12% YoY revenue decline and mixed earnings stability. The lack of company news is a significant gap in the evidence. The bullish technicals and improving revenue patterns suggest potential upside, but the revenue decline and earnings instability present risks.",
+ "riskReward": {
+  "configVersion": "task111-rr-v1",
+  "riskPolicyId": "atr14-1.5-1-2-3",
+  "riskPolicyVersion": "task77-v1",
+  "costSchedule": "psx_user_schedule_v2 (computeTradeCostsV2)",
+  "symbol": "HABSM",
+  "cutoffDate": "2026-12-03",
+  "executionAssumption": "next_session_open_reference",
+  "entryReference": 84.51,
+  "atr14": 1.8292857142857153,
+  "stopLoss": 81.76607142857144,
+  "stopRule": "atr14-1.5-1-2-3: entry - 1.5 x ATR14",
+  "targets": {
+   "tp1": 86.33928571428572,
+   "tp2": 88.16857142857144,
+   "tp3": 89.99785714285716
+  },
+  "targetRule": "atr14-1.5-1-2-3: TP1/2/3 = entry + 1/2/3 x ATR14 (platform policy, unmodified)",
+  "positionQty": 236,
+  "positionNotional": 19944.36,
+  "netGainAtTp1": null,
+  "netGainAtTp2": null,
+  "netGainAtTp3": null,
+  "netLossAtStop": -708.2967510188565,
+  "rr_to_tp1": 0.4299819449528292,
+  "rr_to_tp2": 0.9471191436650486,
+  "rr_to_tp3": 1.4642563423772679,
+  "risk_reward_status": "available",
+  "unavailableReason": null,
+  "costsAtTp2": {
+   "buy": {
+    "transactionValue": 19944.36,
+    "brokerage": 29.91654,
+    "psxFee": 0.06980526000000001,
+    "nccplFee": 0.161549316,
+    "cdcFee": 0.71799696,
+    "slippage": 0,
+    "sideTotal": 30.865891536
+   },
+   "totalBrokerage": 61.12821428571429,
+   "totalPSX": 0.1426325,
+   "totalNCCPL": 0.3300923571428571,
+   "totalCDC": 1.467077142857143,
+   "cgt": 129.5134285714288,
+   "slippage": 0,
+   "totalCost": 192.58144485714308,
+   "grossPnl": 863.4228571428586,
+   "netPnl": 670.8414122857155,
+   "taxProfile": "ATL_15",
+   "cgtRate": 0.15
+  },
+  "noTrade": true,
+  "noTradeReasons": [
+   "best_net_rr_1.46_below_min_1.5"
+  ],
+  "netGainAtTP1": 304.55481460685775,
+  "netGainAtTP2": 670.8414122857155,
+  "netGainAtTP3": 1037.1280099645733
+ },
+ "capitalProtection": {
+  "policyId": "task111-capital-protection-v1",
+  "triggered": []
+ },
+ "signalClass": "LLM_RESEARCH_SIGNAL",
+ "signalStatus": "research_only",
+ "analysisHorizon": "10d",
+ "signalId": "HABSM-2026-12-04T18:24:17-585e6f49",
+ "provenance": "runner_append"
+}
