@@ -242,6 +242,26 @@ export async function resolveEffectivePermissions(profileId: string, planKey: st
     }
     if (entry.globalEnabled && (entry.isCore || entry.defaultEffect === "ALLOW")) allowed.add(entry.key);
   }
+  // Task 163 — points tab passes: a valid unexpired PointsTabPass for
+  // this actor overrides a plan DENY for that one tab (24h from redeem).
+  // The admin master switch still wins: passes only re-add permissions
+  // whose registry row is globally enabled.
+  try {
+    const passes = await db.pointsTabPass.findMany({
+      where: { actorId: `profile:${profileId}`, expiresAt: { gt: new Date() } },
+      select: { tabKey: true },
+    });
+    if (passes.length) {
+      const globallyEnabled = new Set(
+        registry.filter((r) => r.globalEnabled).map((r) => r.key),
+      );
+      for (const p of passes) {
+        if (globallyEnabled.has(p.tabKey)) allowed.add(p.tabKey);
+      }
+    }
+  } catch {
+    // points tables unavailable → plan resolution stands on its own
+  }
   return allowed;
 }
 

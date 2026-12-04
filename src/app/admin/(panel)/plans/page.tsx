@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useAdminGet, adminPost, Badge, Toggle } from "@/components/latent/admin/AdminShell";
+import { PointsEconomyCard } from "./PointsEconomyCard";
 
 interface Plan {
   key: string; label: string; isEnabled: boolean; isDefault: boolean; profileCount: number;
@@ -80,6 +81,8 @@ export default function AdminPlansPage() {
           <button disabled={busy !== null} className="rounded bg-[#00E676] px-4 py-1.5 text-xs font-semibold text-[#0A0E1A] disabled:opacity-40">Save discount</button>
         </form>
       </div>
+
+      <PointsEconomyCard />
 
       <div className="grid lg:grid-cols-3 gap-4">
         {data.plans.map((p) => (

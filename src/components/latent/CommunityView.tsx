@@ -467,7 +467,7 @@ export function CommunityView() {
 
       {/* My profile card — auto name + avatar, no picker */}
       {!loading && profile && (
-        <div className="rounded-xl border border-white/10 bg-[#111726] p-4">
+        <div className="card-fun p-4">
           <div className="flex flex-wrap items-center gap-3">
             <Avatar index={profile.avatarIndex} size={52} />
             <div>
@@ -530,7 +530,7 @@ export function CommunityView() {
       )}
 
       {/* Composer — two modes */}
-      <div className="rounded-xl border border-white/10 bg-[#111726] p-4">
+      <div className="card-fun p-4">
         <div className="flex gap-1.5 mb-3">
           {(["CALL", "DISCUSSION"] as const).map((m) => (
             <button
@@ -646,7 +646,11 @@ export function CommunityView() {
         <div className="lg:col-span-2 space-y-3">
           <div className="text-sm font-semibold text-[#F4F7FB]">{t("comm.latest_posts")}</div>
           {!loading && feed.length === 0 && (
-            <p className="text-sm text-[#94A3B8] py-4 text-center">{t("comm.no_posts")}</p>
+            <div className="flex flex-col items-center gap-2 py-6 text-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/fun/chat.webp" alt="" className="h-14 w-14" />
+              <p className="text-sm text-[#94A3B8]">{t("fun.community_empty")}</p>
+            </div>
           )}
           {feed.map((p) => {
             const comments = openComments[p.id];
@@ -822,10 +826,16 @@ export function CommunityView() {
         </div>
 
         {/* Leaderboard */}
-        <div className="rounded-xl border border-white/10 bg-[#111726] p-4 h-fit">
+        <div className="card-fun p-4 h-fit">
           <div className="text-sm font-semibold text-[#F4F7FB] mb-1">{t("comm.leaderboard")}</div>
           <p className="text-xs text-[#64748B] mb-3">{t("comm2.leaderboard_note")}</p>
-          {leaderboard.length === 0 && <p className="text-sm text-[#94A3B8]">{t("comm.no_players")}</p>}
+          {leaderboard.length === 0 && (
+            <div className="flex items-center gap-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/fun/medal.webp" alt="" className="h-10 w-10 shrink-0" />
+              <p className="text-sm text-[#94A3B8]">{t("fun.community_lb_empty")}</p>
+            </div>
+          )}
           <ul className="space-y-2.5">
             {leaderboard.map((r, i) => (
               <li key={`${r.displayName}-${i}`} className="flex items-center gap-2 text-sm">

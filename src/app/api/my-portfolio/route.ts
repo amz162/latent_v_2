@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { getActorId } from "@/lib/latent/actor";
+import { earnPoints } from "@/lib/latent/points";
 import {
   buildPortfolioPlan,
   draftModelPlan,
@@ -309,11 +310,17 @@ export async function POST(req: NextRequest) {
         { status: 400 }
       );
     }
+    // Task 163 — was this the actor's very first holding? (count BEFORE
+    // the upsert; the earn itself is idempotent on ref "first").
+    const holdingsBefore = await db.userHolding.count({ where: { actorId } });
     const row = await db.userHolding.upsert({
       where: { actorId_symbol: { actorId, symbol } },
       create: { actorId, symbol, qty, avgPrice },
       update: { qty, avgPrice },
     });
+    if (holdingsBefore === 0) {
+      await earnPoints(actorId, "first_portfolio", "first").catch(() => {});
+    }
     return NextResponse.json({ ok: true, holding: { symbol: row.symbol, qty: row.qty, avgPrice: row.avgPrice } });
   } catch (e: any) {
     return NextResponse.json({ error: String(e?.message ?? e) }, { status: 500 });

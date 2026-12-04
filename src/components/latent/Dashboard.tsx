@@ -8,8 +8,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useLatentStore } from "@/lib/latent/store";
 import { useI18n } from "@/lib/latent/i18n";
 import { TrackRecordStats } from "@/lib/latent/types";
-import { TrendingUp, Target, Activity, Zap, ArrowRight, Sparkles, LineChart } from "lucide-react";
+import { TrendingUp, Target, Activity, Zap, ArrowRight, Sparkles, LineChart, SlidersHorizontal, ArrowUp, ArrowDown, Eye, EyeOff, RotateCcw, Check } from "lucide-react";
 import { CheckInCard } from "@/components/latent/CheckInCard";
+import { PointsWalletCard } from "@/components/latent/PointsWalletCard";
+import { CelebrationBurst } from "@/components/latent/CelebrationBurst";
 
 // Shape returned by /api/signals/all (batch endpoint that filters the CL
 // Ensemble consensus across all 361 PSX stocks to BUY/SELL signals with
@@ -76,23 +78,130 @@ export function Dashboard() {
   const activeSignals = signals;
   const firstNames = (userName || "investor").split(" ")[0];
 
+  // Task 163 (Phase 4) — "Apna Dashboard": the top-level sections are
+  // registered blocks the user can reorder / show / hide. Preferences
+  // persist in localStorage ("latent_dash_prefs"); with no prefs saved
+  // the dashboard renders exactly the default layout. Ordering is done
+  // with flex `order` on <main>'s children, so the blocks' own markup
+  // is untouched.
+  type DashBlockId = "market" | "checkin" | "points" | "kpi" | "main";
+  const DASH_BLOCKS: DashBlockId[] = ["market", "checkin", "points", "kpi", "main"];
+  const [dashPrefs, setDashPrefs] = useState<{ order: DashBlockId[]; hidden: DashBlockId[] }>({
+    order: DASH_BLOCKS,
+    hidden: [],
+  });
+  const [customizing, setCustomizing] = useState(false);
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem("latent_dash_prefs");
+      if (!raw) return;
+      const p = JSON.parse(raw) as { order?: unknown; hidden?: unknown };
+      const order = DASH_BLOCKS.filter((id) => Array.isArray(p.order) && (p.order as string[]).includes(id));
+      for (const id of DASH_BLOCKS) if (!order.includes(id)) order.push(id);
+      const hidden = Array.isArray(p.hidden)
+        ? (p.hidden as string[]).filter((h): h is DashBlockId => DASH_BLOCKS.includes(h as DashBlockId))
+        : [];
+      setDashPrefs({ order, hidden });
+    } catch {
+      // malformed prefs → defaults
+    }
+  }, []);
+  const saveDashPrefs = (next: { order: DashBlockId[]; hidden: DashBlockId[] }) => {
+    setDashPrefs(next);
+    try {
+      window.localStorage.setItem("latent_dash_prefs", JSON.stringify(next));
+    } catch {
+      // storage unavailable — prefs apply to this session only
+    }
+  };
+  const blockOrder = (id: DashBlockId) => dashPrefs.order.indexOf(id);
+  const blockHidden = (id: DashBlockId) => dashPrefs.hidden.includes(id);
+  const moveBlock = (id: DashBlockId, dir: -1 | 1) => {
+    const order = [...dashPrefs.order];
+    const i = order.indexOf(id);
+    const j = i + dir;
+    if (i < 0 || j < 0 || j >= order.length) return;
+    [order[i], order[j]] = [order[j], order[i]];
+    saveDashPrefs({ ...dashPrefs, order });
+  };
+  const toggleBlock = (id: DashBlockId) => {
+    const hidden = blockHidden(id)
+      ? dashPrefs.hidden.filter((h) => h !== id)
+      : [...dashPrefs.hidden, id];
+    saveDashPrefs({ ...dashPrefs, hidden });
+  };
+
   return (
-    <div className="min-h-screen bg-[#0A0E1A]">
-      <main className="px-4 md:px-6 py-6 max-w-7xl mx-auto">
+    <div className="min-h-screen bg-[#0A0E1A] latent-view-in">
+      <main className="px-4 md:px-6 py-6 max-w-7xl mx-auto flex flex-col">
         {/* Greeting */}
-        <div className="mb-6">
-          <h1 className="text-2xl md:text-3xl font-bold text-[#F4F7FB]">
-            Assalam-o-Alaikum, {firstNames} 👋
-          </h1>
-          <p className="text-sm text-[#94A3B8] mt-1">
-            {plan
-              ? `${t("dash.your_plan")}: ${plan.profileBucket} · ${activeSignals.length} ${t("dash.active_signals")}`
-              : t("dash.no_plan")}
-          </p>
+        <div className="mb-6 flex flex-wrap items-start gap-3" style={{ order: -2 }}>
+          <div className="flex-1 min-w-[220px]">
+            <h1 className="text-2xl md:text-3xl font-bold text-[#F4F7FB]">
+              Assalam-o-Alaikum, {firstNames} 👋
+            </h1>
+            <p className="text-sm text-[#94A3B8] mt-1">
+              {plan
+                ? `${t("dash.your_plan")}: ${plan.profileBucket} · ${activeSignals.length} ${t("dash.active_signals")}`
+                : t("dash.no_plan")}
+            </p>
+          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setCustomizing((v) => !v)}
+            className="border-white/[0.12] text-[#94A3B8] hover:text-[#F4F7FB] min-h-[40px]"
+          >
+            {customizing ? <Check className="h-3.5 w-3.5 mr-1.5" /> : <SlidersHorizontal className="h-3.5 w-3.5 mr-1.5" />}
+            {customizing ? t("dash2.done") : t("dash2.customize")}
+          </Button>
         </div>
 
+        {/* Customize panel (Task 163 Phase 4) — per-block order + visibility */}
+        {customizing && (
+          <div className="mb-6 rounded-2xl border border-[#00E676]/25 bg-[#00E676]/[0.04] p-3" style={{ order: -1 }}>
+            <div className="space-y-1.5">
+              {dashPrefs.order.map((id, idx) => (
+                <div key={id} className="flex items-center gap-2 rounded-lg bg-[#0A0E1A]/60 px-3 py-2">
+                  <span className="text-sm text-[#F4F7FB] flex-1">{t(`dash2.block.${id}`)}</span>
+                  <button
+                    onClick={() => moveBlock(id, -1)}
+                    disabled={idx === 0}
+                    title={t("dash2.move_up")}
+                    className="p-2 rounded-md border border-white/10 text-[#94A3B8] hover:text-[#F4F7FB] disabled:opacity-30 min-h-[40px] min-w-[40px] flex items-center justify-center"
+                  >
+                    <ArrowUp className="h-4 w-4" />
+                  </button>
+                  <button
+                    onClick={() => moveBlock(id, 1)}
+                    disabled={idx === dashPrefs.order.length - 1}
+                    title={t("dash2.move_down")}
+                    className="p-2 rounded-md border border-white/10 text-[#94A3B8] hover:text-[#F4F7FB] disabled:opacity-30 min-h-[40px] min-w-[40px] flex items-center justify-center"
+                  >
+                    <ArrowDown className="h-4 w-4" />
+                  </button>
+                  <button
+                    onClick={() => toggleBlock(id)}
+                    title={blockHidden(id) ? t("dash2.show") : t("dash2.hide")}
+                    className="p-2 rounded-md border border-white/10 text-[#94A3B8] hover:text-[#F4F7FB] min-h-[40px] min-w-[40px] flex items-center justify-center"
+                  >
+                    {blockHidden(id) ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  </button>
+                </div>
+              ))}
+            </div>
+            <button
+              onClick={() => saveDashPrefs({ order: DASH_BLOCKS, hidden: [] })}
+              className="mt-2.5 inline-flex items-center gap-1.5 text-xs text-[#00E676] hover:underline min-h-[40px] px-1"
+            >
+              <RotateCcw className="h-3.5 w-3.5" /> {t("dash2.reset")}
+            </button>
+          </div>
+        )}
+
         {/* Market today strip (Task 140 — the first thing a layman asks:
-            "aaj market kaisa hai?") */}
+            "aaj market kaisa hai?") — dashboard block: market */}
+        <div style={{ order: blockOrder("market") }} className={blockHidden("market") ? "hidden" : ""}>
         {pulse?.available && (
           <Card className="bg-[#131829] border-white/[0.08] mb-6">
             <CardContent className="p-4 flex flex-wrap items-center gap-x-6 gap-y-2">
@@ -117,11 +226,20 @@ export function Dashboard() {
           </Card>
         )}
 
-        {/* Daily check-in streak (Task 162) */}
-        <CheckInCard />
+        </div>
 
-        {/* KPI strip */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+        {/* Daily check-in streak (Task 162) — dashboard block: checkin */}
+        <div style={{ order: blockOrder("checkin") }} className={blockHidden("checkin") ? "hidden" : ""}>
+          <CheckInCard />
+        </div>
+
+        {/* Points wallet (Task 163) — dashboard block: points */}
+        <div style={{ order: blockOrder("points") }} className={blockHidden("points") ? "hidden" : ""}>
+          <PointsWalletCard />
+        </div>
+
+        {/* KPI strip — dashboard block: kpi */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6" style={{ order: blockOrder("kpi"), display: blockHidden("kpi") ? "none" : undefined }}>
           <Card className="bg-[#131829] border-white/[0.08]">
             <CardContent className="p-4">
               <div className="flex items-center justify-between mb-1">
@@ -194,8 +312,8 @@ export function Dashboard() {
           </Card>
         </div>
 
-        {/* 2-column main content */}
-        <div className="grid lg:grid-cols-3 gap-4">
+        {/* 2-column main content — dashboard block: main */}
+        <div className="grid lg:grid-cols-3 gap-4" style={{ order: blockOrder("main"), display: blockHidden("main") ? "none" : undefined }}>
           {/* Active signals (left, 2 cols) */}
           <Card className="lg:col-span-2 bg-[#131829] border-white/[0.08]">
             <CardContent className="p-5">
@@ -445,6 +563,7 @@ export function Dashboard() {
             )}
           </div>
         </div>
+        <CelebrationBurst />
       </main>
     </div>
   );

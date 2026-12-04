@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { getActorId } from "@/lib/latent/actor";
+import { earnPoints, spendPoints } from "@/lib/latent/points";
 
 export const dynamic = "force-dynamic";
 
@@ -138,7 +139,30 @@ export async function POST(req: NextRequest) {
   const month = pktMonth();
   const count = await db.leaguePick.count({ where: { actorId, month } });
   if (count >= 5) {
-    return NextResponse.json({ error: "pick_limit", message: "Is month ke 5 picks mukammal hain." }, { status: 400 });
+    // Task 163 — ONE extra pick per month can be bought with points
+    // (offer league_extra_pick, spent here — never via /redeem).
+    const wantsPointsPick = (payload as any)?.usePointsPick === true;
+    const alreadyUsed = await db.pointsLedger.findFirst({
+      where: { actorId, kind: "spend", ref: { startsWith: `league_extra_pick:${month}` } },
+      select: { id: true },
+    });
+    if (!wantsPointsPick || count >= 6 || alreadyUsed) {
+      return NextResponse.json({ error: "pick_limit", message: "Is month ke 5 picks mukammal hain." }, { status: 400 });
+    }
+    // Never charge points for a pick that cannot be created.
+    const dupEarly = await db.leaguePick.findUnique({
+      where: { actorId_month_symbol: { actorId, month, symbol } },
+    });
+    if (dupEarly) {
+      return NextResponse.json({ error: "duplicate_pick" }, { status: 400 });
+    }
+    const spend = await spendPoints(actorId, "league_extra_pick", month);
+    if (!spend.ok) {
+      return NextResponse.json(
+        { error: "insufficient_points", message: "Extra pick ke liye points kam hain.", balance: spend.balance, price: spend.price },
+        { status: 400 },
+      );
+    }
   }
   const dup = await db.leaguePick.findUnique({
     where: { actorId_month_symbol: { actorId, month, symbol } },
@@ -156,6 +180,9 @@ export async function POST(req: NextRequest) {
     const pick = await db.leaguePick.create({
       data: { actorId, handle: profile.handle, month, symbol, entryPrice },
     });
+    // Task 163 — every submitted pick earns league_pick points
+    // (idempotent on the pick id).
+    await earnPoints(actorId, "league_pick", pick.id).catch(() => {});
     return NextResponse.json(
       {
         pick: {

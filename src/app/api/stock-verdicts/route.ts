@@ -46,18 +46,31 @@ export async function GET(req: Request) {
   // Task 153 — Free plan: 3 verdict lookups per day (atomic counter, the
   // same INSERT-OR-IGNORE + conditional-UPDATE pattern as
   // consumeDailyAllowance). Pro / Pro+ are unlimited.
+  // Task 163 — each verdict_topup redeemed with points today adds +5
+  // to the allowance: limit = 3 + 5 × (today's spend rows whose ref
+  // starts with "verdict_topup", on the profile's points actor id).
   const __ctx = await getAuthContext(req as never).catch(() => null);
   if (__ctx && __ctx.kind === "user") {
     const __acc = await db.profileAccess.findUnique({ where: { profileId: __ctx.profileId } });
     if ((__acc?.planKey ?? "BASIC") === "BASIC") {
       const __day = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Karachi" });
+      const __dayStart = new Date(`${__day}T00:00:00+05:00`);
+      const __topups = await db.pointsLedger.count({
+        where: {
+          actorId: `profile:${__ctx.profileId}`,
+          kind: "spend",
+          ref: { startsWith: "verdict_topup" },
+          createdAt: { gte: __dayStart },
+        },
+      }).catch(() => 0);
+      const __limit = 3 + 5 * __topups;
       await db.$executeRawUnsafe(
         `INSERT OR IGNORE INTO "UserUsage" ("id","profileId","day","kind","count") VALUES (?,?,?,'verdict_view',0)`,
         crypto.randomUUID(), __ctx.profileId, __day
       );
       const __updated = await db.$executeRawUnsafe(
-        `UPDATE "UserUsage" SET "count"="count"+1 WHERE "profileId"=? AND "day"=? AND "kind"='verdict_view' AND "count" < 3`,
-        __ctx.profileId, __day
+        `UPDATE "UserUsage" SET "count"="count"+1 WHERE "profileId"=? AND "day"=? AND "kind"='verdict_view' AND "count" < ?`,
+        __ctx.profileId, __day, __limit
       );
       if (__updated === 0) {
         return NextResponse.json(

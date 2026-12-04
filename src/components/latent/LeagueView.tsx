@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { actorHeaders } from "@/lib/latent/actor-client";
 import { useI18n } from "@/lib/latent/i18n";
 import { StockSearch } from "./StockSearch";
+import { CelebrationBurst, fireCelebration } from "@/components/latent/CelebrationBurst";
 
 /**
  * Task 152 — Monthly paper League.
@@ -56,7 +57,7 @@ export function LeagueView() {
     (async () => { setLoading(true); await load(); setLoading(false); })();
   }, [load]);
 
-  const addPick = async () => {
+  const addPick = async (usePointsPick = false) => {
     if (!symbol) { setMsg(t("league.msg_pick")); return; }
     setAdding(true);
     setMsg(null);
@@ -64,7 +65,7 @@ export function LeagueView() {
       const r = await fetch("/api/league", {
         method: "POST",
         headers: { ...actorHeaders(), "Content-Type": "application/json" },
-        body: JSON.stringify({ symbol }),
+        body: JSON.stringify(usePointsPick ? { symbol, usePointsPick: true } : { symbol }),
       });
       const j = await r.json();
       if (r.status === 409 && j.needsHandle) {
@@ -76,12 +77,14 @@ export function LeagueView() {
           j.error === "pick_limit" ? t("league.msg_limit") :
           j.error === "duplicate_pick" ? t("league.msg_dup") :
           j.error === "price_not_found" ? t("league.msg_no_price") :
+          j.error === "insufficient_points" ? t("points.insufficient") :
           t("league.msg_fail")
         );
         return;
       }
       setSymbol("");
       setMsg(t("league.msg_added"));
+      fireCelebration(); // Task 163 Phase 4 — celebration burst
       await load();
     } catch {
       setMsg(t("league.msg_network"));
@@ -93,7 +96,8 @@ export function LeagueView() {
   const picksUsed = data?.myPicks.length ?? 0;
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 latent-view-in">
+      <CelebrationBurst />
       <div>
         <h2 className="text-xl font-semibold text-[#F4F7FB]">{t("league.title")} — {data?.month ?? "…"}</h2>
         <p className="text-sm text-[#94A3B8] mt-0.5">
@@ -106,7 +110,7 @@ export function LeagueView() {
 
       {data && (
         <>
-          <div className="rounded-xl border border-white/10 bg-[#111726] p-4">
+          <div className="card-fun p-4">
             <div className="flex flex-wrap items-center gap-3 mb-3">
               <span className="text-sm font-semibold text-[#F4F7FB]">{t("league.my_picks")} ({picksUsed}/5)</span>
               <span className="ms-auto flex items-center gap-4 text-sm">
@@ -116,7 +120,11 @@ export function LeagueView() {
             </div>
 
             {data.myPicks.length === 0 && (
-              <p className="text-sm text-[#94A3B8] mb-3">{t("league.no_picks")}</p>
+              <div className="flex items-center gap-3 mb-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/fun/rocket.webp" alt="" className="h-10 w-10 shrink-0" />
+                <p className="text-sm text-[#94A3B8]">{t("league.no_picks")}</p>
+              </div>
             )}
             {data.myPicks.length > 0 && (
               <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5 mb-3">
@@ -141,12 +149,32 @@ export function LeagueView() {
                   className="min-w-0 flex-1 sm:flex-none sm:w-80"
                 />
                 <button
-                  onClick={addPick}
+                  onClick={() => addPick()}
                   disabled={adding || !symbol}
-                  className="px-4 py-2 rounded-lg bg-[#00E676] text-[#0A0E1A] text-sm font-semibold hover:opacity-90 disabled:opacity-40"
+                  className="px-4 py-2 rounded-lg bg-[#00E676] text-[#0A0E1A] text-sm font-semibold hover:opacity-90 disabled:opacity-40 min-h-[44px]"
                 >
                   {adding ? t("league.adding") : t("league.add_pick")}
                 </button>
+              </div>
+            ) : picksUsed === 5 ? (
+              <div className="space-y-2">
+                <p className="text-sm text-[#FFC107]">{t("league.picks_full")}</p>
+                {/* Task 163 — one extra pick per month, bought with points */}
+                <div className="flex flex-wrap items-center gap-2">
+                  <StockSearch
+                    value={symbol}
+                    onChange={(s) => setSymbol(s || "")}
+                    placeholder={t("league.ph_pick")}
+                    className="min-w-0 flex-1 sm:flex-none sm:w-80"
+                  />
+                  <button
+                    onClick={() => addPick(true)}
+                    disabled={adding || !symbol}
+                    className="px-4 py-2 rounded-lg bg-[#FFC107] text-[#231a00] text-sm font-semibold hover:opacity-90 disabled:opacity-40 min-h-[44px]"
+                  >
+                    {t("league2.extra_pick")}
+                  </button>
+                </div>
               </div>
             ) : (
               <p className="text-sm text-[#FFC107]">{t("league.picks_full")}</p>
@@ -154,10 +182,14 @@ export function LeagueView() {
             {msg && <p className="text-sm text-[#FFC107] mt-2">{msg}</p>}
           </div>
 
-          <div className="rounded-xl border border-white/10 bg-[#111726] p-4">
+          <div className="card-fun p-4">
             <div className="text-sm font-semibold text-[#F4F7FB] mb-3">{t("league.leaderboard")} — {data.month}</div>
             {data.leaderboard.length === 0 && (
-              <p className="text-sm text-[#94A3B8]">{t("league.lb_empty")}</p>
+              <div className="flex items-center gap-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/fun/trophy.webp" alt="" className="h-10 w-10 shrink-0" />
+                <p className="text-sm text-[#94A3B8]">{t("fun.league_empty")}</p>
+              </div>
             )}
             {data.leaderboard.length > 0 && (
               <div className="overflow-x-auto">

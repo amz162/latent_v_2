@@ -2,6 +2,20 @@ import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { getActorId } from "@/lib/latent/actor";
 import { ensureCommunityProfile, shapeProfile } from "@/lib/latent/community-profile";
+import { earnPoints } from "@/lib/latent/points";
+
+/** ISO week key (PKT) for the community_call weekly earn cap, e.g. 2026-W49. */
+function isoWeekKey(): string {
+  const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Karachi" }));
+  const d = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+  const dayNum = (d.getUTCDay() + 6) % 7;
+  d.setUTCDate(d.getUTCDate() - dayNum + 3);
+  const firstThursday = new Date(Date.UTC(d.getUTCFullYear(), 0, 4));
+  const fDayNum = (firstThursday.getUTCDay() + 6) % 7;
+  firstThursday.setUTCDate(firstThursday.getUTCDate() - fDayNum + 3);
+  const week = 1 + Math.round((d.getTime() - firstThursday.getTime()) / (7 * 24 * 60 * 60 * 1000));
+  return `${d.getUTCFullYear()}-W${String(week).padStart(2, "0")}`;
+}
 
 export const dynamic = "force-dynamic";
 
@@ -248,6 +262,9 @@ export async function POST(req: NextRequest) {
       callId: call.id,
     },
   });
+  // Task 163 — the week's first trade call earns community_call points;
+  // the ref carries the ISO week, so the idempotency check IS the cap.
+  await earnPoints(actorId, "community_call", `call:${isoWeekKey()}`).catch(() => {});
   const [item] = await buildFeedItems([post], actorId);
   return NextResponse.json(item, { status: 201 });
 }

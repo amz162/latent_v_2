@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/latent/i18n";
 import { actorHeaders } from "@/lib/latent/actor-client";
 import { Flame, Check, Coins } from "lucide-react";
+import { fireCelebration } from "@/components/latent/CelebrationBurst";
 
 interface CycleDay {
   points: number;
@@ -51,7 +52,10 @@ export function CheckInCard() {
       if (r.ok) {
         const d = (await r.json()) as CheckInState;
         setState(d);
-        if (!d.alreadyChecked && d.earnedPoints) setJustEarned(d.earnedPoints);
+        if (!d.alreadyChecked && d.earnedPoints) {
+          setJustEarned(d.earnedPoints);
+          fireCelebration(); // Task 163 Phase 4 — celebration burst
+        }
       }
     } catch {
       // leave the card as-is; the user can tap again
@@ -63,7 +67,7 @@ export function CheckInCard() {
   if (!state) return null;
 
   return (
-    <Card className="bg-[#131829] border-white/[0.08] mb-6">
+    <Card className="card-fun border-white/[0.08] mb-6">
       <CardContent className="p-4">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
           {/* Streak flame */}

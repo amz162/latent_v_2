@@ -2,6 +2,19 @@ import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { getActorId } from "@/lib/latent/actor";
 import { resolveEffectivePermissions } from "@/lib/latent/access-control";
+import { earnPoints } from "@/lib/latent/points";
+
+/** Task 163 — the actor's first-ever alert (either kind) earns
+ *  first_alert points. Call BEFORE creating the new alert. */
+async function earnFirstAlertIfFirst(actorId: string): Promise<void> {
+  const [priceCount, annCount] = await Promise.all([
+    db.priceAlert.count({ where: { actorId } }),
+    db.announcementAlert.count({ where: { actorId } }),
+  ]);
+  if (priceCount + annCount === 0) {
+    await earnPoints(actorId, "first_alert", "first").catch(() => {});
+  }
+}
 
 export const dynamic = "force-dynamic";
 
@@ -94,6 +107,7 @@ export async function POST(req: NextRequest) {
       if (!Number.isFinite(targetPrice) || targetPrice <= 0) {
         return NextResponse.json({ error: "invalid_target_price" }, { status: 400 });
       }
+      await earnFirstAlertIfFirst(actorId);
       await db.priceAlert.create({
         data: { actorId, symbol, direction, targetPrice, status: "ACTIVE" },
       });
@@ -103,6 +117,7 @@ export async function POST(req: NextRequest) {
     case "announcement": {
       const symbol = cleanSymbol(body.symbol);
       if (!symbol) return NextResponse.json({ error: "invalid_symbol" }, { status: 400 });
+      await earnFirstAlertIfFirst(actorId);
       // Unique (actorId, symbol): re-adding the same stock is a no-op.
       await db.announcementAlert.upsert({
         where: { actorId_symbol: { actorId, symbol } },

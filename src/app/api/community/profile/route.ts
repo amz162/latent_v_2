@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { getActorId } from "@/lib/latent/actor";
 import { ensureCommunityProfile, shapeProfile } from "@/lib/latent/community-profile";
+import { earnPoints } from "@/lib/latent/points";
 
 export const dynamic = "force-dynamic";
 
@@ -83,9 +84,14 @@ export async function POST(req: NextRequest) {
         where: { referredActorId: actorId },
       });
       if (!already) {
-        await db.referral.create({
+        const referral = await db.referral.create({
           data: { referrerActorId: referrer.actorId, referredActorId: actorId },
         });
+        // Task 163 — a referral becomes "effective" at the moment it is
+        // recorded here (this row is also what checkInviteMilestones
+        // counts), so the referrer's invite_effective points land at
+        // the same point. Idempotent on the referral id.
+        await earnPoints(referrer.actorId, "invite_effective", referral.id).catch(() => {});
       }
     }
   }

@@ -283,3 +283,88 @@ body.font-urdu h3 {
 @media (prefers-reduced-motion: reduce) {
   .latent-marquee { animation: none; }
 }
+
+/* Task 163 (Phase 4) — fun layer.
+   .card-fun is the social/fun surface: rounder (24px), a warmer tint
+   over the usual card navy, used ONLY by Community / League / Seekhna /
+   Check-in / Points cards. Data-heavy views keep the 14px data cards.
+   These rules are unlayered so they beat Tailwind's layered utilities
+   (same trick as the Task 161 mobile rules). */
+.card-fun {
+  border-radius: 24px !important;
+  background:
+    linear-gradient(155deg, rgba(255, 179, 0, 0.055), rgba(124, 77, 255, 0.05) 55%, rgba(0, 230, 118, 0.04)),
+    #151A2C;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+/* Celebration burst (Phase 4): 3D icons / emoji pop, float up and
+   fade. Pure CSS; the component is pointer-events-none and the whole
+   layer is hidden for reduced-motion users. */
+@keyframes latent-celebrate-pop {
+  0% { opacity: 0; transform: translateY(14px) scale(0.4) rotate(-8deg); }
+  18% { opacity: 1; transform: translateY(0) scale(1.12) rotate(3deg); }
+  32% { transform: translateY(-4px) scale(1) rotate(0deg); }
+  75% { opacity: 1; transform: translateY(-16px) scale(1.02); }
+  100% { opacity: 0; transform: translateY(-30px) scale(0.92); }
+}
+.celebration-burst {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 16vh;
+  pointer-events: none;
+}
+.celebration-burst img {
+  width: 56px;
+  height: 56px;
+  margin: 0 6px;
+  opacity: 0;
+  animation: latent-celebrate-pop 1.25s ease-out forwards;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45));
+}
+@media (prefers-reduced-motion: reduce) {
+  .celebration-burst { display: none; }
+}
+
+/* Task 163 (Phase 6) — polish: soft Material-3-style motion. Gentle
+   150–300ms ease on interactive elements, a hover lift ONLY on fun
+   cards, and a subtle fade-in for view containers. */
+a,
+button {
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.card-fun {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.card-fun:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+@keyframes latent-view-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.latent-view-in {
+  animation: latent-view-in 0.28s ease-out;
+}
+/* Reduced motion: kill animations/transitions globally. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

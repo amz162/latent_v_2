@@ -1107,3 +1107,45 @@ model DailyCheckIn {
   @@unique([actorId, day])
   @@index([actorId])
 }
+
+// Task 163 — points economy ledger. Every earn/spend/adjust lands here
+// (check-ins ALSO mirror a kind="checkin" row for the unified activity
+// feed, but those rows are display-only: the balance counts check-in
+// points once, via DailyCheckIn — see lib/latent/points.ts).
+// Balance = sum(DailyCheckIn.points) + sum(delta over non-checkin rows).
+model PointsLedger {
+  id        String   @id @default(cuid())
+  actorId   String
+  delta     Int
+  kind      String // checkin | lesson_complete | league_pick | community_call | invite_effective | first_portfolio | first_alert | spend | admin_adjust
+  ref       String? // idempotency / provenance key (lesson slug, pick id, offer ref…)
+  note      String?
+  createdAt DateTime @default(now())
+
+  @@index([actorId, createdAt])
+  @@index([kind, ref])
+}
+
+// Task 163 — a 24h pass bought with points: overrides a plan DENY for
+// one tab permission (tabKey stores the permission key, e.g. tab.alerts).
+model PointsTabPass {
+  id        String   @id @default(cuid())
+  actorId   String
+  tabKey    String // permission key, e.g. "tab.alerts"
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([actorId, expiresAt])
+}
+
+// Task 163 — streak freeze bought with points. An unused freeze
+// (usedForDay = null) bridges exactly one missed check-in day; when it
+// saves a streak, usedForDay is set to the missed date (YYYY-MM-DD, PKT).
+model PointsFreeze {
+  id        String   @id @default(cuid())
+  actorId   String
+  usedForDay String?
+  createdAt DateTime @default(now())
+
+  @@index([actorId, usedForDay])
+}

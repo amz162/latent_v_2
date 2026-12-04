@@ -1,22 +1,28 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { getActorId } from "@/lib/latent/actor";
+import { getPointsConfig } from "@/lib/latent/points-config";
+import { earnPoints, getBalance } from "@/lib/latent/points";
 
 export const dynamic = "force-dynamic";
 
 /**
  * Task 162 — daily check-in streak (Daraz-style).
+ * Task 163 — points-economy integration:
+ *   - cycle points come from points-config (admin-editable),
+ *   - each check-in mirrors a kind="checkin" row into PointsLedger
+ *     (display-only; the balance counts DailyCheckIn points once),
+ *   - totalPoints is the UNIFIED wallet balance (lib/latent/points.ts),
+ *   - a streak freeze (PointsFreeze) bridges exactly ONE missed day:
+ *     when the last check-in was 2 days ago and an unused freeze
+ *     exists, the missed day counts as bridged. GET shows the streak
+ *     as alive (freeze not yet consumed); POST consumes the freeze
+ *     when the user actually checks in.
  *
- * One check-in per actor per Asia/Karachi calendar day. Points follow the
- * position inside a repeating 7-day cycle: [5, 5, 10, 10, 15, 20, 30].
- * The streak counts consecutive days; it stays "alive" when the last
- * check-in was yesterday (the user can still extend it today).
- *
- * GET  /api/checkin → { checkedToday, streak, totalPoints, cycle, nextPoints }
+ * GET  /api/checkin → { checkedToday, streak, totalPoints, cycle, nextPoints, freezes }
  * POST /api/checkin → same state + { alreadyChecked } (idempotent)
  */
 
-const CYCLE_POINTS = [5, 5, 10, 10, 15, 20, 30];
 const TZ = "Asia/Karachi";
 
 /** YYYY-MM-DD for `date` in Asia/Karachi. */
@@ -35,9 +41,9 @@ function shiftDay(day: string, delta: number): string {
   return d.toISOString().slice(0, 10);
 }
 
-function positionOf(streak: number): number {
-  // 1-based position inside the repeating 7-day cycle.
-  return ((streak - 1) % 7) + 1;
+function positionOf(streak: number, cycleLen: number): number {
+  // 1-based position inside the repeating cycle.
+  return ((streak - 1) % cycleLen) + 1;
 }
 
 interface CheckInState {
@@ -46,30 +52,57 @@ interface CheckInState {
   totalPoints: number;
   cycle: { points: number; state: "done" | "today" | "upcoming" }[];
   nextPoints: number;
+  freezes: number;
+  /** The missed day (YYYY-MM-DD) an unused freeze is currently holding
+   *  the streak open for, or null. Internal: POST consumes it. */
+  pendingFreezeDay: string | null;
 }
 
 async function buildState(actorId: string): Promise<CheckInState> {
-  const rows = await db.dailyCheckIn.findMany({
-    where: { actorId },
-    orderBy: { day: "desc" },
-    take: 400,
-    select: { day: true, points: true },
-  });
+  const [rows, freezeRows, cfg, balance] = await Promise.all([
+    db.dailyCheckIn.findMany({
+      where: { actorId },
+      orderBy: { day: "desc" },
+      take: 400,
+      select: { day: true, points: true },
+    }),
+    db.pointsFreeze.findMany({ where: { actorId }, select: { usedForDay: true } }),
+    getPointsConfig(),
+    getBalance(actorId),
+  ]);
+  const cyclePoints = cfg.checkinCycle;
 
-  const totalPoints = rows.reduce((sum, r) => sum + r.points, 0);
   const daySet = new Set(rows.map((r) => r.day));
+  const frozenDays = new Set(
+    freezeRows.map((f) => f.usedForDay).filter((d): d is string => !!d),
+  );
+  const unusedFreezes = freezeRows.filter((f) => !f.usedForDay).length;
+  const effectiveSet = new Set([...daySet, ...frozenDays]);
+
   const today = dayString(new Date());
   const checkedToday = daySet.has(today);
+  const yesterday = shiftDay(today, -1);
+
+  // Freeze bridge: exactly one missed day (last check-in 2 days ago),
+  // an unused freeze exists, and that missed day is not already bridged.
+  let pendingFreezeDay: string | null = null;
+  if (!checkedToday && unusedFreezes > 0 && !frozenDays.has(yesterday)) {
+    const lastDay = rows.length ? rows[0].day : null;
+    if (lastDay === shiftDay(today, -2)) pendingFreezeDay = yesterday;
+  }
+  const walkSet = pendingFreezeDay
+    ? new Set([...effectiveSet, pendingFreezeDay])
+    : effectiveSet;
 
   // Streak anchor: today if checked, else yesterday (still alive), else none.
   let anchor: string | null = null;
-  if (checkedToday) anchor = today;
-  else if (daySet.has(shiftDay(today, -1))) anchor = shiftDay(today, -1);
+  if (walkSet.has(today)) anchor = today;
+  else if (walkSet.has(yesterday)) anchor = yesterday;
 
   let streak = 0;
   if (anchor) {
     let cursor = anchor;
-    while (daySet.has(cursor)) {
+    while (walkSet.has(cursor)) {
       streak += 1;
       cursor = shiftDay(cursor, -1);
     }
@@ -77,8 +110,10 @@ async function buildState(actorId: string): Promise<CheckInState> {
 
   // Cycle view: if checked today, the current position is the streak's
   // position; otherwise the next check-in lands on streak+1's position.
-  const currentPos = checkedToday ? positionOf(streak) : positionOf(streak + 1);
-  const cycle = CYCLE_POINTS.map((points, i) => {
+  const currentPos = checkedToday
+    ? positionOf(streak, cyclePoints.length)
+    : positionOf(streak + 1, cyclePoints.length);
+  const cycle = cyclePoints.map((points, i) => {
     const pos = i + 1;
     let state: "done" | "today" | "upcoming";
     if (pos < currentPos) state = "done";
@@ -90,10 +125,17 @@ async function buildState(actorId: string): Promise<CheckInState> {
   return {
     checkedToday,
     streak,
-    totalPoints,
+    totalPoints: balance,
     cycle,
-    nextPoints: checkedToday ? 0 : CYCLE_POINTS[currentPos - 1],
+    nextPoints: checkedToday ? 0 : cyclePoints[currentPos - 1],
+    freezes: unusedFreezes,
+    pendingFreezeDay,
   };
+}
+
+function publicState(s: CheckInState) {
+  const { pendingFreezeDay: _internal, ...pub } = s;
+  return pub;
 }
 
 export async function GET(req: NextRequest) {
@@ -102,7 +144,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "actor_required" }, { status: 401 });
   }
   const state = await buildState(actorId);
-  return NextResponse.json(state);
+  return NextResponse.json(publicState(state));
 }
 
 export async function POST(req: NextRequest) {
@@ -113,12 +155,28 @@ export async function POST(req: NextRequest) {
 
   const before = await buildState(actorId);
   if (before.checkedToday) {
-    return NextResponse.json({ ...before, alreadyChecked: true });
+    return NextResponse.json({ ...publicState(before), alreadyChecked: true });
+  }
+
+  // Consume the freeze that is holding this streak open (if any) BEFORE
+  // today's check-in lands, so the chain Mon→(frozen Tue)→Wed holds.
+  if (before.pendingFreezeDay) {
+    const unused = await db.pointsFreeze.findFirst({
+      where: { actorId, usedForDay: null },
+      orderBy: { createdAt: "asc" },
+    });
+    if (unused) {
+      await db.pointsFreeze.update({
+        where: { id: unused.id },
+        data: { usedForDay: before.pendingFreezeDay },
+      });
+    }
   }
 
   const today = dayString(new Date());
+  const cfg = await getPointsConfig();
   const newStreak = before.streak + 1;
-  const points = CYCLE_POINTS[positionOf(newStreak) - 1];
+  const points = cfg.checkinCycle[positionOf(newStreak, cfg.checkinCycle.length) - 1];
   try {
     await db.dailyCheckIn.create({
       data: { actorId, day: today, points },
@@ -126,9 +184,12 @@ export async function POST(req: NextRequest) {
   } catch {
     // Unique-constraint race (double click / two tabs) — treat as checked.
     const state = await buildState(actorId);
-    return NextResponse.json({ ...state, alreadyChecked: true });
+    return NextResponse.json({ ...publicState(state), alreadyChecked: true });
   }
+  // Mirror into the points ledger for the unified activity feed
+  // (display-only row — balance counts DailyCheckIn, see points.ts).
+  await earnPoints(actorId, "checkin", today, points).catch(() => {});
 
   const state = await buildState(actorId);
-  return NextResponse.json({ ...state, alreadyChecked: false, earnedPoints: points });
+  return NextResponse.json({ ...publicState(state), alreadyChecked: false, earnedPoints: points });
 }
