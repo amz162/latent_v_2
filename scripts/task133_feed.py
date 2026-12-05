@@ -380,6 +380,12 @@ def daily_paper_cycle() -> None:
     logged and never blocks the feed."""
     import subprocess
     git_bus_pull()   # z.ai bus inbound: GLM decisions pushed from the z.ai run
+    try:
+        _con = db()
+        predictions_import(_con)   # Task 165: merge z.ai prediction exports the pull just landed
+        _con.close()
+    except Exception as e:  # noqa: BLE001
+        log(f"predictions_import failed: {e}")
     glm_watchdog()
     news_fetch()     # fresh Dawn/BR/The News cache for tonight's GLM evidence
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -584,6 +590,107 @@ def macro_import(con: sqlite3.Connection) -> dict:
     if n:
         log(f"macro_import: {n} macro rows upserted from the bus file")
     return {"imported": n}
+
+
+def _bus_export_files(kind: str) -> list:
+    """All bus export files for a kind ('predictions' | 'risk_levels'):
+    the single file plus any .partN siblings, in stable order."""
+    import glob as _glob
+    bus = os.path.join(REPO, "data", "bus")
+    files = set()
+    for pat in (f"{kind}_export.jsonl.gz", f"{kind}_export.part*.jsonl.gz"):
+        files.update(_glob.glob(os.path.join(bus, pat)))
+    return sorted(files)
+
+
+def _import_jsonl_gz(con: sqlite3.Connection, table: str, files: list) -> dict:
+    """Insert rows from gzip JSONL export files into `table`, skipping
+    rows that already exist (INSERT OR IGNORE against the table's
+    unique keys). The column set is introspected from the live table;
+    unknown JSON keys are ignored and missing nullable/defaulted
+    columns are filled where the table requires them. Returns
+    {read, inserted, skipped}."""
+    import gzip
+    import uuid
+    cols = [r[1] for r in con.execute(f"PRAGMA table_info({table})")]
+    colset = set(cols)
+    read = inserted = skipped = 0
+    now_iso = datetime.now(timezone.utc).isoformat()
+    for path in files:
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    row = json.loads(line)
+                except Exception:  # noqa: BLE001
+                    skipped += 1
+                    continue
+                read += 1
+                vals = {c: row[c] for c in cols if c in row and row[c] is not None}
+                if table == "PredictionHistory":
+                    if "dedupKey" in colset and not vals.get("dedupKey"):
+                        # Established convention: symbol|modelId|{horizon}d|dataCutoff
+                        vals["dedupKey"] = (f"{row.get('symbol')}|{row.get('modelId')}|"
+                                            f"{row.get('horizon')}d|{row.get('dataCutoff')}")
+                    if "dedupKey" not in colset:
+                        # No dedupKey column: dedupe on the natural tuple.
+                        hit = con.execute(
+                            "SELECT 1 FROM PredictionHistory WHERE symbol=? AND modelId=?"
+                            " AND horizon=? AND dataCutoff=? LIMIT 1",
+                            (row.get("symbol"), row.get("modelId"),
+                             row.get("horizon"), row.get("dataCutoff"))).fetchone()
+                        if hit:
+                            skipped += 1
+                            continue
+                if "id" in colset and not vals.get("id"):
+                    vals["id"] = uuid.uuid4().hex
+                for tc in ("createdAt", "updatedAt", "computedAt"):
+                    if tc in colset and tc not in vals:
+                        vals[tc] = now_iso
+                names = list(vals.keys())
+                cur = con.execute(
+                    f"INSERT OR IGNORE INTO {table} ({', '.join(names)})"
+                    f" VALUES ({', '.join('?' * len(names))})",
+                    [vals[n] for n in names])
+                if cur.rowcount == 1:
+                    inserted += 1
+                else:
+                    skipped += 1
+    return {"read": read, "inserted": inserted, "skipped": skipped}
+
+
+def predictions_import(con: sqlite3.Connection) -> dict:
+    """Task 165 — merge z.ai-side prediction exports that arrive via the
+    GitHub bus into PredictionHistory / PredictionRiskLevels.
+
+    The z.ai activation run (38 models, 54,834 rows @ 2026-12-03) lives
+    only in the z.ai sandbox DB; instead of pushing a whole DB snapshot
+    it exports row-level files — data/bus/predictions_export*.jsonl.gz
+    and data/bus/risk_levels_export*.jsonl.gz (one JSON object per row,
+    all columns) — which the daemon's nightly git pull lands here.
+    Absent files = quiet no-op. Idempotent: dedupe on
+    PredictionHistory.dedupKey (unique) / the (symbol, modelId,
+    horizon, dataCutoff) tuple, and on PredictionRiskLevels.predictionId
+    (unique). Existing rows are never overwritten or deleted."""
+    totals = {}
+    any_files = False
+    for kind, table in (("predictions", "PredictionHistory"),
+                        ("risk_levels", "PredictionRiskLevels")):
+        files = _bus_export_files(kind)
+        if not files:
+            totals[table] = {"read": 0, "inserted": 0, "skipped": 0}
+            continue
+        any_files = True
+        r = _import_jsonl_gz(con, table, files)
+        totals[table] = r
+        log(f"predictions_import: {table}: {r['read']} read / {r['inserted']} inserted"
+            f" / {r['skipped']} skipped from {len(files)} file(s)")
+    con.commit()
+    if not any_files:
+        log("predictions_import: no bus export — nothing to import")
+    return totals
 
 
 def market_meta() -> dict:
@@ -924,7 +1031,7 @@ def daemon() -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Task 133 self-hosted PSX feed")
-    ap.add_argument("cmd", choices=["board-once", "eod", "daemon", "today-sweep", "announcements", "payouts", "index", "meta"])
+    ap.add_argument("cmd", choices=["board-once", "eod", "daemon", "today-sweep", "announcements", "payouts", "index", "meta", "predictions-import"])
     ap.add_argument("--limit", type=int, default=15, help="EOD bars per symbol to fetch")
     args = ap.parse_args()
     con = db()
@@ -947,6 +1054,9 @@ def main() -> int:
         return 0
     if args.cmd == "meta":
         market_meta()
+        return 0
+    if args.cmd == "predictions-import":
+        predictions_import(con)
         return 0
     daemon()
     return 0
