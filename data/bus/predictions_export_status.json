@@ -1,0 +1,89 @@
+{
+  "exportedAt": "2026-12-05T00:46:28.810691+00:00",
+  "source": "z.ai sandbox DB db/custom.db (exported read-only; DB snapshot db/custom.db.gz untouched and not pushed)",
+  "dataCutoffFilter": ">= 2026-12-03",
+  "files": {
+    "data/bus/predictions_export.jsonl.gz": {
+      "rows": 54839
+    },
+    "data/bus/risk_levels_export.jsonl.gz": {
+      "rows": 5
+    }
+  },
+  "splitIntoParts": false,
+  "predictionHistory": {
+    "totalExported": 54839,
+    "distinctModelIds": 39,
+    "perCutoffPerModel": {
+      "2026-12-03": {
+        "ARIMA": 1443,
+        "Announcements Engine (GM)": 1443,
+        "BB Mean Reversion (X)": 1443,
+        "Breakout RelVol (X)": 1443,
+        "CNN-LSTM": 1443,
+        "Final Consensus": 1443,
+        "Fundamental Engine (GM)": 1443,
+        "GARCH": 1443,
+        "GRU": 1443,
+        "Gian-Ensemble (GIAN)": 1443,
+        "Gian-Extender (GIAN-EXT)": 1443,
+        "GoldenCross-7/30": 5,
+        "Holt-Winters": 1443,
+        "Informer": 1443,
+        "Kalman Filter": 1443,
+        "LSTM": 1443,
+        "M-Ensemble (M)": 1443,
+        "Majority Vote": 1443,
+        "Market Regime (X)": 1443,
+        "Meta-Label CG (X)": 1443,
+        "N-BEATS": 1443,
+        "PSX Cost-Aware Trade Classifier": 1443,
+        "PSX Net-Expectancy Meta Model": 1443,
+        "PatchTST": 1443,
+        "Probability-Weighted": 1443,
+        "Prophet": 1443,
+        "RSI Divergence (X)": 1443,
+        "Reference CNN-LSTM — PSX Adaptation": 1443,
+        "Reference LSTM — PSX Adaptation": 1443,
+        "Relative Strength (X)": 1443,
+        "TabNet": 1443,
+        "Technical Engine (GM)": 1443,
+        "Tier-Weighted": 1443,
+        "TimesNet": 1443,
+        "Transformer-LSTM": 1443,
+        "Trend Multi-TF (X)": 1443,
+        "Trend Pullback (X)": 1443,
+        "Triple Barrier Dyn (X)": 1443,
+        "Vol Contraction (X)": 1443
+      }
+    },
+    "signalBreakdown": {
+      "BUY": 21005,
+      "HOLD": 33834
+    },
+    "kindBreakdown": {
+      "prospective": 54839
+    },
+    "note": "38 live models x 1443 symbols = 54,834 rows (matches the activation run), plus 5 partial rows for GoldenCross-7/30 (late partial run, same cutoff) = 54,839 total. All rows exported unfiltered; dedupKey exported exactly as stored (local convention symbol|modelId|{horizon}|dataCutoff).",
+    "partialModels": {
+      "GoldenCross-7/30": 5
+    },
+    "fullModels": 38
+  },
+  "predictionRiskLevels": {
+    "totalExported": 5,
+    "joinKey": "predictionId -> PredictionHistory.id",
+    "keying": "table has no dataCutoff column; levels are keyed by effectiveCutoff, so rows were matched to the exported predictions via predictionId",
+    "note": "risk levels were NOT computed for the full 38-model activation set in this DB — only 5 rows exist matching the exported predictions (all GoldenCross-7/30). Main side can regenerate the full matrix via scripts/compute_risk_levels.ts."
+  },
+  "maxOhlcvBarDate": "2026-12-03",
+  "freshRun20261204": {
+    "ran": false,
+    "reason": "OhlcvBar max date is 2026-12-03; bars do not reach 2026-12-04, so the optional same-day activation run was skipped per step 6"
+  },
+  "problems": [
+    "GoldenCross-7/30 has only 5 rows at cutoff 2026-12-03 (partial late run); the other 38 models have 1443 rows each.",
+    "PredictionRiskLevels coverage for the activation set is 5 rows; the 3,763 rows at effectiveCutoff 2026-12-02 belong to the older 2026-12-02 prediction set and were NOT exported.",
+    "No file exceeded GitHub's 100 MB limit; no split needed."
+  ]
+}
