@@ -11,10 +11,12 @@ import { useEffect, useState } from "react";
 
 const EVENT = "latent-celebrate";
 
+// Task 166 — the static 3D icon pack was removed (live 3D via
+// Fx3D replaced it); the burst now uses the OpenMoji /emoji/ set only.
 const ICON_SETS: string[][] = [
-  ["/emoji/party.svg", "/fun/trophy.webp", "/emoji/star.svg", "/fun/gift-box.webp"],
-  ["/fun/fire.webp", "/emoji/fire.svg", "/fun/star.webp", "/emoji/trophy.svg"],
-  ["/fun/rocket.webp", "/emoji/gift.svg", "/fun/medal.webp", "/emoji/party.svg"],
+  ["/emoji/party.svg", "/emoji/trophy.svg", "/emoji/star.svg", "/emoji/gift.svg"],
+  ["/emoji/fire.svg", "/emoji/trophy.svg", "/emoji/star.svg", "/emoji/party.svg"],
+  ["/emoji/gift.svg", "/emoji/party.svg", "/emoji/trophy.svg", "/emoji/fire.svg"],
 ];
 
 export function fireCelebration() {

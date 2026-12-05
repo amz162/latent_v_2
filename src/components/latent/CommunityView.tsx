@@ -4,6 +4,15 @@ import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { actorHeaders, levelFor } from "@/lib/latent/actor-client";
 import { useI18n } from "@/lib/latent/i18n";
 import { StockSearch } from "./StockSearch";
+import { Loader3D } from "@/components/latent/Loader3D";
+import dynamic from "next/dynamic";
+
+// Task 166 — live 3D (three.js), lazy-mounted; replaces the removed
+// static 3D icon pack (removed) in the empty states below.
+const Fx3D = dynamic(() => import("./Fx3D").then((m) => m.Fx3D), {
+  ssr: false,
+  loading: () => null,
+});
 
 /**
  * Task 157 — Community v2.
@@ -462,7 +471,7 @@ export function CommunityView() {
         <p className="text-sm text-[#94A3B8] mt-0.5">{t("comm2.subtitle")}</p>
       </div>
 
-      {loading && <div className="text-sm text-[#94A3B8] py-8 text-center">{t("comm.loading")}</div>}
+      {loading && <Loader3D label={t("comm.loading")} />}
       {error && <div className="rounded-xl border border-[#FF5252]/30 bg-[#FF5252]/10 text-[#FF5252] text-sm p-4">{error}</div>}
 
       {/* My profile card — auto name + avatar, no picker */}
@@ -647,8 +656,9 @@ export function CommunityView() {
           <div className="text-sm font-semibold text-[#F4F7FB]">{t("comm.latest_posts")}</div>
           {!loading && feed.length === 0 && (
             <div className="flex flex-col items-center gap-2 py-6 text-center">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/fun/chat.webp" alt="" className="h-14 w-14" />
+              <div className="w-28">
+                <Fx3D variant="candles" height={88} />
+              </div>
               <p className="text-sm text-[#94A3B8]">{t("fun.community_empty")}</p>
             </div>
           )}
@@ -831,8 +841,9 @@ export function CommunityView() {
           <p className="text-xs text-[#64748B] mb-3">{t("comm2.leaderboard_note")}</p>
           {leaderboard.length === 0 && (
             <div className="flex items-center gap-3">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/fun/medal.webp" alt="" className="h-10 w-10 shrink-0" />
+              <div className="w-10 shrink-0">
+                <Fx3D variant="coin" height={40} />
+              </div>
               <p className="text-sm text-[#94A3B8]">{t("fun.community_lb_empty")}</p>
             </div>
           )}

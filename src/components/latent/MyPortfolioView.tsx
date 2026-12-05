@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { actorHeaders } from "@/lib/latent/actor-client";
 import { useI18n } from "@/lib/latent/i18n";
 import { StockSearch } from "./StockSearch";
+import { Loader3D } from "@/components/latent/Loader3D";
 
 /**
  * Task 152 — "Mera Portfolio Check": the layman portfolio tool.
@@ -282,7 +283,7 @@ export function MyPortfolioView() {
         </p>
       </div>
 
-      {loading && <div className="text-sm text-[#94A3B8] py-8 text-center">{t("port.loading")}</div>}
+      {loading && <Loader3D label={t("port.loading")} />}
       {error && <div className="rounded-xl border border-[#FF5252]/30 bg-[#FF5252]/10 text-[#FF5252] text-sm p-4">{error}</div>}
 
       {data && (

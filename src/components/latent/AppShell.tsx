@@ -5,6 +5,7 @@ import { useLatentStore } from "@/lib/latent/store";
 import { permissionForView } from "@/lib/latent/view-acl";
 import { AppFrame } from "./AppFrame";
 import { Dashboard } from "./Dashboard";
+import { Loader3D } from "./Loader3D";
 import dynamic from "next/dynamic";
 
 // Task 145 — every non-default view is lazy-loaded. Before this, AppShell
@@ -13,9 +14,12 @@ import dynamic from "next/dynamic";
 // and first load on a phone paid for tabs the user may never open. Now
 // each view's JS downloads only when that view is first opened.
 function ViewLoading() {
+  // Task 166 — the lazy-view fallback is now the shared 3D loader
+  // (spinning gold coin + orbiting particles). Loader3D mounts Fx3D
+  // through next/dynamic, so three.js stays out of this shell's bundle.
   return (
-    <div className="min-h-[50vh] flex items-center justify-center text-sm text-[#94A3B8]">
-      Loading…
+    <div className="min-h-[50vh] flex items-center justify-center">
+      <Loader3D />
     </div>
   );
 }

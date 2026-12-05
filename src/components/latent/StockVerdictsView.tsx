@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useI18n } from "@/lib/latent/i18n";
 import { StockSearch } from "./StockSearch";
+import { Loader3D } from "@/components/latent/Loader3D";
 
 /**
  * Task 146 — AI Verdicts tab (replaces the Golden Cross tab in the UI;
@@ -119,7 +120,7 @@ export function StockVerdictsView() {
         </div>
       </div>
 
-      {loading && <div className="text-sm text-[#94A3B8] py-8 text-center">{t("common.loading")}</div>}
+      {loading && <Loader3D label={t("common.loading")} />}
       {error && <div className="rounded-xl border border-[#FF5252]/30 bg-[#FF5252]/10 text-[#FF5252] text-sm p-4">{error}</div>}
       {data?.note && <div className="rounded-xl border border-white/10 bg-[#111726] text-sm text-[#94A3B8] p-4">{data.note}</div>}
 

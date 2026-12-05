@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useI18n } from "@/lib/latent/i18n";
+import { Loader3D } from "@/components/latent/Loader3D";
 
 /**
  * Task 152 — Calendar tab: aanay wale aur haal ke company RESULTS
@@ -77,7 +78,7 @@ export function CalendarView() {
         </p>
       </div>
 
-      {loading && <div className="text-sm text-[#94A3B8] py-8 text-center">{t("cal.loading")}</div>}
+      {loading && <Loader3D label={t("cal.loading")} />}
       {error && <div className="rounded-xl border border-[#FF5252]/30 bg-[#FF5252]/10 text-[#FF5252] text-sm p-4">{error}</div>}
 
       {data && (

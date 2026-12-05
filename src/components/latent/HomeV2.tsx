@@ -6,6 +6,14 @@ import { Button } from "@/components/ui/button";
 import { BrandMark } from "./BrandMark";
 import { useLatentStore } from "@/lib/latent/store";
 import { useI18n } from "@/lib/latent/i18n";
+import dynamic from "next/dynamic";
+
+// Task 166 — live 3D hero visual (three.js), lazy-mounted so the
+// library never enters the landing bundle.
+const Fx3D = dynamic(() => import("./Fx3D").then((m) => m.Fx3D), {
+  ssr: false,
+  loading: () => null,
+});
 import {
   ArrowRight,
   Newspaper,
@@ -176,6 +184,21 @@ export function HomeV2() {
           >
             {t("landing.cta.build_plan")}
           </Button>
+        </div>
+
+        {/* Task 166 — live 3D market visual (three.js candlesticks +
+            gold coin energy, rendered in the browser). Sits between
+            the hero copy and the trust strip as the hero card. */}
+        <div className="relative rounded-3xl border border-white/[0.08] bg-[#0D1220]/80 overflow-hidden mb-16">
+          <div className="flex items-center justify-between px-5 pt-4">
+            <div className="text-[10px] uppercase tracking-wider text-[#64748B]">
+              {t("dash3d.title")}
+            </div>
+            <Badge variant="outline" className="border-[#00E676]/40 text-[#00E676] font-mono text-[10px]">
+              3D · LIVE
+            </Badge>
+          </div>
+          <Fx3D variant="candles" height={240} />
         </div>
 
         {/* Trust strip */}

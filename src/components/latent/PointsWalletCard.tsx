@@ -13,6 +13,14 @@ import { useI18n } from "@/lib/latent/i18n";
 import { actorHeaders } from "@/lib/latent/actor-client";
 import { fireCelebration } from "@/components/latent/CelebrationBurst";
 import { Coins, Snowflake, Trophy, ChevronDown, Check } from "lucide-react";
+import dynamic from "next/dynamic";
+
+// Task 166 — live 3D gold coin (three.js), lazy-mounted; replaces the
+// removed static wallet icon.
+const Fx3D = dynamic(() => import("./Fx3D").then((m) => m.Fx3D), {
+  ssr: false,
+  loading: () => null,
+});
 
 interface WalletState {
   balance: number;
@@ -91,8 +99,9 @@ export function PointsWalletCard() {
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
           {/* Balance */}
           <div className="flex items-center gap-3">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/fun/wallet.webp" alt="" className="h-11 w-11" />
+            <div className="w-11 shrink-0">
+              <Fx3D variant="coin" height={44} />
+            </div>
             <div>
               <div className="text-xl font-bold text-[#F4F7FB] leading-none font-mono">
                 {state.balance.toLocaleString()}{" "}

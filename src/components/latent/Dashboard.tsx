@@ -12,6 +12,15 @@ import { TrendingUp, Target, Activity, Zap, ArrowRight, Sparkles, LineChart, Sli
 import { CheckInCard } from "@/components/latent/CheckInCard";
 import { PointsWalletCard } from "@/components/latent/PointsWalletCard";
 import { CelebrationBurst } from "@/components/latent/CelebrationBurst";
+import { Loader3D } from "@/components/latent/Loader3D";
+import dynamic from "next/dynamic";
+
+// Task 166 — live 3D (three.js) is mounted lazily so it never enters
+// the dashboard's static bundle.
+const Fx3D = dynamic(() => import("@/components/latent/Fx3D").then((m) => m.Fx3D), {
+  ssr: false,
+  loading: () => null,
+});
 
 // Shape returned by /api/signals/all (batch endpoint that filters the CL
 // Ensemble consensus across all 361 PSX stocks to BUY/SELL signals with
@@ -226,6 +235,21 @@ export function Dashboard() {
           </Card>
         )}
 
+        {/* Task 166 — slim live-3D market card (three.js candlesticks).
+            Lives inside the "market" block, so Apna Dashboard prefs
+            (reorder / hide) apply to it like the strip above. */}
+        <Card className="bg-[#131829] border-white/[0.08] mb-6 overflow-hidden">
+          <CardContent className="p-0">
+            <div className="flex items-center justify-between px-4 pt-3">
+              <div className="text-[10px] uppercase tracking-wider text-[#64748B]">
+                {t("dash3d.title")}
+              </div>
+              <div className="text-[10px] text-[#64748B]">{t("dash3d.subtitle")}</div>
+            </div>
+            <Fx3D variant="candles" height={132} />
+          </CardContent>
+        </Card>
+
         </div>
 
         {/* Daily check-in streak (Task 162) — dashboard block: checkin */}
@@ -334,11 +358,7 @@ export function Dashboard() {
               </div>
 
               {loading ? (
-                <div className="space-y-3">
-                  {[1, 2, 3].map((i) => (
-                    <Skeleton key={i} className="h-16 w-full bg-white/[0.04]" />
-                  ))}
-                </div>
+                <Loader3D height={110} />
               ) : activeSignals.length === 0 ? (
                 <div className="text-center py-8">
                   <Zap className="h-8 w-8 text-[#00E676]/30 mx-auto mb-2" />

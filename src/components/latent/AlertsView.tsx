@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { actorHeaders } from "@/lib/latent/actor-client";
 import { useI18n } from "@/lib/latent/i18n";
 import { StockSearch } from "./StockSearch";
+import { Loader3D } from "@/components/latent/Loader3D";
 
 /**
  * Task 152 — Alerts tab.
@@ -125,7 +126,7 @@ export function AlertsView() {
 
       {error && <div className="rounded-xl border border-[#FF5252]/30 bg-[#FF5252]/10 text-[#FF5252] text-sm p-4">{error}</div>}
       {msg && <div className="rounded-xl border border-[#00E676]/30 bg-[#00E676]/10 text-[#00E676] text-sm p-4">{msg}</div>}
-      {loading && <div className="text-sm text-[#94A3B8] py-8 text-center">{t("alerts.loading")}</div>}
+      {loading && <Loader3D label={t("alerts.loading")} />}
 
       {data && (
         <>

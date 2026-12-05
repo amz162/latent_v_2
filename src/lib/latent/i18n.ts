@@ -839,6 +839,10 @@ const dict: Dict = {
   "fun.community_empty": { en: "No posts yet — be the first to start the conversation!", roman_urdu: "Abhi koi post nahi — pehli guftagu aap shuru karein!", urdu: "ابھی کوئی پوسٹ نہیں — پہلی گفتگو آپ شروع کریں!" },
   "fun.league_empty": { en: "No picks yet — the trophy is waiting for its first player!", roman_urdu: "Abhi koi pick nahi — trophy pehle khiladi ki muntazir hai!", urdu: "ابھی کوئی پک نہیں — ٹرافی پہلے کھلاڑی کی منتظر ہے!" },
   "fun.community_lb_empty": { en: "No players on the board yet — the race starts with you!", roman_urdu: "Board par abhi koi khiladi nahi — race aap se shuru hoti hai!", urdu: "بورڈ پر ابھی کوئی کھلاڑی نہیں — ریس آپ سے شروع ہوتی ہے!" },
+
+  // Task 166 — live 3D (Three.js) card labels
+  "dash3d.title": { en: "Market in 3D", roman_urdu: "Market 3D mein", urdu: "مارکیٹ تھری ڈی میں" },
+  "dash3d.subtitle": { en: "Live 3D candlesticks", roman_urdu: "Live 3D candlesticks", urdu: "لائیو تھری ڈی کینڈلز" },
 };
 
 interface I18nState {

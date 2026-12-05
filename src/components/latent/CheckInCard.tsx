@@ -12,6 +12,14 @@ import { useI18n } from "@/lib/latent/i18n";
 import { actorHeaders } from "@/lib/latent/actor-client";
 import { Flame, Check, Coins } from "lucide-react";
 import { fireCelebration } from "@/components/latent/CelebrationBurst";
+import dynamic from "next/dynamic";
+
+// Task 166 — live 3D gold coin (three.js), lazy-mounted, next to the
+// points total.
+const Fx3D = dynamic(() => import("./Fx3D").then((m) => m.Fx3D), {
+  ssr: false,
+  loading: () => null,
+});
 
 interface CycleDay {
   points: number;
@@ -119,6 +127,9 @@ export function CheckInCard() {
 
           {/* Total + action */}
           <div className="flex items-center gap-4 ml-auto">
+            <div className="w-10 shrink-0">
+              <Fx3D variant="coin" height={40} />
+            </div>
             <div className="text-right">
               <div className="flex items-center gap-1 text-[#FFC107]">
                 <Coins className="h-4 w-4" />

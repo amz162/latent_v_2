@@ -5,6 +5,15 @@ import { actorHeaders } from "@/lib/latent/actor-client";
 import { useI18n } from "@/lib/latent/i18n";
 import { StockSearch } from "./StockSearch";
 import { CelebrationBurst, fireCelebration } from "@/components/latent/CelebrationBurst";
+import { Loader3D } from "@/components/latent/Loader3D";
+import dynamic from "next/dynamic";
+
+// Task 166 — live 3D (three.js), lazy-mounted; replaces the removed
+// static 3D icon pack (removed) in the empty states below.
+const Fx3D = dynamic(() => import("./Fx3D").then((m) => m.Fx3D), {
+  ssr: false,
+  loading: () => null,
+});
 
 /**
  * Task 152 — Monthly paper League.
@@ -105,7 +114,7 @@ export function LeagueView() {
         </p>
       </div>
 
-      {loading && <div className="text-sm text-[#94A3B8] py-8 text-center">{t("league.loading")}</div>}
+      {loading && <Loader3D label={t("league.loading")} />}
       {error && <div className="rounded-xl border border-[#FF5252]/30 bg-[#FF5252]/10 text-[#FF5252] text-sm p-4">{error}</div>}
 
       {data && (
@@ -121,8 +130,9 @@ export function LeagueView() {
 
             {data.myPicks.length === 0 && (
               <div className="flex items-center gap-3 mb-3">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/fun/rocket.webp" alt="" className="h-10 w-10 shrink-0" />
+                <div className="w-14 shrink-0">
+                  <Fx3D variant="candles" height={44} />
+                </div>
                 <p className="text-sm text-[#94A3B8]">{t("league.no_picks")}</p>
               </div>
             )}
@@ -186,8 +196,9 @@ export function LeagueView() {
             <div className="text-sm font-semibold text-[#F4F7FB] mb-3">{t("league.leaderboard")} — {data.month}</div>
             {data.leaderboard.length === 0 && (
               <div className="flex items-center gap-3">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/fun/trophy.webp" alt="" className="h-10 w-10 shrink-0" />
+                <div className="w-10 shrink-0">
+                  <Fx3D variant="coin" height={40} />
+                </div>
                 <p className="text-sm text-[#94A3B8]">{t("fun.league_empty")}</p>
               </div>
             )}
