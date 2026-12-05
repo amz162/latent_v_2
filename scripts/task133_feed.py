@@ -387,6 +387,7 @@ def daily_paper_cycle() -> None:
     except Exception as e:  # noqa: BLE001
         log(f"predictions_import failed: {e}")
     glm_watchdog()
+    log("TIME_UP disabled per user instruction 2026-12-05 — trades resolve on price exits only")
     news_fetch()     # fresh Dawn/BR/The News cache for tonight's GLM evidence
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     env = dict(os.environ, DATABASE_URL=f"file:{os.path.join(root, 'db', 'custom.db')}",

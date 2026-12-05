@@ -10,9 +10,13 @@
  *      the prediction's effective cutoff). If the next session hasn't occurred,
  *      the trade stays pending_entry — no fabricated entry.
  *   5. Advances open positions chronologically through newly available OHLCV
- *      bars using the Task 76 strategy engine (unchanged). Closes on SL/TP3/
- *      scale-out exit OR horizon timeout (full window). Partial windows keep
- *      the trade open (mark-to-market for unrealized P&L only).
+ *      bars using the Task 76 strategy engine (unchanged). Closes ONLY on a
+ *      price exit (SL / TP3 / trailing stop / completed scale-out). Horizon
+ *      timeout NO LONGER closes a trade — Task 167 (user instruction
+ *      2026-12-05): a trade whose horizon has elapsed stays open and keeps
+ *      being evaluated on each subsequent cycle's bars until a price exit
+ *      resolves it. TIME_UP disabled per user instruction 2026-12-05 —
+ *      trades resolve on price exits only.
  *   6. Records exit legs (quantity, fill, costs, P&L per leg) idempotently.
  *   7. Matures forecast outcomes (PredictionOutcome) once the horizon target
  *      session close exists — independent of whether a trade closed. HOLD
@@ -309,11 +313,15 @@ export async function runLifecycle(opts: { dryRun?: boolean } = {}): Promise<Lif
       if (trade.state === "open" && trade.entryDate && trade.entryPrice && trade.quantity) {
         const entryBarIdx = bars.findIndex((b) => b.date === trade.entryDate);
         if (entryBarIdx < 0) continue;
-        const h = pred.horizon;
-        // Phase 2C: scan window = entry session through t+horizon (inclusive, h bars).
-        // The entry bar IS the first strategy bar (SL/TP can be hit on the entry
-        // session itself via a gap). Target = t+h matches the forecast outcome.
-        const scanEnd = Math.min(bars.length, entryBarIdx + h);
+        // Phase 2C (original): scan window = entry session through t+horizon
+        // (inclusive, h bars). The entry bar IS the first strategy bar (SL/TP
+        // can be hit on the entry session itself via a gap).
+        // Task 167 (user instruction 2026-12-05): the window is NO LONGER
+        // capped at the horizon — it runs from the entry session through the
+        // LATEST available bar, so a trade whose horizon has elapsed keeps
+        // being evaluated on every new bar until a price exit resolves it.
+        // TIME_UP disabled per user instruction 2026-12-05 — trades resolve on price exits only.
+        const scanEnd = bars.length;
         const scanBars: StrategyBar[] = bars
           .slice(entryBarIdx, scanEnd)
           .map((b) => ({ date: b.date, open: b.open, high: b.high, low: b.low, close: b.close }));
@@ -337,20 +345,21 @@ export async function runLifecycle(opts: { dryRun?: boolean } = {}): Promise<Lif
         // keep legacy costs; new books use the V2 schedule).
         const result = simulateStrategy(strat.id as StrategyId, signal, simBars, tradeProfile);
 
-        // Close only on a real exit OR timeout with the full horizon examined.
-        // A timeout on a partial window means the trade stays open (more bars
-        // needed). Task 125 fix: the timeout family includes TIME_UP and
-        // TIME_UP_AFTER_PARTIALS (scale-out with a partial leg already booked),
-        // so the gate must use startsWith — the previous `!== "TIME_UP"` check
-        // let partial-window h21 scale_out trades close at the frontier bar
-        // (7 trades in the 2026-10-29 cohort; documented in
-        // reports/operations/task125_ledger_reconciliation.md, ledger preserved).
-        // Horizon is counted in SESSIONS (daily bars), not engine bars:
-        // snapshot expansion inflates nBarsExamined on snapshot days. Under
-        // EOD-only this is identical (a TIME_UP result examined every bar).
-        const fullHorizonExamined = scanBars.length >= h;
-        const shouldClose = !result.exitReason.startsWith("TIME_UP") || fullHorizonExamined;
-        if (!shouldClose) continue; // stay open
+        // Close ONLY on a real price exit (SL / TP3 / trailing stop after
+        // partials / completed scale-out). A TIME_UP-family result means the
+        // engine scanned every available bar without a price exit — the
+        // trade STAYS OPEN and is re-evaluated on the next cycle's bars
+        // (the engine replays deterministically from entry, so scale-out
+        // TP1/TP2 partial legs are re-derived identically and persisted
+        // when the trade eventually closes on a price exit).
+        // TIME_UP disabled per user instruction 2026-12-05 — trades resolve on price exits only.
+        // History note: the previous Task 125 gate closed TIME_UP /
+        // TIME_UP_AFTER_PARTIALS trades once the full horizon window was
+        // examined (11 ledger trades closed that way). Those rows are
+        // preserved unchanged — this policy applies from 2026-12-05 forward
+        // only; no closed trade is ever reopened or rewritten.
+        const shouldClose = !result.exitReason.startsWith("TIME_UP");
+        if (!shouldClose) continue; // stay open — no price exit yet
 
         await db.$transaction(async (tx) => {
           for (let li = 0; li < result.legs.length; li++) {

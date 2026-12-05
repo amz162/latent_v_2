@@ -7,7 +7,8 @@
  *   - creates idempotent trade records for eligible BUY predictions × 3 strategies
  *   - enters at the next-session open (or stays pending_entry if it hasn't occurred)
  *   - advances open positions through new OHLCV bars via the strategy engine
- *   - closes on SL/TP3/scale-out/timeout + records exit legs
+ *   - closes on SL/TP3/scale-out price exits ONLY + records exit legs
+ *     (Task 167: horizon TIME_UP closing removed — trades resolve on price exits only)
  *   - matures forecast outcomes once the horizon target session close exists
  *   - reconciles counts/cash/P&L from the AUTHORITATIVE database
  *
@@ -23,6 +24,7 @@ async function main() {
   console.log("=".repeat(60));
   console.log("Task 77 — Prospective Paper-Trading Lifecycle");
   console.log("=".repeat(60));
+  console.log("policy: TIME_UP disabled per user instruction 2026-12-05 — trades resolve on price exits only");
 
   const result = await runLifecycle();
 
