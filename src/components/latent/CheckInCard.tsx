@@ -10,8 +10,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/latent/i18n";
 import { actorHeaders } from "@/lib/latent/actor-client";
-import { Flame, Check, Coins } from "lucide-react";
-import { fireCelebration } from "@/components/latent/CelebrationBurst";
+import { Check, Coins } from "lucide-react";
+import { fireCelebration3D } from "@/components/latent/CelebrationBurst";
 import dynamic from "next/dynamic";
 
 // Task 166 — live 3D gold coin (three.js), lazy-mounted, next to the
@@ -62,7 +62,7 @@ export function CheckInCard() {
         setState(d);
         if (!d.alreadyChecked && d.earnedPoints) {
           setJustEarned(d.earnedPoints);
-          fireCelebration(); // Task 163 Phase 4 — celebration burst
+          fireCelebration3D(); // Task 168 — streak moment celebrates in 3D, not emoji
         }
       }
     } catch {
@@ -78,16 +78,11 @@ export function CheckInCard() {
     <Card className="card-fun border-white/[0.08] mb-6">
       <CardContent className="p-4">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-          {/* Streak flame */}
+          {/* Streak flame — Task 168: real animated 3D flame (Fx3D),
+              replacing the flat flame icon/emoji the user rejected. */}
           <div className="flex items-center gap-3">
-            <div
-              className={`flex items-center justify-center h-11 w-11 rounded-full ${
-                state.streak > 0
-                  ? "bg-[#FF6D00]/15 text-[#FF9100]"
-                  : "bg-white/[0.05] text-[#64748B]"
-              }`}
-            >
-              <Flame className="h-6 w-6" />
+            <div className="w-11 shrink-0" aria-hidden="true">
+              <Fx3D variant="fire" height={46} />
             </div>
             <div>
               <div className="text-xl font-bold text-[#F4F7FB] leading-none">
@@ -144,7 +139,9 @@ export function CheckInCard() {
             {state.checkedToday ? (
               <div className="text-right">
                 <div className="flex items-center gap-1.5 text-sm font-semibold text-[#00E676]">
-                  <Check className="h-4 w-4" /> {t("checkin.done")}
+                  <Check className="h-4 w-4" /> {t("checkin.done")}{" "}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/emoji/party.svg" alt="" className="h-[18px] w-[18px]" />
                 </div>
                 <div className="text-[11px] text-[#64748B] mt-0.5">
                   {justEarned

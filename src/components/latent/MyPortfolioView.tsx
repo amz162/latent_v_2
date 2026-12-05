@@ -5,6 +5,7 @@ import { actorHeaders } from "@/lib/latent/actor-client";
 import { useI18n } from "@/lib/latent/i18n";
 import { StockSearch } from "./StockSearch";
 import { Loader3D } from "@/components/latent/Loader3D";
+import { Celebration3D, fireCelebration3D } from "@/components/latent/CelebrationBurst";
 
 /**
  * Task 152 — "Mera Portfolio Check": the layman portfolio tool.
@@ -252,6 +253,7 @@ export function MyPortfolioView() {
       const j = await r.json();
       if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
       setSymbol(""); setQty(""); setAvgPrice("");
+      fireCelebration3D(); // Task 168 — stock-added moment celebrates in 3D, not emoji
       await load();
     } catch (e: any) {
       setFormError(String(e?.message ?? e));
@@ -276,8 +278,13 @@ export function MyPortfolioView() {
 
   return (
     <div className="space-y-4">
+      <Celebration3D />
       <div>
-        <h2 className="text-xl font-semibold text-[#F4F7FB]">{t("port.title")}</h2>
+        <h2 className="flex items-center gap-2 text-xl font-semibold text-[#F4F7FB]">
+          {t("port.title")}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/emoji/chart.svg" alt="" className="h-6 w-6" />
+        </h2>
         <p className="text-sm text-[#94A3B8] mt-0.5">
           {t("port.subtitle")}
         </p>

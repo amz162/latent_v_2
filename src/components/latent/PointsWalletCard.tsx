@@ -15,8 +15,9 @@ import { fireCelebration } from "@/components/latent/CelebrationBurst";
 import { Coins, Snowflake, Trophy, ChevronDown, Check } from "lucide-react";
 import dynamic from "next/dynamic";
 
-// Task 166 — live 3D gold coin (three.js), lazy-mounted; replaces the
-// removed static wallet icon.
+// Task 166 — live 3D (three.js), lazy-mounted. Task 168 — the balance
+// visual is now the real 3D WALLET variant (the user did not want the
+// coin repeated here: "wallet wali jagah wallet 3D dikhao").
 const Fx3D = dynamic(() => import("./Fx3D").then((m) => m.Fx3D), {
   ssr: false,
   loading: () => null,
@@ -99,8 +100,8 @@ export function PointsWalletCard() {
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
           {/* Balance */}
           <div className="flex items-center gap-3">
-            <div className="w-11 shrink-0">
-              <Fx3D variant="coin" height={44} />
+            <div className="w-14 shrink-0">
+              <Fx3D variant="wallet" height={44} />
             </div>
             <div>
               <div className="text-xl font-bold text-[#F4F7FB] leading-none font-mono">
@@ -236,12 +237,22 @@ export function PointsWalletCard() {
                 </div>
               </div>
               <div>
-                <div className="text-xs font-semibold uppercase tracking-wider text-[#64748B] mb-2">{t("points.leaderboard")}</div>
+                <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#64748B] mb-2">
+                  {t("points.leaderboard")}{" "}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/emoji/moneybag.svg" alt="" className="h-3.5 w-3.5" />
+                </div>
                 <div className="space-y-1.5">
                   {leaders.map((l) => (
                     <div key={l.rank} className="flex items-center justify-between text-xs">
-                      <span className="text-[#94A3B8]">
-                        <span className="font-mono text-[#FFC107] mr-1.5">#{l.rank}</span>
+                      <span className="flex items-center text-[#94A3B8]">
+                        {l.rank <= 3 ? (
+                          // Task 168 — top-3 spots get the 3D medal icon, not an emoji.
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src="/icons3d/medal.webp" alt="" className="h-[18px] w-[18px] mr-1.5" />
+                        ) : (
+                          <span className="font-mono text-[#FFC107] mr-1.5">#{l.rank}</span>
+                        )}
                         {l.displayName}
                       </span>
                       <span className="font-mono font-semibold text-[#F4F7FB]">{l.points.toLocaleString()}</span>

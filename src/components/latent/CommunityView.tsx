@@ -5,14 +5,10 @@ import { actorHeaders, levelFor } from "@/lib/latent/actor-client";
 import { useI18n } from "@/lib/latent/i18n";
 import { StockSearch } from "./StockSearch";
 import { Loader3D } from "@/components/latent/Loader3D";
-import dynamic from "next/dynamic";
 
-// Task 166 — live 3D (three.js), lazy-mounted; replaces the removed
-// static 3D icon pack (removed) in the empty states below.
-const Fx3D = dynamic(() => import("./Fx3D").then((m) => m.Fx3D), {
-  ssr: false,
-  loading: () => null,
-});
+// Task 168 — empty states use the curated 3D ICON pack
+// (/icons3d/*.webp): the user found live 3D candles ugly in empty
+// places, so Fx3D no longer mounts anywhere in this view.
 
 /**
  * Task 157 — Community v2.
@@ -467,7 +463,11 @@ export function CommunityView() {
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-xl font-semibold text-[#F4F7FB]">{t("comm.title")}</h2>
+        <h2 className="flex items-center gap-2 text-xl font-semibold text-[#F4F7FB]">
+          {t("comm.title")}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/emoji/speech.svg" alt="" className="h-6 w-6" />
+        </h2>
         <p className="text-sm text-[#94A3B8] mt-0.5">{t("comm2.subtitle")}</p>
       </div>
 
@@ -656,9 +656,8 @@ export function CommunityView() {
           <div className="text-sm font-semibold text-[#F4F7FB]">{t("comm.latest_posts")}</div>
           {!loading && feed.length === 0 && (
             <div className="flex flex-col items-center gap-2 py-6 text-center">
-              <div className="w-28">
-                <Fx3D variant="candles" height={88} />
-              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/icons3d/chat.webp" alt="" className="h-[76px] w-[76px]" />
               <p className="text-sm text-[#94A3B8]">{t("fun.community_empty")}</p>
             </div>
           )}
@@ -841,9 +840,8 @@ export function CommunityView() {
           <p className="text-xs text-[#64748B] mb-3">{t("comm2.leaderboard_note")}</p>
           {leaderboard.length === 0 && (
             <div className="flex items-center gap-3">
-              <div className="w-10 shrink-0">
-                <Fx3D variant="coin" height={40} />
-              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/icons3d/trophy.webp" alt="" className="h-11 w-11 shrink-0" />
               <p className="text-sm text-[#94A3B8]">{t("fun.community_lb_empty")}</p>
             </div>
           )}

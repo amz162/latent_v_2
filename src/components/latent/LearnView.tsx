@@ -8,6 +8,19 @@ import { Check } from "lucide-react";
 
 const DONE_KEY = "latent_lessons_done";
 
+// Task 168 — one small OpenMoji accent per lesson (Gen-Z friendly,
+// tasteful): card emoji for the credit-card trap, seedling for
+// compound growth, balloon for inflation, umbrella for the emergency
+// fund, basket for diversification, scales for opportunity cost.
+const LESSON_EMOJI: Record<string, string> = {
+  "minimum-payment-trap": "/emoji/card.svg",
+  "compound-interest": "/emoji/seedling.svg",
+  inflation: "/emoji/balloon.svg",
+  "emergency-fund": "/emoji/umbrella.svg",
+  diversification: "/emoji/basket.svg",
+  "opportunity-cost": "/emoji/scales.svg",
+};
+
 /**
  * Task 152 — Seekhna (Learn) tab. Task 154d — chrome via i18n (learn.*
  * keys) and lesson content rendered in the selected language.
@@ -77,7 +90,11 @@ export function LearnView() {
         </button>
 
         <div className="card-fun p-5">
-          <div className="flex flex-wrap items-baseline gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            {LESSON_EMOJI[open.slug] && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={LESSON_EMOJI[open.slug]} alt="" className="h-7 w-7" />
+            )}
             <h2 className="text-xl font-semibold text-[#F4F7FB]">{open.title[lang]}</h2>
             <span className="text-xs text-[#64748B]">
               {open.minutes} {t("learn.minute_lesson")}
@@ -127,7 +144,11 @@ export function LearnView() {
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-xl font-semibold text-[#F4F7FB]">{t("learn.title")}</h2>
+        <h2 className="flex items-center gap-2 text-xl font-semibold text-[#F4F7FB]">
+          {t("learn.title")}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/emoji/gradcap.svg" alt="" className="h-6 w-6" />
+        </h2>
         <p className="text-sm text-[#94A3B8] mt-0.5">{t("learn.intro")}</p>
       </div>
 
@@ -147,6 +168,10 @@ export function LearnView() {
               <span className="rounded-md bg-[#00E676]/15 border border-[#00E676]/30 px-2 py-0.5 text-xs font-bold text-[#00E676]">
                 {idx + 1}
               </span>
+              {LESSON_EMOJI[l.slug] && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={LESSON_EMOJI[l.slug]} alt="" className="h-5 w-5" />
+              )}
               <span className="text-[11px] text-[#64748B]">
                 {l.minutes} {t("learn.min_short")}
               </span>

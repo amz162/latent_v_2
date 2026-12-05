@@ -4,16 +4,12 @@ import { useCallback, useEffect, useState } from "react";
 import { actorHeaders } from "@/lib/latent/actor-client";
 import { useI18n } from "@/lib/latent/i18n";
 import { StockSearch } from "./StockSearch";
-import { CelebrationBurst, fireCelebration } from "@/components/latent/CelebrationBurst";
+import { Celebration3D, fireCelebration3D } from "@/components/latent/CelebrationBurst";
 import { Loader3D } from "@/components/latent/Loader3D";
-import dynamic from "next/dynamic";
 
-// Task 166 — live 3D (three.js), lazy-mounted; replaces the removed
-// static 3D icon pack (removed) in the empty states below.
-const Fx3D = dynamic(() => import("./Fx3D").then((m) => m.Fx3D), {
-  ssr: false,
-  loading: () => null,
-});
+// Task 168 — empty states use the curated 3D ICON pack
+// (/icons3d/*.webp): the user found live 3D candles ugly in empty
+// places. Pick-added celebrates with the 3D burst, not emoji.
 
 /**
  * Task 152 — Monthly paper League.
@@ -93,7 +89,7 @@ export function LeagueView() {
       }
       setSymbol("");
       setMsg(t("league.msg_added"));
-      fireCelebration(); // Task 163 Phase 4 — celebration burst
+      fireCelebration3D(); // Task 168 — pick-added moment celebrates in 3D
       await load();
     } catch {
       setMsg(t("league.msg_network"));
@@ -106,9 +102,13 @@ export function LeagueView() {
 
   return (
     <div className="space-y-4 latent-view-in">
-      <CelebrationBurst />
+      <Celebration3D />
       <div>
-        <h2 className="text-xl font-semibold text-[#F4F7FB]">{t("league.title")} — {data?.month ?? "…"}</h2>
+        <h2 className="flex items-center gap-2 text-xl font-semibold text-[#F4F7FB]">
+          {t("league.title")} — {data?.month ?? "…"}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/emoji/rocket.svg" alt="" className="h-6 w-6" />
+        </h2>
         <p className="text-sm text-[#94A3B8] mt-0.5">
           {t("league.subtitle")}
         </p>
@@ -130,9 +130,8 @@ export function LeagueView() {
 
             {data.myPicks.length === 0 && (
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-14 shrink-0">
-                  <Fx3D variant="candles" height={44} />
-                </div>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/icons3d/target.webp" alt="" className="h-14 w-14 shrink-0" />
                 <p className="text-sm text-[#94A3B8]">{t("league.no_picks")}</p>
               </div>
             )}
@@ -196,9 +195,8 @@ export function LeagueView() {
             <div className="text-sm font-semibold text-[#F4F7FB] mb-3">{t("league.leaderboard")} — {data.month}</div>
             {data.leaderboard.length === 0 && (
               <div className="flex items-center gap-3">
-                <div className="w-10 shrink-0">
-                  <Fx3D variant="coin" height={40} />
-                </div>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/icons3d/trophy.webp" alt="" className="h-11 w-11 shrink-0" />
                 <p className="text-sm text-[#94A3B8]">{t("fun.league_empty")}</p>
               </div>
             )}
@@ -216,7 +214,20 @@ export function LeagueView() {
                   <tbody>
                     {data.leaderboard.map((r) => (
                       <tr key={r.actorId} className="border-b border-white/5">
-                        <td className="py-2 pr-2 text-[#64748B] font-mono text-xs">{r.rank}</td>
+                        <td className="py-2 pr-2 text-[#64748B] font-mono text-xs">
+                          <span className="inline-flex items-center gap-1.5">
+                            {/* Task 168 — top-3 spots get 3D trophy/medal icons, not emoji. */}
+                            {r.rank === 1 && (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img src="/icons3d/trophy.webp" alt="" className="h-5 w-5" />
+                            )}
+                            {r.rank > 1 && r.rank <= 3 && (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img src="/icons3d/medal.webp" alt="" className="h-5 w-5" />
+                            )}
+                            {r.rank}
+                          </span>
+                        </td>
                         <td className="py-2 pr-2 font-medium text-[#F4F7FB]">@{r.handle}</td>
                         <td className="py-2 pr-2 text-right text-[#C6D2E3]">{r.picksCount}</td>
                         <td className={`py-2 text-right font-semibold ${pctCls(r.score)}`}>{pct(r.score)}</td>

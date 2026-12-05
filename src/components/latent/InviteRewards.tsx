@@ -109,7 +109,11 @@ export function InviteRewards() {
 
   return (
     <div className="rounded-xl border border-white/10 bg-[#111726] p-4 sm:p-5">
-      <div className="text-base font-semibold text-[#F4F7FB]">{t("invite.title")}</div>
+      <div className="flex items-center gap-2 text-base font-semibold text-[#F4F7FB]">
+        {t("invite.title")}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/emoji/gift.svg" alt="" className="h-5 w-5" />
+      </div>
       <p className="text-sm text-[#94A3B8] mt-0.5">{t("invite.sub")}</p>
 
       {!stats ? (

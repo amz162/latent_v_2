@@ -11,7 +11,7 @@ import { TrackRecordStats } from "@/lib/latent/types";
 import { TrendingUp, Target, Activity, Zap, ArrowRight, Sparkles, LineChart, SlidersHorizontal, ArrowUp, ArrowDown, Eye, EyeOff, RotateCcw, Check } from "lucide-react";
 import { CheckInCard } from "@/components/latent/CheckInCard";
 import { PointsWalletCard } from "@/components/latent/PointsWalletCard";
-import { CelebrationBurst } from "@/components/latent/CelebrationBurst";
+import { CelebrationBurst, Celebration3D } from "@/components/latent/CelebrationBurst";
 import { Loader3D } from "@/components/latent/Loader3D";
 import dynamic from "next/dynamic";
 
@@ -241,8 +241,10 @@ export function Dashboard() {
         <Card className="bg-[#131829] border-white/[0.08] mb-6 overflow-hidden">
           <CardContent className="p-0">
             <div className="flex items-center justify-between px-4 pt-3">
-              <div className="text-[10px] uppercase tracking-wider text-[#64748B]">
+              <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-[#64748B]">
                 {t("dash3d.title")}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/emoji/chart.svg" alt="" className="h-3.5 w-3.5" />
               </div>
               <div className="text-[10px] text-[#64748B]">{t("dash3d.subtitle")}</div>
             </div>
@@ -584,6 +586,8 @@ export function Dashboard() {
           </div>
         </div>
         <CelebrationBurst />
+        {/* Task 168 — 3D celebration overlay (check-in streak fires this one). */}
+        <Celebration3D />
       </main>
     </div>
   );
